@@ -97,9 +97,24 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
 
 **Today's users of the tokens to retire** (scan): Button, Tag, Checkbox, RadioButton, ToggleButton, Link, .Menu item and Menu, .Pagination number, Text field, TextArea, SearchInput, NumberInput, TimeInput, PhoneInput, PasswordInput, DateInput, Select, FileInput, .FileContainer. The Later-scope ones (Pagination, FileInput and most inputs) keep the old tokens alive, so **retirement happens last**, not when v1 is done.
 
+### Spike results (2026-10-31)
+Built in [Design System Playground → Scratch](https://www.figma.com/design/P3tJzfMttPWdnjek2lki6Y9x/Design-System-Playground?node-id=898-4849). It has local test components and opacity variables (`S1 state test`: Hover 8, Pressed 12; edit them live). Variants tested: A = today, B = label-colour state layer, B′ = B + darker light-mode Primary Brand and Success fills, C = mode-based state layer.
+- **Mechanics work.** Layer opacity binds to a number variable in **percent** (value 8 reads back as 0.08). Library Light/Dark modes switch per frame. Overlay layers behave inside instances.
+- **Buttons:**
+  - A has no hover or pressed change on Primary Neutral, Success and Danger (ΔE 0).
+  - B gives visible feedback everywhere (ΔE 4–14), **but light-mode Primary Brand and Success drop below AA** (rest 4.96 → hover 4.31 → pressed 4.02), because their rest contrast is already borderline.
+  - **B′ fixes it:** fills at /30 instead of /40 give rest 6.7 → hover 5.6 → pressed 5.1, and they still pass at 10 / 16 %.
+  - C is invisible on Primary Neutral (ΔE 0.2–1.2), which confirms S1-a.
+  - Overlays are subtler than today's Brand shades (hover ΔE 4 vs 9).
+- **Text field:**
+  - State-layer hover is visible (ΔE 7–8), but the **dark-mode placeholder drops to 4.20**. That needs a lower dark opacity or a stronger placeholder colour.
+  - Border-change hover is very visible (ΔE 35 with `Border/Strong` as the stand-in).
+- **Links:** **today's link fails WCAG 1.4.1.** There's no underline, link vs body text is 3.14 (light) and 2.35 (dark), and hover only changes colour. An underline at rest fixes it whatever the decision on hover.
+- **Side finding:** the **published** Button and Link still bind to the old `Modes` collection. The published Button has sizes Small / Default (56 px) / Icon and a `Loading/Musta` variant, and the published Link has no Hover state. Consumers get the pre-migration versions until EDS Components is published again.
+
 ### Plan
-1. - [ ] **Sign off S1 and S1-a…d** (this section).
-2. - [ ] **Spike** in a scratch file, not the library. Button with all 12 combos × Enabled / Hover / Pressed × Light / Dark. Compare 3 versions: today's shades, the content-colour overlay, and the mode overlay. Also check the Figma mechanics: the units for opacity-variable binding on layers, clipping and radius on the state layer, and overrides on nested instances. **Output:** a screenshot grid plus contrast numbers. If it fails, stop here.
+1. - [ ] **Sign off S1 and S1-a…d** (this section), using the spike results above. New decision raised by the spike: darken the light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30) if B is chosen.
+2. - [x] **Spike** in a scratch file, not the library. Button with all 12 combos × Enabled / Hover / Pressed × Light / Dark. Compare 3 versions: today's shades, the content-colour overlay, and the mode overlay. Also check the Figma mechanics: the units for opacity-variable binding on layers, clipping and radius on the state layer, and overrides on nested instances. **Output:** a screenshot grid plus contrast numbers. If it fails, stop here.
 3. - [ ] **Tokens:** add `Opacity/Hover` and `Opacity/Pressed` with the spike values → publish.
 4. - [ ] **Write the rule** on the Conventions page and in the EDS skill.
 5. - [ ] **Migrate per component** inside each v1 component's Phase 4 pass, not as a separate sweep. Many components already have a `state-layer` frame (Accordion, Menu item, Breadcrumb, Header parts) to reuse.
