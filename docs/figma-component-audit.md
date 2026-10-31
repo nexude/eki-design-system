@@ -86,7 +86,7 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
     - b) A softer hover via a new `Border/InputHover` between Input and Strong (e.g. NeutralTeal /35).
     - c) Accept it as is.
   - Minor: a dark-mode Danger field changes only 2.66:1 when focused (Success 2.31:1). Fine for AA focus visibility (2.4.7), and a) would make it clearer too.
-- [ ] **S1-d: Opacity values.** Start at Hover 8 % / Pressed 12 %, one value per Light and Dark mode so dark can be tuned separately. Set by the spike.
+- [x] **S1-d: Opacity values: Hover 8 %, Pressed 12 %** (decided after the spike), the same in Light and Dark. Kept as per-mode values so dark can be tuned later.
 
 ### Token impact
 - **Add (Foundations, `Color` collection, FLOAT, scope OPACITY):** `Opacity/Hover` and `Opacity/Pressed`, with per-mode values and code syntax `var(--opacity-hover)` / `var(--opacity-pressed)`. They're bound to the state layer's *layer opacity*, while the layer's fill binds to the content colour variable. Two tokens total, regardless of how many colours exist.
@@ -116,7 +116,12 @@ Built in [Design System Playground → Scratch](https://www.figma.com/design/P3t
 - **Side finding:** the **published** Button and Link still bind to the old `Modes` collection. The published Button has sizes Small / Default (56 px) / Icon and a `Loading/Musta` variant, and the published Link has no Hover state. Consumers get the pre-migration versions until EDS Components is published again.
 
 ### Plan
-1. - [ ] **Sign off S1.** S1-a, S1-b and S1-c are decided. **Still open: S1-d (opacity values)** and the light-mode fill darkening below. Because B (label colour) was chosen: darken light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30)? Without it, those buttons drop below AA on hover and pressed.
+1. - [x] **Sign off S1.** S1-a…d are all decided. Also decided: **darken light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30)** so label-colour overlays stay ≥ 4.5:1.
+   - [ ] Foundations edit F1 (awaiting "proceed"), Light mode only:
+     - `Surface/Brand` /40 → /30
+     - `Surface/Success` /40 → /30
+     - `Surface/BrandHover` /30 → /20 and `Surface/BrandActive` /20 → /10, so today's components keep a visible hover until they move to overlays.
+   - [ ] Foundations edit F2 (awaiting "proceed"): create `Opacity/Hover` (8) and `Opacity/Pressed` (12).
 2. - [x] **Spike** in a scratch file, not the library. Button with all 12 combos × Enabled / Hover / Pressed × Light / Dark. Compare 3 versions: today's shades, the content-colour overlay, and the mode overlay. Also check the Figma mechanics: the units for opacity-variable binding on layers, clipping and radius on the state layer, and overrides on nested instances. **Output:** a screenshot grid plus contrast numbers. If it fails, stop here.
 3. - [ ] **Tokens:** add `Opacity/Hover` and `Opacity/Pressed` with the spike values → publish.
 4. - [ ] **Write the rule** on the Conventions page and in the EDS skill.
