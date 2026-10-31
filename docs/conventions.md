@@ -172,5 +172,5 @@ The first line of every component description is `Status: <status>`.
 ---
 
 ### Migration notes (remove when done)
-- `Component/Stroke` is bound on SearchInput, NumberInput and Text field. Other inputs keep raw borders until their rework.
+- `Component/Stroke` exists, but only SearchInput, NumberInput and Text field will be bound to it first. Other inputs keep raw borders until their rework.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
