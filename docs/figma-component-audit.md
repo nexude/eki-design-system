@@ -167,6 +167,8 @@ The source is Astryx's [API Conventions](https://github.com/facebook/astryx/wiki
 
 ## Phase 0: Conventions page (write once, apply to every v1 component)
 
+**Done 2026-10-31.** It's the `Conventions` page in EDS Components (right after EDS Overview), at 1440 px, built with the existing documentation kit. The source text is `docs/conventions.md`; keep the two in sync. Doc frames are **1440 px** from now on. The older 1600 px templates on the Documentation page are unchanged for now.
+
 One frame on the Overview page. This doubles as the API spec for the code PRD.
 
 **Names**
@@ -239,7 +241,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 | ❓ Check | Fieldset has 6 `Component/Height` bindings. A fieldset isn't a control, so this is probably a mis-bind. |
 
 ### 1.3 Typography
-- [ ] **Merge `UI/*` and `Label/*`.** They're identical (same font var, same size var, same 120 % line-height) apart from weight names (Regular vs Light). Keep one family, e.g. `Label/{size} {weight}`.
+- [ ] ~~Merge `UI/*` and `Label/*`.~~ **Correction (2026-10-31):** they are *not* duplicates. Every `Label/*` style is set to UPPERCASE, while `UI/*` is sentence case. They share fonts, sizes and line-height, but the casing is deliberate. Keep both, and document when to use each (uppercase labels on buttons, tags and tabs; `UI/*` for everything else).
 - [ ] **Keep sizing easy to adjust (N4): give controls their own size variables.** Today the control text styles (`Label/*`, `UI/*`) bind to the same `Text/Size/Body*` variables as body copy. Fixing S later (say, raising mobile `BodyXS` from 12 to 14) would therefore also change every XS paragraph. Proposal: add `Text/Size/Control-S`, `Control-M` and `Control-L` to Responsive, each aliasing today's Body variable, so **no values change**. Re-point the control styles to them. Fixing S later then means changing one variable, with nothing else moving.
 - [ ] **M/L text size check (N4).** Rule used: ≥ 12 px at every breakpoint, and input value text ≥ 16 px (stops iOS Safari zooming on focus). Responsive minimums (Mobile): XXS 10 · XS 12 · S 14 · M 16 · L 18.
 

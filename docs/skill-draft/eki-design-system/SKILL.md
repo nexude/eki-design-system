@@ -21,6 +21,12 @@ EDS started from the Helsinki Design System (HDS). EDS is disengaging from HDS c
 - HDS remnants (Koro shapes, Helsinki logos, City of Helsinki copy, Finnish HDS sample copy, HDS color names like "Bussi" or "Musta") are being removed. If you find one, flag it. Don't reuse it.
 - Pattern reference for new conventions: Meta's Astryx (github.com/facebook/astryx). Borrow where it fits EDS. Don't copy wholesale.
 
+## Conventions
+The `Conventions` page in EDS Components (after EDS Overview) is the rulebook: naming, shared properties, colour, interaction states, sizing, input anatomy and lifecycle. Check new or changed components against it. Its source text lives in the code repo at `docs/conventions.md`; keep both in sync when either changes (a library edit, so it needs "proceed").
+- Documentation frames are 1440 px wide.
+- Component lifecycle uses the existing `.Status labels`: Draft / Beta / Stable / Deprecated. The first line of a component description is `Status: <status>`.
+- Text styles: `Label/*` styles are UPPERCASE (buttons, tags, tabs); `UI/*` styles are the same sizes in sentence case. They are not duplicates.
+
 ## Source of truth
 The Figma libraries below are canonical. Eki maintains them.
 
