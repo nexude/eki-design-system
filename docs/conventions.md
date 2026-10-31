@@ -99,7 +99,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Component/Padding-Y` | 4 | 8 | 12 | 16 | **Density:** vertical padding of variable-height elements only (TextArea, multi-line rows) |
 | `Component/Gap` | 4 | 8 | 12 | 16 | Gap inside controls |
 | `Component/Radius` | 0 | 0 | 0 | 0 | Control corners |
-| `Component/Stroke` *(planned)* | 1 | 1 | 2 | 2 | Input border width. Aliases `Icon/Stroke`. |
+| `Component/Stroke` | 1 | 1 | 2 | 2 | Input border width. Aliases `Icon/Stroke`. |
 | `Icon/Size` | 16 | 24 | 32 | 32 | Icon frame |
 | `Icon/Stroke` | 1 | 1 | 2 | 2 | Icon stroke |
 | `Container/Padding-X` / `-Y` | 16 | 24 | 32 | 48 | Cards, dialogs, callouts |
@@ -172,6 +172,5 @@ The first line of every component description is `Status: <status>`.
 ---
 
 ### Migration notes (remove when done)
-- `*/Failure` tokens are being renamed `*/Danger`. Until then, Danger = `*/Failure`.
-- `Component/Stroke` is decided but not created yet. Input borders are raw values matching the rule until then.
+- `Component/Stroke` exists, but only SearchInput, NumberInput and Text field will be bound to it first. Other inputs keep raw borders until their rework.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.

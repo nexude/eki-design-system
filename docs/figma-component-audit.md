@@ -204,7 +204,7 @@ One frame on the Overview page. This doubles as the API spec for the code PRD.
 These are library edits in EDS Foundations and need publishing before the components can use them.
 
 ### 1.1 Color: Q4 vocabulary
-- [ ] **Rename `Failure` → `Danger`** (5 variables): `Surface/Failure`, `Surface/FailureSubtle`, `Text/Failure`, `Graphic/Failure`, `Border/Failure`. Renaming keeps variable IDs, so every binding survives. Update the code syntax (`var(--color-*-danger)`) in the same pass.
+- [x] **Rename `Failure` → `Danger`** (5 variables; done 2026-10-31, code syntax updated): `Surface/Failure`, `Surface/FailureSubtle`, `Text/Failure`, `Graphic/Failure`, `Border/Failure`. Renaming keeps variable IDs, so every binding survives. Update the code syntax (`var(--color-*-danger)`) in the same pass.
 - [ ] **No Info tokens** (N1). Info = `Surface/Foreground` fill, `Graphic/Secondary` accent and icon, `Text/Primary` text. Notification Info currently uses `Surface/BrandSubtle` + `Graphic/Brand`, so rebind it. Check the icon's non-text contrast (`NeutralTeal/40` on `/90` in light, `/60` on `/10` in dark) is ≥ 3:1.
 - [ ] **Review non-interactive BrandTeal usage** ("brand = interactive"). From the scan:
   - **v1:** Notification (Info: rebind as above), Dialog (`Surface/Brand` ×8, `Border/Brand` ×16, `Graphic/Brand` ×12, probably the Info/Confirm accent), Accordion (`Text/Brand` / `Graphic/Brand` ×2: fine if it's the clickable header).
@@ -224,8 +224,9 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 **Checklist:**
 - [ ] Write the rule on the Conventions page.
-- [ ] **Input border width (B1, C3 decided):** add `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) as an alias of `Icon/Stroke`. Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
-- [ ] **Code syntax is missing** on `Component/*` and `Icon/*` (only `Container/*` has it). Add `var(--component-height)` and the rest.
+- [x] **Input border width (B1, C3 decided):** `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) created as an alias of `Icon/Stroke` (done 2026-10-31).
+  - [ ] **2b (awaiting publish + "proceed 2b"):** bind the Field borders of SearchInput (5), NumberInput (13) and Text field (8). For Text field, also set Size = L on its 7 L variants (fixes bug 1.4) and pin the nested Notification in Error/Success L to Size = M. No visual change. TextArea, TimeInput, PhoneInput, PasswordInput, DateInput, Select, Checkbox and RadioButton stay raw (2 px) until their Phase 4 rework. Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
+- [x] **Code syntax** added to `Component/*`, `Icon/*` and the `Space/*` / `Radius/*` primitives (done 2026-10-31), e.g. `var(--component-height)`, `var(--icon-stroke)`, `var(--space-16)`, `var(--radius-full)`.
 - [ ] Add `Container/Radius` (radius roles).
 - [ ] Move `Radius/Minimal|Rounded|Full` out of the EDS-local Responsive collection into Foundations. They have the same value in every mode.
 - [ ] Add motion tokens (duration fast / medium / slow, one standard easing). Code-first. In Figma just document them.

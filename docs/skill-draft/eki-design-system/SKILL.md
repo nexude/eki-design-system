@@ -100,7 +100,7 @@ Variables live in four layers:
    | `Container/Padding-Y` | 16 | 24 | 32 | 48 |
    | `Container/Gap` | 8 | 16 | 24 | 32 |
 
-   **(migrating)** Decided: `Component/Stroke` (input border width), an alias of `Icon/Stroke`, so the values match today but the two can diverge later. Planned: `Container/Radius`, and code syntax for `Component/*` and `Icon/*` (today only `Container/*` has it).
+   `Component/Stroke` (input border width, S 1 · M 1 · L 2 · XL 2) aliases `Icon/Stroke`, so the values match today but the two can diverge later. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …). Planned: `Container/Radius`.
 4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
    - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
    - Light-mode `Surface/Brand` and `Surface/Success` are step /30 (darkened 2026-10-31 so state layers keep ≥ 4.5:1). `Surface/BrandHover` / `BrandActive` moved to /20 and /10 and are being retired.
@@ -153,7 +153,7 @@ Variables live in four layers:
   - This replaces the old rule ("content area min/max-height bound to `Icon/Size` plus `Padding-Y`"). Components still on the old rule are listed in the audit doc. Migrate them rather than copying them.
   - Height-model reference: IconButton, Status tag, `.Tab`, SearchInput, NumberInput. Button is part-way (S/M partly done, L not yet).
 - **`Component/Padding-Y` is density:** use it only for variable-height elements (TextArea, multi-line list rows, wrapping tag areas). Single-line controls don't use it.
-- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** **(migrating)** Bind them to `Component/Stroke` once it exists. Until then the weights are raw values matching the rule.
+- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`. **(migrating)** Most inputs still have raw weights; SearchInput, NumberInput and Text field are first.
 - Pick the token group by component type:
   - Controls (buttons, tags, menu items, tabs, inputs) use `Component/*`.
   - Containers (Linkbox, Highlight, cards, dialogs) use `Container/*`.
