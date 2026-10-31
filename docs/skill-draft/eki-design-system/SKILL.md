@@ -129,11 +129,14 @@ Variables live in four layers:
 - No default property names (`Property 1`).
 
 ## Interaction states
-**(proposal S1, not yet signed off; check the audit doc for its status before building states)**
-- **Hover and pressed are a state layer**, not a different colour: a layer over the control whose fill is the control's **content colour** (the same variable as its label) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. This darkens in light mode and lightens in dark mode for normal controls, and still works on inverse fills.
-- **Exceptions:** focus is always the `Border/Focus` ring, never an overlay. Disabled has no overlay. Selected stays a persistent token (`Surface/Selected`), with the state layer stacking on top. Link and input hover are set by S1-b and S1-c in the audit doc.
-- **Being retired:** `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay`, `Surface/ActiveOverlay`. Don't use them in new work. Existing components still have them until they're migrated.
-- **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`.
+**(migrating: S1 in the audit doc; check the decisions there before building states)**
+- **Controls (buttons, IconButton, tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the control's **label colour** (the same variable as its text) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. Decided. The opacity tokens don't exist in Foundations yet: the Playground test uses local stand-ins (8 / 12).
+- **Text fields and Select: neutral border changes, no state layer.** Rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. Focus is drawn inside the field, with no outer ring, and shows for mouse and keyboard alike (a focused input is the editing state). Danger and Success fields also take the neutral focus border; the status message and icon carry the meaning. Whether focus also gets a thicker border is still open (S1-c2).
+- **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
+- **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.
+- **Links:** still open (underline change recommended). Today's no-underline link fails WCAG 1.4.1, so new link UI should be underlined at rest.
+- **Being retired:** `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay`, `Surface/ActiveOverlay`. Don't use them in new work. Existing components keep them until they're migrated.
+- Input state naming: the editing state is `Focus`, not `Active` (in CSS, "active" means pressed).
 
 ## Component sizing pattern
 - Components keep a `Size` variant property with values S / M / L (XL only when needed). XS is not available.

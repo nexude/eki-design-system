@@ -70,19 +70,23 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
 |---|---|---|---|
 | Any interactive control (buttons, IconButton, tags, menu items, tabs, accordion headers, pagination, checkbox and radio halo) | base tokens | **state layer**: content colour × `Opacity/Hover` | content colour × `Opacity/Pressed` |
 | Selected (tabs, tags, menu items) | `Surface/Selected` etc., a persistent state token | selected + state layer | selected + state layer |
-| Text fields, Select | `Border/Input` | state layer on the field (S1-c) | n/a. Focus uses the focus ring. |
+| Text fields, Select (S1-c, decided) | `Border/Input` | border → `Border/Strong` | n/a. **Focus/editing = border → `Border/Contrast`**, inside the field, no outer ring, for mouse *and* keyboard. Also applies when the field is in Danger or Success state: the focus border is neutral, and the status message and icon carry the meaning. |
 | Link (inline text) | `Text/Brand` + underline style | **S1-b** | **S1-b** |
-| Focus (all) | n/a | n/a | **Never an overlay.** Always the `Border/Focus` ring. |
+| Keyboard focus (buttons, links, tabs, checkbox, radio and so on) | n/a | n/a | **Never an overlay.** The `Border/Focus` ring, shown only on `:focus-visible` (keyboard), not on mouse click. Text inputs use their in-field focus border instead. |
 | Disabled | `*/Disabled` | no overlay | no overlay |
 
 ### Sub-decisions
-- [ ] **S1-a: Overlay colour = content colour** (recommended), or mode-based black/white (your original phrasing, which breaks Primary Neutral).
+- [x] **S1-a: Overlay colour = content colour (label colour).** Accepted after the spike. Mode-based black/white breaks Primary Neutral.
 - [ ] **S1-b: Link hover.**
   - a) Underline change (thickness or appearance), with the colour fixed. **Recommended**: it's the standard, and it lets `Text/BrandHover` and `Text/BrandActive` retire.
   - b) Keep `Text/BrandHover` and `Text/BrandActive` for Link only.
-- [ ] **S1-c: Input hover.**
-  - a) State layer on the field, border unchanged, and focus = focus ring. **Recommended**: one mechanism, and `Border/BrandHover` / `BrandActive` retire.
-  - b) Keep a border-colour change (Astryx style). That needs a new neutral `Border/InputHover` token: one more token to maintain, but the clearer signal on inputs.
+- [x] **S1-c: Inputs use neutral border changes** (decided, test row C as modified by Eki): rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. No state layer on fields and no outer focus ring. Danger and Success fields also take the neutral focus border. `Border/BrandHover` / `BrandActive` can retire.
+  - Checked: rest → focus is a 5.0:1 change in light and 4.2:1 in dark (≥ 3:1, meets WCAG 2.4.13). Focus border vs field is 21:1 / 14.5:1.
+  - **Open (S1-c2): hover and focus look almost the same.** `Border/Strong` → `Border/Contrast` is only 1.45:1 (light) / 1.41:1 (dark). A mouse user hovering a field and then clicking into it gets very little "you're editing now" feedback. Options:
+    - a) Focus border one step thicker (S/M 1 → 2 px, L/XL 2 → 3 px) through a new `Component/Stroke-Focus` size variable. Stays neutral and adds a non-colour cue. **Recommended.**
+    - b) A softer hover via a new `Border/InputHover` between Input and Strong (e.g. NeutralTeal /35).
+    - c) Accept it as is.
+  - Minor: a dark-mode Danger field changes only 2.66:1 when focused (Success 2.31:1). Fine for AA focus visibility (2.4.7), and a) would make it clearer too.
 - [ ] **S1-d: Opacity values.** Start at Hover 8 % / Pressed 12 %, one value per Light and Dark mode so dark can be tuned separately. Set by the spike.
 
 ### Token impact
@@ -91,7 +95,7 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
   - `Surface/BrandHover`, `Surface/BrandActive`, `Surface/NeutralHover`
   - `Text/BrandHover`, `Text/BrandActive` (if S1-b = a)
   - `Graphic/BrandHover`, `Graphic/BrandActive`
-  - `Border/BrandHover`, `Border/BrandActive` (if S1-c = a)
+  - `Border/BrandHover`, `Border/BrandActive` (S1-c decided: inputs use neutral borders)
   - `Surface/HoverOverlay`, `Surface/ActiveOverlay` (replaced by the opacity tokens; today only Button uses them)
 - **Keep:** `Surface/Selected` (a persistent state, not interaction), `Surface/ModalOverlay` (a scrim), `Border/Focus`.
 
