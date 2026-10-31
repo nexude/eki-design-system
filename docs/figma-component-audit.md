@@ -71,19 +71,18 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
 | Any interactive control (buttons, IconButton, tags, menu items, tabs, accordion headers, pagination, checkbox and radio halo) | base tokens | **state layer**: content colour × `Opacity/Hover` | content colour × `Opacity/Pressed` |
 | Selected (tabs, tags, menu items) | `Surface/Selected` etc., a persistent state token | selected + state layer | selected + state layer |
 | Text fields, Select (S1-c, decided) | `Border/Input` | border → `Border/Strong` | n/a. **Focus/editing = border → `Border/Contrast`**, inside the field, no outer ring, for mouse *and* keyboard. Also applies when the field is in Danger or Success state: the focus border is neutral, and the status message and icon carry the meaning. |
-| Link (inline text) | `Text/Brand` + underline style | **S1-b** | **S1-b** |
+| Link (inline text) (S1-b, decided) | `Text/Brand` + 1 px underline | state layer (`Text/Brand` × `Opacity/Hover`) | state layer (× `Opacity/Pressed`) |
 | Keyboard focus (buttons, links, tabs, checkbox, radio and so on) | n/a | n/a | **Never an overlay.** The `Border/Focus` ring, shown only on `:focus-visible` (keyboard), not on mouse click. Text inputs use their in-field focus border instead. |
 | Disabled | `*/Disabled` | no overlay | no overlay |
 
 ### Sub-decisions
 - [x] **S1-a: Overlay colour = content colour (label colour).** Accepted after the spike. Mode-based black/white breaks Primary Neutral.
-- [ ] **S1-b: Link hover.**
-  - a) Underline change (thickness or appearance), with the colour fixed. **Recommended**: it's the standard, and it lets `Text/BrandHover` and `Text/BrandActive` retire.
-  - b) Keep `Text/BrandHover` and `Text/BrandActive` for Link only.
+- [x] **S1-b: Links use the overlay** (decided, test row C): `Text/Brand` with a 1 px underline at rest (that alone fixes the WCAG 1.4.1 failure), plus a state layer tinted `Text/Brand` × `Opacity/Hover` / `Opacity/Pressed`. The text colour never changes, so `Text/BrandHover` / `Text/BrandActive` can retire.
+  - **Code note:** an inline link can wrap onto two lines. The usual state-layer trick (an absolutely positioned pseudo-element) would cover the whole bounding box, not the text runs. For links, use a background instead: `background-color: color-mix(in srgb, currentColor var(--opacity-hover), transparent)` with `box-decoration-break: clone`. Same visual, and it follows line wraps.
 - [x] **S1-c: Inputs use neutral border changes** (decided, test row C as modified by Eki): rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. No state layer on fields and no outer focus ring. Danger and Success fields also take the neutral focus border. `Border/BrandHover` / `BrandActive` can retire.
   - Checked: rest → focus is a 5.0:1 change in light and 4.2:1 in dark (≥ 3:1, meets WCAG 2.4.13). Focus border vs field is 21:1 / 14.5:1.
-  - **Open (S1-c2): hover and focus look almost the same.** `Border/Strong` → `Border/Contrast` is only 1.45:1 (light) / 1.41:1 (dark). A mouse user hovering a field and then clicking into it gets very little "you're editing now" feedback. Options:
-    - a) Focus border one step thicker (S/M 1 → 2 px, L/XL 2 → 3 px) through a new `Component/Stroke-Focus` size variable. Stays neutral and adds a non-colour cue. **Recommended.**
+  - **S1-c2 (decided: accept as is, option c):** hover and focus look almost the same. `Border/Strong` → `Border/Contrast` is only 1.45:1 (light) / 1.41:1 (dark). A mouse user hovering a field and then clicking into it gets very little "you're editing now" feedback. Options:
+    - a) Focus border one step thicker (S/M 1 → 2 px, L/XL 2 → 3 px) through a new `Component/Stroke-Focus` size variable. Kept as the fallback if it bothers in use.
     - b) A softer hover via a new `Border/InputHover` between Input and Strong (e.g. NeutralTeal /35).
     - c) Accept it as is.
   - Minor: a dark-mode Danger field changes only 2.66:1 when focused (Success 2.31:1). Fine for AA focus visibility (2.4.7), and a) would make it clearer too.
@@ -93,7 +92,7 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
 - **Add (Foundations, `Color` collection, FLOAT, scope OPACITY):** `Opacity/Hover` and `Opacity/Pressed`, with per-mode values and code syntax `var(--opacity-hover)` / `var(--opacity-pressed)`. They're bound to the state layer's *layer opacity*, while the layer's fill binds to the content colour variable. Two tokens total, regardless of how many colours exist.
 - **Retire after migration** (11). Mark them deprecated in the description first, hide them from publishing, check usage, then delete:
   - `Surface/BrandHover`, `Surface/BrandActive`, `Surface/NeutralHover`
-  - `Text/BrandHover`, `Text/BrandActive` (if S1-b = a)
+  - `Text/BrandHover`, `Text/BrandActive` (S1-b decided: links don't change colour)
   - `Graphic/BrandHover`, `Graphic/BrandActive`
   - `Border/BrandHover`, `Border/BrandActive` (S1-c decided: inputs use neutral borders)
   - `Surface/HoverOverlay`, `Surface/ActiveOverlay` (replaced by the opacity tokens; today only Button uses them)
@@ -117,7 +116,7 @@ Built in [Design System Playground → Scratch](https://www.figma.com/design/P3t
 - **Side finding:** the **published** Button and Link still bind to the old `Modes` collection. The published Button has sizes Small / Default (56 px) / Icon and a `Loading/Musta` variant, and the published Link has no Hover state. Consumers get the pre-migration versions until EDS Components is published again.
 
 ### Plan
-1. - [ ] **Sign off S1 and S1-a…d** (this section), using the spike results above. New decision raised by the spike: darken the light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30) if B is chosen.
+1. - [ ] **Sign off S1.** S1-a, S1-b and S1-c are decided. **Still open: S1-d (opacity values)** and the light-mode fill darkening below. New decision raised by the spike: darken the light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30) if B is chosen.
 2. - [x] **Spike** in a scratch file, not the library. Button with all 12 combos × Enabled / Hover / Pressed × Light / Dark. Compare 3 versions: today's shades, the content-colour overlay, and the mode overlay. Also check the Figma mechanics: the units for opacity-variable binding on layers, clipping and radius on the state layer, and overrides on nested instances. **Output:** a screenshot grid plus contrast numbers. If it fails, stop here.
 3. - [ ] **Tokens:** add `Opacity/Hover` and `Opacity/Pressed` with the spike values → publish.
 4. - [ ] **Write the rule** on the Conventions page and in the EDS skill.
