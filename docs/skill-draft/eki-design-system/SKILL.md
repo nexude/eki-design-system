@@ -68,7 +68,7 @@ The Figma libraries below are canonical. Eki maintains them.
 - Moving a variant out of its set keeps its component key, so instances stay linked.
 - Rebinding at scale: walk every node in every context (top level, local instances, remote-instance sublayers as overrides, mixed-fill text via `setRangeFills`, effects, explicit modes) and match old variables by collection key, since library copies carry their own local IDs. Rewriting an instance's paint regenerates its sublayers and makes node handles from an earlier `findAll` stale (writes silently no-op). Loop the pass until a round fixes 0, then verify in a separate read-only call.
 - Variant option order can't be changed through the API (reordering layers or renaming values keeps the old order). Ask Eki to drag the options in the Properties panel.
-- Many text layers carry `fontFamily` / `fontSize` variable bindings directly on the node *in addition to* their text style. Direct bindings override the style. **(migrating)** These are being stripped, and new text must use the style only.
+- A text layer with a text style reports the style's variable bindings (`fontFamily`, `fontSize`) in its own `boundVariables`. That isn't a direct override; don't strip or "fix" it.
 - Renaming a variable keeps its ID, so every binding survives a rename. Update its code syntax in the same pass.
 
 ## Tokens

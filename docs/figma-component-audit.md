@@ -227,8 +227,8 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 - [x] **Input border width (B1, C3 decided):** `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) created as an alias of `Icon/Stroke` (done 2026-10-31).
   - [x] **2b (done 2026-10-31, EDS Components not published yet):** bound the Field borders of SearchInput (5), NumberInput (13) and Text field (8). For Text field, also set Size = L on its 7 L variants (fixes bug 1.4) and pin the nested Notification in Error/Success L to Size = M. No visual change. TextArea, TimeInput, PhoneInput, PasswordInput, DateInput, Select, Checkbox and RadioButton stay raw (2 px) until their Phase 4 rework. Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
 - [x] **Code syntax** added to `Component/*`, `Icon/*` and the `Space/*` / `Radius/*` primitives (done 2026-10-31), e.g. `var(--component-height)`, `var(--icon-stroke)`, `var(--space-16)`, `var(--radius-full)`.
-- [ ] Add `Container/Radius` (radius roles).
-- [ ] Move `Radius/Minimal|Rounded|Full` out of the EDS-local Responsive collection into Foundations. They have the same value in every mode.
+- [ ] Add `Container/Radius` (radius roles). Value 0 to match today's sharp corners; containers move onto it during their Phase 4 rework.
+- [ ] ~~Move `Radius/Minimal|Rounded|Full` into Foundations.~~ **Finding (2026-10-31): they're used nowhere in EDS Components** (all 1,070 radius bindings use `Component/Radius`). No recreation needed: hide them from publishing, check consumer files, then delete.
 - [ ] Add motion tokens (duration fast / medium / slow, one standard easing). Code-first. In Figma just document them.
 
 **Migration status of v1 controls** (bound `height` → `Component/Height`):
@@ -262,7 +262,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
   S variants (Button Label/XS, Tag Label/XXS = 10 px, Menu item UI/XS, Link UI/S) are knowingly below the rule. That's accepted for now, and the Control-S variable is how you'd fix it later.
 - [ ] Don't change any Responsive values (N4).
-- [ ] **Remove direct font bindings on text layers.** Text layers carry `fontFamily` and `fontSize` variables directly on top of their text style (Button's label: style `Label/XS Medium` + node-bound `Font/UI` + `Text/Size/BodyXS`). It's systemic, and direct bindings override the style. Strip them so the style is the single source.
+- [x] ~~Remove direct font bindings on text layers.~~ **Retracted (2026-10-31):** a text layer with only a text style reports the style's variable bindings as its own `boundVariables` (verified with a fresh test node). The "direct bindings" were the style showing through, not overrides, so there's nothing to strip.
 - [ ] Hardcoded fonts with no text style, in v1 components: Dialog title (×10), plus the inputs in Later scope (see Phase 6).
 
 ---
