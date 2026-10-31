@@ -25,22 +25,86 @@
 
 | # | Decision | What it changes in this plan |
 |---|---|---|
-| N1 | **No separate Info colour.** Info components keep using the teal tokens. | No `*/Info` tokens and no blue ramp. Info is a component-level value that maps onto existing tokens. **The exact mapping is open: see C1.** |
-| N2 | **Hover and pressed:** fills use the overlay tokens (`Surface/HoverOverlay`, `Surface/ActiveOverlay`). Text, graphics and borders use the existing `*/Hover` and `*/Active` tokens. | Fixes the Button no-feedback bug. No new tokens. **Gap: see C2.** |
+| N1 / C1 | **No separate Info colour. Info uses NeutralTeal.** **BrandTeal is reserved mostly for interactive things.** | No `*/Info` tokens. Info maps to `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon) and `Text/Primary`. Info and Neutral share a fill, and the icon tells them apart. The "brand = interactive" principle triggers a review of non-interactive BrandTeal usage (Phase 1.1). |
+| N2 / C2 | **Superseded by S1**: hover and pressed move to real overlays. | See "Interaction state model" below. |
+| C3 | **`Component/Stroke` aliases `Icon/Stroke`.** | Phase 1.2. |
 | N3 | **Supplementary → Tertiary.** | Button and IconButton `Variant` value renamed. |
 | N4 | **S-size components may fail a11y text checks for now. Variable values stay as they are.** M and L components must use accessible text sizes. Sizing must stay easy to adjust later. | Phase 1.3: an M/L compliance check (passes, with 2 exceptions) and a proposal for control-only text size variables, so S can be fixed later without touching body text. |
 | N5 | **Drop the koro shapes entirely.** | Phase 2: koros are deletions, not rebrands. |
 | B1 | **Input borders use the Icon/Stroke values: 1 px for S and M, 2 px for L and XL.** | Phase 1.2: bind border weights to a token. Today they're raw (Text field M = 1, L = 2, so the values already match). |
 
-### Open (raised by N1, N2 and B1)
+---
 
-- [ ] **C1: Which teal is Info?** Today Info (Notification) uses the **brand** teal: `Surface/BrandSubtle` fill and `Graphic/Brand` accent/icon (BrandTeal ramp). You said NeutralTeal, which is a different ramp. `Surface/Foreground` and `Graphic/Secondary` are the NeutralTeal tokens, and Status tag `Neutral` already uses `Surface/Foreground`. **If Info moves to NeutralTeal, Info and Neutral become the same colour**, so only the icon tells them apart. Options:
-  - a) Keep Info on the brand-teal tokens, as now. **Recommended**: it gives Info its own colour without new tokens.
-  - b) Move Info to NeutralTeal and accept that Info = Neutral plus an icon.
-- [ ] **C2: Hover and pressed for non-brand text and borders.** Text, Graphic and Border hover and active tokens only exist for **Brand** (`Text/BrandHover`, `Graphic/BrandActive`, `Border/BrandHover` and so on). With the full Q3 grid, Secondary and Tertiary × Neutral, Success and Danger have no text or border hover token. Options:
-  - a) The fill overlay is the only hover signal for those, and text and borders stay at rest colour. **Recommended**: zero new tokens, and the overlay is visible enough.
-  - b) Add `Text`/`Border` `{Neutral,Success,Danger}Hover|Active`: 12 new tokens.
-- [ ] **C3: How to bind the input border width.** Binding borders straight to `Icon/Stroke` gives the right values, but it couples them: if you ever change the icon stroke (say L to 2.5), every input border changes too. **Recommended: a new `Component/Stroke` variable in the Size collection that *aliases* `Icon/Stroke`.** Same values today, and one place to break the link later. That fits "keep sizing easy to adjust".
+## Interaction state model (S1: proposal, needs sign-off)
+
+**The idea:** stop using hand-picked BrandTeal shades for hover and pressed. Draw both as a translucent overlay on top of the control instead: darkening in light mode, lightening in dark mode.
+
+### Verdict: yes, with one correction
+
+**Why it makes sense:**
+1. **It fixes the actual bug.** Neutral, Success and Danger buttons have no hover today because nobody drew shades for them. Overlays work on any base colour, so the full 12-combo Button grid gets states with zero new colour tokens.
+2. **States compose.** Selected + hover, or danger + pressed, need no extra tokens: the overlay just sits on whatever is underneath. Hand-picked shades need a token per combination.
+3. **Themes get cheaper.** A future palette, or a re-tuned BrandTeal, only defines base colours. Today every new colour needs its own hover and active steps.
+4. **It's simpler in code.** One shared rule (a pseudo-element with `background: currentColor; opacity: var(--opacity-hover)`) covers every interactive component.
+5. **Good timing.** v1 components are being rebuilt anyway. After code ships, this change touches every component twice.
+
+**The correction: tie the overlay to the content colour, not to the mode.**
+"Darken in light, lighten in dark" breaks on inverse fills:
+- **Primary Neutral** is `Surface/Inverse`: near-black (`NeutralTeal/05`) in light mode, near-white (`NeutralTeal/95`) in dark mode.
+- A 5 % black overlay on near-black is invisible, and so is 5 % white on near-white. That's precisely today's no-feedback bug, and a mode-based overlay keeps it.
+
+The robust rule (the one Material uses) is that **the overlay colour is the control's own content colour**, the same variable as its label (CSS `currentColor`).
+- The label always contrasts with the fill, so the overlay is always visible.
+- For the common case (transparent Secondary and Tertiary controls, menu items, tabs) the label is dark in light mode and light in dark mode, so you get exactly the darken-in-light, lighten-in-dark behaviour you described.
+- On a black button with white text, the overlay is white, so the button lightens.
+
+### The risks, said plainly
+- **Aesthetics on Brand Primary.** A white or black wash over a saturated teal looks flatter than a hand-picked darker teal. This is the one place you lose craft. The spike decides it. If it looks clearly worse, the fallback is a hybrid (Brand Primary keeps hand-picked shades, everything else uses overlays). That costs you a second mechanism to document and maintain, so only take it if the spike demands it.
+- **Contrast drops slightly** in hover and pressed, because the overlay moves the fill toward the label colour. At 8–12 % that's minor, but verify AA for the worst combos (Success and Danger fills with `Text/Inverse`).
+- **5 % is too subtle.** Today's `Surface/HoverOverlay` is 5 %, and `ActiveOverlay` is 10 %. Common practice is about 8 % hover and 12 % pressed. Start there and tune in the spike.
+- **Overlays can't colour a border or text.** That's fine for buttons (the box tint is the signal), but it needs explicit exceptions (S1-b, S1-c).
+- **In code, `<input>` can't have a pseudo-element.** The overlay goes on the field wrapper. That's normal; just know it.
+
+### Rules (proposed)
+| Element | Rest | Hover | Pressed |
+|---|---|---|---|
+| Any interactive control (buttons, IconButton, tags, menu items, tabs, accordion headers, pagination, checkbox and radio halo) | base tokens | **state layer**: content colour × `Opacity/Hover` | content colour × `Opacity/Pressed` |
+| Selected (tabs, tags, menu items) | `Surface/Selected` etc., a persistent state token | selected + state layer | selected + state layer |
+| Text fields, Select | `Border/Input` | state layer on the field (S1-c) | n/a. Focus uses the focus ring. |
+| Link (inline text) | `Text/Brand` + underline style | **S1-b** | **S1-b** |
+| Focus (all) | n/a | n/a | **Never an overlay.** Always the `Border/Focus` ring. |
+| Disabled | `*/Disabled` | no overlay | no overlay |
+
+### Sub-decisions
+- [ ] **S1-a: Overlay colour = content colour** (recommended), or mode-based black/white (your original phrasing, which breaks Primary Neutral).
+- [ ] **S1-b: Link hover.**
+  - a) Underline change (thickness or appearance), with the colour fixed. **Recommended**: it's the standard, and it lets `Text/BrandHover` and `Text/BrandActive` retire.
+  - b) Keep `Text/BrandHover` and `Text/BrandActive` for Link only.
+- [ ] **S1-c: Input hover.**
+  - a) State layer on the field, border unchanged, and focus = focus ring. **Recommended**: one mechanism, and `Border/BrandHover` / `BrandActive` retire.
+  - b) Keep a border-colour change (Astryx style). That needs a new neutral `Border/InputHover` token: one more token to maintain, but the clearer signal on inputs.
+- [ ] **S1-d: Opacity values.** Start at Hover 8 % / Pressed 12 %, one value per Light and Dark mode so dark can be tuned separately. Set by the spike.
+
+### Token impact
+- **Add (Foundations, `Color` collection, FLOAT, scope OPACITY):** `Opacity/Hover` and `Opacity/Pressed`, with per-mode values and code syntax `var(--opacity-hover)` / `var(--opacity-pressed)`. They're bound to the state layer's *layer opacity*, while the layer's fill binds to the content colour variable. Two tokens total, regardless of how many colours exist.
+- **Retire after migration** (11). Mark them deprecated in the description first, hide them from publishing, check usage, then delete:
+  - `Surface/BrandHover`, `Surface/BrandActive`, `Surface/NeutralHover`
+  - `Text/BrandHover`, `Text/BrandActive` (if S1-b = a)
+  - `Graphic/BrandHover`, `Graphic/BrandActive`
+  - `Border/BrandHover`, `Border/BrandActive` (if S1-c = a)
+  - `Surface/HoverOverlay`, `Surface/ActiveOverlay` (replaced by the opacity tokens; today only Button uses them)
+- **Keep:** `Surface/Selected` (a persistent state, not interaction), `Surface/ModalOverlay` (a scrim), `Border/Focus`.
+
+**Today's users of the tokens to retire** (scan): Button, Tag, Checkbox, RadioButton, ToggleButton, Link, .Menu item and Menu, .Pagination number, Text field, TextArea, SearchInput, NumberInput, TimeInput, PhoneInput, PasswordInput, DateInput, Select, FileInput, .FileContainer. The Later-scope ones (Pagination, FileInput and most inputs) keep the old tokens alive, so **retirement happens last**, not when v1 is done.
+
+### Plan
+1. - [ ] **Sign off S1 and S1-a…d** (this section).
+2. - [ ] **Spike** in a scratch file, not the library. Button with all 12 combos × Enabled / Hover / Pressed × Light / Dark. Compare 3 versions: today's shades, the content-colour overlay, and the mode overlay. Also check the Figma mechanics: the units for opacity-variable binding on layers, clipping and radius on the state layer, and overrides on nested instances. **Output:** a screenshot grid plus contrast numbers. If it fails, stop here.
+3. - [ ] **Tokens:** add `Opacity/Hover` and `Opacity/Pressed` with the spike values → publish.
+4. - [ ] **Write the rule** on the Conventions page and in the EDS skill.
+5. - [ ] **Migrate per component** inside each v1 component's Phase 4 pass, not as a separate sweep. Many components already have a `state-layer` frame (Accordion, Menu item, Breadcrumb, Header parts) to reuse.
+6. - [ ] **Contrast check** of hover and pressed per component (readiness rubric, A11y line).
+7. - [ ] **Retire the 11 tokens** once no component (v1 or Later) references them.
 
 ---
 
@@ -52,7 +116,7 @@ The source is Astryx's [API Conventions](https://github.com/facebook/astryx/wiki
 |---|---|---|
 | Fixed-height controls via `size`. Variable-height elements (inputs, list rows) use **density** for internal padding. "A md button and a default input share one vertical rhythm." | Matches your Q5 height insight. `Component/Height` is for single-line controls. `Component/Padding-Y` is kept only as density for variable-height things (TextArea, multi-line menu items, Multiselect tags). | Phase 1.2 |
 | **Visual size ≠ hit area.** Targets reach 44 px; anything under 20 px is flagged. | Size S (24 px) stays visually. Code extends the hit area with a pseudo-element. Document it on S. | Phase 1.2, code PRD |
-| **Hover and pressed as overlays** (`overlay-hover`, `overlay-pressed`, pressed = `scale(0.98)`). | Adopted for fills (N2). Text, graphics and borders keep their dedicated `*/Hover` / `*/Active` tokens. | Phase 1.1, 3.2 |
+| **Hover and pressed as overlays** (`overlay-hover`, `overlay-pressed`, pressed = `scale(0.98)`). | Proposed as the single state mechanism (S1), with the overlay tinted by the content colour. | Interaction state model |
 | **Focus-visible = 2 px accent outline, 3 px offset.** | Keep the Figma `Focus` boolean, but make it one consistent ring (`Border/Focus`, same width and offset everywhere). In code it's `:focus-visible`. | Phase 0 |
 | **Status tokens:** `{status}`, `{status}-muted`, `on-{status}`. | EDS has `Surface/{Status}` + `Surface/{Status}Subtle` + `Text`/`Graphic`/`Border` for success, warning and danger. Info maps onto teal tokens (N1, C1). There's no explicit `Text/On{Status}`; today `Text/Inverse` is used. | Phase 1.1 |
 | **Status prominence tiers:** muted (banners, inline), inverted solid (badges, urgent toasts), temporal (inverted neutral for toasts and tooltips). | The basis for the Notification redesign (`Type` = Inline / Toast, `Emphasis` = Subtle / Strong) and Status tag. | Phase 4 |
@@ -96,7 +160,8 @@ One frame on the Overview page. This doubles as the API spec for the code PRD.
 - [ ] `Breakpoint` = XL / L / M / S / XS for breakpoint-driven components (Later scope)
 - [ ] `State` = Enabled / Hover / Pressed / Disabled. "Active" means pressed nowhere, and "Default" means resting nowhere.
 - [ ] `Focus` is always a boolean, never a State value. One ring style (`Border/Focus`, same width and offset everywhere).
-- [ ] **Hover and pressed:** fills use `Surface/HoverOverlay` / `Surface/ActiveOverlay` on top of the base fill. Text, graphics and borders use their `*/Hover` / `*/Active` tokens where those exist (C2).
+- [ ] **Hover and pressed:** a state layer in the content colour × `Opacity/Hover` / `Opacity/Pressed`. No per-tone hover colours. Exceptions for Link, inputs and focus are set by S1 (see "Interaction state model").
+- [ ] **BrandTeal = interactive.** Non-interactive UI (status, info, decoration, structure) uses NeutralTeal or status tokens.
 - [ ] `Status` (inputs) = None / Info / Success / Warning / Danger → `status={{type, message}}`. Danger sets `aria-invalid`.
 - [ ] `Tone` / `Color` uses the Q4 vocabulary only: Brand, Neutral, Info, Success, Warning, Danger.
 - [ ] Button and IconButton `Variant` = Primary / Secondary / Tertiary.
@@ -113,10 +178,13 @@ These are library edits in EDS Foundations and need publishing before the compon
 
 ### 1.1 Color: Q4 vocabulary
 - [ ] **Rename `Failure` → `Danger`** (5 variables): `Surface/Failure`, `Surface/FailureSubtle`, `Text/Failure`, `Graphic/Failure`, `Border/Failure`. Renaming keeps variable IDs, so every binding survives. Update the code syntax (`var(--color-*-danger)`) in the same pass.
-- [ ] **No Info tokens** (N1). Document the Info mapping on the Conventions page once C1 is answered. Today: fill `Surface/BrandSubtle`, accent and icon `Graphic/Brand`, text `Text/Primary`.
+- [ ] **No Info tokens** (N1). Info = `Surface/Foreground` fill, `Graphic/Secondary` accent and icon, `Text/Primary` text. Notification Info currently uses `Surface/BrandSubtle` + `Graphic/Brand`, so rebind it. Check the icon's non-text contrast (`NeutralTeal/40` on `/90` in light, `/60` on `/10` in dark) is ≥ 3:1.
+- [ ] **Review non-interactive BrandTeal usage** ("brand = interactive"). From the scan:
+  - **v1:** Notification (Info: rebind as above), Dialog (`Surface/Brand` ×8, `Border/Brand` ×16, `Graphic/Brand` ×12, probably the Info/Confirm accent), Accordion (`Text/Brand` / `Graphic/Brand` ×2: fine if it's the clickable header).
+  - **Later scope** (review when their turn comes): Stepper and .Step (indicators), Table column (`Graphic/Brand` ×88, `Surface/BrandSubtle` header), Hero (`Surface/Brand` backgrounds ×15), Footer and .Header.NavigationMenu (`Surface/BrandSubtle`), Highlight (`Border/Brand` accent), Text card, Section card and .Card header, CookieConsent, Step-by-step, Scrollbar thumb, Login avatar.
+  - Rule of thumb: if it's clickable or shows a selected or current state, it stays Brand. Otherwise it moves to NeutralTeal.
 - [ ] Optional (Astryx `on-{status}`): `Text/OnStatus`, or per-status `Text/OnDanger` and so on, if `Text/Inverse` doesn't hold 4.5:1 on all the status fills in both modes. **Check contrast first, add only if needed.**
-- [ ] Check that `Surface/HoverOverlay` (5 %) and `Surface/ActiveOverlay` (10 %) are visible enough on every base fill: Brand, Neutral (`Surface/Inverse`), Success and Danger, in Light and Dark. 5 % black on a mid-green may be too subtle. If it fails, raise the opacity of the overlay token rather than adding per-tone tokens.
-- [ ] Once Button and IconButton are migrated, check whether `Surface/BrandHover`, `Surface/BrandActive` and `Surface/NeutralHover` are still used anywhere. Retire them only if nothing uses them. `Text`/`Graphic`/`Border` `BrandHover|Active` stay (N2).
+- [ ] **State tokens (S1):** add `Opacity/Hover` and `Opacity/Pressed` after the spike. Retire the 11 hover and active colour tokens last (see "Interaction state model").
 - [ ] Optional: rename primitives `StatusRed`/`StatusYellow`/`StatusGreen` to plain hue names. Primitives shouldn't encode semantics.
 
 ### 1.2 Size: Q5 height model
@@ -129,7 +197,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 **Checklist:**
 - [ ] Write the rule on the Conventions page.
-- [ ] **Input border width (B1):** add `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) as an alias of `Icon/Stroke` (C3). Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
+- [ ] **Input border width (B1, C3 decided):** add `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) as an alias of `Icon/Stroke`. Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
 - [ ] **Code syntax is missing** on `Component/*` and `Icon/*` (only `Container/*` has it). Add `var(--component-height)` and the rest.
 - [ ] Add `Container/Radius` (radius roles).
 - [ ] Move `Radius/Minimal|Rounded|Full` out of the EDS-local Responsive collection into Foundations. They have the same value in every mode.
@@ -235,12 +303,12 @@ Verified with a deep scan, including nested instances.
 
 For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuild or normalise → readiness rubric → publish → code → Code Connect.** Use the per-component notes below during the spec step.
 
-1. - [ ] **Button.** Q3 grid (Primary / Secondary / Tertiary × Brand / Neutral / Success / Danger), N2 states (overlay fills, plus `*/BrandHover` text and borders for Brand), Height model (finish L), `Start icon` / `End icon`, `Loading` (uses Spinner), delete `Icon`. A raw 16 px gap remains in the Label wrapper.
+1. - [ ] **Button.** Q3 grid (Primary / Secondary / Tertiary × Brand / Neutral / Success / Danger), S1 state layer (the spike component), Height model (finish L), `Start icon` / `End icon`, `Loading` (uses Spinner), delete `Icon`. A raw 16 px gap remains in the Label wrapper.
 2. - [ ] **IconButton.** Same axes as Button. `Icon` swap property. `Label` property, which becomes `aria-label` in code. Add a description.
 3. - [ ] **Spinner** (new). S / M / L via `Icon/Size`, colour follows `currentColor`.
 4. - [ ] **Link.** Inline: no Size pattern, icon follows text size. `State` = Enabled / Hover / Visited. Delete the dead `Swap icon`. `.NavigationLink` (18 of 40 combos, sizes named Small to "Extra extra large") either becomes a Link option or moves to Later with Header and Footer.
 5. - [ ] **Tag.** Height model (8/16 done). Add Disabled. `Start icon` / `End icon` (today Left/Right). Raw 4 px label padding.
-6. - [ ] **StatusTag.** Status = Neutral / Info / Success / Warning / Danger (today Neutral / Success / Alert / Error, with no Info). Icon mandatory for non-neutral. If C1 = b, the Info and Neutral fills are identical and only the icon differs. Only `Size=M` exists, so decide whether S is needed.
+6. - [ ] **StatusTag.** Status = Neutral / Info / Success / Warning / Danger (today Neutral / Success / Alert / Error, with no Info). Icon mandatory for non-neutral. Info and Neutral share a fill (`Surface/Foreground`, per C1), so the icon is what tells them apart. Only `Size=M` exists, so decide whether S is needed.
 7. - [ ] **Checkbox.** Remove `Type=Done` (strikethrough is to-do app logic, not checkbox). Move it to the consuming app. Field anatomy (Label, Description, Status). Raw spacing (120).
 8. - [ ] **Radio.** Move Focus out of State. Add Status. Bind the circle radius to `Radius/Full` (raw 20 today).
 9. - [ ] **Toggle.** Split `Type=On | Off | On Horizontal | Off Horizontal` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.
@@ -310,7 +378,7 @@ Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than p
 
 ## Execution order
 
-1. Answer **C1–C3**.
+1. Sign off **S1** (interaction state model) and run its spike. It shapes every interactive component, so it comes before the Phase 4 work.
 2. **Phase 0** conventions page.
 3. **Phase 1** foundations → publish.
 4. **Phase 2** HDS quarantine → usage check → publish → delete.

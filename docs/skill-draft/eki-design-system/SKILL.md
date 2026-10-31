@@ -94,7 +94,7 @@ Variables live in four layers:
    | `Container/Padding-Y` | 16 | 24 | 32 | 48 |
    | `Container/Gap` | 8 | 16 | 24 | 32 |
 
-   **(migrating)** Planned: `Component/Stroke` (input border width, an alias of `Icon/Stroke`), `Container/Radius`, and code syntax for `Component/*` and `Icon/*` (today only `Container/*` has it).
+   **(migrating)** Decided: `Component/Stroke` (input border width), an alias of `Icon/Stroke`, so the values match today but the two can diverge later. Planned: `Container/Radius`, and code syntax for `Component/*` and `Icon/*` (today only `Container/*` has it).
 4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
    - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
    - Overlay and shadow tokens are opacity aliases of a primitive (e.g. `Surface/HoverOverlay` = black 5 % / white 5 %, `Surface/ActiveOverlay` = 10 %).
@@ -115,7 +115,8 @@ Variables live in four layers:
 - **Status / tone:** Info, Success, Warning, Danger (plus Neutral and Brand as non-status tones). Never Error, Failure, Alert or Critical.
   - **(migrating)** The `*/Failure` color tokens are being renamed `*/Danger`. Until that's done, Danger = `*/Failure`.
   - **(migrating)** Components still say Alert or Error in places (Notification, Status tag, input states).
-  - **Info has no tokens of its own.** It uses the existing teal tokens. Today that's `Surface/BrandSubtle` for the fill and `Graphic/Brand` for the accent and icon. Confirm the mapping in the audit doc before building new Info UI.
+  - **Info has no tokens of its own. It uses NeutralTeal:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text). Info and Neutral share a fill; the icon tells them apart. **(migrating)** Notification Info still uses `Surface/BrandSubtle` + `Graphic/Brand`.
+- **BrandTeal is for interactive things** (clickable, selected, current). Status, info, decoration and structure use NeutralTeal or status tokens. Flag non-interactive Brand usage rather than copying it.
 - **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger. **(migrating)** Today it's Supplementary, Teal and Monochrome.
 - **State:** Enabled / Hover / Pressed / Disabled. Never "Default" or "Active" for these.
 - **Focus** is a boolean property, never a State value. One ring style, bound to `Border/Focus`.
@@ -128,8 +129,10 @@ Variables live in four layers:
 - No default property names (`Property 1`).
 
 ## Interaction states
-- **Fills:** hover and pressed are the base fill plus `Surface/HoverOverlay` / `Surface/ActiveOverlay` on top. There are no per-tone hover fills. **(migrating)** Button still uses `Surface/BrandHover` / `Surface/NeutralHover` in places.
-- **Text, graphics and borders:** use the dedicated `Text/`, `Graphic/` and `Border/` `BrandHover` / `BrandActive` tokens where they exist. Non-brand tones have no text or border hover tokens; see the audit doc for whether that stays.
+**(proposal S1, not yet signed off; check the audit doc for its status before building states)**
+- **Hover and pressed are a state layer**, not a different colour: a layer over the control whose fill is the control's **content colour** (the same variable as its label) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. This darkens in light mode and lightens in dark mode for normal controls, and still works on inverse fills.
+- **Exceptions:** focus is always the `Border/Focus` ring, never an overlay. Disabled has no overlay. Selected stays a persistent token (`Surface/Selected`), with the state layer stacking on top. Link and input hover are set by S1-b and S1-c in the audit doc.
+- **Being retired:** `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay`, `Surface/ActiveOverlay`. Don't use them in new work. Existing components still have them until they're migrated.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`.
 
 ## Component sizing pattern
