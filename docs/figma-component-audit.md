@@ -3,7 +3,7 @@
 **Audited:** 2026-10-31 · **File:** [EDS Components](https://www.figma.com/design/iJg1kse3qPPqQuzszoG7Qf/EDS-Components) (`iJg1kse3qPPqQuzszoG7Qf`) + [EDS Foundations](https://www.figma.com/design/gkmwNoERrsL3z1OEGu7mY6/EDS-Foundations) (Size and Color collections)
 **Scope:** components and the tokens they depend on. Docs, examples and spec frames are out of scope, except where they carry HDS branding (Phase 2).
 **Method:** read-only Plugin API scan of every variant layer, plus spot screenshots. Nothing in Figma was changed.
-**Revision 2:** updated after decisions Q1–Q7, with patterns adopted from [Astryx](https://github.com/facebook/astryx).
+**Revision 3:** decisions Q1–Q7 and N1–N5, patterns adopted from [Astryx](https://github.com/facebook/astryx), and the input-border rule.
 
 > Counts are per layer across all variants. "98 raw spacing values" is a handful of values repeated across 14 variants, so read counts as scale, not as distinct bugs.
 
@@ -15,21 +15,32 @@
 |---|---|---|
 | Q1 | **Disengage fully from HDS. Build the code library fresh, borrowing patterns from Astryx where useful.** | Components are *re-specified* against new API conventions (Phase 0), not patched. HDS branding and content get removed (Phase 2). Astryx patterns are listed below. |
 | Q2 | **v1 = foundations + 16 core components.** Everything else is cleaned up just before it's coded. | Phases 3–4 only cover the v1 set. Out-of-scope components get only HDS removal and are parked in "Later". |
-| Q3 | **Button: `Variant` = Primary / Secondary / Supplementary × `Color` = Brand / Neutral / Success / Danger (full grid).** | 12 combos × 3 sizes × 4 states = 144 variants. IconButton mirrors the same axes. |
-| Q4 | **Info / Success / Warning / Danger** everywhere, in components *and* tokens. | `*/Failure` tokens → `*/Danger`. A new `*/Info` token set. Alert → Warning, Error → Danger in all components. |
+| Q3 | **Button: `Variant` = Primary / Secondary / Tertiary × `Color` = Brand / Neutral / Success / Danger (full grid).** | 12 combos × 3 sizes × 4 states = 144 variants. IconButton mirrors the same axes. |
+| Q4 | **Info / Success / Warning / Danger** everywhere, in components *and* tokens. | `*/Failure` tokens → `*/Danger`. Alert → Warning and Error → Danger in all components. **Info gets no tokens of its own** (N1). |
 | Q5 | **Control text scales with viewport. `Component/Height` is fixed per Size mode; width hugs the text.** | Controls move from the old "Icon/Size min/max + Padding-Y" rule to `height = Component/Height`. Padding-Y gets a new, narrower role. See Phase 1.2. |
 | Q6 | **Monochrome → Neutral** (and Teal → Brand). | Button and IconButton `Color` values renamed. |
 | Q7 | **Remove HDS remnants, but carefully: keep anything that's useful if rebranded.** | Phase 2: inventory, then quarantine before deleting. |
 
-### New open questions (raised by the decisions above)
+### Follow-up decisions (N1–N5, B1)
 
-- [ ] **N1: Info colour.** There's no info palette: primitives only have `StatusRed`, `StatusYellow` and `StatusGreen`. Options:
-  - a) Alias Info to the Brand teal ramp. Cheap, but info then looks like a brand action.
-  - b) Add a `StatusBlue` primitive ramp. **Recommended: info shouldn't read as "click me".**
-- [ ] **N2: Hover and pressed via overlays.** Today every tone has its own hover and active tokens (`Surface/BrandHover`, `Surface/BrandActive`, `Surface/NeutralHover`). Success, Danger and Neutral don't have them, which is the Button bug in 3.2. Astryx draws hover and pressed as a translucent overlay on top of *any* base fill. EDS already has those tokens (`Surface/HoverOverlay`, `Surface/ActiveOverlay`). **Recommend: overlays for all filled controls.** That fixes the bug for 12 colour combos with zero new tokens, and lets `*/BrandHover` / `*/BrandActive` be retired later. The trade-off is less precise control over each hover colour.
-- [ ] **N3: Rename "Supplementary"?** It's a mouthful as a prop value (`variant="supplementary"`). The industry names are `ghost` or `tertiary`, and Astryx uses `ghost`. Low stakes, but it's cheapest to change now.
-- [ ] **N4: Minimum text size.** With control text scaling down on Tablet and Mobile, `BodyXS` hits 12 px and `BodyXXS` hits **10 px**. Astryx flags anything under 12 px. Also, **input text under 16 px makes iOS Safari zoom the page on focus.** Text field uses `UI/L` (≥ 18 px), so that one's fine. Proposed rules: nothing in v1 below 12 px, and input value text always ≥ 16 px.
-- [ ] **N5: Koro shapes.** Replace the artwork with your own patterns (the component architecture is worth keeping), or drop decorative edges entirely? See Phase 2.
+| # | Decision | What it changes in this plan |
+|---|---|---|
+| N1 | **No separate Info colour.** Info components keep using the teal tokens. | No `*/Info` tokens and no blue ramp. Info is a component-level value that maps onto existing tokens. **The exact mapping is open: see C1.** |
+| N2 | **Hover and pressed:** fills use the overlay tokens (`Surface/HoverOverlay`, `Surface/ActiveOverlay`). Text, graphics and borders use the existing `*/Hover` and `*/Active` tokens. | Fixes the Button no-feedback bug. No new tokens. **Gap: see C2.** |
+| N3 | **Supplementary → Tertiary.** | Button and IconButton `Variant` value renamed. |
+| N4 | **S-size components may fail a11y text checks for now. Variable values stay as they are.** M and L components must use accessible text sizes. Sizing must stay easy to adjust later. | Phase 1.3: an M/L compliance check (passes, with 2 exceptions) and a proposal for control-only text size variables, so S can be fixed later without touching body text. |
+| N5 | **Drop the koro shapes entirely.** | Phase 2: koros are deletions, not rebrands. |
+| B1 | **Input borders use the Icon/Stroke values: 1 px for S and M, 2 px for L and XL.** | Phase 1.2: bind border weights to a token. Today they're raw (Text field M = 1, L = 2, so the values already match). |
+
+### Open (raised by N1, N2 and B1)
+
+- [ ] **C1: Which teal is Info?** Today Info (Notification) uses the **brand** teal: `Surface/BrandSubtle` fill and `Graphic/Brand` accent/icon (BrandTeal ramp). You said NeutralTeal, which is a different ramp. `Surface/Foreground` and `Graphic/Secondary` are the NeutralTeal tokens, and Status tag `Neutral` already uses `Surface/Foreground`. **If Info moves to NeutralTeal, Info and Neutral become the same colour**, so only the icon tells them apart. Options:
+  - a) Keep Info on the brand-teal tokens, as now. **Recommended**: it gives Info its own colour without new tokens.
+  - b) Move Info to NeutralTeal and accept that Info = Neutral plus an icon.
+- [ ] **C2: Hover and pressed for non-brand text and borders.** Text, Graphic and Border hover and active tokens only exist for **Brand** (`Text/BrandHover`, `Graphic/BrandActive`, `Border/BrandHover` and so on). With the full Q3 grid, Secondary and Tertiary × Neutral, Success and Danger have no text or border hover token. Options:
+  - a) The fill overlay is the only hover signal for those, and text and borders stay at rest colour. **Recommended**: zero new tokens, and the overlay is visible enough.
+  - b) Add `Text`/`Border` `{Neutral,Success,Danger}Hover|Active`: 12 new tokens.
+- [ ] **C3: How to bind the input border width.** Binding borders straight to `Icon/Stroke` gives the right values, but it couples them: if you ever change the icon stroke (say L to 2.5), every input border changes too. **Recommended: a new `Component/Stroke` variable in the Size collection that *aliases* `Icon/Stroke`.** Same values today, and one place to break the link later. That fits "keep sizing easy to adjust".
 
 ---
 
@@ -41,9 +52,9 @@ The source is Astryx's [API Conventions](https://github.com/facebook/astryx/wiki
 |---|---|---|
 | Fixed-height controls via `size`. Variable-height elements (inputs, list rows) use **density** for internal padding. "A md button and a default input share one vertical rhythm." | Matches your Q5 height insight. `Component/Height` is for single-line controls. `Component/Padding-Y` is kept only as density for variable-height things (TextArea, multi-line menu items, Multiselect tags). | Phase 1.2 |
 | **Visual size ≠ hit area.** Targets reach 44 px; anything under 20 px is flagged. | Size S (24 px) stays visually. Code extends the hit area with a pseudo-element. Document it on S. | Phase 1.2, code PRD |
-| **Hover and pressed as overlays** (`overlay-hover`, `overlay-pressed`, pressed = `scale(0.98)`). | N2. | Phase 1.1, 3.2 |
+| **Hover and pressed as overlays** (`overlay-hover`, `overlay-pressed`, pressed = `scale(0.98)`). | Adopted for fills (N2). Text, graphics and borders keep their dedicated `*/Hover` / `*/Active` tokens. | Phase 1.1, 3.2 |
 | **Focus-visible = 2 px accent outline, 3 px offset.** | Keep the Figma `Focus` boolean, but make it one consistent ring (`Border/Focus`, same width and offset everywhere). In code it's `:focus-visible`. | Phase 0 |
-| **Status tokens:** `{status}`, `{status}-muted`, `on-{status}`. | EDS has `Surface/{Status}` + `Surface/{Status}Subtle` + `Text`/`Graphic`/`Border`. Missing: the Info set and an explicit `Text/On{Status}` (today `Text/Inverse` is used). | Phase 1.1 |
+| **Status tokens:** `{status}`, `{status}-muted`, `on-{status}`. | EDS has `Surface/{Status}` + `Surface/{Status}Subtle` + `Text`/`Graphic`/`Border` for success, warning and danger. Info maps onto teal tokens (N1, C1). There's no explicit `Text/On{Status}`; today `Text/Inverse` is used. | Phase 1.1 |
 | **Status prominence tiers:** muted (banners, inline), inverted solid (badges, urgent toasts), temporal (inverted neutral for toasts and tooltips). | The basis for the Notification redesign (`Type` = Inline / Toast, `Emphasis` = Subtle / Strong) and Status tag. | Phase 4 |
 | **Status never by colour alone**, always with an icon. | Status tag's `Show status icon` toggle goes away. The icon is mandatory for info, success, warning and danger, and absent for neutral. | Phase 4 |
 | **Radius roles:** inner / element / container / full. Nested radius = parent radius − gap. | `Component/Radius` (element) exists. Add `Container/Radius`. Move `Radius/*` out of the Responsive collection: it doesn't vary by viewport today. | Phase 1.1 |
@@ -61,7 +72,7 @@ The source is Astryx's [API Conventions](https://github.com/facebook/astryx/wiki
 - **150+ component scope.**
 - **Seven themes.** EDS already has Brand (Neon/Timeless) × Color (Light/Dark).
 
-> `astryx.atmeta.com` itself couldn't be fetched from this session (blocked by the network policy), so the patterns above come from Astryx's GitHub wiki.
+> `astryx.atmeta.com` still couldn't be fetched after the settings change. Network settings apply when a session starts, so it should work in a fresh session. The patterns above come from Astryx's GitHub wiki.
 
 ---
 
@@ -84,9 +95,12 @@ One frame on the Overview page. This doubles as the API spec for the code PRD.
 - [ ] `Size` = S / M / L (XL only where needed) → `size="sm" | "md" | "lg"`
 - [ ] `Breakpoint` = XL / L / M / S / XS for breakpoint-driven components (Later scope)
 - [ ] `State` = Enabled / Hover / Pressed / Disabled. "Active" means pressed nowhere, and "Default" means resting nowhere.
-- [ ] `Focus` is always a boolean, never a State value. One ring style (N2 / Astryx: 2 px, offset).
+- [ ] `Focus` is always a boolean, never a State value. One ring style (`Border/Focus`, same width and offset everywhere).
+- [ ] **Hover and pressed:** fills use `Surface/HoverOverlay` / `Surface/ActiveOverlay` on top of the base fill. Text, graphics and borders use their `*/Hover` / `*/Active` tokens where those exist (C2).
 - [ ] `Status` (inputs) = None / Info / Success / Warning / Danger → `status={{type, message}}`. Danger sets `aria-invalid`.
 - [ ] `Tone` / `Color` uses the Q4 vocabulary only: Brand, Neutral, Info, Success, Warning, Danger.
+- [ ] Button and IconButton `Variant` = Primary / Secondary / Tertiary.
+- [ ] **Input borders** (Text field, Select, Checkbox, Radio and so on) take their width from the Size mode: 1 px at S and M, 2 px at L and XL (B1, C3).
 - [ ] Theme is never a variant: light and dark come from the Color mode.
 - [ ] Type never mixes layout, size or behaviour (see Notification, Dialog and Toggle in Phase 4).
 - [ ] No default property names (`Property 1`, `Property`).
@@ -99,10 +113,11 @@ These are library edits in EDS Foundations and need publishing before the compon
 
 ### 1.1 Color: Q4 vocabulary
 - [ ] **Rename `Failure` → `Danger`** (5 variables): `Surface/Failure`, `Surface/FailureSubtle`, `Text/Failure`, `Graphic/Failure`, `Border/Failure`. Renaming keeps variable IDs, so every binding survives. Update the code syntax (`var(--color-*-danger)`) in the same pass.
-- [ ] **Add the Info set** (5 variables): `Surface/Info`, `Surface/InfoSubtle`, `Text/Info`, `Graphic/Info`, `Border/Info`. Depends on N1.
-- [ ] Optional (Astryx `on-{status}`): `Text/OnStatus`, or per-status `Text/OnDanger` and so on, if `Text/Inverse` doesn't hold 4.5:1 on all four status fills in both modes. **Check contrast first, add only if needed.**
-- [ ] If N2 = overlays: confirm `Surface/HoverOverlay` and `Surface/ActiveOverlay` read on every base fill (Brand, Neutral, Success, Danger, in Light and Dark).
-- [ ] Rename primitives `StatusRed`/`StatusYellow`/`StatusGreen` to plain hue names (`Red`, `Yellow`, `Green`, plus `Blue` per N1). Optional, but primitives shouldn't encode semantics.
+- [ ] **No Info tokens** (N1). Document the Info mapping on the Conventions page once C1 is answered. Today: fill `Surface/BrandSubtle`, accent and icon `Graphic/Brand`, text `Text/Primary`.
+- [ ] Optional (Astryx `on-{status}`): `Text/OnStatus`, or per-status `Text/OnDanger` and so on, if `Text/Inverse` doesn't hold 4.5:1 on all the status fills in both modes. **Check contrast first, add only if needed.**
+- [ ] Check that `Surface/HoverOverlay` (5 %) and `Surface/ActiveOverlay` (10 %) are visible enough on every base fill: Brand, Neutral (`Surface/Inverse`), Success and Danger, in Light and Dark. 5 % black on a mid-green may be too subtle. If it fails, raise the opacity of the overlay token rather than adding per-tone tokens.
+- [ ] Once Button and IconButton are migrated, check whether `Surface/BrandHover`, `Surface/BrandActive` and `Surface/NeutralHover` are still used anywhere. Retire them only if nothing uses them. `Text`/`Graphic`/`Border` `BrandHover|Active` stay (N2).
+- [ ] Optional: rename primitives `StatusRed`/`StatusYellow`/`StatusGreen` to plain hue names. Primitives shouldn't encode semantics.
 
 ### 1.2 Size: Q5 height model
 Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Padding-X` 4 / 8 / 16 / 24 · `Padding-Y` 4 / 8 / 12 / 16 · `Gap` 4 / 8 / 12 / 16 · `Icon/Size` 16 / 24 / 32 / 32 · `Icon/Stroke` 1 / 1 / 2 / 2.
@@ -114,6 +129,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 **Checklist:**
 - [ ] Write the rule on the Conventions page.
+- [ ] **Input border width (B1):** add `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) as an alias of `Icon/Stroke` (C3). Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
 - [ ] **Code syntax is missing** on `Component/*` and `Icon/*` (only `Container/*` has it). Add `var(--component-height)` and the rest.
 - [ ] Add `Container/Radius` (radius roles).
 - [ ] Move `Radius/Minimal|Rounded|Full` out of the EDS-local Responsive collection into Foundations. They have the same value in every mode.
@@ -131,8 +147,25 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 ### 1.3 Typography
 - [ ] **Merge `UI/*` and `Label/*`.** They're identical (same font var, same size var, same 120 % line-height) apart from weight names (Regular vs Light). Keep one family, e.g. `Label/{size} {weight}`.
-- [ ] The `Label/*` and `UI/*` styles bind to `Text/Size/Body*` variables. Rename the size variables to neutral steps (`Text/Size/XS` … `XL`), or add `Text/Size/Label*`. Either way, label styles shouldn't point at "Body".
-- [ ] N4: decide the minimum sizes. Then fix `BodyXXS` (10 px on Tablet and Mobile) and decide whether XXS stays in v1 at all.
+- [ ] **Keep sizing easy to adjust (N4): give controls their own size variables.** Today the control text styles (`Label/*`, `UI/*`) bind to the same `Text/Size/Body*` variables as body copy. Fixing S later (say, raising mobile `BodyXS` from 12 to 14) would therefore also change every XS paragraph. Proposal: add `Text/Size/Control-S`, `Control-M` and `Control-L` to Responsive, each aliasing today's Body variable, so **no values change**. Re-point the control styles to them. Fixing S later then means changing one variable, with nothing else moving.
+- [ ] **M/L text size check (N4).** Rule used: ≥ 12 px at every breakpoint, and input value text ≥ 16 px (stops iOS Safari zooming on focus). Responsive minimums (Mobile): XXS 10 · XS 12 · S 14 · M 16 · L 18.
+
+  | v1 component (M/L, or unsized) | Text styles | Result |
+  |---|---|---|
+  | Button M / L | Label/S, Label/M | ✅ |
+  | Tag M, Status tag M | Label/S | ✅ |
+  | Checkbox, Radio, Toggle | UI/M (+ UI/S error) | ✅ |
+  | Text field M / L | Label S/M, value UI/M / UI/L (16 / 18 px), description UI/S / UI/M | ✅ value ≥ 16 |
+  | Select | Label/M, value UI/L, **plus `Label/XXS` (10 px) from the Tag S instances inside Multiselect tags**, and one unstyled text layer | ❌ Use Tag M inside Select, and style the stray layer |
+  | Menu item M / L | UI/M / UI/M | ✅. **L doesn't scale up from M** (both UI/M, unlike Button L = Label/M). Decide whether that's intentional. |
+  | Tabs M / L | Label/S, Label/M | ✅ |
+  | Notification, Tooltip | UI/M bold title, UI/S body | ✅ |
+  | Dialog | body UI/M, **title has no text style** | ❌ Give the title a text style |
+  | Accordion M / L | Heading/S–M, UI/M–L | ✅ |
+  | Link M / L | UI/M, UI/L | ✅ |
+
+  S variants (Button Label/XS, Tag Label/XXS = 10 px, Menu item UI/XS, Link UI/S) are knowingly below the rule. That's accepted for now, and the Control-S variable is how you'd fix it later.
+- [ ] Don't change any Responsive values (N4).
 - [ ] **Remove direct font bindings on text layers.** Text layers carry `fontFamily` and `fontSize` variables directly on top of their text style (Button's label: style `Label/XS Medium` + node-bound `Font/UI` + `Text/Size/BodyXS`). It's systemic, and direct bindings override the style. Strip them so the style is the single source.
 - [ ] Hardcoded fonts with no text style, in v1 components: Dialog title (×10), plus the inputs in Later scope (see Phase 6).
 
@@ -152,8 +185,9 @@ EDS is documented in-file as "heavily based on the Helsinki Design System". Ever
 
 | Item | Where | Verdict |
 |---|---|---|
-| **Koro shapes**: `Koro shape (Default / Dense / Angled)` + 6 pattern sets (Basic, Beat, Calm, Pulse, Vibration, Wave) | Graphic Elements. Used in Footer (6), Hero (39 + 3 angled), Overview, Navigation Pattern. | **Rebrand-keep the architecture, replace the art (N5).** A breakpoint-aware decorative edge with a swappable pattern is a nice primitive. The koro artwork, though, is a City of Helsinki identity element, and renaming doesn't make it yours. Quarantine until new artwork exists. Suggested name: `DecorativeEdge`. |
-| Hero `Type=diagonalKoros` | Hero (5 variants) | Remove the type, or re-point it to `DecorativeEdge` once that exists. |
+| **Koro shapes**: `Koro shape (Default / Dense / Angled)` + 6 pattern sets (Basic, Beat, Calm, Pulse, Vibration, Wave), plus the `koro-shape-*` frames | Graphic Elements. Used in Footer (6), Hero (39 + 3 angled), Overview, Navigation Pattern. | **Delete (N5).** First remove the instances from Footer and Hero (below), then quarantine the 9 sets and check usage in consumer files, then delete. That empties the Graphic Elements page; delete the page too. |
+| Hero `Type=diagonalKoros` + koro instances in the other Hero types | Hero (5 variants of that type, 39 instances across the others) | Delete the `diagonalKoros` type. Remove the koro layers from the other types and check the layout doesn't collapse. |
+| Footer koro | Footer (6) | Remove. Footer is in Later scope, but the koro dependency has to go before the koro sets can be deleted. |
 | `Logo-Helsinki` (×10), `Helsinki-favicon` | Icons page (local) | **Delete** after a usage check. Brand logos only. |
 | `Helsinki-RU`, `Helsinki-SV` logos | Footer (orphaned instances) | **Delete.** They're already orphaned. |
 | `© City of Helsinki 2023` | Footer (×6) | Replace with an `© {Owner} {Year}` text property. |
@@ -167,7 +201,7 @@ EDS is documented in-file as "heavily based on the Helsinki Design System". Ever
 | Placeholder image fills | Placeholders | **Verify the source and rights** of the photos. Replace if they're HDS or City of Helsinki imagery. |
 | **Structural HDS inheritance**: Header family (UniversalBar, ActionBar, NavigationMenu, MobileMenu), Footer, Hero, Step-by-step, CookieConsent | Later scope | Not remnants as such, but they're HDS's site-shell model. Per Q1, re-spec them from scratch when their turn comes rather than porting them. |
 
-- [ ] Run the protocol for each row. Start with the logos (pure deletes), then the koro quarantine, then the content swaps.
+- [ ] Run the protocol for each row. Start with the logos (pure deletes), then remove the koros from Hero and Footer, then quarantine the koro sets, then the content swaps.
 
 ---
 
@@ -181,7 +215,7 @@ EDS is documented in-file as "heavily based on the Helsinki Design System". Ever
 - [ ] Orphaned `Button/Loading/*/Musta`: find where it's used and swap it to the new Button + Spinner.
 
 ### 3.2 Behaviour
-- [ ] **Button has no hover or pressed feedback** on Neutral Primary, Success and Danger. Enabled, Hover and Pressed share one fill token. Fix it via N2 (overlays) as part of the Q3 rebuild.
+- [ ] **Button has no hover or pressed feedback** on Neutral Primary, Success and Danger. Enabled, Hover and Pressed share one fill token. Fix it with overlays (N2) as part of the Q3 rebuild.
 - [ ] **Button has inconsistent hover and disabled tokens.** Brand uses `Surface/NeutralHover` for hover, Neutral uses `Surface/HoverOverlay`. `Primary/Monochrome/Disabled` uses `DisabledStrong` + `Text/Primary`, while all the others use `DisabledSubtle` + `Text/Disabled`.
 - [ ] **Menu has a focus ring baked in.** All 16 variants of `16925:10301` have an item with `Focus=true`.
 - [ ] **IconButton covers only 1 state and 1 colour.** It needs parity with Button: the Q3 grid × 4 states.
@@ -201,17 +235,17 @@ Verified with a deep scan, including nested instances.
 
 For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuild or normalise → readiness rubric → publish → code → Code Connect.** Use the per-component notes below during the spec step.
 
-1. - [ ] **Button.** Q3 grid (Primary / Secondary / Supplementary × Brand / Neutral / Success / Danger), N2 states, Height model (finish L), `Start icon` / `End icon`, `Loading` (uses Spinner), delete `Icon`. A raw 16 px gap remains in the Label wrapper.
+1. - [ ] **Button.** Q3 grid (Primary / Secondary / Tertiary × Brand / Neutral / Success / Danger), N2 states (overlay fills, plus `*/BrandHover` text and borders for Brand), Height model (finish L), `Start icon` / `End icon`, `Loading` (uses Spinner), delete `Icon`. A raw 16 px gap remains in the Label wrapper.
 2. - [ ] **IconButton.** Same axes as Button. `Icon` swap property. `Label` property, which becomes `aria-label` in code. Add a description.
 3. - [ ] **Spinner** (new). S / M / L via `Icon/Size`, colour follows `currentColor`.
 4. - [ ] **Link.** Inline: no Size pattern, icon follows text size. `State` = Enabled / Hover / Visited. Delete the dead `Swap icon`. `.NavigationLink` (18 of 40 combos, sizes named Small to "Extra extra large") either becomes a Link option or moves to Later with Header and Footer.
 5. - [ ] **Tag.** Height model (8/16 done). Add Disabled. `Start icon` / `End icon` (today Left/Right). Raw 4 px label padding.
-6. - [ ] **StatusTag.** Status = Neutral / Info / Success / Warning / Danger (today Neutral / Success / Alert / Error). Icon mandatory for non-neutral. Only `Size=M` exists, so decide whether S is needed.
+6. - [ ] **StatusTag.** Status = Neutral / Info / Success / Warning / Danger (today Neutral / Success / Alert / Error, with no Info). Icon mandatory for non-neutral. If C1 = b, the Info and Neutral fills are identical and only the icon differs. Only `Size=M` exists, so decide whether S is needed.
 7. - [ ] **Checkbox.** Remove `Type=Done` (strikethrough is to-do app logic, not checkbox). Move it to the consuming app. Field anatomy (Label, Description, Status). Raw spacing (120).
 8. - [ ] **Radio.** Move Focus out of State. Add Status. Bind the circle radius to `Radius/Full` (raw 20 today).
 9. - [ ] **Toggle.** Split `Type=On | Off | On Horizontal | Off Horizontal` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.
 10. - [ ] **Field anatomy** (private: `.Field/Label`, `.Field/Message`). Label + required/optional indicator, Description, status message with icon. Built once and reused by every input, it replaces about 9 copies of the same thing.
-11. - [ ] **TextField.** Fill the Size × State matrix (today 8/14), fix the L mode bug, add `Show label` (visually hidden), `Status`. Drop the `Tags` boolean (that's Select's job). Value text ≥ 16 px (N4).
+11. - [ ] **TextField.** Fill the Size × State matrix (today 8/14), fix the L mode bug, add `Show label` (visually hidden), `Status`. Drop the `Tags` boolean (that's Select's job). Value text ≥ 16 px (N4). Bind the border weight to `Component/Stroke` (B1).
 12. - [ ] **Select + Menu.** Resolve the duplicates (3.1). Menu: S / M / L only, no baked-in focus. Replace `State=Danger hover` with `Tone=Danger`. Replace `Focus 2`. Rename the `Group` slot. Select: matrix 6/16, no description, uses `.Select menu` and Spinner. Decide one `Menu` primitive that Select, the Header dropdown and context menus all reuse.
 13. - [ ] **Tabs.** Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
 14. - [ ] **Notification.** Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
@@ -276,7 +310,7 @@ Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than p
 
 ## Execution order
 
-1. Answer **N1–N5**.
+1. Answer **C1–C3**.
 2. **Phase 0** conventions page.
 3. **Phase 1** foundations → publish.
 4. **Phase 2** HDS quarantine → usage check → publish → delete.

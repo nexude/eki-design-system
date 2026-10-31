@@ -1,0 +1,210 @@
+---
+name: "eki-design-system"
+description: "Eki Design System (EDS): Eki's personal Figma libraries and code repo. Use for any design, mockup or UI work in Eki's personal projects, and for questions about EDS components, icons or tokens."
+---
+
+# Eki Design System (EDS)
+
+## Status
+EDS is a work in progress: not fully consistent, and improvement proposals are welcome.
+- When you hit an inconsistency (naming, spacing, variants, structure), flag it. Don't silently pick one side or copy it into new work.
+- Proposing improvements is part of the job, not overstepping.
+- A cleanup is in progress. The plan, decisions and per-component checklists live in the code repo at `docs/figma-component-audit.md`. Read it before changing a component.
+- Rules marked **(migrating)** below are decided but not applied everywhere yet. Check the actual file before assuming a component already follows them, and flag components that don't.
+
+## Scope
+EDS lives in Figma. A code repo exists (`nexude/eki-design-system`), but there are no components in code yet. The code library will be built fresh: the first step is a code PRD. Don't assume a code equivalent exists for any component until the repo has it.
+
+## Origins
+EDS started from the Helsinki Design System (HDS). EDS is disengaging from HDS completely, and the code library is not based on HDS.
+- Never add HDS assets, copy, color names or patterns, and never reference HDS as a source.
+- HDS remnants (Koro shapes, Helsinki logos, City of Helsinki copy, Finnish HDS sample copy, HDS color names like "Bussi" or "Musta") are being removed. If you find one, flag it. Don't reuse it.
+- Pattern reference for new conventions: Meta's Astryx (github.com/facebook/astryx). Borrow where it fits EDS. Don't copy wholesale.
+
+## Source of truth
+The Figma libraries below are canonical. Eki maintains them.
+
+| Library | Published as | URL | File key |
+|---|---|---|---|
+| EDS Foundations (variables) | EDS Foundations | https://www.figma.com/design/gkmwNoERrsL3z1OEGu7mY6/EDS-Foundations | gkmwNoERrsL3z1OEGu7mY6 |
+| EDS (main: components, styles) | EDS Components | https://www.figma.com/design/iJg1kse3qPPqQuzszoG7Qf/Eki-Design-System | iJg1kse3qPPqQuzszoG7Qf |
+| EDS Icons | EDS Icons | https://www.figma.com/design/Xn63fyX82s9iLM0vKOFLiG/EDS-Icons | Xn63fyX82s9iLM0vKOFLiG |
+
+- Dependency direction: Foundations is the bottom layer and depends on nothing. EDS and EDS Icons consume Foundations (including all colors). EDS consumes EDS Icons. EDS Icons must not use anything from EDS.
+- The old library (also called "Eki Design System") has been cleaned out of the EDS file and removed from its libraries. Never use it or add it back.
+- Query the libraries live through the Figma connector (search_design_system, get_libraries, get_metadata, get_variable_defs) before designing. Don't rely on memory of what exists.
+- Look for an existing component or icon before creating anything.
+- Every icon in EDS components and docs must be an instance from the EDS Icons library. Never use local icon copies or icons from other libraries.
+- Variables must not alias anything outside these libraries.
+
+## Editing rules (hard)
+- READ the library files freely.
+- WRITE to a library file (components, variables, styles, icons, pages, frames, layer structure, names, annotations) only after Eki explicitly says "proceed" for that specific change.
+- Before any edit, show: what changes, which components and instances are affected, and what can't be undone.
+- An approval covers one change. It doesn't carry over to later edits.
+- Project files that consume EDS are not library files. Normal rules apply there.
+- Load the figma-use skill before any use_figma call.
+- New or renamed library components and variables only become usable in another file after Eki publishes that library (and, for a new library, enables it in the consuming file). Ask for this before continuing.
+- Variables can't be moved between files, only recreated: create in the target, rebind consumers, audit that nothing references the old ones, then delete.
+- Deleting a published component: move it to a quarantine page first (this keeps its key, so instances stay linked), check usage in consumer files, publish, and only then delete.
+
+## Figma API pitfalls (learned the hard way)
+- Cloning a variant drops its layers' `componentPropertyReferences` (text, boolean, instance-swap links). After cloning, copy the references from the source variant layer by layer and verify.
+- Hidden instances have no child layers until shown. To bind or recolor layers inside a hidden icon slot, set it visible, edit, then restore `visible`. Verify on the component, not only on test instances (test instances can mask the problem).
+- Bind every vector in an icon instance, not only the ones with a visible stroke.
+- When swapping instances, skip nested instances that only inherit from an editable local definition (fix the definition instead). Swap nested ones whose definition is remote or orphaned, as overrides.
+- Some EDS private subcomponents (e.g. `.Header.NavigationMenu.NavigationItem`, `.Header.LanguageSelector`, `.Menu item/XS/*`, `.Table.Column/Dark/*`, `.Menu heading/Default/Enabled`) are orphaned: their definitions no longer exist on any page. Their instances can only be changed as overrides, or swapped to a live component.
+- Text layers can't take min/max-height bindings. To cap a text layer's height, wrap it in an auto-layout frame and bind the wrapper. If the text carried a boolean visibility link, move that link to the wrapper.
+- A wrapper set to FILL inside a parent that hugs (e.g. a tab in a Hug-width set) collapses and truncates its text. Wrappers around labels should hug; let the parent's alignment center them.
+- Screenshots render without the page's color mode, so light-on-dark text can look missing. Check fills before calling it a regression.
+- After a library publish, a consuming file can keep pointing at an older copy of a component until Eki accepts the update. `importComponentByKeyAsync` always returns the latest published version, so it's the safe swap target. Instances whose old key no longer exists in the library (e.g. pre-rename icons) need an explicit swap to the current component.
+- The same library variable collection can show up under different local IDs in one file (stale vs fresh import). Match explicit modes by collection key, not by ID.
+- Moving a variant out of its set keeps its component key, so instances stay linked.
+- Rebinding at scale: walk every node in every context (top level, local instances, remote-instance sublayers as overrides, mixed-fill text via `setRangeFills`, effects, explicit modes) and match old variables by collection key, since library copies carry their own local IDs. Rewriting an instance's paint regenerates its sublayers and makes node handles from an earlier `findAll` stale (writes silently no-op). Loop the pass until a round fixes 0, then verify in a separate read-only call.
+- Variant option order can't be changed through the API (reordering layers or renaming values keeps the old order). Ask Eki to drag the options in the Properties panel.
+- Many text layers carry `fontFamily` / `fontSize` variable bindings directly on the node *in addition to* their text style. Direct bindings override the style. **(migrating)** These are being stripped, and new text must use the style only.
+- Renaming a variable keeps its ID, so every binding survives a rename. Update its code syntax in the same pass.
+
+## Tokens
+Variables live in four layers:
+
+1. **Primitives** (Foundations `Primitives`):
+   - `Space/0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 56, 64, 80, 96, 120`
+   - `Radius/0, 4, 8, 16, Full`
+   - The color palette `Color/*`: 79 variables in the ramps `NeutralTeal`, `BrandTeal`, `BrandRose`, `Monochrome`, `StatusRed`, `StatusYellow` and `StatusGreen` (code syntax e.g. `var(--color-brand-teal-50)`).
+   - Color primitives are hidden from publishing and have no scopes: they exist only as alias targets for the semantic `Color` collection. Never bind components directly to primitives.
+2. **Responsive** (in the EDS file; modes Desktop / Tablet / Mobile):
+   - `Layout/*`: layout-level spacing that changes with the viewport (aliases Foundations `Space/*`)
+   - `Text/Size/*` for typography, and `Radius/*`
+   - Used by breakpoint-driven components (Header, Footer, Hero, Stepper and so on), and by all text styles.
+   - Text sizes shrink or stay equal from Desktop to Mobile (e.g. BodyXS 14 / 12 / 12, BodyXXS 12 / 10 / 10).
+   - **Don't change Responsive values without Eki's say-so.**
+3. **Size** (in Foundations; modes M / S / L / XL, with M first because the first mode is the default), shared by all components:
+
+   | Variable | S | M | L | XL |
+   |---|---|---|---|---|
+   | `Component/Height` | 24 | 40 | 56 | 80 |
+   | `Component/Padding-X` | 4 | 8 | 16 | 24 |
+   | `Component/Padding-Y` (density, see below) | 4 | 8 | 12 | 16 |
+   | `Component/Gap` | 4 | 8 | 12 | 16 |
+   | `Component/Radius` | 0 | 0 | 0 | 0 |
+   | `Icon/Size` | 16 | 24 | 32 | 32 |
+   | `Icon/Stroke` | 1 | 1 | 2 | 2 |
+   | `Container/Padding-X` | 16 | 24 | 32 | 48 |
+   | `Container/Padding-Y` | 16 | 24 | 32 | 48 |
+   | `Container/Gap` | 8 | 16 | 24 | 32 |
+
+   **(migrating)** Planned: `Component/Stroke` (input border width, an alias of `Icon/Stroke`), `Container/Radius`, and code syntax for `Component/*` and `Icon/*` (today only `Container/*` has it).
+4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
+   - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
+   - Overlay and shadow tokens are opacity aliases of a primitive (e.g. `Surface/HoverOverlay` = black 5 % / white 5 %, `Surface/ActiveOverlay` = 10 %).
+   - Every color has code syntax in the form `var(--color-<group>-<name>)`.
+   - Bind all component and docs colors to this collection. Switch Light/Dark by setting an explicit mode on the `Color` collection.
+   - Color history: the old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Old → current names:
+     - `Surface/SurfacePrimary`, `Surface/Primary` → `Surface/Background`
+     - `Surface/NeutralEnabled`, `Surface/Secondary` → `Surface/Foreground`
+     - `Border/Medium` → `Border/Input`
+     - `Border/Primary` → `Border/Subtle`
+     - `Text/InputEnabled`, `Text/Enabled` → `Text/Brand`
+
+     Swatches on the Foundation docs page that showed primitives are raw values now, not bindings.
+
+`Responsive` and `Brand` (fonts; modes Neon / Timeless) are still in the EDS file. They're candidates to move to Foundations later.
+
+## Vocabulary (use these names everywhere)
+- **Status / tone:** Info, Success, Warning, Danger (plus Neutral and Brand as non-status tones). Never Error, Failure, Alert or Critical.
+  - **(migrating)** The `*/Failure` color tokens are being renamed `*/Danger`. Until that's done, Danger = `*/Failure`.
+  - **(migrating)** Components still say Alert or Error in places (Notification, Status tag, input states).
+  - **Info has no tokens of its own.** It uses the existing teal tokens. Today that's `Surface/BrandSubtle` for the fill and `Graphic/Brand` for the accent and icon. Confirm the mapping in the audit doc before building new Info UI.
+- **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger. **(migrating)** Today it's Supplementary, Teal and Monochrome.
+- **State:** Enabled / Hover / Pressed / Disabled. Never "Default" or "Active" for these.
+- **Focus** is a boolean property, never a State value. One ring style, bound to `Border/Focus`.
+- **Input validation:** `Status` = None / Info / Success / Warning / Danger.
+- **Breakpoint-driven components:** a `Breakpoint` property = XL / L / M / S / XS. Never "Size" with px labels, "Device" or "Desktop/Mobile".
+- **Icons in components:** `Start icon` / `End icon`, never left/right.
+- **Property naming:** sentence case. Booleans are `Show <thing>`. Descriptive text is `Description` (not AssistiveText or its variants). Input text is `Value`.
+- **Boolean variant values:** `True` / `False`.
+- **Theme is never a variant.** Light and dark come from the Color mode.
+- No default property names (`Property 1`).
+
+## Interaction states
+- **Fills:** hover and pressed are the base fill plus `Surface/HoverOverlay` / `Surface/ActiveOverlay` on top. There are no per-tone hover fills. **(migrating)** Button still uses `Surface/BrandHover` / `Surface/NeutralHover` in places.
+- **Text, graphics and borders:** use the dedicated `Text/`, `Graphic/` and `Border/` `BrandHover` / `BrandActive` tokens where they exist. Non-brand tones have no text or border hover tokens; see the audit doc for whether that stays.
+- **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`.
+
+## Component sizing pattern
+- Components keep a `Size` variant property with values S / M / L (XL only when needed). XS is not available.
+- Each size variant sets an explicit mode on the Foundations Size collection. Height, padding, gap, radius, icon size and stroke inside are bound to Size tokens, so a variant differs only by its mode (plus its text style).
+- **Control height model (migrating):** single-line controls (buttons, tags, tabs, menu items, input fields) bind their height to `Component/Height` (S 24 · M 40 · L 56 · XL 80). Content is centered vertically, horizontal padding is `Component/Padding-X`, and there's no vertical padding. The label text scales with the viewport (Responsive text sizes), so the height stays fixed across breakpoints and the width hugs the text.
+  - This replaces the old rule ("content area min/max-height bound to `Icon/Size` plus `Padding-Y`"). Components still on the old rule are listed in the audit doc. Migrate them rather than copying them.
+  - Height-model reference: IconButton, Status tag, `.Tab`, SearchInput, NumberInput. Button is part-way (S/M partly done, L not yet).
+- **`Component/Padding-Y` is density:** use it only for variable-height elements (TextArea, multi-line list rows, wrapping tag areas). Single-line controls don't use it.
+- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** **(migrating)** Bind them to `Component/Stroke` once it exists. Until then the weights are raw values matching the rule.
+- Pick the token group by component type:
+  - Controls (buttons, tags, menu items, tabs, inputs) use `Component/*`.
+  - Containers (Linkbox, Highlight, cards, dialogs) use `Container/*`.
+  - Icons always use `Icon/*`.
+- Values are shared across components on purpose. Harmonize a component to the shared scale rather than adding component-specific tokens. If a component genuinely can't fit, flag it.
+- Typography stays on text styles. Each size variant picks its own text style. Never set font size or family directly on a layer.
+- **Text size rules:**
+  - M and L (and unsized) components: text ≥ 12 px at every breakpoint, and input value text ≥ 16 px (prevents iOS Safari zoom on focus).
+  - S components may go below this for now (known, accepted). Don't "fix" it by changing variable values.
+  - Keep control text going through text styles bound to variables, so a later fix is a variable change. **(migrating)** Proposed: dedicated `Text/Size/Control-*` variables, so control text can change without touching body text.
+- Size variants with genuinely different structure stay as real variants.
+- Decorative fixed elements (e.g. Linkbox's 32 px arrow, Highlight's 24 px accent inset) stay raw rather than following the Size mode.
+- Inline text components (Link) don't use the Size pattern: their icon size follows the text size, not `Icon/Size`.
+- **Breakpoint-driven components:**
+  - The property is called `Breakpoint`, not `Size`.
+  - Each variant sets an explicit Responsive mode (XL/L → Desktop, M → Tablet, S/XS → Mobile) and binds layout spacing to `Layout/*`. This also switches the responsive text sizes.
+  - Reference: Stepper.
+- **Snapping rule for off-scale values:** nearest step, ties round down. Negative gaps, 1 px border compensation and large layout insets stay raw.
+- Icons inside a component take their color from the same variable as the component's text, not a fixed icon color.
+- Visual size isn't the hit area. S controls (24 px) are below touch-target size; code extends the hit area. Document it rather than enlarging the visual.
+
+Reference implementations (closest to the target pattern today):
+- Controls: **IconButton** (S/M/L square, `Icon` instance-swap property; states and colors still to be added), **Tag** (S/M), **Status tag**, **.Tab / Tabs** (M/L), **.Menu item** (S/M/L), **Button** (S/M/L; text Label/XS, Label/S, Label/M Medium; height model part-way).
+- Containers: **Highlight** (S/M/L), **Linkbox** (S/M/L).
+- Breakpoint: **Stepper** (XL…XS).
+
+Icon-only buttons are always IconButton, never a Button size.
+
+## When a project needs something EDS doesn't cover
+First decide whether it belongs in EDS at all.
+
+**A local one-off is fine when** the need is specific to that project and wouldn't generalize, for example a one-time hero or a domain-specific visualization. Build it in the project file from EDS tokens and primitives where possible. Say in chat that it's local and why it doesn't belong in EDS (one line).
+
+**Write a proposal when** it's an adjustment to an existing component, or something likely to recur across projects.
+
+### Proposal, in chat (full version)
+1. **Need:** what the project requires and why.
+2. **Overlap check:** existing components or icons that come close. For each, explain why it falls short, or whether a variant, prop or state on it would cover the need.
+3. **Recommendation:** pick one: use as-is / extend existing (variant, prop, state) / new component / keep local. Default to extending over adding.
+4. **Impact:** affected components and instances, plus naming or token implications.
+5. **Interim:** what to use in the project until Eki decides.
+6. **Annotation draft:** the short annotation text and the target node (see below). End with: "Reply proceed to add the annotation."
+
+### Proposal, as a Figma annotation (short version)
+- Pin it to the most specific relevant node in the library: the component set or component, not the page.
+- Start the label with "Proposal:". Keep it to 3 lines max: what changes, why, and the overlap verdict. Example: "Proposal: add `size=xs` to Button. Needed for dense tables in [project]. Overlaps IconButton, but that has no label."
+- Adding an annotation is a library edit: write it only after "proceed". It's easy to undo, so a plain "proceed" for the proposal is enough; no separate impact list is needed.
+- Never touch existing annotations, and never apply the proposed change itself, without separate approval.
+
+## Icons
+- The icons are Tabler Icons. Names follow current Tabler names exactly (kebab-case, as in the @tabler/icons package). Filled versions use the `-filled` suffix.
+- Organization: icons are grouped only with frames inside the "Tabler" frame on the icons page of the EDS Icons file, in this order: Placeholder, Core (the icons EDS components actually use), the official Tabler categories A–Z (Animals … Zodiac), then Custom (icons with no current Tabler equivalent, kept under their own names).
+- A new Tabler icon goes in the frame of its official Tabler category. A non-Tabler icon goes in Custom.
+- No slash paths in icon names.
+- Renaming an icon is allowed only to its current Tabler name, with Eki's approval. Never invent names.
+- Sizes come from variables, not variants. Every icon is a single component (drawn at 24 px) with width and height bound to `Icon/Size` and every stroke bound to `Icon/Stroke`, so it takes the Size mode of whatever contains it:
+  - `S` = 16 px, 1 px stroke
+  - `M` = 24 px, 1 px stroke (the collection's default mode, so a loose icon is M)
+  - `L` / `XL` = 32 px, 2 px stroke
+  Filled icons have no stroke; they only scale. Stroke color stays bound to the icon color variable. Proportion lock is off on icon components, so both dimensions can be bound.
+- Choosing a size for a loose icon (in a project, or in a component without the Size pattern): set the instance's Size mode in the layer panel. Don't resize it by hand, because the stroke won't follow.
+- Inside a component that sets its own Size mode: an icon whose size matches the component's `Icon/Size` follows the component (no explicit mode on the icon, size bound). A deliberately fixed-size icon gets an explicit mode matching its size (16 → S, 32 → L), e.g. Menu item's 16 px check mark and caret, Linkbox's 32 px arrow.
+- Icons larger than 32 px: explicit L mode, then resize the instance (the stroke stays 2).
+- Exception: **grip-vertical** keeps a variant set with a hand-drawn `Size=S`. It's the only icon with variants. Don't add new variant sets for icons; an icon that genuinely needs a redrawn small size is a proposal.
+- Never add a new icon with S/L variants. A new icon is one 24 px component, bound to `Icon/Size` and `Icon/Stroke` before publishing.
+- Logos aren't icons. Helsinki logos and favicons are HDS remnants scheduled for deletion.
+- Moving or renaming icons is a library edit: propose the plan first and wait for "proceed".
+- When placement or naming looks inconsistent with the rules above, flag it rather than fixing it silently.
