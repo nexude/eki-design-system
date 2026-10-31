@@ -121,7 +121,7 @@ Variables live in four layers:
 
 ## Vocabulary (use these names everywhere)
 - **Status / tone:** Info, Success, Warning, Danger (plus Neutral and Brand as non-status tones). Never Error, Failure, Alert or Critical.
-  - **(migrating)** The `*/Failure` color tokens are being renamed `*/Danger`. Until that's done, Danger = `*/Failure`.
+  - The danger color tokens are `Surface/Danger`, `Surface/DangerSubtle`, `Text/Danger`, `Graphic/Danger` and `Border/Danger` (renamed from `*/Failure` on 2026-10-31).
   - **(migrating)** Components still say Alert or Error in places (Notification, Status tag, input states).
   - **Info has no tokens of its own. It uses NeutralTeal:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text). Info and Neutral share a fill; the icon tells them apart. **(migrating)** Notification Info still uses `Surface/BrandSubtle` + `Graphic/Brand`.
 - **BrandTeal is for interactive things** (clickable, selected, current). Status, info, decoration and structure use NeutralTeal or status tokens. Flag non-interactive Brand usage rather than copying it.
