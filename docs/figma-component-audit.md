@@ -117,11 +117,13 @@ Built in [Design System Playground → Scratch](https://www.figma.com/design/P3t
 
 ### Plan
 1. - [x] **Sign off S1.** S1-a…d are all decided. Also decided: **darken light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30)** so label-colour overlays stay ≥ 4.5:1.
-   - [ ] Foundations edit F1 (awaiting "proceed"), Light mode only:
+   - [x] Foundations edit F1 (done 2026-10-31, **not published yet**), Light mode only:
      - `Surface/Brand` /40 → /30
      - `Surface/Success` /40 → /30
      - `Surface/BrandHover` /30 → /20 and `Surface/BrandActive` /20 → /10, so today's components keep a visible hover until they move to overlays.
-   - [ ] Foundations edit F2 (awaiting "proceed"): create `Opacity/Hover` (8) and `Opacity/Pressed` (12).
+   - [x] Foundations edit F2 (done 2026-10-31, **not published yet**): created `Opacity/Hover` (8) and `Opacity/Pressed` (12) in the Color collection: FLOAT, scope OPACITY, code syntax `var(--opacity-hover)` / `var(--opacity-pressed)`.
+   - [ ] Publish EDS Foundations (Eki).
+   - [ ] Follow-ups from F1: Toggle's black icon on the brand fill (now 3.14:1, fix in the Toggle rework), and Radio's selected dot is `Graphic/Brand` (/40) while a checked Checkbox is `Surface/Brand` (/30); align them in the Radio rework.
 2. - [x] **Spike** in a scratch file, not the library. Button with all 12 combos × Enabled / Hover / Pressed × Light / Dark. Compare 3 versions: today's shades, the content-colour overlay, and the mode overlay. Also check the Figma mechanics: the units for opacity-variable binding on layers, clipping and radius on the state layer, and overrides on nested instances. **Output:** a screenshot grid plus contrast numbers. If it fails, stop here.
 3. - [ ] **Tokens:** add `Opacity/Hover` and `Opacity/Pressed` with the spike values → publish.
 4. - [ ] **Write the rule** on the Conventions page and in the EDS skill.

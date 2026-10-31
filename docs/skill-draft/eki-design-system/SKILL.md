@@ -97,6 +97,8 @@ Variables live in four layers:
    **(migrating)** Decided: `Component/Stroke` (input border width), an alias of `Icon/Stroke`, so the values match today but the two can diverge later. Planned: `Container/Radius`, and code syntax for `Component/*` and `Icon/*` (today only `Container/*` has it).
 4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
    - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
+   - Light-mode `Surface/Brand` and `Surface/Success` are step /30 (darkened 2026-10-31 so state layers keep ≥ 4.5:1). `Surface/BrandHover` / `BrandActive` moved to /20 and /10 and are being retired.
+   - The Color collection also holds `Opacity/Hover` and `Opacity/Pressed` (number variables).
    - Overlay and shadow tokens are opacity aliases of a primitive (e.g. `Surface/HoverOverlay` = black 5 % / white 5 %, `Surface/ActiveOverlay` = 10 %).
    - Every color has code syntax in the form `var(--color-<group>-<name>)`.
    - Bind all component and docs colors to this collection. Switch Light/Dark by setting an explicit mode on the `Color` collection.
@@ -130,7 +132,7 @@ Variables live in four layers:
 
 ## Interaction states
 **(migrating: S1 in the audit doc; check the decisions there before building states)**
-- **Controls (buttons, IconButton, tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the control's **label colour** (the same variable as its text) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. Decided. The opacity tokens don't exist in Foundations yet: the Playground test uses local stand-ins (8 / 12).
+- **Controls (buttons, IconButton, tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the control's **label colour** (the same variable as its text) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. Decided. `Opacity/Hover` (8) and `Opacity/Pressed` (12) live in the Foundations Color collection (number variables, scope Opacity; layer opacity takes percent values).
 - **Text fields and Select: neutral border changes, no state layer.** Rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. Focus is drawn inside the field, with no outer ring, and shows for mouse and keyboard alike (a focused input is the editing state). Danger and Success fields also take the neutral focus border; the status message and icon carry the meaning. Hover and focus differ only by colour (accepted for now; a thicker focus border is the fallback).
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.
