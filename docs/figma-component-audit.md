@@ -116,7 +116,7 @@ Built in [Design System Playground → Scratch](https://www.figma.com/design/P3t
 - **Side finding:** the **published** Button and Link still bind to the old `Modes` collection. The published Button has sizes Small / Default (56 px) / Icon and a `Loading/Musta` variant, and the published Link has no Hover state. Consumers get the pre-migration versions until EDS Components is published again.
 
 ### Plan
-1. - [ ] **Sign off S1.** S1-a, S1-b and S1-c are decided. **Still open: S1-d (opacity values)** and the light-mode fill darkening below. New decision raised by the spike: darken the light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30) if B is chosen.
+1. - [ ] **Sign off S1.** S1-a, S1-b and S1-c are decided. **Still open: S1-d (opacity values)** and the light-mode fill darkening below. Because B (label colour) was chosen: darken light-mode `Surface/Brand` and `Surface/Success` one step (/40 → /30)? Without it, those buttons drop below AA on hover and pressed.
 2. - [x] **Spike** in a scratch file, not the library. Button with all 12 combos × Enabled / Hover / Pressed × Light / Dark. Compare 3 versions: today's shades, the content-colour overlay, and the mode overlay. Also check the Figma mechanics: the units for opacity-variable binding on layers, clipping and radius on the state layer, and overrides on nested instances. **Output:** a screenshot grid plus contrast numbers. If it fails, stop here.
 3. - [ ] **Tokens:** add `Opacity/Hover` and `Opacity/Pressed` with the spike values → publish.
 4. - [ ] **Write the rule** on the Conventions page and in the EDS skill.
