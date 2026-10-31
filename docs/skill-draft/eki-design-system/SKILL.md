@@ -153,7 +153,7 @@ Variables live in four layers:
   - This replaces the old rule ("content area min/max-height bound to `Icon/Size` plus `Padding-Y`"). Components still on the old rule are listed in the audit doc. Migrate them rather than copying them.
   - Height-model reference: IconButton, Status tag, `.Tab`, SearchInput, NumberInput. Button is part-way (S/M partly done, L not yet).
 - **`Component/Padding-Y` is density:** use it only for variable-height elements (TextArea, multi-line list rows, wrapping tag areas). Single-line controls don't use it.
-- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`. **(migrating)** Most inputs still have raw weights; SearchInput, NumberInput and Text field are first.
+- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`. **(migrating)** SearchInput, NumberInput and Text field are bound; the other inputs still have raw weights until their rework.
 - Pick the token group by component type:
   - Controls (buttons, tags, menu items, tabs, inputs) use `Component/*`.
   - Containers (Linkbox, Highlight, cards, dialogs) use `Container/*`.
