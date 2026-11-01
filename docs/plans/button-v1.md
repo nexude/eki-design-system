@@ -91,7 +91,7 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
      - Tertiary: no fill, `Text/{Status}`
    - Restore `componentPropertyReferences` on every cloned layer. Cloning drops them (known pitfall).
    - Place the new variants in the set's grid.
-5. **Renames** (D6, D7).
+5. ✅ **Renames** (D6, D7). Done 2026-11-01. Eki still needs to reorder the `Color` options in the Properties panel.
 6. **Verify.**
    - Structure check: all 144 match the reference.
    - Contrast table: rest, hover and pressed, Light and Dark.
@@ -187,4 +187,14 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
     | Dark | Tertiary | same as Secondary | same as Secondary |
 
     No failures.
+- **Step 5 (2026-11-01):** renames.
+  - `Color` values: Teal → Brand and Monochrome → Neutral, 72 variant names in total.
+  - Properties, with IDs unchanged:
+    - `Show iconStart` → `Show start icon` (`#218:106`)
+    - `iconStart` → `Start icon` (`#218:107`)
+    - `iconEnd` → `End icon` (`#218:110`)
+    - `Show iconEnd` → `Show end icon` (`#218:111`)
+  - **Override test:** two temporary instances (Teal and Monochrome Secondary M Hover) had a label, both icons shown, a swapped `link` start icon and Focus on. Every value survived. They now read Color = Brand / Neutral under the new property names. Temporary instances and the step 4 review grid are deleted, and no TEMP nodes are left on the Button page.
+  - **Manual step for Eki:** the `Color` option order is now Success, Danger, Brand, Neutral, and the API can't reorder it. Drag it to Brand, Neutral, Success, Danger in the Properties panel.
+  - Not renamed: the icon *layer* names are still `iconStart` / `iconEnd`. Only the property names changed. Renaming the layers is optional cleanup (Conventions §1 asks for meaningful layer names; these already are).
 
