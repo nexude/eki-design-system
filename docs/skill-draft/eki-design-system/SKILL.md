@@ -70,6 +70,8 @@ The Figma libraries below are canonical. Eki maintains them.
 - Variant option order can't be changed through the API (reordering layers or renaming values keeps the old order). Ask Eki to drag the options in the Properties panel.
 - A text layer with a text style reports the style's variable bindings (`fontFamily`, `fontSize`) in its own `boundVariables`. That isn't a direct override; don't strip or "fix" it.
 - Renaming a variable keeps its ID, so every binding survives a rename. Update its code syntax in the same pass.
+- A frame or component with a **locked aspect ratio** can't keep both width and height bound to variables: binding one silently drops the other. Unlock it first (`unlockAspectRatio()`), then bind both.
+- The same library variable can be imported under several local IDs. Compare bindings by variable **key**, not ID.
 
 ## Tokens
 Variables live in four layers:
@@ -116,7 +118,7 @@ Variables live in four layers:
   - The danger color tokens are `Surface/Danger`, `Surface/DangerSubtle`, `Text/Danger`, `Graphic/Danger` and `Border/Danger` (renamed from `*/Failure` on 2026-10-31).
   - **Info has no tokens of its own. It uses NeutralTeal:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text). Info and Neutral share a fill; the icon tells them apart.
 - **BrandTeal is for interactive things** (clickable, selected, current). Status, info, decoration and structure use NeutralTeal or status tokens. Flag non-interactive Brand usage rather than copying it.
-- **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger.
+- **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger. IconButton has a hidden `Label` text property that holds its accessible name (`aria-label` in code). Always fill it in when you place one.
 - **State:** Enabled / Hover / Pressed / Disabled. Never "Default" or "Active" for these.
 - **Focus** is a boolean property, never a State value. One ring style, bound to `Border/Focus`.
 - **Input validation:** `Status` = None / Info / Success / Warning / Danger.
@@ -129,7 +131,7 @@ Variables live in four layers:
 - **Old names still found in components** (use the new name, flag the old one): Teal → Brand, Monochrome → Neutral, Supplementary → Tertiary, Alert → Warning, Error / Failure → Danger, AssistiveText → Description, InputText → Value, `iconStart` / `Left icon` → `Start icon`.
 
 ## Interaction states
-- **Controls (buttons, IconButton, tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the control's **label colour** (the same variable as its text) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. `Opacity/Hover` (8) and `Opacity/Pressed` (12) live in the Foundations Color collection (number variables, scope Opacity; layer opacity takes percent values).
+- **Controls (buttons, IconButton, tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the **`Graphic/*` counterpart of the control's label colour** (the same variable as its icon; `Graphic/*` has a wider scope than `Text/*`) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. `Opacity/Hover` (8) and `Opacity/Pressed` (12) live in the Foundations Color collection (number variables, scope Opacity; layer opacity takes percent values).
 - **Text fields and Select: neutral border changes, no state layer.** Rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. Focus is drawn inside the field, with no outer ring, and shows for mouse and keyboard alike (a focused input is the editing state). Danger and Success fields also take the neutral focus border; the status message and icon carry the meaning. Hover and focus differ only by colour (accepted for now; a thicker focus border is the fallback).
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.
