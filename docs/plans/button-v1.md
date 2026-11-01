@@ -1,0 +1,112 @@
+# Button v1: rebuild plan
+
+**Status:** draft, waiting for sign-off · **Scope:** the `Button` component set (`218:5916`) in EDS Components · **Date:** 2026-11-01
+IconButton gets its own plan afterwards, reusing whatever this one settles.
+
+## Problem
+The Button set has 96 variants in two structures, and only 24 are on the target model. Specifically:
+- Teal Hover and Pressed use the retiring `*/BrandHover` / `*/BrandActive` fills.
+- Monochrome, Success and Danger have no hover or pressed feedback at all.
+- 48 combos of the Q3 grid don't exist.
+- Values and properties still use old names (Teal, Monochrome, `iconStart`).
+
+## Success criteria
+- [ ] 144 variants: Primary / Secondary / Tertiary × Brand / Neutral / Success / Danger × S / M / L × Enabled / Hover / Pressed / Disabled.
+- [ ] Every variant has the same layer structure as the reference, differing only in tokens and Size mode.
+- [ ] Hover and pressed use the S1 state layer. No `*/BrandHover`, `*/BrandActive`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` left in Button.
+- [ ] No raw colour, spacing or stroke values.
+- [ ] Contrast: label ≥ 4.5:1 at rest, hover and pressed, in Light and Dark. Secondary borders ≥ 3:1.
+- [ ] Existing instances keep their overrides (label text, icon swaps, show/hide icon, Focus).
+- [ ] Passes the Conventions readiness check, except Loading and Code Connect (separate items).
+
+## Out of scope
+- `Loading` state: needs the new Spinner first.
+- `disabledMessage`: a code-only pattern.
+- Code Connect.
+- IconButton.
+
+## Current state (read 2026-11-01)
+
+| | Teal S / M (24) | Everything else (72) |
+|---|---|---|
+| Root | HUG × FIXED, `height` = `Component/Height`, padding-X = `Component/Padding-X`, gap 0 | HUG × HUG, no padding |
+| Content wrapper | none | `state-layer` frame (despite the name, a padding wrapper: Padding-X/Y, `Component/Gap`) |
+| Label wrapper | hugs, `Component/Padding-X` both sides | min/max height = `Icon/Size`, gap 16 (raw) |
+| Focus | `Focus`, absolute, `Border/Focus`, 2 px | `Focus ring`, `Border/Focus`, 3 px |
+| Hover / Pressed | `Surface/BrandHover` / `BrandActive` (Primary) | same fill as Enabled (no feedback) |
+| Secondary border | `Border/Brand`, weight bound to `Icon/Stroke` (1 / 1 / 2) | Monochrome: `Border/Contrast`, raw 2 px |
+
+- **Properties:** `Show iconStart`, `iconStart`, `Label`, `iconEnd`, `Show iconEnd`, `Focus`. No dead properties left; `Icon` is already gone.
+- **Disabled is inconsistent:**
+  - Monochrome Primary uses `Surface/DisabledStrong` + `Text/Primary`.
+  - Everything else uses `Surface/DisabledSubtle` + `Text/Disabled`.
+
+**Tokens for the 48 new variants** (against `Surface/Background`). All pass:
+
+| Token | Light | Dark |
+|---|---|---|
+| `Text/Success` | 6.4 | 8.1 |
+| `Text/Danger` | 7.3 | 7.0 |
+| `Border/Success` | 4.7 | 8.1 |
+| `Border/Danger` | 5.5 | 7.0 |
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| D1 | Add the S1 state layer in this pass, or later? | **This pass.** | Every variant is being restructured anyway. Doing it later means touching all 144 twice. |
+| D2 | Which token sets the Secondary border width? | **`Component/Stroke`**, with the Conventions note widened to "inputs and outlined controls". | `Icon/Stroke` is for icons. Today Teal is 1 px at M and Monochrome is 2 px, which is inconsistent. This gives 1 / 1 / 2 at S / M / L. |
+| D3 | Disabled styling | **One rule:** `Surface/DisabledSubtle` + `Text/Disabled` for Primary. Secondary gets `Border/Disabled` + `Text/Disabled`. Tertiary gets `Text/Disabled` only. | Conventions §4. Monochrome Primary is the odd one out. |
+| D4 | Label padding: the reference puts `Padding-X` on both the root and the label wrapper | **Keep it.** | Text-only M buttons get 16 px sides. With an icon, it's 8 px outside and 8 px between icon and text. That seems intended. Confirm. |
+| D5 | Focus ring | **2 px, `Border/Focus`, 2 px outset** (as in the reference). | Matches Astryx and the reference. The old 3 px goes. |
+| D6 | Rename properties `iconStart` / `iconEnd` → `Start icon` / `End icon`, and `Show iconStart` → `Show start icon` | **Yes, in this pass.** | Renaming keeps property IDs, so instance overrides survive. |
+| D7 | Rename `Color` values: Teal → Brand, Monochrome → Neutral (Q6) | **Yes, in this pass.** | Consumer instances keep their link and pick up the new value names on publish. |
+
+## Execution (each step needs its own "proceed")
+
+1. **Reference update (Teal S / M, 24 variants).**
+   - Add the `State layer`:
+     - a rectangle as the first child
+     - absolute, Stretch / Stretch
+     - fill = the label colour variable
+     - opacity bound to `Opacity/Hover` or `Opacity/Pressed`
+     - hidden in Enabled and Disabled
+   - Reset Hover and Pressed fills to their Enabled tokens.
+   - Apply D2 and D5.
+   - Output: a screenshot grid, Light and Dark. **Eki reviews before anything else moves.**
+2. **Pilot migration: one variant (Teal Primary L Enabled).**
+   - First create a temporary instance in a scratch frame, with a label override, a swapped icon and Show start icon = True.
+   - Restructure the variant in place:
+     - move the children out of the `state-layer` wrapper
+     - delete the wrapper
+     - bind root height and padding
+     - fix the label wrapper
+     - rename `Focus ring` → `Focus`
+   - Verify that the temporary instance kept all its overrides, then delete it.
+   - If overrides break: stop and rethink.
+3. **Migrate the remaining 71 old variants** in batches by Color. Same steps, plus the state layer and D3. After each batch, run a structure check and loop until 0 differences.
+4. **Add the 48 variants.**
+   - Clone each from the Primary of the same Color / Size / State, then retoken:
+     - Secondary: no fill, `Border/{Status}` at `Component/Stroke`, `Text/{Status}`
+     - Tertiary: no fill, `Text/{Status}`
+   - Restore `componentPropertyReferences` on every cloned layer. Cloning drops them (known pitfall).
+   - Place the new variants in the set's grid.
+5. **Renames** (D6, D7).
+6. **Verify.**
+   - Structure check: all 144 match the reference.
+   - Contrast table: rest, hover and pressed, Light and Dark.
+   - Screenshot grid.
+   - Update the audit doc and `conventions.md` (if D2 changes the wording).
+7. **Eki publishes.**
+
+## Risks and what can't be undone
+- **The library edits** are undoable only through Figma version history, and not per step once later steps run on top.
+  - Mitigation: Eki names a version in Figma history before step 1.
+- **Publishing** pushes the changes to every consuming file on their next update accept.
+- **Visible changes for consumers:**
+  - Teal hover gets subtler (state layer ΔE about 4, vs about 9 with today's shades).
+  - Monochrome Secondary borders go from 2 px to 1 px at S / M (if D2).
+  - Monochrome Primary Disabled gets lighter (if D3).
+  - Teal L and every non-Teal button change height slightly where the old min/max + Padding-Y rule didn't add up to `Component/Height`.
+- **Override loss** is the main technical risk: reparenting is expected to keep node IDs and overrides. Step 2 exists to prove it before touching all 72 variants.
+- **Variant option order** can't be set through the API. If the new Color names or the new variants land in an odd order, Eki drags them in the Properties panel.
