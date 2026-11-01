@@ -72,6 +72,7 @@ The Figma libraries below are canonical. Eki maintains them.
 - Renaming a variable keeps its ID, so every binding survives a rename. Update its code syntax in the same pass.
 - A frame or component with a **locked aspect ratio** can't keep both width and height bound to variables: binding one silently drops the other. Unlock it first (`unlockAspectRatio()`), then bind both.
 - The same library variable can be imported under several local IDs. Compare bindings by variable **key**, not ID.
+- **Text bound to a component text property shares its formatting across variants.** Writing a text style, underline or range formatting to one bound label pushes it to every label bound to that property. Re-linking (`componentPropertyReferences = { characters }`) resets range-level formatting. To give variants different styles: unlink them, set each style, reset the property default to plain text, then re-link. Put formatting that must survive (e.g. a link underline) in the text style itself (`UI/S|M Medium Underline`).
 
 ## Tokens
 Variables live in four layers:

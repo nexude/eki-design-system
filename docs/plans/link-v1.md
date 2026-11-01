@@ -1,6 +1,6 @@
 # Link v1: plan
 
-**Status:** draft, waiting for sign-off · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Step 1 done. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
 **Eki's direction:**
 - Enabled S and M (as Eki changed them) are the verified structure.
 - No L size.
@@ -26,7 +26,8 @@
 - **`.NavigationLink`:** private (dot prefix, so it isn't published), 18 variants. Properties: State, Size (Small … "Extra extra large"), Underline (On hover / By default), External, Focus.
 
 ## Underline: answer and rule
-- Figma keeps the text style when underline is applied, both on a whole layer and on a range (tested 2026-11-01). **No separate underlined text styles are needed.**
+- **Inline links:** Figma keeps the body text style when underline is applied to a range (tested 2026-11-01). No extra styles are needed.
+- **Link component: it does need underlined styles.** Its labels are bound to the `Label` text property. Any text-styling write (style, underline, even a range) to one bound label is pushed to **every** label bound to that property, and re-linking resets range-level formatting. Per-variant sizes plus an override underline can't coexist. Solved with two text styles, `UI/S Medium Underline` and `UI/M Medium Underline` (copies of the Medium styles + 1 px underline, same font and size variables).
 - **Rule:** links are `Text/Brand` + underline at rest, with **thickness 1 px** set explicitly (not Auto) and offset Auto.
 - **Code:** `text-decoration: underline; text-decoration-thickness: 1px` (offset to match).
 - **Inline links:** select the range in the body text, then apply `Text/Brand` + underline (1 px). The body text style stays. There's no component for inline links. In code, `<a>` in running text gets the same link rule. Hover and pressed for inline links use the background tint (`color-mix`, see Conventions §4), which follows line wraps.
@@ -43,7 +44,7 @@
 | K6 | `Visited` | **Leave it out.** | It's a browser state the code handles. Not drawing it in Figma is the common practice. |
 
 ## Steps (each needs a "proceed")
-1. **Reference (Enabled S / M):**
+1. ✅ **Reference (Enabled S / M):**
    - apply K1, K2, K4, K5
    - add the `State layer` (first child, `Graphic/Brand` = the Graphic counterpart of `Text/Brand`, `Opacity/Hover`, hidden)
    - rename the icon layers to match (`iconStart` / `iconEnd` are fine)
@@ -70,3 +71,19 @@
 ## Notes
 - The skill and the audit currently say "inline text components (Link) don't use the Size pattern". That's outdated: the Link *component* uses the height model, and only *inline* links are plain text styling. Fixed in step 4.
 - The local `Font/UI` and `Text/Size/*` bindings on the label come from the text style (Brand and Responsive collections in this file). They're valid, not ghosts.
+
+## Log
+- **Step 1 (2026-11-01):**
+  - Enabled S / M are the reference:
+    - `State layer` (first child, `Graphic/Brand`, `Opacity/Hover`, hidden)
+    - `Focus` (2 px, 2 px outset, Stretch / Stretch)
+    - `iconStart`, `Label`, `iconEnd`, with icon vectors on `Graphic/Brand`
+  - **Properties:**
+    - `Show left / right icon` → `Show start / end icon`, `Link text` → `Label` (IDs kept)
+    - new `Start icon` / `End icon` swaps (defaults `chevron-left` / `external-link`)
+    - `Focus` default False (K4)
+  - **Override test:** a temporary instance kept "Read the terms" and the hidden start icon through the renames.
+  - **Underline:** see "Link component: it does need underlined styles" above. Two text styles were created, and all six labels were set (S → `UI/S Medium Underline` 16 px, M → `UI/M Medium Underline` 18 px). The sequence: unlink → set each style → reset the `Label` default to plain text → re-link. Every label keeps its style after re-linking.
+  - **Test:** an M instance with "Read the terms of use" keeps `UI/M Medium Underline`. Switched to S, it gets `UI/S Medium Underline` with the text kept.
+  - On the way, M was temporarily set to `UI/S` (the propagation). That explains why M Hover was on `UI/S` when inspected.
+
