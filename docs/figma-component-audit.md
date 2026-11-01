@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Next: Link (item 4).
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). Next: Tag (item 5).
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -414,7 +414,14 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
      - **IconButton:** `Loading` swaps the icon for `loader-2`.
      - **Select / Menu / FileInput:** an inline `loader-2` replaces the old spinner.
    - Each one is decided in that component's own pass.
-4. - [ ] **Link.** Inline: no Size pattern, icon follows text size. `State` = Enabled / Hover / Visited. Delete the dead `Swap icon`. `.NavigationLink` (18 of 40 combos, sizes named Small to "Extra extra large") either becomes a Link option or moves to Later with Header and Footer.
+4. - [x] **Link.** Rebuilt 2026-11-01 following `docs/plans/link-v1.md`. Waiting for Eki to publish.
+   - S / M × Enabled / Hover / Pressed (no L, no Visited), on the height model with `Component/Gap`.
+   - Labels on the new `UI/S Medium Underline` / `UI/M Medium Underline` (1 px underline built in, because text-property propagation rules out underline overrides).
+   - State layer `Graphic/Brand`, standard Focus ring.
+   - Properties: `Label`, `Show start icon` / `Show end icon`, `Start icon` / `End icon`, `Focus` (default False).
+   - Label contrast ≥ 5.27 (Light) / 6.63 (Dark).
+   - `.NavigationLink` deprecated: 648 instances to swap in the Header, Footer, Breadcrumb and docs reworks.
+   - Inline links: a range recipe, no component (Conventions §4).
 5. - [ ] **Tag.** Height model (8/16 done). Add Disabled. `Start icon` / `End icon` (today Left/Right). Raw 4 px label padding.
 6. - [ ] **StatusTag.** Status = Neutral / Info / Success / Warning / Danger (today Neutral / Success / Alert / Error, with no Info). Icon mandatory for non-neutral. Info and Neutral share a fill (`Surface/Foreground`, per C1), so the icon is what tells them apart. Only `Size=M` exists, so decide whether S is needed.
 7. - [ ] **Checkbox.** Remove `Type=Done` (strikethrough is to-do app logic, not checkbox). Move it to the consuming app. Field anatomy (Label, Description, Status). Raw spacing (120).

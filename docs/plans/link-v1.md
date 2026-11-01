@@ -1,6 +1,6 @@
 # Link v1: plan
 
-**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Steps 1–3 done. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Steps 1–4 done. Waiting for Eki to publish. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
 **Eki's direction:**
 - Enabled S and M (as Eki changed them) are the verified structure.
 - No L size.
@@ -61,7 +61,7 @@
    - List its instances (Header, Footer, docs). Swapping them to Link happens in the Header / Footer reworks (Later scope), because Link has no sizes above M.
    - It isn't published, so there's no consumer-file risk.
    - Move it to a `🧊 Quarantine` page only when its last use is gone.
-4. **Verify and document:**
+4. ✅ **Verify and document:**
    - verifier (structure = reference, tokens, underline 1 px, no Hover / Active / local / raw colours), contrast, review grid
    - Conventions §4 Links row + the inline-link recipe (md + Figma page)
    - skill: Link uses the height model; inline links copy the style
@@ -107,4 +107,16 @@
   - About half of the Header instances are inside components that sit on no page (orphaned definitions, already known).
   - Nothing is swapped now: Link has no sizes above M, and all owners are Later scope.
   - Quarantine and delete once the count reaches 0.
+- **Step 4 (2026-11-01):**
+  - **Verifier 6 / 6:** no explicit modes on nested icons, no retired / local / raw colours, labels on the underline styles, state layers correct.
+  - **Contrast:**
+    - label vs background with the state layer: Light 6.31 / 5.60 / 5.27, Dark 7.97 / 7.11 / 6.63 (Enabled / Hover / Pressed)
+    - link vs body text: 3.14 (Light) / 2.35 (Dark). That's why the underline is required (WCAG 1.4.1).
+  - **Review grid** `TEMP Link review` on the Link page: S / M × states, plus an inline-link paragraph built with the range recipe. The body style stayed on the whole paragraph.
+  - **Noted:** `Show start icon` / `Show end icon` now default to **False** (Eki's change after step 2, kept: a plain text link by default).
+  - **Docs:**
+    - Conventions (md + Figma page): Links row tint → `Graphic/Brand`, inline `color-mix` line, a new Links bullet (component vs inline recipe).
+    - Skill draft: the Link component uses the height model + underline styles, the inline recipe, `.NavigationLink` deprecated.
+    - Audit: item 4 marked done.
+  - **K3 still open for Eki's review:** the full-height state layer on M (a 40 px band) vs one that covers only the text row.
 

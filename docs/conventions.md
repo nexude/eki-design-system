@@ -66,7 +66,7 @@ This page is the contract between Figma and code. A component that follows it ca
 |---|---|---|---|
 | **Controls** (buttons, IconButton, tags, menu items, tabs, accordion headers, pagination, checkbox and radio) | state layer × `Opacity/Hover` (8) | state layer × `Opacity/Pressed` (12) | `Border/Focus` ring, keyboard only |
 | **Text fields, Select** | border `Border/Input` → `Border/Strong` | n/a | border → `Border/Contrast`, inside the field, mouse and keyboard, no outer ring |
-| **Links** | 1 px underline at rest, plus a state layer tinted `Text/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
+| **Links** | 1 px underline at rest, plus a state layer tinted `Graphic/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
 | **Disabled** | none | none | not focusable |
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
 | **Selected** | `Surface/Selected` + state layer on top | same | same as the control |
@@ -80,10 +80,15 @@ This page is the contract between Figma and code. A component that follows it ca
   - Hidden in Enabled.
 - **Code:**
   - `::before { inset: 0; background: var(--state-layer-color); opacity: var(--opacity-hover) }`. Each tone sets `--state-layer-color` to its `Graphic/*` token (the icon colour). `currentColor` only works where the `Text` and `Graphic` values are identical, which isn't true for Brand, Success and Danger in light mode.
-  - Links use `background-color: color-mix(in srgb, currentColor var(--opacity-hover), transparent)` so the tint follows line wraps.
+  - Inline links use `background-color: color-mix(in srgb, var(--state-layer-color) var(--opacity-hover), transparent)` with `box-decoration-break: clone`, so the tint follows line wraps.
 - **Why the label's colour role:** it always contrasts with the fill, so the change is visible on every tone and on inverse fills. In practice it darkens in light mode and lightens in dark mode.
 
 **Rules:**
+- **Links:**
+  - **The Link component** (standalone links, navigation) follows the height model: `Component/Height`, `Component/Gap`, S / M.
+  - Its label uses `UI/S Medium Underline` / `UI/M Medium Underline`, which are text styles with a built-in 1 px underline. Underline overrides don't survive on text bound to a component property.
+  - **Inline links** in running text are not components. Select the range in the body text and apply `Text/Brand` + underline at 1 px; the body text style stays. Code: `text-decoration: underline; text-decoration-thickness: 1px`.
+  - Visited isn't drawn; the browser handles it.
 - **Loading:**
   - The disabled look, plus `loader-2` in the start icon (IconButton: in place of the icon) and a context label ("Saving…").
   - In code, never the HTML `disabled` attribute: use `aria-disabled` + `aria-busy` and ignore activation while busy.
