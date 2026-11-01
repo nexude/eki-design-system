@@ -24,11 +24,11 @@
 
 **Next:**
 1. ~~Publish EDS Components.~~ Done 2026-11-01.
-2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md`.
+2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
 5. Phase 4: rebuild v1 components in order, starting with Button: map the height model to its remaining 72 variants, then add the missing variants to Button (48) and IconButton (135).
-- **Pending Figma edit:** the Conventions page still says `Component/Stroke` "Aliases `Icon/Stroke`". Change it to "Same values as `Icon/Stroke`, set independently" (C3 revised). This is a library edit, so it needs "proceed".
+- ~~Conventions page `Component/Stroke` note~~ updated to "Same values as `Icon/Stroke`, set independently" (2026-11-01, not published yet).
 
 **Leftovers:** the Playground Scratch page holds the S1 test, including a local `S1 state test` variable collection. Delete it or keep it as a reference.
 
