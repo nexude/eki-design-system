@@ -1,0 +1,69 @@
+# IconButton v1: rebuild plan
+
+**Status:** draft, waiting for sign-off · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
+**Builds on:** `docs/plans/button-v1.md`. Decisions D1–D3 and D5–D7 carry over unchanged. D4 (label padding) doesn't apply, because IconButton has no visible label.
+
+## Problem
+IconButton has 9 of the 144 variants that the Q3 grid calls for. All 9 are Monochrome, Enabled only, and the third variant is still called `Supplementary`. The set has:
+- no hover, pressed or disabled states
+- no Focus property and no focus ring
+- no State layer
+- a fixed rather than bound width
+- the Secondary border on `Icon/Stroke`
+
+The set is also a single horizontal auto-layout row, so 144 variants would make one 10,000 px-wide strip.
+
+## Success criteria
+- [ ] 144 variants: Primary / Secondary / Tertiary × Brand / Neutral / Success / Danger × S / M / L × Enabled / Hover / Pressed / Disabled.
+- [ ] Every variant has the same structure as the reference:
+  - The root is square, with width and height both bound to `Component/Height`, content centred and no padding.
+  - Children: `State layer` (absolute), `Focus` (absolute, 2 px, 2 px outset, bound to `Border/Focus`), `Icon` (instance, `Icon/Size`).
+- [ ] Tokens per Color / Variant / State come from the matching **Button** variant:
+  - root fill and border
+  - State layer fill = Button's label variable
+  - icon = the `Graphic/*` counterpart of that label variable
+- [ ] Secondary border width on `Component/Stroke`. No retired, local, ghost or raw colours.
+- [ ] Properties: `Icon` (instance swap), `Focus` (boolean), and `Label` (text, see I1).
+- [ ] The existing 9 variants keep their component keys (they're edited in place), so instances stay linked.
+- [ ] Contrast:
+  - icon ≥ 3:1 against its background at rest, hover and pressed, in Light and Dark (WCAG 1.4.11, non-text)
+  - Secondary border ≥ 3:1
+
+## Out of scope
+- Loading state (needs Spinner).
+- Tooltip pairing (a code-level pattern).
+- Code Connect.
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| I1 | How is the accessible name (`aria-label` in code) represented? | **Add a hidden text layer `Label`, wired to a TEXT property `Label` (default "Action").** | It gives Code Connect and designers an explicit field to fill in. Without it, the name lives nowhere in the file. The hidden layer has no visual effect. |
+| I2 | Set layout | **Switch from one auto-layout row to a free-form grid like Button.** One block per Color, rows = Variant, columns = Size × State. | Readable at 144 variants. A one-row strip isn't. |
+| I3 | Rename the set `Icon button` → `IconButton` | **Yes** (Conventions §1: PascalCase matching the code export). | The component key stays the same, so instances stay linked. Consumers see the new name in the assets panel after the publish. |
+
+## Execution (each step needs its own "proceed")
+1. **Reference:** convert the 9 existing variants in place to the target structure and rename their values: Supplementary → Tertiary, Monochrome → Neutral.
+   - bind width to `Component/Height`
+   - add `State layer` and `Focus`
+   - add the `Focus` property and the `Label` property / layer (I1)
+   - Secondary border width on `Component/Stroke`
+
+   Then make one temporary instance with a swapped icon and check its overrides survive.
+2. **Generate the other 135** by cloning the Neutral Enabled variant with the same Variant and Size. Restore `componentPropertyReferences` on every cloned layer and retoken from the matching Button variant.
+3. **Layout (I2) and set rename (I3).**
+4. **Verify:**
+   - the structure verifier (adapted from Button), with no `LOCAL` / `MISSING` / retired / raw colours and icon = `Graphic` counterpart
+   - the contrast table
+   - a Light / Dark review grid
+
+   Then update the docs: the audit (Phase 4, item 2) and `conventions.md` if anything changes.
+5. **Eki:** reorder the variant options if needed (`Color`: Brand, Neutral, Success, Danger; `Variant`: Primary, Secondary, Tertiary), then publish.
+
+## Risks and what can't be undone
+- Library edits are undoable only through version history. **Eki names a Figma version before step 1.**
+- Visible changes for consumers:
+  - existing IconButtons gain a hidden Label layer (no visual change)
+  - Secondary keeps its 1 / 1 / 2 border, now via `Component/Stroke`
+  - the property and value names change (Tertiary, Neutral)
+- Option order can't be set through the API (see step 5).

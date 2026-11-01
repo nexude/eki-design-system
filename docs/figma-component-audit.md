@@ -29,7 +29,18 @@
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
 5. Phase 4: Button is rebuilt (see Phase 4, item 1). Next is IconButton (135 variants to add), reusing the Button pattern.
-6. **Follow-up: file-wide scan for ghost `Modes` bindings.** Button had paints bound to variables of the deleted local `Modes` collection; they render Light-only. Other components probably do too. Scan every paint in EDS Components for non-remote colour variables and rebind them to Foundations.
+6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
+   - **Found:**
+     - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
+     - IconButton is fully clean, with no hidden instances.
+   - **Caveat:** a read can't see inside hidden instances, and Button's ghosts were all there. Hidden instances not inspected:
+     - Table column 144, Button 288 (already fixed), Hero 84, Footer 72, Linkbox 46
+     - SideNavigation 56, Tag 32, Step-by-step 24, Fieldset 20, Select 18, Link 18
+     - .Header.ActionBar 18, .Menu item 12, .Table.Cell 12, SelectionGroup 10, SearchInput 10, Accordion 10
+     - xx_Dropdown 40, plus a few in docs
+
+     **Rule:** each component's Phase 4 verifier shows its hidden icon slots temporarily and flags `LOCAL` / `MISSING` variables (as Button's did). A file-wide toggle pass would mark every component as changed.
+7. **IconButton rebuild:** see `docs/plans/iconbutton-v1.md`.
 - ~~Conventions page `Component/Stroke` note~~ updated to "Same values as `Icon/Stroke`, set independently" (2026-11-01, not published yet).
 
 **Leftovers:** the Playground Scratch page holds the S1 test, including a local `S1 state test` variable collection. Delete it or keep it as a reference.
