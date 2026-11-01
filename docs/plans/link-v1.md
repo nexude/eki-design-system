@@ -1,6 +1,6 @@
 # Link v1: plan
 
-**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Steps 1–2 done. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Steps 1–3 done. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
 **Eki's direction:**
 - Enabled S and M (as Eki changed them) are the verified structure.
 - No L size.
@@ -56,7 +56,7 @@
    - State layer visible, with `Opacity/Hover` / `Opacity/Pressed`
 
    Test with a temporary instance.
-3. **Deprecate `.NavigationLink`:**
+3. ✅ **Deprecate `.NavigationLink`:**
    - First line of its description: `Status: Deprecated. Use Link.`
    - List its instances (Header, Footer, docs). Swapping them to Link happens in the Header / Footer reworks (Later scope), because Link has no sizes above M.
    - It isn't published, so there's no consumer-file risk.
@@ -95,4 +95,16 @@
   - **Override test:** an S Hover instance with "Privacy policy" and the start icon hidden kept both.
   - **Verifier: 6 / 6** (structure = reference per size, label style and underline, `Text/Brand`, state layer visibility, height, no retired / local / raw colours).
   - **Found and fixed:** 6 icon instances in the old S / M Hover and Pressed had an **explicit S Size mode**, so M Pressed icons rendered at 16 px. Cleared, so they follow the variant (16 / 24). The verifier should also check for explicit modes on nested icon instances.
+- **Step 3 (2026-11-01):** the `.NavigationLink` description now starts with "Status: Deprecated. Use Link…". **648 instances** (via `getInstancesAsync`):
+
+  | Where | Instances | Swapped to Link in |
+  |---|---|---|
+  | Header family (LanguageSelector, UniversalBar, ActionBar, ActionItem, MobileMenu, NavigationMenu, Login, `.Dropdown.link`) | ~360 | Header rework |
+  | Footer | 186 | Footer rework |
+  | EDS Overview docs | 76 | docs pass |
+  | Breadcrumb | 26 | Breadcrumb rework |
+
+  - About half of the Header instances are inside components that sit on no page (orphaned definitions, already known).
+  - Nothing is swapped now: Link has no sizes above M, and all owners are Later scope.
+  - Quarantine and delete once the count reaches 0.
 

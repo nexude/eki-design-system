@@ -448,8 +448,8 @@ Before a component's Figma status goes from **Lab** to **Stable**, each line mus
 
 Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than port them.
 
-- **Header family:** about 60 orphaned instances (LanguageSelector, ActionBar.SiteTitle, NavigationItem, MobileMenu parts, `.NavigationLink/*`, `.Header.NavigationMenu/XL|L`), `Property 1/3/4`, `Theme=Light` variants, hardcoded fonts (LanguageSelector ×16, SiteTitle ×3, Dropdown ×1), and dead props (`Show log in`, `Show logo SV/RU`, `Show right-aligned item`). `.Header.Login.avatar` should become an `Avatar` component, and `.Header.Actionbar.Dropdown` should reuse Menu.
-- **Footer:** orphaned logos, 83 hidden layers without booleans, koro dependency.
+- **Header family:** about 60 orphaned instances (LanguageSelector, ActionBar.SiteTitle, NavigationItem, MobileMenu parts, `.NavigationLink/*`, `.Header.NavigationMenu/XL|L`), `Property 1/3/4`, `Theme=Light` variants, hardcoded fonts (LanguageSelector ×16, SiteTitle ×3, Dropdown ×1), and dead props (`Show log in`, `Show logo SV/RU`, `Show right-aligned item`). `.Header.Login.avatar` should become an `Avatar` component, and `.Header.Actionbar.Dropdown` should reuse Menu. Uses ~360 `.NavigationLink` instances (deprecated 2026-11-01), many inside orphaned definitions: swap them to Link.
+- **Footer:** orphaned logos, 83 hidden layers without booleans, koro dependency. Uses 186 `.NavigationLink` instances (deprecated): swap them to Link.
 - **Hero:** 42 variants, 676 raw spacing values, 37 unstyled headings, koro dependency. Probably a template, not a component.
 - **Step-by-step:** `Size=S|XL`, groups, Finnish copy. Confusing next to Stepper.
 - **CookieConsent:** no description. `Show Notification (page usage only)` leaks docs into the API.
@@ -466,7 +466,7 @@ Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than p
   - Fieldset: suspect Height binding
 - **Table:** Zebra variants use 10 orphaned `.Table.Column/Dark/*`, 144 hidden cells.
 - **Pagination:** dead `Show 2nd row`, gaps 60 / 1 px, radius 40/48.
-- **Breadcrumb:** sizes named with px, padding 18/20, matrix 5/9.
+- **Breadcrumb:** sizes named with px, padding 18/20, matrix 5/9. Uses 26 `.NavigationLink` instances (deprecated 2026-11-01): swap them to Link in the rework.
 - **Cards:** Text, Image and Section card overlap with Linkbox. Decide on one Card with slots.
 - **SideNavigation:** `Theme=Light`, duplicate `.Menu item`, matrix 6/18.
 - **Stepper, Highlight, Linkbox:** already the reference implementations. Only `.Step label` needs a text style.
