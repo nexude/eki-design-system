@@ -183,7 +183,13 @@ The source is Astryx's [API Conventions](https://github.com/facebook/astryx/wiki
 - **150+ component scope.**
 - **Seven themes.** EDS already has Brand (Neon/Timeless) × Color (Light/Dark).
 
-> `astryx.atmeta.com` still couldn't be fetched after the settings change. Network settings apply when a session starts, so it should work in a fresh session. The patterns above come from Astryx's GitHub wiki.
+> The patterns above came from Astryx's GitHub wiki. `astryx.atmeta.com` is reachable since 2026-11-01 (the GitHub wiki no longer is, because sessions are scoped to this repo). Spot check against the site:
+> - **Overlays:** Astryx's `--color-overlay-hover` / `-pressed` are mode-based (black 5 % / 10 % light, white dark). EDS deliberately uses the content colour instead (S1-a), so this is a known divergence, not a mismatch.
+> - **Status:** Astryx says `error`; EDS says Danger (Q4). Same structure (`{status}`, `-muted`, `on-{status}`).
+> - **Shape:** roles are now inner / element / container / page / chat / full. No impact, `Container/Radius` was scrapped.
+> - **Motion:** 9 durations in fast / medium / slow bands (min / base / max) plus 4 easings (standard, entrance, move, exit). Use as the reference for the EDS motion token item (1.2).
+> - **Field anatomy:** Astryx ships `Field`, `Field Label` and `Field Status` as components, which backs the `.Field/*` plan (Phase 4, item 10).
+> - **AI context:** Astryx's CLI generates an `AGENTS.md` / `CLAUDE.md` for consuming projects. Worth copying in the code PRD.
 
 ---
 
