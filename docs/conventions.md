@@ -56,7 +56,7 @@ This page is the contract between Figma and code. A component that follows it ca
 - **Info has no tokens of its own:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text).
 - **Status is never colour alone.** Info, Success, Warning and Danger always come with an icon.
 - **Bind every colour to the Foundations Color collection.** Never to primitives, never raw.
-- **Icons take the same colour variable as the component's text.**
+- **Icons use the `Graphic/*` counterpart of the label's `Text/*` colour**, e.g. `Text/Inverse` → `Graphic/Inverse`.
 
 ---
 
@@ -99,7 +99,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Component/Padding-Y` | 4 | 8 | 12 | 16 | **Density:** vertical padding of variable-height elements only (TextArea, multi-line rows) |
 | `Component/Gap` | 4 | 8 | 12 | 16 | Gap inside controls |
 | `Component/Radius` | 0 | 0 | 0 | 0 | Control corners |
-| `Component/Stroke` | 1 | 1 | 2 | 2 | Input border width. Same values as `Icon/Stroke`, set independently. |
+| `Component/Stroke` | 1 | 1 | 2 | 2 | Border width of inputs and outlined controls (e.g. Secondary buttons). Same values as `Icon/Stroke`, set independently. |
 | `Icon/Size` | 16 | 24 | 32 | 32 | Icon frame |
 | `Icon/Stroke` | 1 | 1 | 2 | 2 | Icon stroke |
 | `Container/Padding-X` / `-Y` | 16 | 24 | 32 | 48 | Cards, dialogs, callouts |
@@ -172,5 +172,5 @@ The first line of every component description is `Status: <status>`.
 ---
 
 ### Migration notes (remove when done)
-- `Component/Stroke` exists, but only SearchInput, NumberInput and Text field will be bound to it first. Other inputs keep raw borders until their rework.
+- `Component/Stroke` is bound on Button (Secondary), SearchInput, NumberInput and Text field. Other inputs keep raw borders until their rework.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.

@@ -1,6 +1,6 @@
 # Button v1: rebuild plan
 
-**Status:** signed off 2026-11-01 (D1–D7 as recommended; D4 is intentional: it balances buttons with and without icons). Step 1 done, waiting for Eki's review. · **Scope:** the `Button` component set (`218:5916`) in EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (D1–D7 as recommended; D4 is intentional: it balances buttons with and without icons). Steps 1–6 done 2026-11-01. Waiting for Eki to reorder the `Color` options and publish (step 7). · **Scope:** the `Button` component set (`218:5916`) in EDS Components · **Date:** 2026-11-01
 IconButton gets its own plan afterwards, reusing whatever this one settles.
 
 ## Problem
@@ -92,7 +92,7 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
    - Restore `componentPropertyReferences` on every cloned layer. Cloning drops them (known pitfall).
    - Place the new variants in the set's grid.
 5. ✅ **Renames** (D6, D7). Done 2026-11-01. Eki still needs to reorder the `Color` options in the Properties panel.
-6. **Verify.**
+6. ✅ **Verify** (2026-11-01). The verifier passed 144 / 144 after step 4; the renames changed no structure or tokens. Docs updated.
    - Structure check: all 144 match the reference.
    - Contrast table: rest, hover and pressed, Light and Dark.
    - Screenshot grid.
@@ -197,4 +197,12 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
   - **Override test:** two temporary instances (Teal and Monochrome Secondary M Hover) had a label, both icons shown, a swapped `link` start icon and Focus on. Every value survived. They now read Color = Brand / Neutral under the new property names. Temporary instances and the step 4 review grid are deleted, and no TEMP nodes are left on the Button page.
   - **Manual step for Eki:** the `Color` option order is now Success, Danger, Brand, Neutral, and the API can't reorder it. Drag it to Brand, Neutral, Success, Danger in the Properties panel.
   - Not renamed: the icon *layer* names are still `iconStart` / `iconEnd`. Only the property names changed. Renaming the layers is optional cleanup (Conventions §1 asks for meaningful layer names; these already are).
+- **Step 6 (2026-11-01):** docs.
+  - `conventions.md`:
+    - The `Component/Stroke` row reads "inputs and outlined controls" (D2).
+    - Icon rule: "Graphic/* counterpart of the label's Text/* colour".
+    - The `Component/Stroke` migration note now includes Button.
+  - Skill draft: the same two rules, plus a ghost-binding warning.
+  - Audit doc: Button marked rebuilt (Phase 4, item 1), and added to the height-model table. A file-wide ghost-`Modes` scan is a follow-up in the handoff.
+  - Figma Conventions page: the same three text changes, with text styles preserved. The icon bullet is shortened to fit on one line, because the page's plain "•" lists have no hanging indent. Not published yet.
 

@@ -100,7 +100,7 @@ Variables live in four layers:
    | `Container/Padding-Y` | 16 | 24 | 32 | 48 |
    | `Container/Gap` | 8 | 16 | 24 | 32 |
 
-   `Component/Stroke` (input border width, S 1 · M 1 · L 2 · XL 2) has the same values as `Icon/Stroke`, but it's a separate variable, not an alias, so the two can diverge. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …).
+   `Component/Stroke` (border width of inputs and outlined controls such as Secondary buttons, S 1 · M 1 · L 2 · XL 2) has the same values as `Icon/Stroke`, but it's a separate variable, not an alias, so the two can diverge. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …).
 4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
    - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
    - Light-mode `Surface/Brand` and `Surface/Success` are step /30 (darkened 2026-10-31 so state layers keep ≥ 4.5:1). `Surface/BrandHover` / `BrandActive` moved to /20 and /10 and are being retired.
@@ -144,7 +144,7 @@ Variables live in four layers:
   - Recipe (as on the Button M variants): an auto-layout root with hug width × fixed height and centred content. `height` = `Component/Height`, padding-X = `Component/Padding-X`, padding-Y = 0, icons on `Icon/Size`, and an explicit Size mode.
   - The old rule (a content area with min/max-height bound to `Icon/Size` plus `Padding-Y`) is being replaced. Don't copy it. Migrate it when you touch the component.
 - **`Component/Padding-Y` is density:** use it only for variable-height elements (TextArea, multi-line list rows, wrapping tag areas). Single-line controls don't use it.
-- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`.
+- **Input and outlined-control borders** (text fields, Select, Secondary buttons…) use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`.
 - Pick the token group by component type:
   - Controls (buttons, tags, menu items, tabs, inputs) use `Component/*`.
   - Containers (Linkbox, Highlight, cards, dialogs) use `Container/*`.
@@ -163,7 +163,8 @@ Variables live in four layers:
   - Each variant sets an explicit Responsive mode (XL/L → Desktop, M → Tablet, S/XS → Mobile) and binds layout spacing to `Layout/*`. This also switches the responsive text sizes.
   - Reference: Stepper.
 - **Snapping rule for off-scale values:** nearest step, ties round down. Negative gaps, 1 px border compensation and large layout insets stay raw.
-- Icons inside a component take their color from the same variable as the component's text, not a fixed icon color.
+- Icons inside a component use the `Graphic/*` counterpart of the label's `Text/*` variable (`Text/Inverse` → `Graphic/Inverse`, `Text/Brand` → `Graphic/Brand`), never a fixed icon colour. `Text/*` variables are scoped to text only.
+- **Ghost bindings:** the old EDS-local `Modes` collection was deleted, but its variables still resolve through existing bindings, and only ever to their Light value. A layer that looks right in Light and wrong in Dark is usually bound to one of them; check that the variable is `remote` (from Foundations) before trusting it.
 - Visual size isn't the hit area. S controls (24 px) are below touch-target size; code extends the hit area. Document it rather than enlarging the visual.
 
 Reference implementations: **Highlight** and **Linkbox** (containers, S/M/L) and **Stepper** (Breakpoint, XL…XS). For controls, use the recipe above and check the audit doc for which ones are migrated.
