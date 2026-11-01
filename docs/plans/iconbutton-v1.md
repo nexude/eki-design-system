@@ -1,6 +1,6 @@
 # IconButton v1: rebuild plan
 
-**Status:** draft, waiting for sign-off · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (I1–I3 as recommended). Step 1 done. · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
 **Builds on:** `docs/plans/button-v1.md`. Decisions D1–D3 and D5–D7 carry over unchanged. D4 (label padding) doesn't apply, because IconButton has no visible label.
 
 ## Problem
@@ -43,7 +43,7 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
 | I3 | Rename the set `Icon button` → `IconButton` | **Yes** (Conventions §1: PascalCase matching the code export). | The component key stays the same, so instances stay linked. Consumers see the new name in the assets panel after the publish. |
 
 ## Execution (each step needs its own "proceed")
-1. **Reference:** convert the 9 existing variants in place to the target structure and rename their values: Supplementary → Tertiary, Monochrome → Neutral.
+1. ✅ **Reference** (done 2026-11-01): convert the 9 existing variants in place to the target structure and rename their values: Supplementary → Tertiary, Monochrome → Neutral.
    - bind width to `Component/Height`
    - add `State layer` and `Focus`
    - add the `Focus` property and the `Label` property / layer (I1)
@@ -67,3 +67,15 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
   - Secondary keeps its 1 / 1 / 2 border, now via `Component/Stroke`
   - the property and value names change (Tertiary, Neutral)
 - Option order can't be set through the API (see step 5).
+
+## Log
+- **Step 1 (2026-11-01):** the 9 existing variants were converted in place, so their keys are unchanged.
+  - Values renamed: `Supplementary` → `Tertiary` and `Monochrome` → `Neutral`.
+  - Root: square, with width and height bound to `Component/Height` (24 / 40 / 56), centred, no padding, radius on `Component/Radius`.
+  - Fill and border copied from the matching Button variant. Secondary border width on `Component/Stroke`.
+  - Icon vectors on the `Graphic/*` counterpart of Button's label variable (Primary `Graphic/Inverse`, Secondary / Tertiary `Graphic/Primary`).
+  - Added, in this order: `State layer` (label colour, `Opacity/Hover`, hidden in Enabled), `Focus` (cloned from Button's: 2 px outside stroke, 2 px outset, Stretch / Stretch), `Icon`, `Label` (hidden text, Button's text style for the same size).
+  - New properties: `Focus` (`#17319:0`, boolean, default false) and `Label` (`#17319:10`, text, default "Action").
+  - **Override test:** a temporary Secondary M instance with the `link` icon swapped in kept the swap and now reads Color = Neutral. Deleted afterwards.
+  - Focus rings checked in isolation at L / M / S: correct. A first preview showed broken rings, but that was a rendering artifact of the preview frame, not the components.
+
