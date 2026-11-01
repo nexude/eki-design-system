@@ -100,7 +100,7 @@ Variables live in four layers:
    | `Container/Padding-Y` | 16 | 24 | 32 | 48 |
    | `Container/Gap` | 8 | 16 | 24 | 32 |
 
-   `Component/Stroke` (input border width, S 1 · M 1 · L 2 · XL 2) aliases `Icon/Stroke`, so the values match today but the two can diverge later. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …). Planned: `Container/Radius`.
+   `Component/Stroke` (input border width, S 1 · M 1 · L 2 · XL 2) aliases `Icon/Stroke`, so the values match today but the two can diverge later. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …).
 4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
    - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
    - Light-mode `Surface/Brand` and `Surface/Success` are step /30 (darkened 2026-10-31 so state layers keep ≥ 4.5:1). `Surface/BrandHover` / `BrandActive` moved to /20 and /10 and are being retired.
@@ -163,7 +163,7 @@ Variables live in four layers:
 - **Text size rules:**
   - M and L (and unsized) components: text ≥ 12 px at every breakpoint, and input value text ≥ 16 px (prevents iOS Safari zoom on focus).
   - S components may go below this for now (known, accepted). Don't "fix" it by changing variable values.
-  - Keep control text going through text styles bound to variables, so a later fix is a variable change. **(migrating)** Proposed: dedicated `Text/Size/Control-*` variables, so control text can change without touching body text.
+  - Keep control text going through text styles bound to variables, so a later fix is a variable or style change, not a per-component one.
 - Size variants with genuinely different structure stay as real variants.
 - Decorative fixed elements (e.g. Linkbox's 32 px arrow, Highlight's 24 px accent inset) stay raw rather than following the Size mode.
 - Inline text components (Link) don't use the Size pattern: their icon size follows the text size, not `Icon/Size`.

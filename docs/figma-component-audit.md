@@ -9,6 +9,28 @@
 
 ---
 
+## Handoff: state on 2026-11-01
+
+**Done:**
+- Audit, decisions Q1–Q7, N1–N5, C1–C3 and S1 (interaction state model).
+- Playground state test.
+- Conventions page in Figma (+ `docs/conventions.md`).
+- **Foundations (published):** light-mode `Surface/Brand` and `Surface/Success` are /30, BrandHover /20, BrandActive /10. `Opacity/Hover` 8 and `Opacity/Pressed` 12 added. `*/Failure` renamed `*/Danger`. `Component/Stroke` created. Code syntax on all Size tokens and the Space/Radius primitives.
+- **EDS Components (not yet published):** Conventions page. `Component/Stroke` bound on SearchInput, NumberInput and Text field. Text field L Size mode fixed.
+
+**Scrapped:** `Container/Radius`, moving `Radius/*`, and UI text size variables.
+
+**Next:**
+1. Publish EDS Components. Check pending changes first; the published Button and Link are stale (old `Modes` collection).
+2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md`.
+3. Phase 2: HDS removal (quarantine protocol).
+4. Phase 3: v1 bugs.
+5. Phase 4: rebuild v1 components in order, starting with Button.
+
+**Leftovers:** the Playground Scratch page holds the S1 test, including a local `S1 state test` variable collection. Delete it or keep it as a reference.
+
+---
+
 ## Decisions
 
 | # | Decision | What it changes in this plan |
@@ -227,8 +249,8 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 - [x] **Input border width (B1, C3 decided):** `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) created as an alias of `Icon/Stroke` (done 2026-10-31).
   - [x] **2b (done 2026-10-31, EDS Components not published yet):** bound the Field borders of SearchInput (5), NumberInput (13) and Text field (8). For Text field, also set Size = L on its 7 L variants (fixes bug 1.4) and pin the nested Notification in Error/Success L to Size = M. No visual change. TextArea, TimeInput, PhoneInput, PasswordInput, DateInput, Select, Checkbox and RadioButton stay raw (2 px) until their Phase 4 rework. Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
 - [x] **Code syntax** added to `Component/*`, `Icon/*` and the `Space/*` / `Radius/*` primitives (done 2026-10-31), e.g. `var(--component-height)`, `var(--icon-stroke)`, `var(--space-16)`, `var(--radius-full)`.
-- [ ] Add `Container/Radius` (radius roles). Value 0 to match today's sharp corners; containers move onto it during their Phase 4 rework.
-- [ ] ~~Move `Radius/Minimal|Rounded|Full` into Foundations.~~ **Finding (2026-10-31): they're used nowhere in EDS Components** (all 1,070 radius bindings use `Component/Radius`). No recreation needed: hide them from publishing, check consumer files, then delete.
+- [x] ~~Add `Container/Radius`.~~ **Scrapped (2026-11-01, Eki):** adds complexity without a current need. Containers keep `Component/Radius` (0).
+- [x] ~~Move `Radius/Minimal|Rounded|Full` into Foundations.~~ **Scrapped (2026-11-01, Eki).** They're used nowhere in EDS Components (all 1,070 radius bindings use `Component/Radius`), so they stay untouched in the Responsive collection for now.
 - [ ] Add motion tokens (duration fast / medium / slow, one standard easing). Code-first. In Figma just document them.
 
 **Migration status of v1 controls** (bound `height` → `Component/Height`):
@@ -243,7 +265,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 ### 1.3 Typography
 - [ ] ~~Merge `UI/*` and `Label/*`.~~ **Correction (2026-10-31):** they are *not* duplicates. Every `Label/*` style is set to UPPERCASE, while `UI/*` is sentence case. They share fonts, sizes and line-height, but the casing is deliberate. Keep both, and document when to use each (uppercase labels on buttons, tags and tabs; `UI/*` for everything else).
-- [ ] **Keep sizing easy to adjust (N4): give controls their own size variables.** Today the control text styles (`Label/*`, `UI/*`) bind to the same `Text/Size/Body*` variables as body copy. Fixing S later (say, raising mobile `BodyXS` from 12 to 14) would therefore also change every XS paragraph. Proposal: add `Text/Size/Control-S`, `Control-M` and `Control-L` to Responsive, each aliasing today's Body variable, so **no values change**. Re-point the control styles to them. Fixing S later then means changing one variable, with nothing else moving.
+- [x] ~~Give controls their own text size variables.~~ **Scrapped (2026-11-01, Eki):** adds complexity. The UI/Label styles keep the `Text/Size/Body*` variables. A later S-size fix goes through those variables or by remapping the styles.
 - [ ] **M/L text size check (N4).** Rule used: ≥ 12 px at every breakpoint, and input value text ≥ 16 px (stops iOS Safari zooming on focus). Responsive minimums (Mobile): XXS 10 · XS 12 · S 14 · M 16 · L 18.
 
   | v1 component (M/L, or unsized) | Text styles | Result |
@@ -260,7 +282,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
   | Accordion M / L | Heading/S–M, UI/M–L | ✅ |
   | Link M / L | UI/M, UI/L | ✅ |
 
-  S variants (Button Label/XS, Tag Label/XXS = 10 px, Menu item UI/XS, Link UI/S) are knowingly below the rule. That's accepted for now, and the Control-S variable is how you'd fix it later.
+  S variants (Button Label/XS, Tag Label/XXS = 10 px, Menu item UI/XS, Link UI/S) are knowingly below the rule. That's accepted for now.
 - [ ] Don't change any Responsive values (N4).
 - [x] ~~Remove direct font bindings on text layers.~~ **Retracted (2026-10-31):** a text layer with only a text style reports the style's variable bindings as its own `boundVariables` (verified with a fresh test node). The "direct bindings" were the style showing through, not overrides, so there's nothing to strip.
 - [ ] Hardcoded fonts with no text style, in v1 components: Dialog title (×10), plus the inputs in Later scope (see Phase 6).
