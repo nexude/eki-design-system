@@ -1,6 +1,6 @@
 # Link v1: plan
 
-**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Steps 1–4 done. Waiting for Eki to publish. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Done and published 2026-11-01. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
 **Eki's direction:**
 - Enabled S and M (as Eki changed them) are the verified structure.
 - No L size.
@@ -66,7 +66,7 @@
    - Conventions §4 Links row + the inline-link recipe (md + Figma page)
    - skill: Link uses the height model; inline links copy the style
    - audit (Phase 4, item 4)
-5. **Eki publishes.**
+5. ✅ **Eki publishes.**
 
 ## Notes
 - The skill and the audit currently say "inline text components (Link) don't use the Size pattern". That's outdated: the Link *component* uses the height model, and only *inline* links are plain text styling. Fixed in step 4.
@@ -119,4 +119,6 @@
     - Skill draft: the Link component uses the height model + underline styles, the inline recipe, `.NavigationLink` deprecated.
     - Audit: item 4 marked done.
   - **K3 still open for Eki's review:** the full-height state layer on M (a 40 px band) vs one that covers only the text row.
+- **K3 decided (Eki, 2026-11-01):** the Link component keeps the full-bounds state layer (24 / 40 px). **Inline links tint only the text row** (in code, the inline background covers each line box). Recorded in `conventions.md` and the skill draft. The Figma Conventions page's Links bullet doesn't mention it yet.
+- **Published by Eki, 2026-11-01.**
 

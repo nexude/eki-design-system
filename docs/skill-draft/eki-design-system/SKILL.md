@@ -161,7 +161,7 @@ Variables live in four layers:
 - Size variants with genuinely different structure stay as real variants.
 - Decorative fixed elements (e.g. Linkbox's 32 px arrow, Highlight's 24 px accent inset) stay raw rather than following the Size mode.
 - **Link component:** follows the height model (S / M, `Component/Height`, `Component/Gap`, icons on `Icon/Size`). Label style `UI/S Medium Underline` / `UI/M Medium Underline` (underline built into the style). `.NavigationLink` is deprecated: use Link.
-- **Inline links** in body text are not components. Select the range and apply `Text/Brand` + underline (1 px thickness); the body style stays.
+- **Inline links** in body text are not components. Select the range and apply `Text/Brand` + underline (1 px thickness); the body style stays. Inline hover / pressed tints only the text row; the Link component tints its full 24 / 40 px bounds.
 - **Breakpoint-driven components:**
   - The property is called `Breakpoint`, not `Size`.
   - Each variant sets an explicit Responsive mode (XL/L → Desktop, M → Tablet, S/XS → Mobile) and binds layout spacing to `Layout/*`. This also switches the responsive text sizes.

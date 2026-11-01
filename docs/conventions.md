@@ -88,6 +88,7 @@ This page is the contract between Figma and code. A component that follows it ca
   - **The Link component** (standalone links, navigation) follows the height model: `Component/Height`, `Component/Gap`, S / M.
   - Its label uses `UI/S Medium Underline` / `UI/M Medium Underline`, which are text styles with a built-in 1 px underline. Underline overrides don't survive on text bound to a component property.
   - **Inline links** in running text are not components. Select the range in the body text and apply `Text/Brand` + underline at 1 px; the body text style stays. Code: `text-decoration: underline; text-decoration-thickness: 1px`.
+  - **Hover / pressed area (K3):** the Link component tints its full bounds (24 / 40 px, like buttons). Inline links tint **only the text row** (the line box of each line), via the `color-mix` background on the inline element.
   - Visited isn't drawn; the browser handles it.
 - **Loading:**
   - The disabled look, plus `loader-2` in the start icon (IconButton: in place of the icon) and a context label ("Saving…").
