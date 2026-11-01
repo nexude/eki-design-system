@@ -386,7 +386,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Icons use the `Graphic/*` counterpart of the label colour. No retired or ghost `Modes` bindings are left.
    - Properties: `Start icon`, `End icon`, `Show start icon`, `Show end icon`, `Label`, `Focus`.
    - Contrast passes AA in every state, in Light and Dark. The minimum is 4.78:1 (Danger Primary Pressed, Light).
-   - [x] `Loading` state (2026-11-01, `docs/plans/loading-state.md`): disabled look + `loader-2`. Set is 180 variants.
+   - [x] `Loading` state (2026-11-01, `docs/plans/loading-state.md`): disabled look + `loader-2`, keeps the Focus ring. Set is 180 variants.
    - [ ] Still open: Code Connect. Set the description's first line to `Status: Beta`.
 2. - [x] **IconButton.** Rebuilt 2026-11-01 following `docs/plans/iconbutton-v1.md`. Waiting for Eki to reorder the `Color` options and publish.
    - 144 / 144 variants on the same axes as Button. The set is renamed `IconButton` (key unchanged) and laid out as a grid.
@@ -394,7 +394,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Every colour comes from the matching Button variant, and icons use the `Graphic/*` counterpart.
    - Properties: `Icon`, `Focus`, and `Label`. `Label` is a hidden text layer that holds the accessible name (`aria-label` in code).
    - Icon contrast is ≥ 3:1 in every state, in Light and Dark. The minimum is 3.92 (Brand Secondary / Tertiary Pressed, Light).
-   - [x] `Loading` state (2026-11-01): disabled look, Icon fixed to `loader-2`. Set is 180 variants.
+   - [x] `Loading` state (2026-11-01): disabled look, Icon fixed to `loader-2`, keeps the Focus ring. Set is 180 variants.
    - [ ] Still open: Code Connect, and `Status: Beta` as the first line of the description.
 3. - [ ] **Loading indicator: animated `loader-2` icon, not a Spinner component** (decision L1, Eki, 2026-11-01).
    - **What it is:** an instance of the EDS Icons `loader-2` (key `d96b34eb…`), placed by each component that has a loading state. Like any icon:

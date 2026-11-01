@@ -4,7 +4,7 @@
 **Decisions:** L1 (an animated `loader-2` icon, no Spinner component) and **L2 (Eki): loading looks and behaves like Disabled**, plus a spinning `loader-2` in the start-icon position and a context-dependent label. Implemented as option B: a fifth `State` value, `Loading`.
 
 ## Design
-- **Look:** identical to the Disabled variant of the same Variant / Size / Color: `Surface/DisabledSubtle` fill (Primary), `Border/Disabled` (Secondary), `Text/Disabled` label, no state layer, no Focus layer.
+- **Look:** identical to the Disabled variant of the same Variant / Size / Color: `Surface/DisabledSubtle` fill (Primary), `Border/Disabled` (Secondary), `Text/Disabled` label, no state layer. **Unlike Disabled, it has the Focus layer** (it stays keyboard-focusable).
 - **Button:**
   - The start-icon slot shows `loader-2`, coloured `Graphic/Disabled`.
   - In the Loading variants, that layer is **unlinked** from `Show start icon` and `Start icon`: always visible, and fixed to `loader-2`.
@@ -76,4 +76,7 @@ Loading reuses Disabled, and in Dark the Disabled fill and border (`#121212` on 
     - §4: a Loading bullet (disabled look + `loader-2` + context label; `aria-disabled` + `aria-busy`, never HTML `disabled`; reduced motion).
   - Audit and skill draft updated.
   - **Gap found:** the Loading variants were cloned from Disabled, which has no Focus layer, so `Focus = True` shows nothing on Loading. The convention says loading controls stay focusable with a keyboard ring. Fix: add the Focus layer (linked to `Focus`) to the 72 Loading variants. Proposed to Eki.
+- **Focus fix (2026-11-01, Eki approved):** a Focus layer was added to all 72 Loading variants (36 Button, 36 IconButton).
+  - Cloned from the Enabled twin, second child (after the State layer), 2 px with a 2 px outset, sized to the Loading variant (Button Loading is wider), Stretch / Stretch, `visible` linked to `Focus`.
+  - Test: a Brand Primary M Loading instance with `Focus = True` shows the ring, in both sets.
 
