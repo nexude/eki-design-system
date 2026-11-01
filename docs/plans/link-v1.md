@@ -1,0 +1,72 @@
+# Link v1: plan
+
+**Status:** draft, waiting for sign-off · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
+**Eki's direction:**
+- Enabled S and M (as Eki changed them) are the verified structure.
+- No L size.
+- `.NavigationLink` is deprecated: Link covers that role.
+- Inline text links aren't components, in Figma or in code. They copy Link's style.
+
+## Current state (read 2026-11-01)
+- **Variants:** 6, Size S / M × State Enabled / Hover / Pressed. `Visited` is gone, and L is gone.
+- **Properties:** `Link text` (text), `Show left icon`, `Show right icon`, `Focus` (**default True**), Size, State. There are no instance-swap properties for the icons.
+- **Enabled S / M (the reference):**
+  - The root is auto-layout, hug × fixed. `height` = `Component/Height` (24 / 40), `itemSpacing` = `Component/Gap`, no padding, explicit Size mode.
+  - Children:
+    - `Focus` (absolute, `Border/Focus`, linked to `Focus`)
+    - `iconStart` (`chevron-left`, `Icon/Size`)
+    - `Link text` (`Text/Brand`, `UI/S Medium` / `UI/M Medium`)
+    - `iconEnd` (`external-link`)
+  - **S has an underline. M does not.**
+- **Hover / Pressed:** still the old structure.
+  - Text on `Text/BrandHover`; the M Hover uses `UI/S`, the wrong size.
+  - Gap on the Responsive `Layout/XXS`.
+  - The focus layer is named `focus-ring`, there's no height binding and no explicit Size mode.
+  - There's no state layer.
+- **`.NavigationLink`:** private (dot prefix, so it isn't published), 18 variants. Properties: State, Size (Small … "Extra extra large"), Underline (On hover / By default), External, Focus.
+
+## Underline: answer and rule
+- Figma keeps the text style when underline is applied, both on a whole layer and on a range (tested 2026-11-01). **No separate underlined text styles are needed.**
+- **Rule:** links are `Text/Brand` + underline at rest, with **thickness 1 px** set explicitly (not Auto) and offset Auto.
+- **Code:** `text-decoration: underline; text-decoration-thickness: 1px` (offset to match).
+- **Inline links:** select the range in the body text, then apply `Text/Brand` + underline (1 px). The body text style stays. There's no component for inline links. In code, `<a>` in running text gets the same link rule. Hover and pressed for inline links use the background tint (`color-mix`, see Conventions §4), which follows line wraps.
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| K1 | M Enabled has no underline. Oversight? | **Add it** (1 px), same as S. | Without it, M fails WCAG 1.4.1 (link vs body text is 3.1:1 and colour alone). |
+| K2 | Underline thickness | **1 px explicit** on all variants. | It matches S1-b and code. Auto varies by font and size. |
+| K3 | Where the state layer sits | **Full component bounds** (24 / 40 tall, hugging the width), the same as buttons. | It reads as the hit area, matches the button mechanism, and needs no extra padding token. Downside: at M (40 px tall) the tint is a tall band behind 16 px text. If that looks heavy, the alternative is a layer that hugs only the text row (icon height). |
+| K4 | `Focus` default is True | **Set to False.** | Every placed link currently shows a focus ring by default. |
+| K5 | Property names | **`Show start icon` / `Show end icon`, plus `Start icon` / `End icon` swap properties, and `Link text` → `Label`.** | Conventions §1: start / end naming and `Label` for the main text. Renaming keeps the IDs, so overrides survive. |
+| K6 | `Visited` | **Leave it out.** | It's a browser state the code handles. Not drawing it in Figma is the common practice. |
+
+## Steps (each needs a "proceed")
+1. **Reference (Enabled S / M):**
+   - apply K1, K2, K4, K5
+   - add the `State layer` (first child, `Graphic/Brand` = the Graphic counterpart of `Text/Brand`, `Opacity/Hover`, hidden)
+   - rename the icon layers to match (`iconStart` / `iconEnd` are fine)
+2. **Hover / Pressed S / M:** restructure in place (keys and the `Link text` node kept, so label overrides survive):
+   - root and gap bindings, explicit Size mode
+   - `Text/Brand` + the correct text style + underline
+   - `focus-ring` → `Focus`
+   - icon layers in reference order
+   - State layer visible, with `Opacity/Hover` / `Opacity/Pressed`
+
+   Test with a temporary instance.
+3. **Deprecate `.NavigationLink`:**
+   - First line of its description: `Status: Deprecated. Use Link.`
+   - List its instances (Header, Footer, docs). Swapping them to Link happens in the Header / Footer reworks (Later scope), because Link has no sizes above M.
+   - It isn't published, so there's no consumer-file risk.
+   - Move it to a `🧊 Quarantine` page only when its last use is gone.
+4. **Verify and document:**
+   - verifier (structure = reference, tokens, underline 1 px, no Hover / Active / local / raw colours), contrast, review grid
+   - Conventions §4 Links row + the inline-link recipe (md + Figma page)
+   - skill: Link uses the height model; inline links copy the style
+   - audit (Phase 4, item 4)
+5. **Eki publishes.**
+
+## Notes
+- The skill and the audit currently say "inline text components (Link) don't use the Size pattern". That's outdated: the Link *component* uses the height model, and only *inline* links are plain text styling. Fixed in step 4.
+- The local `Font/UI` and `Text/Size/*` bindings on the label come from the text style (Brand and Responsive collections in this file). They're valid, not ghosts.
