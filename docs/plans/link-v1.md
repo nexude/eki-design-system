@@ -1,6 +1,6 @@
 # Link v1: plan
 
-**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Step 1 done. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (K1–K6 as recommended; K7 dropped). Steps 1–2 done. · **Scope:** `Link` component set (`1052:22409`) and `.NavigationLink` (`442:7931`) on the Link page of EDS Components · **Date:** 2026-11-01
 **Eki's direction:**
 - Enabled S and M (as Eki changed them) are the verified structure.
 - No L size.
@@ -48,7 +48,7 @@
    - apply K1, K2, K4, K5
    - add the `State layer` (first child, `Graphic/Brand` = the Graphic counterpart of `Text/Brand`, `Opacity/Hover`, hidden)
    - rename the icon layers to match (`iconStart` / `iconEnd` are fine)
-2. **Hover / Pressed S / M:** restructure in place (keys and the `Link text` node kept, so label overrides survive):
+2. ✅ **Hover / Pressed S / M:** restructure in place (keys and the `Link text` node kept, so label overrides survive):
    - root and gap bindings, explicit Size mode
    - `Text/Brand` + the correct text style + underline
    - `focus-ring` → `Focus`
@@ -86,4 +86,13 @@
   - **Underline:** see "Link component: it does need underlined styles" above. Two text styles were created, and all six labels were set (S → `UI/S Medium Underline` 16 px, M → `UI/M Medium Underline` 18 px). The sequence: unlink → set each style → reset the `Label` default to plain text → re-link. Every label keeps its style after re-linking.
   - **Test:** an M instance with "Read the terms of use" keeps `UI/M Medium Underline`. Switched to S, it gets `UI/S Medium Underline` with the text kept.
   - On the way, M was temporarily set to `UI/S` (the propagation). That explains why M Hover was on `UI/S` when inspected.
+- **Step 2 (2026-11-01):** Hover / Pressed S / M restructured in place (keys and label nodes kept).
+  - Root: height on `Component/Height`, gap on `Component/Gap` (was the Responsive `Layout/XXS`), explicit Size mode.
+  - Icon layers renamed `iconStart` / `iconEnd` and linked to `Show start / end icon` + `Start / End icon`. Icons on `Icon/Size` × 2 and `Graphic/Brand`.
+  - Label colour `Text/BrandHover` → `Text/Brand`.
+  - `focus-ring` → `Focus` (standard ring).
+  - `State layer` visible, `Opacity/Hover` / `Opacity/Pressed`.
+  - **Override test:** an S Hover instance with "Privacy policy" and the start icon hidden kept both.
+  - **Verifier: 6 / 6** (structure = reference per size, label style and underline, `Text/Brand`, state layer visibility, height, no retired / local / raw colours).
+  - **Found and fixed:** 6 icon instances in the old S / M Hover and Pressed had an **explicit S Size mode**, so M Pressed icons rendered at 16 px. Cleared, so they follow the variant (16 / 24). The verifier should also check for explicit modes on nested icon instances.
 
