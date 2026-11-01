@@ -116,4 +116,7 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
     Secondary borders are ≥ 3.22. **No failures against 3:1.**
   - Note: icons on Secondary / Tertiary use `Graphic/Brand` (lighter than the `Text/Brand` labels on Button), so their contrast is lower than Button's label contrast. That's fine for non-text (≥ 3:1). If the Graphic and Text tones are ever unified, this goes up.
   - Docs: the audit marks IconButton as rebuilt (Phase 4, item 2 and the height-model table). The skill draft notes the hidden `Label` and that it's required.
+- **Eki, 2026-11-01 (manual):** the state-layer fills on Hover and Pressed now use the label's `Graphic/*` counterpart instead of `Text/*` (e.g. `Text/Brand` → `Graphic/Brand`). It's the same rule, but `Graphic/*` has a wider scope.
+  - Checked afterwards: all 36 Hover and 36 Pressed state layers are on `Graphic/*`. The 36 Enabled and 36 Disabled ones (hidden) are still on `Text/*`: no visual effect, but the structure isn't uniform yet.
+  - Contrast impact is negligible. Light-mode `Graphic/Brand`, `Graphic/Success` and `Graphic/Danger` are a step lighter than their `Text` versions, so the tint on Secondary / Tertiary is a little lighter. Contrast stays the same or goes up.
 

@@ -205,4 +205,7 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
   - Skill draft: the same two rules, plus a ghost-binding warning.
   - Audit doc: Button marked rebuilt (Phase 4, item 1), and added to the height-model table. A file-wide ghost-`Modes` scan is a follow-up in the handoff.
   - Figma Conventions page: the same three text changes, with text styles preserved. The icon bullet is shortened to fit on one line, because the page's plain "•" lists have no hanging indent. Not published yet.
+- **Eki, 2026-11-01 (manual):** the state-layer fills on Hover and Pressed now use the label's `Graphic/*` counterpart instead of `Text/*` (e.g. `Text/Brand` → `Graphic/Brand`). It's the same rule, but `Graphic/*` has a wider scope.
+  - Checked afterwards: all 36 Hover and 36 Pressed state layers are on `Graphic/*`. The 36 Enabled and 36 Disabled ones (hidden) are still on `Text/*`: no visual effect, but the structure isn't uniform yet.
+  - Contrast impact is negligible. Light-mode `Graphic/Brand`, `Graphic/Success` and `Graphic/Danger` are a step lighter than their `Text` versions, so the tint on Secondary / Tertiary is a little lighter. Contrast stays the same or goes up.
 

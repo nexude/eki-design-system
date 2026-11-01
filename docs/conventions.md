@@ -74,13 +74,13 @@ This page is the contract between Figma and code. A component that follows it ca
 - **Figma:**
   - A rectangle named `State layer` as the first child.
   - Absolute position, constraints Stretch / Stretch.
-  - Fill bound to the **control's label colour variable**.
+  - Fill bound to the **`Graphic/*` counterpart of the control's label colour** (the same variable as its icon), e.g. `Text/Inverse` → `Graphic/Inverse`.
   - Layer opacity bound to `Opacity/Hover` or `Opacity/Pressed`.
   - Hidden in Enabled.
 - **Code:**
-  - `::before { inset: 0; background: currentColor; opacity: var(--opacity-hover) }`.
+  - `::before { inset: 0; background: var(--state-layer-color); opacity: var(--opacity-hover) }`. Each tone sets `--state-layer-color` to its `Graphic/*` token (the icon colour). `currentColor` only works where the `Text` and `Graphic` values are identical, which isn't true for Brand, Success and Danger in light mode.
   - Links use `background-color: color-mix(in srgb, currentColor var(--opacity-hover), transparent)` so the tint follows line wraps.
-- **Why the label colour:** it always contrasts with the fill, so the change is visible on every tone and on inverse fills. In practice it darkens in light mode and lightens in dark mode.
+- **Why the label's colour role:** it always contrasts with the fill, so the change is visible on every tone and on inverse fills. In practice it darkens in light mode and lightens in dark mode.
 
 **Rules:**
 - Focus is never an overlay.
