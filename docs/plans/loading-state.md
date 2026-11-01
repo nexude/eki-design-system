@@ -1,6 +1,6 @@
 # Loading state (Button, IconButton): plan
 
-**Status:** draft, waiting for a named version and "proceed" · **Date:** 2026-11-01
+**Status:** step 1 done 2026-11-01 · **Date:** 2026-11-01
 **Decisions:** L1 (an animated `loader-2` icon, no Spinner component) and **L2 (Eki): loading looks and behaves like Disabled**, plus a spinning `loader-2` in the start-icon position and a context-dependent label. Implemented as option B: a fifth `State` value, `Loading`.
 
 ## Design
@@ -21,16 +21,16 @@
 - Prop: `isLoading`, which implies the disabled look. Label text is up to the caller.
 
 ## Steps (each needs a "proceed")
-1. **Button:** clone the 48 Disabled variants as `State=Loading`.
+1. ✅ **Button:** clone the 36 Disabled variants as `State=Loading`.
    - Restore `componentPropertyReferences`, except the start-icon `visible` and `mainComponent` links.
    - Show the start icon, swap it to `loader-2`, and bind its vectors to `Graphic/Disabled`.
    - Place each block's Loading row under its Disabled row.
    - Test: a temporary instance with a custom label and a swapped start icon, switched to Loading, must show the loader and keep the label.
-2. **IconButton:** the same for its 48 (icon swapped to `loader-2`). Add the grid row.
+2. **IconButton:** the same for its 36 (icon swapped to `loader-2`). Add the grid row.
 3. **Verify:**
    - Loading = Disabled tokens, plus the loader on `Graphic/Disabled`
    - no retired, local or raw colours
-   - 192 variants per set
+   - 180 variants per set
    - a review grid
 
    **Docs:**
@@ -43,5 +43,22 @@ Loading reuses Disabled, and in Dark the Disabled fill and border (`#121212` on 
 
 ## Risks
 - **The disabled label contrast** (3.6–4.1:1 in Light) is technically exempt, but the loading label is status text. It gets better once the disabled tokens are revisited.
-- **Variant count:** 192 per set. Each block grows by one row.
+- **Variant count:** 180 per set (36 per state; the earlier 48 / 192 was a counting mistake). Each block grows by one row.
 - **Unlinked loader layer:** if Loading is switched off again, the start icon falls back to the instance's `Show start icon` / `Start icon` values. That's the intended behaviour, and the test in step 1 covers it.
+
+## Log
+- **Tokens (Eki, 2026-11-01, published).** Disabled tokens changed. Contrast against `Surface/Background`:
+
+  | Token | Light | Dark |
+  |---|---|---|
+  | `Text/Disabled`, `Graphic/Disabled` | `040` (5.84 on the fill, 6.52 on bg) | `060` (6.34 on the fill, 6.83 on bg) |
+  | `Surface/DisabledSubtle` | `090` (1.12) | `010` (1.08) |
+  | `Border/Disabled` | `090` (1.12) | `010` (1.08) |
+
+  Fills and borders are deliberately conservative. Loading labels pass 4.5:1 in both modes. The Disabled / Loading Secondary outline stays very faint.
+- **Step 1 (2026-11-01):** 36 Button `State=Loading` variants, cloned from Disabled. The Button set has 180 variants, and `State` options are Enabled, Hover, Pressed, Disabled, Loading.
+  - The start icon in Loading is unlinked from `Show start icon` / `Start icon`, always visible, `loader-2` on `Graphic/Disabled`. End icon links kept.
+  - **Test:** an instance with the label "Save" and the `link` start icon switched to Loading showed `loader-2` and kept "Save". Switched back to Enabled, it showed `link` again.
+  - **Layout:** Loading rows sit one row below Disabled. L Loading variants are wider than the old 135 px columns, so the columns were recomputed from actual widths (L 145 · M 99 · S 70, 24 px gap, 80 px between size groups). 0 overlaps, focus rings included. The set is 1332 × 2341.
+  - **Verifier: 36 / 36.** Each Loading variant has the same layers and the same root, label and end-icon tokens as its Disabled twin, plus the loader (`loader-2`, `Graphic/Disabled`, no refs). No Focus layer, and the state layer is hidden.
+
