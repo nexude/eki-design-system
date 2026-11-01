@@ -9,8 +9,8 @@ description: "Eki Design System (EDS): Eki's personal Figma libraries and code r
 EDS is a work in progress: not fully consistent, and improvement proposals are welcome.
 - When you hit an inconsistency (naming, spacing, variants, structure), flag it. Don't silently pick one side or copy it into new work.
 - Proposing improvements is part of the job, not overstepping.
-- A cleanup is in progress. The plan, decisions and per-component checklists live in the code repo at `docs/figma-component-audit.md`. Read it before changing a component.
-- Rules marked **(migrating)** below are decided but not applied everywhere yet. Check the actual file before assuming a component already follows them, and flag components that don't.
+- A cleanup is in progress. The rules in this skill are the decided target, and many components don't follow them yet. Don't treat an existing component as an example until you've checked it against these rules. Flag the gaps you find.
+- Which components are migrated is tracked in the code repo at `docs/figma-component-audit.md` (plan, decisions and per-component checklists), not in this skill. Read it before changing a component, if the session has repo access. If it doesn't, inspect the component itself.
 
 ## Scope
 EDS lives in Figma. A code repo exists (`nexude/eki-design-system`), but there are no components in code yet. The code library will be built fresh: the first step is a code PRD. Don't assume a code equivalent exists for any component until the repo has it.
@@ -19,7 +19,7 @@ EDS lives in Figma. A code repo exists (`nexude/eki-design-system`), but there a
 EDS started from the Helsinki Design System (HDS). EDS is disengaging from HDS completely, and the code library is not based on HDS.
 - Never add HDS assets, copy, color names or patterns, and never reference HDS as a source.
 - HDS remnants (Koro shapes, Helsinki logos, City of Helsinki copy, Finnish HDS sample copy, HDS color names like "Bussi" or "Musta") are being removed. If you find one, flag it. Don't reuse it.
-- Pattern reference for new conventions: Meta's Astryx (github.com/facebook/astryx). Borrow where it fits EDS. Don't copy wholesale.
+- Pattern reference for new conventions: Meta's Astryx (docs at astryx.atmeta.com). Borrow where it fits EDS. Don't copy wholesale. Known deliberate differences: EDS says Danger, not error, and EDS state layers use the label colour, not a mode-based black or white.
 
 ## Conventions
 The `Conventions` page in EDS Components (after EDS Overview) is the rulebook: naming, shared properties, colour, interaction states, sizing, input anatomy and lifecycle. Check new or changed components against it. Its source text lives in the code repo at `docs/conventions.md`; keep both in sync when either changes (a library edit, so it needs "proceed").
@@ -100,32 +100,23 @@ Variables live in four layers:
    | `Container/Padding-Y` | 16 | 24 | 32 | 48 |
    | `Container/Gap` | 8 | 16 | 24 | 32 |
 
-   `Component/Stroke` (input border width, S 1 · M 1 · L 2 · XL 2) aliases `Icon/Stroke`, so the values match today but the two can diverge later. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …).
+   `Component/Stroke` (input border width, S 1 · M 1 · L 2 · XL 2) has the same values as `Icon/Stroke`, but it's a separate variable, not an alias, so the two can diverge. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …).
 4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
    - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
    - Light-mode `Surface/Brand` and `Surface/Success` are step /30 (darkened 2026-10-31 so state layers keep ≥ 4.5:1). `Surface/BrandHover` / `BrandActive` moved to /20 and /10 and are being retired.
    - The Color collection also holds `Opacity/Hover` and `Opacity/Pressed` (number variables).
-   - Overlay and shadow tokens are opacity aliases of a primitive (e.g. `Surface/HoverOverlay` = black 5 % / white 5 %, `Surface/ActiveOverlay` = 10 %).
    - Every color has code syntax in the form `var(--color-<group>-<name>)`.
    - Bind all component and docs colors to this collection. Switch Light/Dark by setting an explicit mode on the `Color` collection.
-   - Color history: the old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Old → current names:
-     - `Surface/SurfacePrimary`, `Surface/Primary` → `Surface/Background`
-     - `Surface/NeutralEnabled`, `Surface/Secondary` → `Surface/Foreground`
-     - `Border/Medium` → `Border/Input`
-     - `Border/Primary` → `Border/Subtle`
-     - `Text/InputEnabled`, `Text/Enabled` → `Text/Brand`
-
-     Swatches on the Foundation docs page that showed primitives are raw values now, not bindings.
+   - The old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Anything still bound to them gets rebound to this collection. The old → new name map is in the audit doc.
 
 `Responsive` and `Brand` (fonts; modes Neon / Timeless) are still in the EDS file. They're candidates to move to Foundations later.
 
 ## Vocabulary (use these names everywhere)
 - **Status / tone:** Info, Success, Warning, Danger (plus Neutral and Brand as non-status tones). Never Error, Failure, Alert or Critical.
   - The danger color tokens are `Surface/Danger`, `Surface/DangerSubtle`, `Text/Danger`, `Graphic/Danger` and `Border/Danger` (renamed from `*/Failure` on 2026-10-31).
-  - **(migrating)** Components still say Alert or Error in places (Notification, Status tag, input states).
-  - **Info has no tokens of its own. It uses NeutralTeal:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text). Info and Neutral share a fill; the icon tells them apart. **(migrating)** Notification Info still uses `Surface/BrandSubtle` + `Graphic/Brand`.
+  - **Info has no tokens of its own. It uses NeutralTeal:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text). Info and Neutral share a fill; the icon tells them apart.
 - **BrandTeal is for interactive things** (clickable, selected, current). Status, info, decoration and structure use NeutralTeal or status tokens. Flag non-interactive Brand usage rather than copying it.
-- **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger. **(migrating)** Today it's Supplementary, Teal and Monochrome.
+- **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger.
 - **State:** Enabled / Hover / Pressed / Disabled. Never "Default" or "Active" for these.
 - **Focus** is a boolean property, never a State value. One ring style, bound to `Border/Focus`.
 - **Input validation:** `Status` = None / Info / Success / Warning / Danger.
@@ -135,10 +126,10 @@ Variables live in four layers:
 - **Boolean variant values:** `True` / `False`.
 - **Theme is never a variant.** Light and dark come from the Color mode.
 - No default property names (`Property 1`).
+- **Old names still found in components** (use the new name, flag the old one): Teal → Brand, Monochrome → Neutral, Supplementary → Tertiary, Alert → Warning, Error / Failure → Danger, AssistiveText → Description, InputText → Value, `iconStart` / `Left icon` → `Start icon`.
 
 ## Interaction states
-**(migrating: S1 in the audit doc; check the decisions there before building states)**
-- **Controls (buttons, IconButton, tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the control's **label colour** (the same variable as its text) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. Decided. `Opacity/Hover` (8) and `Opacity/Pressed` (12) live in the Foundations Color collection (number variables, scope Opacity; layer opacity takes percent values).
+- **Controls (buttons, IconButton, tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the control's **label colour** (the same variable as its text) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. `Opacity/Hover` (8) and `Opacity/Pressed` (12) live in the Foundations Color collection (number variables, scope Opacity; layer opacity takes percent values).
 - **Text fields and Select: neutral border changes, no state layer.** Rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. Focus is drawn inside the field, with no outer ring, and shows for mouse and keyboard alike (a focused input is the editing state). Danger and Success fields also take the neutral focus border; the status message and icon carry the meaning. Hover and focus differ only by colour (accepted for now; a thicker focus border is the fallback).
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.
@@ -149,11 +140,11 @@ Variables live in four layers:
 ## Component sizing pattern
 - Components keep a `Size` variant property with values S / M / L (XL only when needed). XS is not available.
 - Each size variant sets an explicit mode on the Foundations Size collection. Height, padding, gap, radius, icon size and stroke inside are bound to Size tokens, so a variant differs only by its mode (plus its text style).
-- **Control height model (migrating):** single-line controls (buttons, tags, tabs, menu items, input fields) bind their height to `Component/Height` (S 24 · M 40 · L 56 · XL 80). Content is centered vertically, horizontal padding is `Component/Padding-X`, and there's no vertical padding. The label text scales with the viewport (Responsive text sizes), so the height stays fixed across breakpoints and the width hugs the text.
-  - This replaces the old rule ("content area min/max-height bound to `Icon/Size` plus `Padding-Y`"). Components still on the old rule are listed in the audit doc. Migrate them rather than copying them.
-  - Height-model reference: IconButton, Status tag, `.Tab`, SearchInput, NumberInput. Button is part-way (S/M partly done, L not yet).
+- **Control height model:** single-line controls (buttons, tags, tabs, menu items, input fields) bind their height to `Component/Height` (S 24 · M 40 · L 56 · XL 80). The label text scales with the viewport (Responsive text sizes), so the height stays fixed across breakpoints and the width hugs the text.
+  - Recipe (as on the Button M variants): an auto-layout root with hug width × fixed height and centred content. `height` = `Component/Height`, padding-X = `Component/Padding-X`, padding-Y = 0, icons on `Icon/Size`, and an explicit Size mode.
+  - The old rule (a content area with min/max-height bound to `Icon/Size` plus `Padding-Y`) is being replaced. Don't copy it. Migrate it when you touch the component.
 - **`Component/Padding-Y` is density:** use it only for variable-height elements (TextArea, multi-line list rows, wrapping tag areas). Single-line controls don't use it.
-- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`. **(migrating)** SearchInput, NumberInput and Text field are bound; the other inputs still have raw weights until their rework.
+- **Input borders** use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`.
 - Pick the token group by component type:
   - Controls (buttons, tags, menu items, tabs, inputs) use `Component/*`.
   - Containers (Linkbox, Highlight, cards, dialogs) use `Container/*`.
@@ -175,10 +166,7 @@ Variables live in four layers:
 - Icons inside a component take their color from the same variable as the component's text, not a fixed icon color.
 - Visual size isn't the hit area. S controls (24 px) are below touch-target size; code extends the hit area. Document it rather than enlarging the visual.
 
-Reference implementations (closest to the target pattern today):
-- Controls: **IconButton** (S/M/L square, `Icon` instance-swap property; states and colors still to be added), **Tag** (S/M), **Status tag**, **.Tab / Tabs** (M/L), **.Menu item** (S/M/L), **Button** (S/M/L; text Label/XS, Label/S, Label/M Medium; height model part-way).
-- Containers: **Highlight** (S/M/L), **Linkbox** (S/M/L).
-- Breakpoint: **Stepper** (XL…XS).
+Reference implementations: **Highlight** and **Linkbox** (containers, S/M/L) and **Stepper** (Breakpoint, XL…XS). For controls, use the recipe above and check the audit doc for which ones are migrated.
 
 Icon-only buttons are always IconButton, never a Button size.
 

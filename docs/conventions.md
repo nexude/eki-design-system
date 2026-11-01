@@ -99,7 +99,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Component/Padding-Y` | 4 | 8 | 12 | 16 | **Density:** vertical padding of variable-height elements only (TextArea, multi-line rows) |
 | `Component/Gap` | 4 | 8 | 12 | 16 | Gap inside controls |
 | `Component/Radius` | 0 | 0 | 0 | 0 | Control corners |
-| `Component/Stroke` | 1 | 1 | 2 | 2 | Input border width. Aliases `Icon/Stroke`. |
+| `Component/Stroke` | 1 | 1 | 2 | 2 | Input border width. Same values as `Icon/Stroke`, set independently. |
 | `Icon/Size` | 16 | 24 | 32 | 32 | Icon frame |
 | `Icon/Stroke` | 1 | 1 | 2 | 2 | Icon stroke |
 | `Container/Padding-X` / `-Y` | 16 | 24 | 32 | 48 | Cards, dialogs, callouts |

@@ -16,6 +16,7 @@
 - Playground state test.
 - Conventions page in Figma (+ `docs/conventions.md`).
 - **Foundations (published):** light-mode `Surface/Brand` and `Surface/Success` are /30, BrandHover /20, BrandActive /10. `Opacity/Hover` 8 and `Opacity/Pressed` 12 added. `*/Failure` renamed `*/Danger`. `Component/Stroke` created. Code syntax on all Size tokens and the Space/Radius primitives.
+- **Button fixes (Eki, 2026-11-01, published):** Teal S and M are on the height model.
 - **EDS Components (published 2026-11-01):** Conventions page. `Component/Stroke` bound on SearchInput, NumberInput and Text field. Text field L Size mode fixed.
   - Button and Link were left out of the first publish and published separately the same day. Verified by importing both by key in the Playground: Button is 96 variants, S / M / L, bound to Size + Color, with no `Modes` bindings and no `Musta`. Link has Hover and no `Modes` bindings. The stale-library side finding (S1 spike results) is resolved.
 
@@ -26,7 +27,8 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md`.
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: rebuild v1 components in order, starting with Button.
+5. Phase 4: rebuild v1 components in order, starting with Button: map the height model to its remaining 72 variants, then add the missing variants to Button (48) and IconButton (135).
+- **Pending Figma edit:** the Conventions page still says `Component/Stroke` "Aliases `Icon/Stroke`". Change it to "Same values as `Icon/Stroke`, set independently" (C3 revised). This is a library edit, so it needs "proceed".
 
 **Leftovers:** the Playground Scratch page holds the S1 test, including a local `S1 state test` variable collection. Delete it or keep it as a reference.
 
@@ -50,7 +52,7 @@
 |---|---|---|
 | N1 / C1 | **No separate Info colour. Info uses NeutralTeal.** **BrandTeal is reserved mostly for interactive things.** | No `*/Info` tokens. Info maps to `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon) and `Text/Primary`. Info and Neutral share a fill, and the icon tells them apart. The "brand = interactive" principle triggers a review of non-interactive BrandTeal usage (Phase 1.1). |
 | N2 / C2 | **Superseded by S1**: hover and pressed move to real overlays. | See "Interaction state model" below. |
-| C3 | **`Component/Stroke` aliases `Icon/Stroke`.** | Phase 1.2. |
+| C3 | ~~`Component/Stroke` aliases `Icon/Stroke`.~~ **Revised 2026-11-01: independent tokens with the same values.** Both are plain numbers (1 / 1 / 2 / 2) in Foundations, not an alias. Kept that way on purpose, so border and icon stroke can diverge. | Phase 1.2. |
 | N3 | **Supplementary → Tertiary.** | Button and IconButton `Variant` value renamed. |
 | N4 | **S-size components may fail a11y text checks for now. Variable values stay as they are.** M and L components must use accessible text sizes. Sizing must stay easy to adjust later. | Phase 1.3: an M/L compliance check (passes, with 2 exceptions) and a proposal for control-only text size variables, so S can be fixed later without touching body text. |
 | N5 | **Drop the koro shapes entirely.** | Phase 2: koros are deletions, not rebrands. |
@@ -253,7 +255,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 **Checklist:**
 - [ ] Write the rule on the Conventions page.
-- [x] **Input border width (B1, C3 decided):** `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) created as an alias of `Icon/Stroke` (done 2026-10-31).
+- [x] **Input border width (B1, C3 decided):** `Component/Stroke` (S 1 · M 1 · L 2 · XL 2) created with the same values as `Icon/Stroke` (done 2026-10-31). It's a plain value, not an alias (C3 revised).
   - [x] **2b (done 2026-10-31, EDS Components not published yet):** bound the Field borders of SearchInput (5), NumberInput (13) and Text field (8). For Text field, also set Size = L on its 7 L variants (fixes bug 1.4) and pin the nested Notification in Error/Success L to Size = M. No visual change. TextArea, TimeInput, PhoneInput, PasswordInput, DateInput, Select, Checkbox and RadioButton stay raw (2 px) until their Phase 4 rework. Bind every input border weight to it. Today they're raw numbers (Text field M = 1, L = 2), so this is a binding change with no visual change.
 - [x] **Code syntax** added to `Component/*`, `Icon/*` and the `Space/*` / `Radius/*` primitives (done 2026-10-31), e.g. `var(--component-height)`, `var(--icon-stroke)`, `var(--space-16)`, `var(--radius-full)`.
 - [x] ~~Add `Container/Radius`.~~ **Scrapped (2026-11-01, Eki):** adds complexity without a current need. Containers keep `Component/Radius` (0).
@@ -264,9 +266,9 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 | Status | Components |
 |---|---|
-| ✅ Height-bound | IconButton (9/9), Status tag (4/4), .Tab (4/4), SearchInput (5/5), NumberInput (13/13) |
-| ⚠️ Partial | **Button: 27 of 96 variants. Size L isn't migrated and its root has no Padding-X binding at all.** Tag 8/16. Text field 1/8. Select 1/6. |
-| ⏳ Old min/max + Padding-Y rule | Button (remaining 69 variants), .Menu item, Tabs, Accordion, PasswordInput, DateInput, FileInput, .Multiselect.Tags |
+| ✅ Height-bound | IconButton (9/9, but only 9 of the 144 target variants exist; see Phase 4), Status tag (4/4), .Tab (4/4), SearchInput (5/5), NumberInput (13/13) |
+| ⚠️ Partial | **Button: 24 of 96 variants** (all Teal S and M, checked 2026-11-01). Teal L and every Monochrome, Success and Danger variant are still on the old rule. Tag 8/16. Text field 1/8. Select 1/6. |
+| ⏳ Old min/max + Padding-Y rule | Button (remaining 72 variants), .Menu item, Tabs, Accordion, PasswordInput, DateInput, FileInput, .Multiselect.Tags |
 | ❌ Raw | Checkbox, RadioButton, ToggleButton, Notification, Tooltip, Dialog, Link (inline, exempt from the size pattern) |
 | ❓ Check | Fieldset has 6 `Component/Height` bindings. A fieldset isn't a control, so this is probably a mis-bind. |
 
@@ -360,8 +362,24 @@ Verified with a deep scan, including nested instances.
 
 For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuild or normalise → readiness rubric → publish → code → Code Connect.** Use the per-component notes below during the spec step.
 
-1. - [ ] **Button.** Q3 grid (Primary / Secondary / Tertiary × Brand / Neutral / Success / Danger), S1 state layer (the spike component), Height model (finish L), `Start icon` / `End icon`, `Loading` (uses Spinner), delete `Icon`. A raw 16 px gap remains in the Label wrapper.
-2. - [ ] **IconButton.** Same axes as Button. `Icon` swap property. `Label` property, which becomes `aria-label` in code. Add a description.
+1. - [ ] **Button.** State on 2026-11-01: 96 of 144 variants. `Variant` is already Primary / Secondary / Tertiary. `Color` is still Teal / Monochrome / Success / Danger.
+   - **Height model reference:** `Variant=Primary, Size=M, State=Enabled, Color=Teal` ([`218:8345`](https://www.figma.com/design/iJg1kse3qPPqQuzszoG7Qf/EDS-Components?node-id=218-8345)):
+     - The root is HUG × FIXED, centred, with `height` = `Component/Height`.
+     - Padding-X is `Component/Padding-X`, padding-Y is 0 and the gap is 0.
+     - The `Label` wrapper hugs and has `Component/Padding-X` on both sides.
+     - Icons are bound to `Icon/Size`.
+     - `Focus` is an absolute rectangle bound to `Border/Focus`.
+     - Explicit Size mode.
+     - All Teal S and M variants match this.
+   - [ ] **Map the height model to the other 72 variants:** Teal L, plus every size of Monochrome, Success and Danger.
+   - [ ] **Add the 48 missing variants:** Secondary and Tertiary × Success and Danger (4 combos × 3 sizes × 4 states).
+   - [ ] Rename `Color` values: Teal → Brand, Monochrome → Neutral (Q6).
+   - [ ] Then: S1 state layer (the spike component), `Start icon` / `End icon` (today `iconStart` / `iconEnd`), `Loading` (uses Spinner), delete `Icon`.
+2. - [ ] **IconButton.** State on 2026-11-01: **9 of 144 variants**. All are height-bound, but there's only `State=Enabled` and `Color=Monochrome`, and the variant is still called `Supplementary`.
+   - [ ] Rename Supplementary → Tertiary (N3), and the set name `Icon button` → `IconButton`.
+   - [ ] Add `Color` = Brand / Neutral / Success / Danger (Q3).
+   - [ ] Add `State` = Hover / Pressed / Disabled and the `Focus` boolean, so it matches Button.
+   - [ ] Then: `Icon` swap property; a `Label` property that becomes `aria-label` in code; a description.
 3. - [ ] **Spinner** (new). S / M / L via `Icon/Size`, colour follows `currentColor`.
 4. - [ ] **Link.** Inline: no Size pattern, icon follows text size. `State` = Enabled / Hover / Visited. Delete the dead `Swap icon`. `.NavigationLink` (18 of 40 combos, sizes named Small to "Extra extra large") either becomes a Link option or moves to Later with Header and Footer.
 5. - [ ] **Tag.** Height model (8/16 done). Add Disabled. `Start icon` / `End icon` (today Left/Right). Raw 4 px label padding.
@@ -444,3 +462,17 @@ Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than p
 7. **Before writing any code:** a code-library PRD covering stack, styling approach, packaging, a11y testing, Code Connect and the Astryx code conventions (refs as props, rest-spreading, `onOpenChange`, `disabledMessage`).
 
 Every Figma step is a library edit. Each one gets its own impact summary and an explicit "proceed" before anything gets written.
+
+---
+
+## Appendix: colour renames (2026-10-25)
+
+The old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Moved here from the skill. Old → current names:
+- `Surface/SurfacePrimary`, `Surface/Primary` → `Surface/Background`
+- `Surface/NeutralEnabled`, `Surface/Secondary` → `Surface/Foreground`
+- `Border/Medium` → `Border/Input`
+- `Border/Primary` → `Border/Subtle`
+- `Text/InputEnabled`, `Text/Enabled` → `Text/Brand`
+
+Swatches on the Foundation docs page that showed primitives are raw values now, not bindings.
+
