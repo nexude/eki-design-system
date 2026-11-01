@@ -41,11 +41,10 @@
 | K4 | `Focus` default is True | **Set to False.** | Every placed link currently shows a focus ring by default. |
 | K5 | Property names | **`Show start icon` / `Show end icon`, plus `Start icon` / `End icon` swap properties, and `Link text` → `Label`.** | Conventions §1: start / end naming and `Label` for the main text. Renaming keeps the IDs, so overrides survive. |
 | K6 | `Visited` | **Leave it out.** | It's a browser state the code handles. Not drawing it in Figma is the common practice. |
-| K7 | Text size of M (Eki: larger) | **M = `UI/L Medium`** (20 / 18 / 18 px Desktop / Tablet / Mobile). S stays `UI/S Medium` (16 / 14 / 14). | S → M becomes a 1.25× step (it was 1.125× with `UI/M`). 20 px × 1.2 line height = 24 px, which fits the 40 px height alongside the 24 px icons. |
 
 ## Steps (each needs a "proceed")
 1. **Reference (Enabled S / M):**
-   - apply K1, K2, K4, K5, K7 (M label → `UI/L Medium`)
+   - apply K1, K2, K4, K5
    - add the `State layer` (first child, `Graphic/Brand` = the Graphic counterpart of `Text/Brand`, `Opacity/Hover`, hidden)
    - rename the icon layers to match (`iconStart` / `iconEnd` are fine)
 2. **Hover / Pressed S / M:** restructure in place (keys and the `Link text` node kept, so label overrides survive):
