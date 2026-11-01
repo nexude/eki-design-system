@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Next: Button / IconButton `Loading` (L2, `docs/plans/loading-state.md`), then the dark disabled tokens (Phase 1.1) before publishing it.
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Next: Link (item 4).
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -255,7 +255,7 @@ These are library edits in EDS Foundations and need publishing before the compon
   - **v1:** Notification (Info: rebind as above), Dialog (`Surface/Brand` ×8, `Border/Brand` ×16, `Graphic/Brand` ×12, probably the Info/Confirm accent), Accordion (`Text/Brand` / `Graphic/Brand` ×2: fine if it's the clickable header).
   - **Later scope** (review when their turn comes): Stepper and .Step (indicators), Table column (`Graphic/Brand` ×88, `Surface/BrandSubtle` header), Hero (`Surface/Brand` backgrounds ×15), Footer and .Header.NavigationMenu (`Surface/BrandSubtle`), Highlight (`Border/Brand` accent), Text card, Section card and .Card header, CookieConsent, Step-by-step, Scrollbar thumb, Login avatar.
   - Rule of thumb: if it's clickable or shows a selected or current state, it stays Brand. Otherwise it moves to NeutralTeal.
-- [ ] **Dark-mode disabled tokens (needed before Loading ships, Eki 2026-11-01).**
+- [x] **Dark-mode disabled tokens (Eki, 2026-11-01, published).** `Text/Disabled` and `Graphic/Disabled` are Light `040` / Dark `060`. Fills and borders are Light `090` / Dark `010`, kept deliberately conservative. Loading labels: 5.84 / 6.34.
   - Problem: `Surface/DisabledSubtle` and `Border/Disabled` are `#121212` on the `#081413` background (about 1.1:1), so disabled controls nearly vanish in Dark. Loading reuses the disabled look (L2), so the button the user just clicked would disappear.
   - Also review the disabled label contrast: 3.6–4.1:1 in Light, technically exempt, but loading labels are status text.
   - Next: propose values (e.g. lift the dark disabled fill / border a few ramp steps), check them against the background, then Eki decides. This is a Foundations edit and publish.
@@ -386,13 +386,15 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Icons use the `Graphic/*` counterpart of the label colour. No retired or ghost `Modes` bindings are left.
    - Properties: `Start icon`, `End icon`, `Show start icon`, `Show end icon`, `Label`, `Focus`.
    - Contrast passes AA in every state, in Light and Dark. The minimum is 4.78:1 (Danger Primary Pressed, Light).
-   - [ ] Still open: `Loading` (animated `loader-2`, item 3) and Code Connect. Set the description's first line to `Status: Beta`.
+   - [x] `Loading` state (2026-11-01, `docs/plans/loading-state.md`): disabled look + `loader-2`. Set is 180 variants.
+   - [ ] Still open: Code Connect. Set the description's first line to `Status: Beta`.
 2. - [x] **IconButton.** Rebuilt 2026-11-01 following `docs/plans/iconbutton-v1.md`. Waiting for Eki to reorder the `Color` options and publish.
    - 144 / 144 variants on the same axes as Button. The set is renamed `IconButton` (key unchanged) and laid out as a grid.
    - Square, with width and height on `Component/Height`. State layer, 2 px Focus (none in Disabled), Secondary border on `Component/Stroke`.
    - Every colour comes from the matching Button variant, and icons use the `Graphic/*` counterpart.
    - Properties: `Icon`, `Focus`, and `Label`. `Label` is a hidden text layer that holds the accessible name (`aria-label` in code).
    - Icon contrast is ≥ 3:1 in every state, in Light and Dark. The minimum is 3.92 (Brand Secondary / Tertiary Pressed, Light).
+   - [x] `Loading` state (2026-11-01): disabled look, Icon fixed to `loader-2`. Set is 180 variants.
    - [ ] Still open: Code Connect, and `Status: Beta` as the first line of the description.
 3. - [ ] **Loading indicator: animated `loader-2` icon, not a Spinner component** (decision L1, Eki, 2026-11-01).
    - **What it is:** an instance of the EDS Icons `loader-2` (key `d96b34eb…`), placed by each component that has a loading state. Like any icon:

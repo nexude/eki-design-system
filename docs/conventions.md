@@ -38,7 +38,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Breakpoint` | XL / L / M / S / XS | layout via CSS media queries | Only for breakpoint-driven components. Each variant sets an explicit **Responsive** mode. Never "Size" with px labels, "Device" or "Desktop/Mobile". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
-| `State` | Enabled / Hover / Pressed / Disabled | CSS `:hover`, `:active`, `disabled` | Never "Default" or "Active". |
+| `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton) | CSS `:hover`, `:active`, `disabled`; `isLoading` | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. |
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
 | `Status` (inputs) | None / Info / Success / Warning / Danger | `status={{ type, message }}` | Danger sets `aria-invalid`. |
@@ -68,6 +68,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | **Text fields, Select** | border `Border/Input` → `Border/Strong` | n/a | border → `Border/Contrast`, inside the field, mouse and keyboard, no outer ring |
 | **Links** | 1 px underline at rest, plus a state layer tinted `Text/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
 | **Disabled** | none | none | not focusable |
+| **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
 | **Selected** | `Surface/Selected` + state layer on top | same | same as the control |
 
 ### State layer recipe
@@ -83,6 +84,10 @@ This page is the contract between Figma and code. A component that follows it ca
 - **Why the label's colour role:** it always contrasts with the fill, so the change is visible on every tone and on inverse fills. In practice it darkens in light mode and lightens in dark mode.
 
 **Rules:**
+- **Loading:**
+  - The disabled look, plus `loader-2` in the start icon (IconButton: in place of the icon) and a context label ("Saving…").
+  - In code, never the HTML `disabled` attribute: use `aria-disabled` + `aria-busy` and ignore activation while busy.
+  - The loader spins (motion token) and is `aria-hidden`. Reduced motion slows or stops it.
 - Focus is never an overlay.
 - Text, graphic and border colours don't change on hover. The overlay is the signal.
 - Inputs are the exception: they change border colour.

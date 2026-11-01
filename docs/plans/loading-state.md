@@ -1,6 +1,6 @@
 # Loading state (Button, IconButton): plan
 
-**Status:** steps 1–2 done 2026-11-01 · **Date:** 2026-11-01
+**Status:** steps 1–3 done 2026-11-01. Waiting for Eki (step 4). · **Date:** 2026-11-01
 **Decisions:** L1 (an animated `loader-2` icon, no Spinner component) and **L2 (Eki): loading looks and behaves like Disabled**, plus a spinning `loader-2` in the start-icon position and a context-dependent label. Implemented as option B: a fifth `State` value, `Loading`.
 
 ## Design
@@ -27,7 +27,7 @@
    - Place each block's Loading row under its Disabled row.
    - Test: a temporary instance with a custom label and a swapped start icon, switched to Loading, must show the loader and keep the label.
 2. ✅ **IconButton:** the same for its 36 (icon swapped to `loader-2`). Add the grid row.
-3. **Verify:**
+3. ✅ **Verify:**
    - Loading = Disabled tokens, plus the loader on `Graphic/Disabled`
    - no retired, local or raw colours
    - 180 variants per set
@@ -67,4 +67,13 @@ Loading reuses Disabled, and in Dark the Disabled fill and border (`#121212` on 
   - **Test:** an instance with the `link` icon and `Label` "Save" showed `loader-2` in Loading and kept "Save". Switched back to Enabled, it showed `link` again. Deleted afterwards.
   - **Verifier: 36 / 36** against the Disabled twins.
   - **Pitfall:** an instance doesn't expose its hidden children (here the hidden `Label` text), so `findOne` returns null. Read hidden layers from the main component, or through `componentProperties`.
+- **Step 3 (2026-11-01):**
+  - Review grid `TEMP Loading review` on the Button page: Button and IconButton M, Enabled / Disabled / Loading, all 12 Color × Variant, Light and Dark.
+  - Loading label contrast ≥ 5.84 (Light) and 6.34 (Dark), loader the same. 0 retired / local / missing / raw colours in the 72 Loading variants.
+  - **Conventions** (md and Figma page):
+    - §2 `State` row: Loading on Button and IconButton, `isLoading`.
+    - §4: a new Loading table row (focusable, ring on keyboard focus).
+    - §4: a Loading bullet (disabled look + `loader-2` + context label; `aria-disabled` + `aria-busy`, never HTML `disabled`; reduced motion).
+  - Audit and skill draft updated.
+  - **Gap found:** the Loading variants were cloned from Disabled, which has no Focus layer, so `Focus = True` shows nothing on Loading. The convention says loading controls stay focusable with a keyboard ring. Fix: add the Focus layer (linked to `Focus`) to the 72 Loading variants. Proposed to Eki.
 
