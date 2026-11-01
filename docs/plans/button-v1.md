@@ -84,7 +84,7 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
      - rename `Focus ring` → `Focus`
    - Verify that the temporary instance kept all its overrides, then delete it.
    - If overrides break: stop and rethink.
-3. **Migrate the remaining 71 old variants** in batches by Color. Same steps, plus the state layer and D3. After each batch, run a structure check and loop until 0 differences.
+3. ✅ **Migrate the remaining 71 old variants** (done 2026-11-01; verified 96 / 96) in batches by Color. Same steps, plus the state layer and D3. After each batch, run a structure check and loop until 0 differences.
 4. **Add the 48 variants.**
    - Clone each from the Primary of the same Color / Size / State, then retoken:
      - Secondary: no fill, `Border/{Status}` at `Component/Stroke`, `Text/{Status}`
@@ -140,4 +140,30 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
   - Figma carries colour overrides on an icon swap by layer name.
   - The default `check` icon has one `Vector`. Multi-path icons (e.g. `link`, two `Vector` layers) only get the first path recoloured, and the rest stay `Graphic/Primary` (black).
   - Fix candidate (EDS Icons, separate proposal): flatten every icon to a single vector layer, so a swap always carries the colour override.
+- **Step 3 (2026-11-01):** 71 variants migrated in three batches: Teal L, Monochrome, then Success + Danger.
+  - **Verifier: 96 / 96 pass, 0 problems.** It checks:
+    - structure identical to the reference
+    - Focus at 2 px with a 2 px outset
+    - the State layer present and visible only in Hover / Pressed
+    - height 24 / 40 / 56
+    - Secondary border width on `Component/Stroke`
+    - no retired or raw colours, icon vectors included
+    - Hover / Pressed tokens equal to Enabled
+    - Disabled uniform (`Surface/DisabledSubtle` + `Text/Disabled`)
+  - Also cleaned up:
+    - Teal S label wrappers had an inert 16 px gap.
+    - Teal S Disabled had a bound fixed label-wrapper height and bound icon widths.
+  - **Contrast** (label vs. background with the state layer, all sizes; minimums):
+
+    | Mode | Enabled | Hover | Pressed |
+    |---|---|---|---|
+    | Light | 5.77 | 5.11 | 4.78 (Danger Primary) |
+    | Dark | 7.88 | 6.72 | 6.19 |
+
+    Secondary borders are ≥ 3.22. No failures.
+  - **Ghost `Modes` bindings fixed in Button.**
+    - 15 icon-vector paints in Monochrome / Success / Danger were bound to variables of the old local `Modes` collection, which was deleted on 2026-10-25. Its variables still resolve, but only in Light, so in Dark the icons were invisible or the wrong colour.
+    - Rebound to Foundations `Graphic/Inverse`, `Graphic/Primary` and `Graphic/Disabled`. 0 local colour bindings remain in Button.
+    - **Follow-up:** other components may carry the same ghost bindings. A file-wide scan for paints bound to non-remote colour variables is needed.
+  - **Convention gap:** Conventions §3 says "Icons take the same colour variable as the component's text", but Button (Teal from the start, now all of it) uses the `Graphic/*` counterpart of the label's `Text/*` variable. `Text/*` is scoped to text fills only, so `Graphic/*` is the right call. The wording should become "the matching `Graphic/*` role".
 
