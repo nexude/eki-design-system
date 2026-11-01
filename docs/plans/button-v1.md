@@ -1,6 +1,6 @@
 # Button v1: rebuild plan
 
-**Status:** draft, waiting for sign-off · **Scope:** the `Button` component set (`218:5916`) in EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (D1–D7 as recommended; D4 is intentional: it balances buttons with and without icons). Step 1 done, waiting for Eki's review. · **Scope:** the `Button` component set (`218:5916`) in EDS Components · **Date:** 2026-11-01
 IconButton gets its own plan afterwards, reusing whatever this one settles.
 
 ## Problem
@@ -64,7 +64,7 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
 
 ## Execution (each step needs its own "proceed")
 
-1. **Reference update (Teal S / M, 24 variants).**
+1. ✅ **Reference update (Teal S / M, 24 variants), done 2026-11-01.** Label contrast is ≥ 5.1:1 in every state in Light and ≥ 6.6:1 in Dark. The Secondary border is 3.22:1 in Light and 5.49:1 in Dark.**
    - Add the `State layer`:
      - a rectangle as the first child
      - absolute, Stretch / Stretch
@@ -110,3 +110,17 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
   - Teal L and every non-Teal button change height slightly where the old min/max + Padding-Y rule didn't add up to `Component/Height`.
 - **Override loss** is the main technical risk: reparenting is expected to keep node IDs and overrides. Step 2 exists to prove it before touching all 72 variants.
 - **Variant option order** can't be set through the API. If the new Color names or the new variants land in an odd order, Eki drags them in the Properties panel.
+
+## Log
+- **Step 1 (2026-11-01):** 24 Teal S / M variants updated.
+  - Hover and Pressed reset to Enabled tokens (no `BrandHover`, `BrandActive`, `NeutralHover` or `Selected` left), including the icon vectors.
+  - `State layer` added: a rectangle as the first child, absolute, Stretch / Stretch, radius on `Component/Radius`.
+    - Fill: `Text/Inverse` (Primary) or `Text/Brand` (Secondary, Tertiary).
+    - Opacity: `Opacity/Hover` or `Opacity/Pressed`.
+    - Visible only in Hover and Pressed.
+  - Secondary border weight bound to `Component/Stroke`.
+  - Focus was already 2 px; no change needed.
+- **Found, not fixed (not in this plan's scope):**
+  - Dark-mode Disabled is nearly invisible. `Surface/DisabledSubtle` and `Border/Disabled` are `#121212` on a `#081413` background, so a disabled Primary has almost no visible shape and a disabled Secondary loses its outline. Disabled controls are exempt from WCAG contrast, but this is a Foundations token question.
+  - The Foundations description of `Component/Stroke` still says "input fields" and "Aliases Icon/Stroke", which is out of date after C3 and D2.
+
