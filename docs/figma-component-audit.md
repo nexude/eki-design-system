@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button is rebuilt (see Phase 4, item 1). Next is IconButton (135 variants to add), reusing the Button pattern.
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). Next is Spinner (item 3), which Button `Loading` and Select need.
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -40,7 +40,7 @@
      - xx_Dropdown 40, plus a few in docs
 
      **Rule:** each component's Phase 4 verifier shows its hidden icon slots temporarily and flags `LOCAL` / `MISSING` variables (as Button's did). A file-wide toggle pass would mark every component as changed.
-7. **IconButton rebuild:** see `docs/plans/iconbutton-v1.md`.
+7. ✅ **IconButton rebuild** (2026-11-01): see `docs/plans/iconbutton-v1.md`.
 - ~~Conventions page `Component/Stroke` note~~ updated to "Same values as `Icon/Stroke`, set independently" (2026-11-01, not published yet).
 
 **Leftovers:** the Playground Scratch page holds the S1 test, including a local `S1 state test` variable collection. Delete it or keep it as a reference.
@@ -279,7 +279,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 | Status | Components |
 |---|---|
-| ✅ Height-bound | **Button (144/144, 2026-11-01)**, IconButton (9/9, but only 9 of the 144 target variants exist; see Phase 4), Status tag (4/4), .Tab (4/4), SearchInput (5/5), NumberInput (13/13) |
+| ✅ Height-bound | **Button (144/144, 2026-11-01)**, **IconButton (144/144, 2026-11-01)**, Status tag (4/4), .Tab (4/4), SearchInput (5/5), NumberInput (13/13) |
 | ⚠️ Partial | Tag 8/16. Text field 1/8. Select 1/6. |
 | ⏳ Old min/max + Padding-Y rule | .Menu item, Tabs, Accordion, PasswordInput, DateInput, FileInput, .Multiselect.Tags |
 | ❌ Raw | Checkbox, RadioButton, ToggleButton, Notification, Tooltip, Dialog, Link (inline, exempt from the size pattern) |
@@ -382,11 +382,13 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Properties: `Start icon`, `End icon`, `Show start icon`, `Show end icon`, `Label`, `Focus`.
    - Contrast passes AA in every state, in Light and Dark. The minimum is 4.78:1 (Danger Primary Pressed, Light).
    - [ ] Still open: `Loading` (needs Spinner, item 3) and Code Connect. Set the description's first line to `Status: Beta`.
-2. - [ ] **IconButton.** State on 2026-11-01: **9 of 144 variants**. All are height-bound, but there's only `State=Enabled` and `Color=Monochrome`, and the variant is still called `Supplementary`.
-   - [ ] Rename Supplementary → Tertiary (N3), and the set name `Icon button` → `IconButton`.
-   - [ ] Add `Color` = Brand / Neutral / Success / Danger (Q3).
-   - [ ] Add `State` = Hover / Pressed / Disabled and the `Focus` boolean, so it matches Button.
-   - [ ] Then: `Icon` swap property; a `Label` property that becomes `aria-label` in code; a description.
+2. - [x] **IconButton.** Rebuilt 2026-11-01 following `docs/plans/iconbutton-v1.md`. Waiting for Eki to reorder the `Color` options and publish.
+   - 144 / 144 variants on the same axes as Button. The set is renamed `IconButton` (key unchanged) and laid out as a grid.
+   - Square, with width and height on `Component/Height`. State layer, 2 px Focus (none in Disabled), Secondary border on `Component/Stroke`.
+   - Every colour comes from the matching Button variant, and icons use the `Graphic/*` counterpart.
+   - Properties: `Icon`, `Focus`, and `Label`. `Label` is a hidden text layer that holds the accessible name (`aria-label` in code).
+   - Icon contrast is ≥ 3:1 in every state, in Light and Dark. The minimum is 3.92 (Brand Secondary / Tertiary Pressed, Light).
+   - [ ] Still open: Code Connect, and `Status: Beta` as the first line of the description.
 3. - [ ] **Spinner** (new). S / M / L via `Icon/Size`, colour follows `currentColor`.
 4. - [ ] **Link.** Inline: no Size pattern, icon follows text size. `State` = Enabled / Hover / Visited. Delete the dead `Swap icon`. `.NavigationLink` (18 of 40 combos, sizes named Small to "Extra extra large") either becomes a Link option or moves to Later with Header and Footer.
 5. - [ ] **Tag.** Height model (8/16 done). Add Disabled. `Start icon` / `End icon` (today Left/Right). Raw 4 px label padding.

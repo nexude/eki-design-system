@@ -1,6 +1,6 @@
 # IconButton v1: rebuild plan
 
-**Status:** signed off 2026-11-01 (I1–I3 as recommended). Steps 1–3 done. · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (I1–I3 as recommended). Steps 1–4 done. Waiting for Eki (step 5). · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
 **Builds on:** `docs/plans/button-v1.md`. Decisions D1–D3 and D5–D7 carry over unchanged. D4 (label padding) doesn't apply, because IconButton has no visible label.
 
 ## Problem
@@ -52,7 +52,7 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
    Then make one temporary instance with a swapped icon and check its overrides survive.
 2. ✅ **Generate the other 135** (done 2026-11-01; verified 144 / 144) by cloning the Neutral Enabled variant with the same Variant and Size. Restore `componentPropertyReferences` on every cloned layer and retoken from the matching Button variant.
 3. ✅ **Layout (I2) and set rename (I3).** (done 2026-11-01)
-4. **Verify:**
+4. ✅ **Verify** (2026-11-01):
    - the structure verifier (adapted from Button), with no `LOCAL` / `MISSING` / retired / raw colours and icon = `Graphic` counterpart
    - the contrast table
    - a Light / Dark review grid
@@ -103,4 +103,17 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
     - rows = State
     - 80 px cells with variants centred
   - 0 overlaps, focus rings included.
+- **Step 4 (2026-11-01):** the verifier passed 144 / 144 after step 2, and step 3 only moved positions.
+  - Light / Dark review grid built on the Button page: `TEMP IconButton step 4 review`.
+  - **Icon contrast** (M, Enabled → Hover → Pressed). Lowest values:
+
+    | Mode | Variant | Value |
+    |---|---|---|
+    | Light | Brand Secondary / Tertiary | 4.69 → 4.16 → 3.92 |
+    | Light | Success Secondary / Tertiary | 4.71 → 4.18 → 3.93 |
+    | Dark | Danger Secondary / Tertiary | 7.04 → 6.43 → 6.06 |
+
+    Secondary borders are ≥ 3.22. **No failures against 3:1.**
+  - Note: icons on Secondary / Tertiary use `Graphic/Brand` (lighter than the `Text/Brand` labels on Button), so their contrast is lower than Button's label contrast. That's fine for non-text (≥ 3:1). If the Graphic and Text tones are ever unified, this goes up.
+  - Docs: the audit marks IconButton as rebuilt (Phase 4, item 2 and the height-model table). The skill draft notes the hidden `Label` and that it's required.
 

@@ -118,7 +118,7 @@ Variables live in four layers:
   - The danger color tokens are `Surface/Danger`, `Surface/DangerSubtle`, `Text/Danger`, `Graphic/Danger` and `Border/Danger` (renamed from `*/Failure` on 2026-10-31).
   - **Info has no tokens of its own. It uses NeutralTeal:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text). Info and Neutral share a fill; the icon tells them apart.
 - **BrandTeal is for interactive things** (clickable, selected, current). Status, info, decoration and structure use NeutralTeal or status tokens. Flag non-interactive Brand usage rather than copying it.
-- **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger.
+- **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger. IconButton has a hidden `Label` text property that holds its accessible name (`aria-label` in code). Always fill it in when you place one.
 - **State:** Enabled / Hover / Pressed / Disabled. Never "Default" or "Active" for these.
 - **Focus** is a boolean property, never a State value. One ring style, bound to `Border/Focus`.
 - **Input validation:** `Status` = None / Info / Success / Warning / Danger.
