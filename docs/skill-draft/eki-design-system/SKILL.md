@@ -173,6 +173,8 @@ Reference implementations: **Highlight** and **Linkbox** (containers, S/M/L) and
 
 Icon-only buttons are always IconButton, never a Button size.
 
+**Loading states** use an instance of the EDS Icons `loader-2` icon, animated (spinning) in code. There's no Spinner component. Size and colour follow the normal icon rules. The old "Loading spinner" on the Deprecated page is being replaced; don't use it.
+
 ## When a project needs something EDS doesn't cover
 First decide whether it belongs in EDS at all.
 
