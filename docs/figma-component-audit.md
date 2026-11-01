@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Next is Button `Loading`, or Link (item 4).
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Next: Button / IconButton `Loading` (L2, `docs/plans/loading-state.md`), then the dark disabled tokens (Phase 1.1) before publishing it.
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -255,6 +255,10 @@ These are library edits in EDS Foundations and need publishing before the compon
   - **v1:** Notification (Info: rebind as above), Dialog (`Surface/Brand` ×8, `Border/Brand` ×16, `Graphic/Brand` ×12, probably the Info/Confirm accent), Accordion (`Text/Brand` / `Graphic/Brand` ×2: fine if it's the clickable header).
   - **Later scope** (review when their turn comes): Stepper and .Step (indicators), Table column (`Graphic/Brand` ×88, `Surface/BrandSubtle` header), Hero (`Surface/Brand` backgrounds ×15), Footer and .Header.NavigationMenu (`Surface/BrandSubtle`), Highlight (`Border/Brand` accent), Text card, Section card and .Card header, CookieConsent, Step-by-step, Scrollbar thumb, Login avatar.
   - Rule of thumb: if it's clickable or shows a selected or current state, it stays Brand. Otherwise it moves to NeutralTeal.
+- [ ] **Dark-mode disabled tokens (needed before Loading ships, Eki 2026-11-01).**
+  - Problem: `Surface/DisabledSubtle` and `Border/Disabled` are `#121212` on the `#081413` background (about 1.1:1), so disabled controls nearly vanish in Dark. Loading reuses the disabled look (L2), so the button the user just clicked would disappear.
+  - Also review the disabled label contrast: 3.6–4.1:1 in Light, technically exempt, but loading labels are status text.
+  - Next: propose values (e.g. lift the dark disabled fill / border a few ramp steps), check them against the background, then Eki decides. This is a Foundations edit and publish.
 - [ ] Optional (Astryx `on-{status}`): `Text/OnStatus`, or per-status `Text/OnDanger` and so on, if `Text/Inverse` doesn't hold 4.5:1 on all the status fills in both modes. **Check contrast first, add only if needed.**
 - [ ] **State tokens (S1):** add `Opacity/Hover` and `Opacity/Pressed` after the spike. Retire the 11 hover and active colour tokens last (see "Interaction state model").
 - [ ] Optional: rename primitives `StatusRed`/`StatusYellow`/`StatusGreen` to plain hue names. Primitives shouldn't encode semantics.
