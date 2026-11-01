@@ -1,6 +1,6 @@
 # IconButton v1: rebuild plan
 
-**Status:** signed off 2026-11-01 (I1–I3 as recommended). Step 1 done. · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (I1–I3 as recommended). Steps 1–2 done. · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
 **Builds on:** `docs/plans/button-v1.md`. Decisions D1–D3 and D5–D7 carry over unchanged. D4 (label padding) doesn't apply, because IconButton has no visible label.
 
 ## Problem
@@ -50,7 +50,7 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
    - Secondary border width on `Component/Stroke`
 
    Then make one temporary instance with a swapped icon and check its overrides survive.
-2. **Generate the other 135** by cloning the Neutral Enabled variant with the same Variant and Size. Restore `componentPropertyReferences` on every cloned layer and retoken from the matching Button variant.
+2. ✅ **Generate the other 135** (done 2026-11-01; verified 144 / 144) by cloning the Neutral Enabled variant with the same Variant and Size. Restore `componentPropertyReferences` on every cloned layer and retoken from the matching Button variant.
 3. **Layout (I2) and set rename (I3).**
 4. **Verify:**
    - the structure verifier (adapted from Button), with no `LOCAL` / `MISSING` / retired / raw colours and icon = `Graphic` counterpart
@@ -78,4 +78,21 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
   - New properties: `Focus` (`#17319:0`, boolean, default false) and `Label` (`#17319:10`, text, default "Action").
   - **Override test:** a temporary Secondary M instance with the `link` icon swapped in kept the swap and now reads Color = Neutral. Deleted afterwards.
   - Focus rings checked in isolation at L / M / S: correct. A first preview showed broken rings, but that was a rendering artifact of the preview frame, not the components.
+- **Step 2 (2026-11-01):** 135 variants added (Neutral 27, Brand 36, Success 36, Danger 36). The set is 144 / 144, with 144 unique combos.
+  - Each was cloned from the Neutral Enabled variant with the same Variant and Size. `componentPropertyReferences` were restored (Icon, Focus, Label) and explicit Size modes copied.
+  - Colours come from the matching Button variant: fill, border, State layer fill, hidden Label fill. Icons use the label's `Graphic/*` counterpart.
+  - **Disabled variants have no Focus layer** (removed, matching Button), so `Focus = True` on a disabled instance draws nothing.
+  - **Found and fixed:**
+    - The original M and L IconButtons had their **aspect ratio locked**. With that lock, binding width silently unbinds height and vice versa, so step 1's width binding hadn't stuck on M / L.
+    - Unlocked all 96 M / L variants. All 144 now have width **and** height bound to `Component/Height` (checked by variable key, because two local copies of the library variable exist).
+  - **Verifier: 144 / 144, 0 problems.** It checks:
+    - structure identical to the reference
+    - square size 24 / 40 / 56
+    - Focus 2 px with a 2 px outset, wired to the property, absent in Disabled
+    - State layer present and visible only in Hover / Pressed
+    - Secondary border width on `Component/Stroke`
+    - fill, border, State layer and Label colours identical to the matching Button variant, and icon = the `Graphic` counterpart
+    - no retired / local / missing / raw colours
+    - Label hidden
+  - **New pitfall for the skill:** a component with a locked aspect ratio can't hold width and height bindings at the same time. Unlock it first (`unlockAspectRatio()`).
 

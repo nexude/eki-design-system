@@ -70,6 +70,8 @@ The Figma libraries below are canonical. Eki maintains them.
 - Variant option order can't be changed through the API (reordering layers or renaming values keeps the old order). Ask Eki to drag the options in the Properties panel.
 - A text layer with a text style reports the style's variable bindings (`fontFamily`, `fontSize`) in its own `boundVariables`. That isn't a direct override; don't strip or "fix" it.
 - Renaming a variable keeps its ID, so every binding survives a rename. Update its code syntax in the same pass.
+- A frame or component with a **locked aspect ratio** can't keep both width and height bound to variables: binding one silently drops the other. Unlock it first (`unlockAspectRatio()`), then bind both.
+- The same library variable can be imported under several local IDs. Compare bindings by variable **key**, not ID.
 
 ## Tokens
 Variables live in four layers:
