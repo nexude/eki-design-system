@@ -1,6 +1,6 @@
 # Loading state (Button, IconButton): plan
 
-**Status:** steps 1–3 done 2026-11-01. Waiting for Eki (step 4). · **Date:** 2026-11-01
+**Status:** done and published 2026-11-01. · **Date:** 2026-11-01
 **Decisions:** L1 (an animated `loader-2` icon, no Spinner component) and **L2 (Eki): loading looks and behaves like Disabled**, plus a spinning `loader-2` in the start-icon position and a context-dependent label. Implemented as option B: a fifth `State` value, `Loading`.
 
 ## Design
@@ -36,7 +36,7 @@
    **Docs:**
    - Conventions (§2 `State` gets Loading; §4 gets the loading row and the aria note), both the md and the Figma page
    - Audit, skill draft
-4. **Eki:** check the `State` option order (…Disabled, Loading), then publish.
+4. ✅ **Eki:** check the `State` option order (…Disabled, Loading), then publish.
 
 ## Before it ships: dark-mode disabled tokens
 Loading reuses Disabled, and in Dark the Disabled fill and border (`#121212` on `#081413`) are nearly invisible. That's now a real problem: a loading button is the one the user just clicked. It's tracked in the audit (Phase 1.1), so values can be proposed and decided before the Foundations and Components publish.
