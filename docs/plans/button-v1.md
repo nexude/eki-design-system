@@ -74,7 +74,7 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
    - Reset Hover and Pressed fills to their Enabled tokens.
    - Apply D2 and D5.
    - Output: a screenshot grid, Light and Dark. **Eki reviews before anything else moves.**
-2. **Pilot migration: one variant (Teal Primary L Enabled).**
+2. ✅ **Pilot migration: one variant (Teal Primary L Enabled), done 2026-11-01.** Overrides survived.
    - First create a temporary instance in a scratch frame, with a label override, a swapped icon and Show start icon = True.
    - Restructure the variant in place:
      - move the children out of the `state-layer` wrapper
@@ -123,4 +123,21 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
 - **Found, not fixed (not in this plan's scope):**
   - Dark-mode Disabled is nearly invisible. `Surface/DisabledSubtle` and `Border/Disabled` are `#121212` on a `#081413` background, so a disabled Primary has almost no visible shape and a disabled Secondary loses its outline. Disabled controls are exempt from WCAG contrast, but this is a Foundations token question.
   - The Foundations description of `Component/Stroke` still says "input fields" and "Aliases Icon/Stroke", which is out of date after C3 and D2.
+- **Foundations (2026-11-01, not published yet):** `Component/Stroke` description updated to "Border width of inputs and outlined controls…, same values as Icon/Stroke, but a separate variable". Eki chose not to change the dark disabled tokens.
+- **Step 2 (2026-11-01):** pilot on `218:5609` (Teal Primary L Enabled).
+  - Before: a temporary instance with the label "Pilot label", the `link` icon swapped into the start slot and shown, and Focus on.
+  - The variant was restructured in place. The `state-layer` wrapper (`280:5897`) was removed and its children moved up. The root got its height bound to `Component/Height` and its padding to `Component/Padding-X`. The label wrapper lost its min/max height. `Focus ring` became `Focus` at 2 px with a 2 px outset, and the `State layer` was added.
+  - Result:
+    - The structure is identical to the M reference, except for the text-size variable (expected).
+    - The instance kept the label, icon swap, Show iconStart and Focus overrides.
+    - Switching it to M / Hover kept them too, and showed the State layer.
+    - The temporary instance and the step 1 review frame were deleted.
+  - **Width changes for consumers** (D4 padding on both the root and the label wrapper):
+    - Text-only buttons get wider by 2 × Padding-X: +8 px at S, +16 at M, +32 at L.
+    - With a start icon, L gets +20 px (pilot: 174 → 194).
+    - Applies to Teal L and every non-Teal variant. Teal S / M already had it.
+- **Pre-existing, not caused by this plan: swapped icons only half-recolour.**
+  - Figma carries colour overrides on an icon swap by layer name.
+  - The default `check` icon has one `Vector`. Multi-path icons (e.g. `link`, two `Vector` layers) only get the first path recoloured, and the rest stay `Graphic/Primary` (black).
+  - Fix candidate (EDS Icons, separate proposal): flatten every icon to a single vector layer, so a swap always carries the colour override.
 
