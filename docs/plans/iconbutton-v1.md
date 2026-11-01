@@ -1,6 +1,6 @@
 # IconButton v1: rebuild plan
 
-**Status:** signed off 2026-11-01 (I1–I3 as recommended). Steps 1–2 done. · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
+**Status:** signed off 2026-11-01 (I1–I3 as recommended). Steps 1–3 done. · **Scope:** the `Icon button` component set (`17105:62653`) on the Button page of EDS Components · **Date:** 2026-11-01
 **Builds on:** `docs/plans/button-v1.md`. Decisions D1–D3 and D5–D7 carry over unchanged. D4 (label padding) doesn't apply, because IconButton has no visible label.
 
 ## Problem
@@ -51,7 +51,7 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
 
    Then make one temporary instance with a swapped icon and check its overrides survive.
 2. ✅ **Generate the other 135** (done 2026-11-01; verified 144 / 144) by cloning the Neutral Enabled variant with the same Variant and Size. Restore `componentPropertyReferences` on every cloned layer and retoken from the matching Button variant.
-3. **Layout (I2) and set rename (I3).**
+3. ✅ **Layout (I2) and set rename (I3).** (done 2026-11-01)
 4. **Verify:**
    - the structure verifier (adapted from Button), with no `LOCAL` / `MISSING` / retired / raw colours and icon = `Graphic` counterpart
    - the contrast table
@@ -95,4 +95,12 @@ The set is also a single horizontal auto-layout row, so 144 variants would make 
     - no retired / local / missing / raw colours
     - Label hidden
   - **New pitfall for the skill:** a component with a locked aspect ratio can't hold width and height bindings at the same time. Unlock it first (`unlockAspectRatio()`).
+- **Step 3 (2026-11-01):**
+  - The set is renamed `IconButton`, with the key unchanged (`f5143ce8…`).
+  - The layout changed from a horizontal auto-layout row (11,480 × 56) to a free-form grid (856 × 1608):
+    - one block per Color, in the order Brand, Neutral, Success, Danger
+    - columns grouped by Size (L, M, S), then by Variant
+    - rows = State
+    - 80 px cells with variants centred
+  - 0 overlaps, focus rings included.
 
