@@ -1,6 +1,6 @@
 # Loading state (Button, IconButton): plan
 
-**Status:** step 1 done 2026-11-01 · **Date:** 2026-11-01
+**Status:** steps 1–2 done 2026-11-01 · **Date:** 2026-11-01
 **Decisions:** L1 (an animated `loader-2` icon, no Spinner component) and **L2 (Eki): loading looks and behaves like Disabled**, plus a spinning `loader-2` in the start-icon position and a context-dependent label. Implemented as option B: a fifth `State` value, `Loading`.
 
 ## Design
@@ -26,7 +26,7 @@
    - Show the start icon, swap it to `loader-2`, and bind its vectors to `Graphic/Disabled`.
    - Place each block's Loading row under its Disabled row.
    - Test: a temporary instance with a custom label and a swapped start icon, switched to Loading, must show the loader and keep the label.
-2. **IconButton:** the same for its 36 (icon swapped to `loader-2`). Add the grid row.
+2. ✅ **IconButton:** the same for its 36 (icon swapped to `loader-2`). Add the grid row.
 3. **Verify:**
    - Loading = Disabled tokens, plus the loader on `Graphic/Disabled`
    - no retired, local or raw colours
@@ -61,4 +61,10 @@ Loading reuses Disabled, and in Dark the Disabled fill and border (`#121212` on 
   - **Test:** an instance with the label "Save" and the `link` start icon switched to Loading showed `loader-2` and kept "Save". Switched back to Enabled, it showed `link` again.
   - **Layout:** Loading rows sit one row below Disabled. L Loading variants are wider than the old 135 px columns, so the columns were recomputed from actual widths (L 145 · M 99 · S 70, 24 px gap, 80 px between size groups). 0 overlaps, focus rings included. The set is 1332 × 2341.
   - **Verifier: 36 / 36.** Each Loading variant has the same layers and the same root, label and end-icon tokens as its Disabled twin, plus the loader (`loader-2`, `Graphic/Disabled`, no refs). No Focus layer, and the state layer is hidden.
+- **Step 2 (2026-11-01):** 36 IconButton `State=Loading` variants, cloned from Disabled. The IconButton set has 180 variants.
+  - The `Icon` layer is unlinked from the `Icon` swap and fixed to `loader-2` (`Graphic/Disabled`). The hidden `Label` keeps its text property for the accessible name.
+  - The grid row sits one row (80 px) below Disabled in each block. The set is 856 × 1688, with 0 overlaps.
+  - **Test:** an instance with the `link` icon and `Label` "Save" showed `loader-2` in Loading and kept "Save". Switched back to Enabled, it showed `link` again. Deleted afterwards.
+  - **Verifier: 36 / 36** against the Disabled twins.
+  - **Pitfall:** an instance doesn't expose its hidden children (here the hidden `Label` text), so `findOne` returns null. Read hidden layers from the main component, or through `componentProperties`.
 
