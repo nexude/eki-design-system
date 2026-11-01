@@ -85,7 +85,7 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
    - Verify that the temporary instance kept all its overrides, then delete it.
    - If overrides break: stop and rethink.
 3. ✅ **Migrate the remaining 71 old variants** (done 2026-11-01; verified 96 / 96) in batches by Color. Same steps, plus the state layer and D3. After each batch, run a structure check and loop until 0 differences.
-4. **Add the 48 variants.**
+4. ✅ **Add the 48 variants.** (done 2026-11-01; set is 144 / 144, verified)
    - Clone each from the Primary of the same Color / Size / State, then retoken:
      - Secondary: no fill, `Border/{Status}` at `Component/Stroke`, `Text/{Status}`
      - Tertiary: no fill, `Text/{Status}`
@@ -166,4 +166,25 @@ The Button set has 96 variants in two structures, and only 24 are on the target 
     - Rebound to Foundations `Graphic/Inverse`, `Graphic/Primary` and `Graphic/Disabled`. 0 local colour bindings remain in Button.
     - **Follow-up:** other components may carry the same ghost bindings. A file-wide scan for paints bound to non-remote colour variables is needed.
   - **Convention gap:** Conventions §3 says "Icons take the same colour variable as the component's text", but Button (Teal from the start, now all of it) uses the `Graphic/*` counterpart of the label's `Text/*` variable. `Text/*` is scoped to text fills only, so `Graphic/*` is the right call. The wording should become "the matching `Graphic/*` role".
+- **Step 4 (2026-11-01):** 48 variants added. The set is now complete: 144 unique combos.
+  - Each was cloned from the **Teal Secondary / Tertiary variant with the same Size and State**, not from the matching Primary as the plan said. The Teal ones already have the right structure, so only the colour changes.
+  - Retokened `Text/Brand` → `Text/{Status}`, `Border/Brand` → `Border/{Status}` and `Graphic/Brand` → `Graphic/{Status}`, including the State layer and icon vectors.
+  - `componentPropertyReferences` restored on every layer and compared against the source: identical on all 48. Explicit Size modes copied.
+  - **Layout:** Success and Danger each got their own block, laid out like Teal (Primary / Secondary / Tertiary columns).
+    - Success stays at +1188, and Danger moved to +1744. The 12 existing Danger Primary variants moved too (position only).
+    - The set is now 1332 × 2360, with 0 overlaps. The parent frames (`components`, `Button`) are hug auto-layout, so they grew with it.
+  - **The step 3 ghost-binding fix was incomplete.** S icon slots and M `iconEnd` slots on Primary, Monochrome, Success and Danger still pointed at deleted `Modes` variables.
+    - Fixed by setting every icon vector to the `Graphic/*` counterpart of its variant's label variable, whatever it was bound to before. Loops until a pass changes nothing: confirmed 0 per colour.
+    - The verifier now also flags `LOCAL` and `MISSING` variables, and checks that icons use the label's `Graphic` counterpart.
+  - **Verifier: 144 / 144 pass, 0 problems.**
+  - **Contrast for the new variants** (M, Enabled → Hover → Pressed):
+
+    | Mode | Variant | Success | Danger |
+    |---|---|---|---|
+    | Light | Secondary | 6.40 → 5.68 → 5.34, border 4.71 | 7.31 → 6.38 → 5.94, border 5.45 |
+    | Light | Tertiary | same as Secondary, no border | same as Secondary, no border |
+    | Dark | Secondary | 8.11 → 7.22 → 6.72 | 7.04 → 6.43 → 6.06 |
+    | Dark | Tertiary | same as Secondary | same as Secondary |
+
+    No failures.
 
