@@ -16,12 +16,13 @@
 - Playground state test.
 - Conventions page in Figma (+ `docs/conventions.md`).
 - **Foundations (published):** light-mode `Surface/Brand` and `Surface/Success` are /30, BrandHover /20, BrandActive /10. `Opacity/Hover` 8 and `Opacity/Pressed` 12 added. `*/Failure` renamed `*/Danger`. `Component/Stroke` created. Code syntax on all Size tokens and the Space/Radius primitives.
-- **EDS Components (not yet published):** Conventions page. `Component/Stroke` bound on SearchInput, NumberInput and Text field. Text field L Size mode fixed.
+- **EDS Components (published 2026-11-01, except Button and Link):** Conventions page. `Component/Stroke` bound on SearchInput, NumberInput and Text field. Text field L Size mode fixed.
+  - **Button and Link were left out of the publish.** Both are still `CHANGED` locally (same component keys). The library still serves the pre-migration versions: Button has Small / Default / Icon / Tiny Icon sizes, the `Musta` variant and 24 `Modes` bindings; Link has no Hover state and 3 `Modes` bindings. Verified 2026-11-01 by importing both by key in the Playground.
 
 **Scrapped:** `Container/Radius`, moving `Radius/*`, and UI text size variables.
 
 **Next:**
-1. Publish EDS Components. Check pending changes first; the published Button and Link are stale (old `Modes` collection).
+1. Publish Button and Link (still pending, see above). Then re-check that both import with `Size` / `Color` bindings.
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md`.
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
