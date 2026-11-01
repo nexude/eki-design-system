@@ -72,6 +72,7 @@ The Figma libraries below are canonical. Eki maintains them.
 - Renaming a variable keeps its ID, so every binding survives a rename. Update its code syntax in the same pass.
 - A frame or component with a **locked aspect ratio** can't keep both width and height bound to variables: binding one silently drops the other. Unlock it first (`unlockAspectRatio()`), then bind both.
 - The same library variable can be imported under several local IDs. Compare bindings by variable **key**, not ID.
+- **Text bound to a component text property shares its formatting across variants.** Writing a text style, underline or range formatting to one bound label pushes it to every label bound to that property. Re-linking (`componentPropertyReferences = { characters }`) resets range-level formatting. To give variants different styles: unlink them, set each style, reset the property default to plain text, then re-link. Put formatting that must survive (e.g. a link underline) in the text style itself (`UI/S|M Medium Underline`).
 
 ## Tokens
 Variables live in four layers:
@@ -135,7 +136,7 @@ Variables live in four layers:
 - **Text fields and Select: neutral border changes, no state layer.** Rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. Focus is drawn inside the field, with no outer ring, and shows for mouse and keyboard alike (a focused input is the editing state). Danger and Success fields also take the neutral focus border; the status message and icon carry the meaning. Hover and focus differ only by colour (accepted for now; a thicker focus border is the fallback).
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.
-- **Links:** `Text/Brand` with a 1 px underline at rest, always (no-underline links fail WCAG 1.4.1). Hover and pressed use the same state layer as controls (tinted `Text/Brand`). The text colour never changes. In code it's a background on the link, not a pseudo-element, so it follows line wraps.
+- **Links:** `Text/Brand` with a 1 px underline at rest, always (no-underline links fail WCAG 1.4.1). Hover and pressed use the same state layer as controls (tinted `Graphic/Brand`). The text colour never changes. In code it's a background on the link, not a pseudo-element, so it follows line wraps.
 - **Being retired:** `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay`, `Surface/ActiveOverlay`. Don't use them in new work. Existing components keep them until they're migrated.
 - Input state naming: the editing state is `Focus`, not `Active` (in CSS, "active" means pressed).
 
@@ -159,7 +160,8 @@ Variables live in four layers:
   - Keep control text going through text styles bound to variables, so a later fix is a variable or style change, not a per-component one.
 - Size variants with genuinely different structure stay as real variants.
 - Decorative fixed elements (e.g. Linkbox's 32 px arrow, Highlight's 24 px accent inset) stay raw rather than following the Size mode.
-- Inline text components (Link) don't use the Size pattern: their icon size follows the text size, not `Icon/Size`.
+- **Link component:** follows the height model (S / M, `Component/Height`, `Component/Gap`, icons on `Icon/Size`). Label style `UI/S Medium Underline` / `UI/M Medium Underline` (underline built into the style). `.NavigationLink` is deprecated: use Link.
+- **Inline links** in body text are not components. Select the range and apply `Text/Brand` + underline (1 px thickness); the body style stays. Inline hover / pressed tints only the text row; the Link component tints its full 24 / 40 px bounds.
 - **Breakpoint-driven components:**
   - The property is called `Breakpoint`, not `Size`.
   - Each variant sets an explicit Responsive mode (XL/L → Desktop, M → Tablet, S/XS → Mobile) and binds layout spacing to `Layout/*`. This also switches the responsive text sizes.

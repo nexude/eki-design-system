@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Next: Link (item 4).
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). Next: Tag (item 5).
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -414,7 +414,14 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
      - **IconButton:** `Loading` swaps the icon for `loader-2`.
      - **Select / Menu / FileInput:** an inline `loader-2` replaces the old spinner.
    - Each one is decided in that component's own pass.
-4. - [ ] **Link.** Inline: no Size pattern, icon follows text size. `State` = Enabled / Hover / Visited. Delete the dead `Swap icon`. `.NavigationLink` (18 of 40 combos, sizes named Small to "Extra extra large") either becomes a Link option or moves to Later with Header and Footer.
+4. - [x] **Link.** Rebuilt 2026-11-01 following `docs/plans/link-v1.md`. Waiting for Eki to publish.
+   - S / M × Enabled / Hover / Pressed (no L, no Visited), on the height model with `Component/Gap`.
+   - Labels on the new `UI/S Medium Underline` / `UI/M Medium Underline` (1 px underline built in, because text-property propagation rules out underline overrides).
+   - State layer `Graphic/Brand`, standard Focus ring.
+   - Properties: `Label`, `Show start icon` / `Show end icon`, `Start icon` / `End icon`, `Focus` (default False).
+   - Label contrast ≥ 5.27 (Light) / 6.63 (Dark).
+   - `.NavigationLink` deprecated: 648 instances to swap in the Header, Footer, Breadcrumb and docs reworks.
+   - Inline links: a range recipe, no component (Conventions §4).
 5. - [ ] **Tag.** Height model (8/16 done). Add Disabled. `Start icon` / `End icon` (today Left/Right). Raw 4 px label padding.
 6. - [ ] **StatusTag.** Status = Neutral / Info / Success / Warning / Danger (today Neutral / Success / Alert / Error, with no Info). Icon mandatory for non-neutral. Info and Neutral share a fill (`Surface/Foreground`, per C1), so the icon is what tells them apart. Only `Size=M` exists, so decide whether S is needed.
 7. - [ ] **Checkbox.** Remove `Type=Done` (strikethrough is to-do app logic, not checkbox). Move it to the consuming app. Field anatomy (Label, Description, Status). Raw spacing (120).
@@ -448,8 +455,8 @@ Before a component's Figma status goes from **Lab** to **Stable**, each line mus
 
 Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than port them.
 
-- **Header family:** about 60 orphaned instances (LanguageSelector, ActionBar.SiteTitle, NavigationItem, MobileMenu parts, `.NavigationLink/*`, `.Header.NavigationMenu/XL|L`), `Property 1/3/4`, `Theme=Light` variants, hardcoded fonts (LanguageSelector ×16, SiteTitle ×3, Dropdown ×1), and dead props (`Show log in`, `Show logo SV/RU`, `Show right-aligned item`). `.Header.Login.avatar` should become an `Avatar` component, and `.Header.Actionbar.Dropdown` should reuse Menu.
-- **Footer:** orphaned logos, 83 hidden layers without booleans, koro dependency.
+- **Header family:** about 60 orphaned instances (LanguageSelector, ActionBar.SiteTitle, NavigationItem, MobileMenu parts, `.NavigationLink/*`, `.Header.NavigationMenu/XL|L`), `Property 1/3/4`, `Theme=Light` variants, hardcoded fonts (LanguageSelector ×16, SiteTitle ×3, Dropdown ×1), and dead props (`Show log in`, `Show logo SV/RU`, `Show right-aligned item`). `.Header.Login.avatar` should become an `Avatar` component, and `.Header.Actionbar.Dropdown` should reuse Menu. Uses ~360 `.NavigationLink` instances (deprecated 2026-11-01), many inside orphaned definitions: swap them to Link.
+- **Footer:** orphaned logos, 83 hidden layers without booleans, koro dependency. Uses 186 `.NavigationLink` instances (deprecated): swap them to Link.
 - **Hero:** 42 variants, 676 raw spacing values, 37 unstyled headings, koro dependency. Probably a template, not a component.
 - **Step-by-step:** `Size=S|XL`, groups, Finnish copy. Confusing next to Stepper.
 - **CookieConsent:** no description. `Show Notification (page usage only)` leaks docs into the API.
@@ -466,7 +473,7 @@ Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than p
   - Fieldset: suspect Height binding
 - **Table:** Zebra variants use 10 orphaned `.Table.Column/Dark/*`, 144 hidden cells.
 - **Pagination:** dead `Show 2nd row`, gaps 60 / 1 px, radius 40/48.
-- **Breadcrumb:** sizes named with px, padding 18/20, matrix 5/9.
+- **Breadcrumb:** sizes named with px, padding 18/20, matrix 5/9. Uses 26 `.NavigationLink` instances (deprecated 2026-11-01): swap them to Link in the rework.
 - **Cards:** Text, Image and Section card overlap with Linkbox. Decide on one Card with slots.
 - **SideNavigation:** `Theme=Light`, duplicate `.Menu item`, matrix 6/18.
 - **Stepper, Highlight, Linkbox:** already the reference implementations. Only `.Step label` needs a text style.
