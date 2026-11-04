@@ -10,7 +10,7 @@ This page is the contract between Figma and code. A component that follows it ca
 ### Components
 | Rule | Example | Not |
 |---|---|---|
-| Public components: PascalCase, matching the code export | `Button`, `IconButton`, `TextField`, `StatusTag`, `SideNavigation` | "Icon button", "Text field", "Side navigation" |
+| Public components: PascalCase, matching the code export | `Button`, `IconButton`, `TextField`, `Tag`, `SideNavigation` | "Icon button", "Text field", "Side navigation" |
 | Private subcomponents: `.Parent/Part` | `.Menu/Item`, `.Tabs/Tab`, `.Field/Label` | `.Menu item`, `.Card header`, `.Dropdown.link`, `.Header.ActionBar.SiteTitle` |
 | Names are unique across the file | one `Menu` | two sets called `Menu` |
 | Layers have meaningful names | `Label`, `State layer`, `Focus ring` | `Frame 11`, `Ellipse 1`, `Text` |
@@ -42,6 +42,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
 | `Status` (inputs) | None / Info / Success / Warning / Danger | `status={{ type, message }}` | Danger sets `aria-invalid`. |
+| `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
 **Never variants:**
 - Theme. Light and dark come from the Color collection mode.
@@ -54,7 +55,8 @@ This page is the contract between Figma and code. A component that follows it ca
 - **BrandTeal is for interactive things:** clickable, selected or current. Status, info, decoration and structure use NeutralTeal or status tokens.
 - **Status vocabulary:** Info, Success, Warning, Danger. Neutral and Brand are tones, not statuses.
 - **Info has no tokens of its own:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text).
-- **Status is never colour alone.** Info, Success, Warning and Danger always come with an icon.
+- **Status is never colour alone.** Info, Success, Warning and Danger always come with an icon. In Figma the status icon layer is unlinked from the icon properties, so it can't be hidden or swapped.
+- **Status tags** (Tag, `Status` ≠ None): `Surface/{Status}Subtle` fill, `Text/{Status}` label, `Graphic/{Status}` icon.
 - **Bind every colour to the Foundations Color collection.** Never to primitives, never raw.
 - **Icons use the `Graphic/*` counterpart of the label's `Text/*` colour**, e.g. `Text/Inverse` → `Graphic/Inverse`.
 
@@ -64,12 +66,14 @@ This page is the contract between Figma and code. A component that follows it ca
 
 | Element | Hover | Pressed | Focus |
 |---|---|---|---|
-| **Controls** (buttons, IconButton, tags, menu items, tabs, accordion headers, pagination, checkbox and radio) | state layer × `Opacity/Hover` (8) | state layer × `Opacity/Pressed` (12) | `Border/Focus` ring, keyboard only |
-| **Text fields, Select** | border `Border/Input` → `Border/Strong` | n/a | border → `Border/Contrast`, inside the field, mouse and keyboard, no outer ring |
+| **Controls** (buttons, IconButton, Link tags, menu items, tabs, accordion headers, pagination, checkbox and radio) | state layer × `Opacity/Hover` (8) | state layer × `Opacity/Pressed` (12) | `Border/Focus` ring, keyboard only |
+| **Selectable tags, segments** | border `Border/Input` → `Border/Strong`, same weight | n/a (a click toggles Selected) | `Border/Focus` ring, keyboard only |
+| **Text fields, Select** | border `Border/Input` → `Border/Strong`, same weight | n/a | **Active (editing):** no fill + `Border/Contrast` on `Component/Stroke-Selected`, inside the field, mouse and keyboard. **Plus** the `Border/Focus` ring on keyboard focus only (see below). |
 | **Links** | 1 px underline at rest, plus a state layer tinted `Graphic/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
 | **Disabled** | none | none | not focusable |
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
-| **Selected** | `Surface/Selected` + state layer on top | same | same as the control |
+| **Selected** (tags, segments) | no fill (takes the surface beneath) + `Border/Contrast` on `Component/Stroke-Selected`; hover adds a `Surface/Raised` fill | n/a | same as the control |
+| **Selected** (tabs, menu items: decided in their reworks) | `Surface/Selected` + state layer on top | same | same as the control |
 
 ### State layer recipe
 - **Figma:**
@@ -94,9 +98,19 @@ This page is the contract between Figma and code. A component that follows it ca
   - The disabled look, plus `loader-2` in the start icon (IconButton: in place of the icon) and a context label ("Saving…").
   - In code, never the HTML `disabled` attribute: use `aria-disabled` + `aria-busy` and ignore activation while busy.
   - The loader spins (motion token) and is `aria-hidden`. Reduced motion slows or stops it.
+- **Border model** (selectable tags, segments, inputs):
+
+  | Size | Rest | Hover | Selected / active | Keyboard focus |
+  |---|---|---|---|---|
+  | S / M | 1 px `Border/Input` | 1 px `Border/Strong` | 2 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
+  | L / XL | 2 px | 2 px `Border/Strong` | 4 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
+
+  Rest and hover weights are `Component/Stroke`, selected / active is `Component/Stroke-Selected`.
+- **Keyboard-only ring on text inputs (code):** `:focus-visible` also matches a text input on mouse click, so it can't be used there. Track input modality instead: a `keydown` listener sets `data-modality="keyboard"` on `<html>`, a `pointerdown` listener sets `"pointer"`, and the ring shows on `[data-modality="keyboard"] .field:focus-within`. Select triggers are buttons, so plain `:focus-visible` works for them. The `Border/Contrast` active border is the focus indicator for everyone either way (WCAG 2.4.7).
+- **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags and segmented controls: their outline reads as a selected tag.
 - Focus is never an overlay.
 - Text, graphic and border colours don't change on hover. The overlay is the signal.
-- Inputs are the exception: they change border colour.
+- Inputs, selectable tags and segments are the exception: they change border colour.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
 
 ---
@@ -111,6 +125,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Component/Gap` | 4 | 8 | 12 | 16 | Gap inside controls |
 | `Component/Radius` | 0 | 0 | 0 | 0 | Control corners |
 | `Component/Stroke` | 1 | 1 | 2 | 2 | Border width of inputs and outlined controls (e.g. Secondary buttons). Same values as `Icon/Stroke`, set independently. |
+| `Component/Stroke-Selected` | 2 | 2 | 4 | 4 | Border width of selected tags and segments, and of an active input. Double `Component/Stroke`, paired with `Border/Contrast`. |
 | `Icon/Size` | 16 | 24 | 32 | 32 | Icon frame |
 | `Icon/Stroke` | 1 | 1 | 2 | 2 | Icon stroke |
 | `Container/Padding-X` / `-Y` | 16 | 24 | 32 | 48 | Cards, dialogs, callouts |
@@ -183,5 +198,7 @@ The first line of every component description is `Status: <status>`.
 ---
 
 ### Migration notes (remove when done)
-- `Component/Stroke` is bound on Button (Secondary), SearchInput, NumberInput and Text field. Other inputs keep raw borders until their rework.
+- `Component/Stroke` is bound on Button (Secondary), Tag, SearchInput, NumberInput and Text field. Other inputs keep raw borders until their rework.
+- `Component/Stroke-Selected` is bound on Tag only. Text field and the other inputs still show the old active state (1 px `Border/Contrast` with a fill) until their reworks.
+- `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
