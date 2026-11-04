@@ -1,6 +1,6 @@
 # Tag v1: plan
 
-**Status:** rewritten 2026-11-04 after scratch board 3. Design decisions locked by Eki; T8–T11 below still need a yes. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Step 0 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
 **Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
 
 **Not in this plan (recorded here, built later):**
@@ -42,13 +42,13 @@
 | **Informative** | `Surface/Raised` | none | `Text/Secondary` | n/a (static) | n/a |
 | **Informative + Status** | `Surface/{Status}Subtle` | none | `Text/{Status}` + `Graphic/{Status}` icon, **icon mandatory** | n/a | n/a |
 | **Link** | none | `Border/Brand`, `Component/Stroke` | `Text/Brand` / `Graphic/Brand` | state layer `Graphic/Brand` × `Opacity/Hover` | × `Opacity/Pressed` |
-| **Selectable** (unselected) | `Surface/Raised` | `Border/Input`, `Component/Stroke` | `Text/Primary` / `Graphic/Primary` | border → `Border/Strong`, same weight | see T10 |
-| **Selectable, selected** | **none** (takes the surface beneath) | `Border/Contrast`, **`Component/Stroke-Selected`** (2 px at S/M) | `Text/Primary` / `Graphic/Primary` | see T9 (board: `Surface/Raised` fill) | see T10 |
+| **Selectable** (unselected) | `Surface/Raised` | `Border/Input`, `Component/Stroke` | `Text/Primary` / `Graphic/Primary` | border → `Border/Strong`, same weight | none (T10) |
+| **Selectable, selected** | **none** (takes the surface beneath) | `Border/Contrast`, **`Component/Stroke-Selected`** (2 px at S/M) | `Text/Primary` / `Graphic/Primary` | fill → `Surface/Raised` (T9) | none (T10) |
 | **Focus (keyboard)** | | `Border/Focus` 2 px ring, 2 px outset, `:focus-visible` only | | | |
 
 - **Shape and type stay:** square corners, UPPERCASE `Label/*` styles.
 - **No mandatory check or plus icons** on selectable tags. Start / end icons stay optional.
-- **Status values: Success / Warning / Danger.** Neutral isn't a status: the plain Informative tag covers it. (Info: see T8.) Status label colour is `Text/{Status}` (Eki's board edit; S1 had `Text/Primary`). Contrast is fine: label and icon ≥ 5.73 (Light) / 6.20 (Dark) on their subtle fill.
+- **Status values: Success / Warning / Danger.** Neutral and Info aren't statuses: the plain Informative tag covers them (with an `info-circle` start icon if needed, T8). Status label colour is `Text/{Status}` (Eki's board edit; S1 had `Text/Primary`). Contrast is fine: label and icon ≥ 5.73 (Light) / 6.20 (Dark) on their subtle fill.
 - **The Link tag looks like a Secondary Brand button.** Accepted: the semantic difference is small.
 - **Selectable tags hover with a border, not a state layer.** That's an exception to the Conventions §4 "Controls" row, so tags read as part of the input family. `Border/Strong` is very close to `Border/Contrast` today (Light 13.7 vs 19.8 on Background), so hover and selected differ mostly by weight. **Eki will adjust `Border/Strong` in Foundations**; nothing to do in this plan.
 - **Usage rule:** avoid Neutral Secondary buttons next to tags and segmented controls. A 2 px black outline is the selected look here.
@@ -62,17 +62,17 @@
 
 - **New token `Component/Stroke-Selected`** (Size collection): S 2 · M 2 · L 4 · XL 4. Double `Component/Stroke`. It replaces the `Component/Stroke-Focus` (2/2/3/3) fallback that S1-c2 option a) proposed.
 - **Inputs (revises S1-c):** the active field drops its fill (transparent, like a selected tag), and the border goes to `Border/Contrast` at `Component/Stroke-Selected`. Eki may revisit the transparent fill in use. Danger / Success fields still take the neutral focus border.
-- **Rose ring on inputs:** keyboard only, see T11.
+- **Rose ring on inputs:** keyboard only (T11). Code tracks input modality, because `:focus-visible` also matches text inputs on mouse click.
 
-## Decisions still needed
+## Decisions (signed off 2026-11-04)
 
-| # | Question | Recommendation | Why |
+| # | Question | Decision | Why |
 |---|---|---|---|
-| T8 | **Info status:** board 3 dropped it along with Neutral. Keep it? | **Drop it.** An Informative tag with an `info-circle` start icon covers the rare case. Status = Success / Warning / Danger. | Info and Neutral would share the Informative look anyway (S1 put both on the same fill). Fewer values, and no "which grey tag do I use" question. |
-| T9 | **Selected hover** is drawn as a `Surface/Raised` fill + the 2 px Contrast border. On a Raised surface that's identical to Selected (1.00:1), and on Background / Foreground it's 1.06–1.30:1. | **Use the state layer instead:** `Graphic/Primary` × `Opacity/Hover` over the transparent selected tag. | It's visible on every surface, in both modes, and it's the same mechanism as Link and buttons. The board's first version showed it (Light 8 % tint). |
-| T10 | **Pressed on Selectable.** Not drawn on the board. Today there are 4 `Active` variants (Action × Selected × S/M). | **No Pressed state for Selectable.** A click toggles Selected right away, the same as inputs having no pressed state. The 4 `Active` variants become the `Disabled` ones in place (keys kept); first count their instances and reset any to Enabled. Link keeps Pressed. | Fewer variants, and no third border look to define. Converting in place avoids orphaned instances. |
-| T11 | **Rose ring on inputs, keyboard only** (Eki asked whether that's possible). | **Yes, with a small script in code.** Figma just uses the `Focus` boolean as on every other component. | CSS `:focus-visible` alone **doesn't** do it for text inputs: browsers match it on mouse click too, because the field expects keyboard input. Code needs input-modality tracking (a `keydown` / `pointerdown` listener sets `data-modality` on `<html>`, then `[data-modality="keyboard"] .field:focus-within` shows the ring). Select triggers are buttons, so plain `:focus-visible` works there. Accessibility is covered either way: the 2 px Contrast border already meets WCAG 2.4.7 for mouse and keyboard. |
-| T12 | Variant names | **`Informative` / `Selectable` / `Link`** (rename `Action` → `Selectable`). New variant property `Status` = None / Success / Warning / Danger (only Informative uses the non-None values). | "Action" says nothing about selection, and the code prop reads better (`variant="selectable"`). Renaming a value keeps the component keys. |
+| T8 | **Info status:** board 3 dropped it along with Neutral. Keep it? | ✅ **Dropped** (Eki). An Informative tag with an `info-circle` start icon covers the rare case. Status = Success / Warning / Danger. | Info and Neutral would share the Informative look anyway (S1 put both on the same fill). Fewer values, and no "which grey tag do I use" question. |
+| T9 | **Selected hover** is drawn as a `Surface/Raised` fill + the 2 px Contrast border. On a Raised surface that's identical to Selected (1.00:1), and on Background / Foreground it's 1.06–1.30:1. | ✅ **Eki: keep `Surface/Raised`** (selected hover = Raised fill + the 2 px Contrast border, no state layer). | Recorded trade-off: on a Raised surface selected hover looks the same as Selected, and on Background / Foreground the change is 1.06–1.30:1. The pointer is on the tag, so it's a mild issue. I had recommended the 8 % `Graphic/Primary` state layer. |
+| T10 | **Pressed on Selectable.** Not drawn on the board. Today there are 4 `Active` variants (Action × Selected × S/M). | ✅ **No Pressed state for Selectable.** A click toggles Selected right away, the same as inputs having no pressed state. The 4 `Active` variants become the `Disabled` ones in place (keys kept); first count their instances and reset any to Enabled. Link keeps Pressed. | Fewer variants, and no third border look to define. Converting in place avoids orphaned instances. |
+| T11 | **Rose ring on inputs, keyboard only** (Eki asked whether that's possible). | ✅ **Yes, with a small script in code.** Figma just uses the `Focus` boolean as on every other component. | CSS `:focus-visible` alone **doesn't** do it for text inputs: browsers match it on mouse click too, because the field expects keyboard input. Code needs input-modality tracking (a `keydown` / `pointerdown` listener sets `data-modality` on `<html>`, then `[data-modality="keyboard"] .field:focus-within` shows the ring). Select triggers are buttons, so plain `:focus-visible` works there. Accessibility is covered either way: the 2 px Contrast border already meets WCAG 2.4.7 for mouse and keyboard. |
+| T12 | Variant names | ✅ **`Informative` / `Selectable` / `Link`** (rename `Action` → `Selectable`). New variant property `Status` = None / Success / Warning / Danger (only Informative uses the non-None values). | "Action" says nothing about selection, and the code prop reads better (`variant="selectable"`). Renaming a value keeps the component keys. |
 
 **Carried over from the first draft (unchanged):**
 - **T1** State values Enabled / Hover / Pressed / Disabled (`Active` → gone, see T10). Informative stays Enabled only.
@@ -81,7 +81,7 @@
 - **T7** Disabled: no fill, `Border/Disabled` (Selectable: at the selected weight when Selected), `Text/Disabled`, no Focus. Link Disabled the same, with no state layer.
 - **Dropped:** T3 (filled `Surface/Brand` selected) and T4 (mandatory check icon on Selected).
 
-**Variant count** (with T8–T10 as recommended):
+**Variant count:**
 
 | Variant | Axes | Variants |
 |---|---|---|
@@ -91,16 +91,16 @@
 | **Total** | | **28** (from 16) |
 
 ## Steps (each needs a "proceed")
-0. **Foundations (Eki or me after "proceed"):** add `Component/Stroke-Selected` (2 / 2 / 4 / 4) to the Size collection, scoped to stroke weight. Eki publishes Foundations. Optional at the same time: Eki's `Border/Strong` adjustment.
+0. ✅ **Foundations:** add `Component/Stroke-Selected` (2 / 2 / 4 / 4) to the Size collection, scoped to stroke weight. Eki publishes Foundations. Optional at the same time: Eki's `Border/Strong` adjustment.
 1. **Reference variants:** Selectable Enabled S / M (Selected False / True), Link Enabled S / M, Informative S / M.
    - T12 value rename (`Action` → `Selectable`), T5 property renames, with an override test.
    - T6 bindings; border weights on `Component/Stroke` / `Component/Stroke-Selected`.
    - Tokens per the Look table. Selected = no fill.
-   - Link: `State layer` (first child, `Graphic/Brand`, hidden in Enabled). Selectable Selected: the T9 state layer (`Graphic/Primary`, hidden in Enabled).
+   - Link: `State layer` (first child, `Graphic/Brand`, hidden in Enabled). Selectable has no state layer (hover is border / fill, T9).
    - Standard `Focus` (2 px, 2 px outset) on Selectable and Link (M is 3 px today).
    - Icons on the label's `Graphic/*` counterpart, shown temporarily for the ghost-binding check.
 2. **States:**
-   - Rebuild the existing Hover variants in place from the references (Selectable: `Border/Strong`; Selected hover: state layer).
+   - Rebuild the existing Hover variants in place from the references (Selectable: `Border/Strong`; Selected hover: `Surface/Raised` fill, T9).
    - T10: count `Active` instances, reset them, convert the 4 `Active` variants in place to `Disabled`.
    - Add Link Hover / Pressed / Disabled (cloned, refs restored).
 3. **Status merge:**
@@ -134,3 +134,9 @@
   - Status tag is deprecated; its instances keep working until swapped.
 - Option order can't be set through the API: Eki reorders `Status` (None, Success, Warning, Danger) and `State` after step 3.
 - `Component/Stroke-Selected` needs a Foundations publish **before** the Components publish, or the binding points at an unpublished variable.
+
+## Log
+- **Step 0 (2026-11-04):** `Component/Stroke-Selected` created in EDS Foundations, Size collection (`VariableID:78:2`, key `b1534ad4…`).
+  - FLOAT, S 2 · M 2 · L 4 · XL 4. Scope: stroke weight only. Code syntax `var(--component-stroke-selected)`.
+  - Description: border width of selected tags and segments, and of an active input; double `Component/Stroke`; paired with `Border/Contrast`.
+  - It sits right after `Component/Stroke` in the collection. **Waiting for Eki's Foundations publish** (and the `Border/Strong` tweak, if that goes in the same publish) before step 1.
