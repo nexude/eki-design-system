@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). **Tag rebuilt 2026-11-04 (item 5, Status tag merged in as item 6)**, waiting for Eki's publish. Next: SegmentedControl (new item 5b) or Checkbox (item 7).
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). **Tag rebuilt and published 2026-11-04 (item 5, Status tag merged in as item 6).** Next: SegmentedControl (new item 5b) or Checkbox (item 7).
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -424,7 +424,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Label contrast ≥ 5.27 (Light) / 6.63 (Dark).
    - `.NavigationLink` deprecated: 648 instances to swap in the Header, Footer, Breadcrumb and docs reworks.
    - Inline links: a range recipe, no component (Conventions §4).
-5. - [x] **Tag.** Rebuilt 2026-11-04 following `docs/plans/tag-v1.md`. Waiting for Eki to publish.
+5. - [x] **Tag.** Rebuilt 2026-11-04 following `docs/plans/tag-v1.md`. Published 2026-11-04.
    - **28 variants:** Informative (S / M × Status None / Success / Warning / Danger), Link (S / M × Enabled / Hover / Pressed / Disabled), Selectable (S / M × Enabled / Hover / Disabled × Selected).
    - **New look:** Selectable = `Surface/Raised` + `Border/Input`, hover `Border/Strong`; Selected = no fill + `Border/Contrast` on the new `Component/Stroke-Selected`, hover adds `Surface/Raised`; Link = `Border/Brand` outline + `Graphic/Brand` state layer. Square corners and uppercase labels kept.
    - Height model, `Start icon` / `End icon`, standard Focus, Disabled added; `Action` → `Selectable`, `Active` → removed (converted to Disabled in place).

@@ -1,6 +1,6 @@
 # Tag v1: plan
 
-**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–5 done (plus the Status tag swap). Waiting for Eki's publish. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–5 done (plus the Status tag swap). **Published by Eki 2026-11-04.** · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
 **Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
 
 **Not in this plan (recorded here, built later):**
@@ -229,4 +229,4 @@
   - **Tag page › Specifications › States table** rebuilt: rows Informative / Link / Selectable / Selected × columns Enabled / Hover / Pressed / Disabled / Focus (blank where a state doesn't exist), rows aligned with the titles. The rest of the Tag page (examples, usage text) still describes the old Action / Status label look and the HDS-era pill links; that's a separate docs pass, not done here.
   - **Audit:** handoff line, S1 rules table (selected tags row, Text fields revised), **S1-c revised** entry, height-model table (Tag 28 / 28), Phase 3 note, items 5 (done), **5b SegmentedControl (new)**, 6 (merged), 11 (TextField active state).
   - **Skill draft:** `Component/Stroke-Selected`, the border model (inputs + tags), a Tag paragraph, and the new pitfalls: restore refs by type + name, failed scripts roll back entirely, new nodes go to the current page, no Hug height after swaps, bound paints reset opacity, set screenshots render with mixed modes.
-
+- **Published by Eki, 2026-11-04.**
