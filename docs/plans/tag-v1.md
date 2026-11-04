@@ -1,6 +1,6 @@
 # Tag v1: plan
 
-**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Step 0 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–1 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
 **Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
 
 **Not in this plan (recorded here, built later):**
@@ -92,7 +92,7 @@
 
 ## Steps (each needs a "proceed")
 0. ✅ **Foundations:** add `Component/Stroke-Selected` (2 / 2 / 4 / 4) to the Size collection, scoped to stroke weight. Eki publishes Foundations. Optional at the same time: Eki's `Border/Strong` adjustment.
-1. **Reference variants:** Selectable Enabled S / M (Selected False / True), Link Enabled S / M, Informative S / M.
+1. ✅ **Reference variants:** Selectable Enabled S / M (Selected False / True), Link Enabled S / M, Informative S / M.
    - T12 value rename (`Action` → `Selectable`), T5 property renames, with an override test.
    - T6 bindings; border weights on `Component/Stroke` / `Component/Stroke-Selected`.
    - Tokens per the Look table. Selected = no fill.
@@ -140,3 +140,22 @@
   - FLOAT, S 2 · M 2 · L 4 · XL 4. Scope: stroke weight only. Code syntax `var(--component-stroke-selected)`.
   - Description: border width of selected tags and segments, and of an active input; double `Component/Stroke`; paired with `Border/Contrast`.
   - It sits right after `Component/Stroke` in the collection. **Waiting for Eki's Foundations publish** (and the `Border/Strong` tweak, if that goes in the same publish) before step 1.
+- **Step 1 (2026-11-04, Eki named a version first):**
+  - `Action` → `Selectable` had already been done by Eki.
+  - **Properties renamed (IDs kept):** `Show left icon` → `Show start icon`, `Left icon` → `Start icon`, `Right icon` → `End icon`, `Show right icon` → `Show end icon`. Layers `iconLeft` / `iconRight` → `iconStart` / `iconEnd` in all 16 variants.
+  - **Override test:** a temporary Selectable M instance with "Filter", the start icon swapped to `x` and both icons shown kept everything through the renames. Deleted afterwards. Side note: an instance whose start icon was swapped keeps the old layer name `iconLeft` (a name override). Harmless, because overrides match by ID, not name.
+  - **T6, all 16 variants:** root height on `Component/Height` (M had none), root gap 0 (M Informative was a raw 8), label wrapper padding on `Component/Padding-X` (S was a raw 4), label wrapper gap 0.
+  - **Focus, all 16:** the standard ring (2 px outside, 2 px outset, Stretch / Stretch, same as Button). M was 3 px.
+  - **Reference tokens (8 variants, Enabled):**
+
+    | Variant | Fill | Border | Label / icons |
+    |---|---|---|---|
+    | Informative S / M | `Surface/Raised` | none | `Text/Secondary` / `Graphic/Secondary` |
+    | Link S / M | none | `Border/Brand` on `Component/Stroke` | `Text/Brand` / `Graphic/Brand` |
+    | Selectable S / M | `Surface/Raised` | `Border/Input` on `Component/Stroke` | `Text/Primary` / `Graphic/Primary` |
+    | Selectable S / M, Selected | none | `Border/Contrast` on `Component/Stroke-Selected` | `Text/Primary` / `Graphic/Primary` |
+
+  - **Link:** `State layer` added as the first child (`Graphic/Brand`, opacity on `Opacity/Hover`, Stretch / Stretch, hidden), Focus second.
+  - **Check:** all 8 references have Foundations-only colours (no local, missing, raw or retired), no explicit modes on icons, icon refs intact. Icon vectors were shown temporarily to recolour and check them.
+  - **Preview:** `TEMP Tag step 1 review` on the Tag page (Light / Dark × Background / Foreground / Raised, S and M, with a focus example). Hover / Active variants are untouched until step 2, so they still show the old look.
+
