@@ -1,6 +1,6 @@
 # SegmentedControl v1: plan
 
-**Status:** draft, waiting for sign-off · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (G1–G8 as recommended). Step 1 (spike) done, waiting for Eki's review · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
 **Origin:** Eki, Tag redesign (scratch boards 2–3, `919:6033` and `928:6504` in the Design System Playground). Audit Phase 4, item 5b.
 
 ## Problem
@@ -64,7 +64,7 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
 | `SegmentedControl` | Size 2 × Width 2 | 4 |
 
 ## Steps (each needs a "proceed")
-1. **Spike in the Playground:** build G1 + G2 from real tokens next to board 3, in Light / Dark on the three surfaces, with a selected segment at the start, middle and end, a hovered segment, icon-only, Fill width and the focus ring. Eki confirms the construction before anything goes into the library.
+1. ✅ **Spike in the Playground:** build G1 + G2 from real tokens next to board 3, in Light / Dark on the three surfaces, with a selected segment at the start, middle and end, a hovered segment, icon-only, Fill width and the focus ring. Eki confirms the construction before anything goes into the library.
 2. **`.SegmentedControl/Segment`** (12 variants) on a new `SegmentedControl` page in EDS Components: tokens per the Look table, height model, label wrapper like Tag, `iconStart` on `Icon/Size`, icons on the `Graphic/*` counterpart, `Show divider` linked to the right-border layer. Override test.
 3. **`SegmentedControl`** (4 variants): auto-layout of 5 segment instances, segment 1 selected by default, `Show segment 3–5` booleans, `Focus` ring layer, nested instances exposed, explicit Size mode per variant, Fill = segments set to Fill. Test: change labels, select segment 3, turn off segment 2's divider, switch Size, all survive.
 4. **Verify:** structure, tokens, bindings, no local / raw / retired colours, contrast table, review grid (Light / Dark × surfaces).
@@ -84,3 +84,12 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
 - **The `Show divider` toggle is manual in Figma.** A forgotten toggle shows a double line next to the selected segment. It only affects mockups, and the description says so. If it bothers in use, G1's per-position variants are the fallback.
 - **Confusion with Tabs.** The description and Conventions need a clear "use Tabs for content panels, SegmentedControl for view modes and filters of the same content".
 - New component, so nothing breaks for consumers.
+
+## Log
+- **Step 1, spike (2026-11-04):** board `SegmentedControl spike · scratch` (`940:7259`) on the Playground Scratch page, below board 3. Light and Dark × Background / Foreground / Raised, 14 cases each: selected first / middle / last, the "forgot the toggle" double line, hover (G3), selected hover, the control-level focus ring (G2), icon-only, Fill 360 px, Size S, a disabled segment (two versions), 2 segments, 5 text-only segments.
+  - Segments are Tag instances with **every** token overridden (fill, per-side border weights bound to `Component/Stroke` / `Component/Stroke-Selected`, label and icon colours), because the Playground still holds the pre-publish Tag (16 variants, `Action`). Eki: accept the EDS Components update in the Playground when convenient. **Pitfall for the skill:** `importComponentSetByKeyAsync` returns the file's existing copy of a library component, not necessarily the latest publish, until the file accepts the update.
+  - **G1 works:** selected first / middle / last read clean with one `Show divider` off; the forgotten toggle shows the double line as expected.
+  - **G2 works:** the ring around the whole control is visible on every side and surface.
+  - **G3** is acceptable: the hovered segment's left edge stays `Border/Input`; in Light the 3-sided `Border/Strong` is clearly readable.
+  - **Finding, disabled segment:** with Tag's Disabled look (`Border/Disabled`, 1.00–1.20:1), a disabled segment loses its outline and the control looks like it ends one segment early. **Proposed G7b:** inside a SegmentedControl a disabled segment keeps `Border/Input` borders (the control's structure) and only its label and icon go `Text/Disabled` / `Graphic/Disabled`, no fill. Shown as the "Alternative" row.
+
