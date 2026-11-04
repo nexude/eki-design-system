@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). Next: Tag (item 5).
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). **Tag rebuilt 2026-11-04 (item 5, Status tag merged in as item 6)**, waiting for Eki's publish. Next: SegmentedControl (new item 5b) or Checkbox (item 7).
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -107,8 +107,9 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
 | Element | Rest | Hover | Pressed |
 |---|---|---|---|
 | Any interactive control (buttons, IconButton, tags, menu items, tabs, accordion headers, pagination, checkbox and radio halo) | base tokens | **state layer**: content colour × `Opacity/Hover` | content colour × `Opacity/Pressed` |
-| Selected (tabs, tags, menu items) | `Surface/Selected` etc., a persistent state token | selected + state layer | selected + state layer |
-| Text fields, Select (S1-c, decided) | `Border/Input` | border → `Border/Strong` | n/a. **Focus/editing = border → `Border/Contrast`**, inside the field, no outer ring, for mouse *and* keyboard. Also applies when the field is in Danger or Success state: the focus border is neutral, and the status message and icon carry the meaning. |
+| Selected (tabs, menu items) | `Surface/Selected` etc., a persistent state token | selected + state layer | selected + state layer |
+| Selected tags and segments (2026-11-04, Tag v1) | no fill + `Border/Contrast` on `Component/Stroke-Selected` | adds a `Surface/Raised` fill | n/a |
+| Text fields, Select (S1-c, **revised 2026-11-04**) | `Border/Input` | border → `Border/Strong` | n/a. **Focus/editing = no fill + `Border/Contrast` on `Component/Stroke-Selected`** (double weight), inside the field, for mouse *and* keyboard, **plus** the `Border/Focus` ring on keyboard focus only. Also applies when the field is in Danger or Success state: the focus border is neutral, and the status message and icon carry the meaning. |
 | Link (inline text) (S1-b, decided) | `Text/Brand` + 1 px underline | state layer (`Text/Brand` × `Opacity/Hover`) | state layer (× `Opacity/Pressed`) |
 | Keyboard focus (buttons, links, tabs, checkbox, radio and so on) | n/a | n/a | **Never an overlay.** The `Border/Focus` ring, shown only on `:focus-visible` (keyboard), not on mouse click. Text inputs use their in-field focus border instead. |
 | Disabled | `*/Disabled` | no overlay | no overlay |
@@ -118,6 +119,7 @@ The robust rule (the one Material uses) is that **the overlay colour is the cont
   - **Refined 2026-11-01 (Eki), applied to Button and IconButton (all 288 state layers), and the Figma Conventions page (recipe and diagram caption) updated:** the state layer binds to the label's **`Graphic/*` counterpart** (the icon colour), not the `Text/*` variable itself. Same logic, more flexible, because `Text/*` is scoped to text fills only. In code that means `var(--state-layer-color)` set to the tone's graphic token rather than `currentColor`, since Brand, Success and Danger have different Text and Graphic values in light mode.
 - [x] **S1-b: Links use the overlay** (decided, test row C): `Text/Brand` with a 1 px underline at rest (that alone fixes the WCAG 1.4.1 failure), plus a state layer tinted `Text/Brand` × `Opacity/Hover` / `Opacity/Pressed`. The text colour never changes, so `Text/BrandHover` / `Text/BrandActive` can retire.
   - **Code note:** an inline link can wrap onto two lines. The usual state-layer trick (an absolutely positioned pseudo-element) would cover the whole bounding box, not the text runs. For links, use a background instead: `background-color: color-mix(in srgb, currentColor var(--opacity-hover), transparent)` with `box-decoration-break: clone`. Same visual, and it follows line wraps.
+- [x] **S1-c revised (Eki, 2026-11-04, scratch board 3 + Tag v1):** the active field drops its fill (transparent, like a selected tag) and the border doubles via the new `Component/Stroke-Selected` (2 / 2 / 4 / 4), which supersedes option a) below. The rose `Border/Focus` ring comes back for **keyboard focus only**; code needs input-modality tracking because `:focus-visible` matches text inputs on mouse click too (Conventions §4). Built in the TextField / Select reworks (items 11–12); Conventions already describe the target.
 - [x] **S1-c: Inputs use neutral border changes** (decided, test row C as modified by Eki): rest `Border/Input` → hover `Border/Strong` → focus `Border/Contrast`. No state layer on fields and no outer focus ring. Danger and Success fields also take the neutral focus border. `Border/BrandHover` / `BrandActive` can retire.
   - Checked: rest → focus is a 5.0:1 change in light and 4.2:1 in dark (≥ 3:1, meets WCAG 2.4.13). Focus border vs field is 21:1 / 14.5:1.
   - **S1-c2 (decided: accept as is, option c):** hover and focus look almost the same. `Border/Strong` → `Border/Contrast` is only 1.45:1 (light) / 1.41:1 (dark). A mouse user hovering a field and then clicking into it gets very little "you're editing now" feedback. Options:
@@ -284,8 +286,8 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 
 | Status | Components |
 |---|---|
-| ✅ Height-bound | **Button (144/144, 2026-11-01)**, **IconButton (144/144, 2026-11-01)**, Status tag (4/4), .Tab (4/4), SearchInput (5/5), NumberInput (13/13) |
-| ⚠️ Partial | Tag 8/16. Text field 1/8. Select 1/6. |
+| ✅ Height-bound | **Button (144/144, 2026-11-01)**, **IconButton (144/144, 2026-11-01)**, **Tag (28/28, 2026-11-04)**, Status tag (4/4, deprecated), .Tab (4/4), SearchInput (5/5), NumberInput (13/13) |
+| ⚠️ Partial | Text field 1/8. Select 1/6. |
 | ⏳ Old min/max + Padding-Y rule | .Menu item, Tabs, Accordion, PasswordInput, DateInput, FileInput, .Multiselect.Tags |
 | ❌ Raw | Checkbox, RadioButton, ToggleButton, Notification, Tooltip, Dialog, Link (inline, exempt from the size pattern) |
 | ❓ Check | Fieldset has 6 `Component/Height` bindings. A fieldset isn't a control, so this is probably a mis-bind. |
@@ -364,7 +366,7 @@ EDS is documented in-file as "heavily based on the Helsinki Design System". Ever
 - [ ] **Button has inconsistent hover and disabled tokens.** Brand uses `Surface/NeutralHover` for hover, Neutral uses `Surface/HoverOverlay`. `Primary/Monochrome/Disabled` uses `DisabledStrong` + `Text/Primary`, while all the others use `DisabledSubtle` + `Text/Disabled`.
 - [ ] **Menu has a focus ring baked in.** All 16 variants of `16925:10301` have an item with `Focus=true`.
 - [ ] **IconButton covers only 1 state and 1 colour.** It needs parity with Button: the Q3 grid × 4 states.
-- [ ] **.Tab has `State=Enabled` only.** Tag has no Disabled.
+- [ ] **.Tab has `State=Enabled` only.** (Tag got Disabled in Tag v1, 2026-11-04.)
 - [ ] **Text field `Size=L` has no Size mode.** It silently renders M tokens. M exists only in `State=Enabled`.
 - [ ] **Accordion (S/M/L) and Dialog (M/S) have Size variants but no Size modes.**
 
@@ -422,13 +424,19 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Label contrast ≥ 5.27 (Light) / 6.63 (Dark).
    - `.NavigationLink` deprecated: 648 instances to swap in the Header, Footer, Breadcrumb and docs reworks.
    - Inline links: a range recipe, no component (Conventions §4).
-5. - [ ] **Tag.** Height model (8/16 done). Add Disabled. `Start icon` / `End icon` (today Left/Right). Raw 4 px label padding.
-6. - [ ] **StatusTag.** Status = Neutral / Info / Success / Warning / Danger (today Neutral / Success / Alert / Error, with no Info). Icon mandatory for non-neutral. Info and Neutral share a fill (`Surface/Foreground`, per C1), so the icon is what tells them apart. Only `Size=M` exists, so decide whether S is needed.
+5. - [x] **Tag.** Rebuilt 2026-11-04 following `docs/plans/tag-v1.md`. Waiting for Eki to publish.
+   - **28 variants:** Informative (S / M × Status None / Success / Warning / Danger), Link (S / M × Enabled / Hover / Pressed / Disabled), Selectable (S / M × Enabled / Hover / Disabled × Selected).
+   - **New look:** Selectable = `Surface/Raised` + `Border/Input`, hover `Border/Strong`; Selected = no fill + `Border/Contrast` on the new `Component/Stroke-Selected`, hover adds `Surface/Raised`; Link = `Border/Brand` outline + `Graphic/Brand` state layer. Square corners and uppercase labels kept.
+   - Height model, `Start icon` / `End icon`, standard Focus, Disabled added; `Action` → `Selectable`, `Active` → removed (converted to Disabled in place).
+   - Verifier 28 / 28. Contrast: all labels ≥ 4.77; the one sub-3:1 value is the Link tag's `Border/Brand` on Light Foreground (2.90, a token question shared with Secondary Brand buttons).
+   - Follow-ups: Eki tunes `Border/Strong` (hover vs selected is only 1.45:1); the Tag page's examples and docs text still describe the old Action / Status label look (docs pass).
+5b. - [ ] **SegmentedControl** (new v1 component, Eki 2026-11-04). Joined segments, single choice (radio-group semantics), built on the Selectable tag look: segments `Surface/Raised` + `Border/Input` with 1 px dividers, the selected segment 2 px `Border/Contrast` all round and no fill, hover `Border/Strong`. Overlap neighbours by −1 px. S / M, optional start icon. Its own plan comes next.
+6. - [x] **StatusTag → merged into Tag** (2026-11-04). `Variant = Informative` + `Status` = None / Success / Warning / Danger (no Info or Neutral; a plain Informative tag covers them). Status fill `Surface/{Status}Subtle`, label `Text/{Status}`, icon fixed and always shown. The `Status tag` set is deprecated; 31 of its 32 direct instances were swapped (393 → 1). The last one is a count badge in Header › `.Dropdown.link`, which needs a Badge in the Header rework before the set can be quarantined.
 7. - [ ] **Checkbox.** Remove `Type=Done` (strikethrough is to-do app logic, not checkbox). Move it to the consuming app. Field anatomy (Label, Description, Status). Raw spacing (120).
 8. - [ ] **Radio.** Move Focus out of State. Add Status. Bind the circle radius to `Radius/Full` (raw 20 today).
 9. - [ ] **Toggle.** Split `Type=On | Off | On Horizontal | Off Horizontal` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.
 10. - [ ] **Field anatomy** (private: `.Field/Label`, `.Field/Message`). Label + required/optional indicator, Description, status message with icon. Built once and reused by every input, it replaces about 9 copies of the same thing.
-11. - [ ] **TextField.** Fill the Size × State matrix (today 8/14), fix the L mode bug, add `Show label` (visually hidden), `Status`. Drop the `Tags` boolean (that's Select's job). Value text ≥ 16 px (N4). Bind the border weight to `Component/Stroke` (B1).
+11. - [ ] **TextField.** Fill the Size × State matrix (today 8/14), fix the L mode bug, add `Show label` (visually hidden), `Status`. Drop the `Tags` boolean (that's Select's job). Value text ≥ 16 px (N4). Bind the border weight to `Component/Stroke` (B1). **Active state per S1-c revised:** no fill, `Border/Contrast` on `Component/Stroke-Selected`; keyboard ring via the `Focus` boolean.
 12. - [ ] **Select + Menu.** Resolve the duplicates (3.1). Menu: S / M / L only, no baked-in focus. Replace `State=Danger hover` with `Tone=Danger`. Replace `Focus 2`. Rename the `Group` slot. Select: matrix 6/16, no description, uses `.Select menu` and Spinner. Decide one `Menu` primitive that Select, the Header dropdown and context menus all reuse.
 13. - [ ] **Tabs.** Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
 14. - [ ] **Notification.** Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.

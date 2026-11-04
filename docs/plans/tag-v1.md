@@ -1,6 +1,6 @@
 # Tag v1: plan
 
-**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–4 done (plus the Status tag swap). · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–5 done (plus the Status tag swap). Waiting for Eki's publish. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
 **Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
 
 **Not in this plan (recorded here, built later):**
@@ -112,7 +112,7 @@
    - structure = reference, tokens per the Look table, border weights on the two stroke tokens, no retired / local / raw colours, no explicit icon modes
    - contrast: label and icon on each fill, borders vs the three surfaces, selected vs unselected in both modes
    - a review grid on the Tag page (Light / Dark × Background / Foreground / Raised)
-5. **Docs:**
+5. ✅ **Docs:**
    - Conventions (md and Figma page): §2 `Status` on Tag; §4 a Tags row (border hover exception, transparent selected, T9), the Text fields row (revised S1-c: transparent + `Stroke-Selected`, T11 keyboard ring), the `Selected` row; §3 the `Component/Stroke-Selected` token; the Neutral Secondary button rule.
    - Audit: item 5 done, item 6 merged into Tag, item 11 (TextField) gets the new border model, a new SegmentedControl item; S1-c and S1-c2 marked revised.
    - Skill draft.
@@ -217,4 +217,16 @@
   - **Review grid:** `TEMP Tag review` on the Tag page, right of the Tag doc frame: all 28 variants (rows × Enabled / Hover / Pressed / Disabled, M and S), Light / Dark × Background / Foreground / Raised.
   - **Housekeeping:** the step 1–3 review frames had been created on the EDS Overview page (scripts append new nodes to the *current* page, not the set's page). Deleted. **For the skill:** `setCurrentPageAsync` to the target page before creating review frames.
   - **Pitfall:** a `use_figma` script that throws is rolled back **as a whole**, including edits made before the error. My first end-icon fix vanished that way. **For the skill:** keep fixes and fragile reads in separate calls, and read back after writing.
+- **Step 5 (2026-11-04):**
+  - **`conventions.md` and the Figma Conventions page** (kept in sync):
+    - §1 example `StatusTag` → `Tag`.
+    - §2 new `Status` (Tag) row: None / Success / Warning / Danger, Informative only.
+    - §3 status icon is unlinked (can't be hidden or swapped); status tag tokens.
+    - §4 table: Controls row says *Link* tags; new **Selectable tags, segments** row; **Text fields** row revised (no fill + `Stroke-Selected`, plus the keyboard-only ring); **Selected** split into tags / segments (new look) and tabs / menu items (decided later).
+    - §4 bullets: the border model table, the keyboard-only ring recipe (input modality tracking), tags vs buttons (avoid Neutral Secondary next to tags), "inputs, selectable tags and segments are the exception".
+    - §5 `Component/Stroke-Selected` row.
+    - Migration notes: Stroke bound on Tag, `Stroke-Selected` on Tag only (inputs still old), Status tag deprecated with 1 instance left.
+  - **Tag page › Specifications › States table** rebuilt: rows Informative / Link / Selectable / Selected × columns Enabled / Hover / Pressed / Disabled / Focus (blank where a state doesn't exist), rows aligned with the titles. The rest of the Tag page (examples, usage text) still describes the old Action / Status label look and the HDS-era pill links; that's a separate docs pass, not done here.
+  - **Audit:** handoff line, S1 rules table (selected tags row, Text fields revised), **S1-c revised** entry, height-model table (Tag 28 / 28), Phase 3 note, items 5 (done), **5b SegmentedControl (new)**, 6 (merged), 11 (TextField active state).
+  - **Skill draft:** `Component/Stroke-Selected`, the border model (inputs + tags), a Tag paragraph, and the new pitfalls: restore refs by type + name, failed scripts roll back entirely, new nodes go to the current page, no Hug height after swaps, bound paints reset opacity, set screenshots render with mixed modes.
 
