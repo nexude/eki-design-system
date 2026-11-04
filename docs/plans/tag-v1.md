@@ -1,10 +1,14 @@
 # Tag v1: plan
 
-**Status:** draft, waiting for sign-off · **Scope:** `Tag` component set (`369:6342`) on the Tag page of EDS Components · **Date:** 2026-11-01
-**Not in scope:** `Status tag` (`369:6576`, v1 item 6), which is on the same page. It's planned next (Status vocabulary, mandatory icon, Info).
+**Status:** rewritten 2026-11-04 after scratch board 3. Design decisions locked by Eki; T8–T11 below still need a yes. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
+
+**Not in this plan (recorded here, built later):**
+- **SegmentedControl**: a new v1 component with its own plan after Tag (see the end of this file).
+- **Text field and other inputs**: the new border model (T6) applies to them, but it's built in their own reworks (audit Phase 4, items 11–12). Only the docs change now.
 
 ## Current state (read 2026-11-01)
-- **Axes:** `Variant` Informative / Action / Link · `State` Enabled / Hover / **Active** · `Size` S / M · `Selected` False / True. 16 variants:
+- **Tag axes:** `Variant` Informative / Action / Link · `State` Enabled / Hover / **Active** · `Size` S / M · `Selected` False / True. 16 variants:
 
   | Variant | What it is | Variants |
   |---|---|---|
@@ -13,13 +17,8 @@
   | Action | filter chip | 12 (Enabled / Hover / Active × Selected) |
 
 - **Root:** S has height on `Component/Height`; **M has no height binding**. Padding-X is bound, root gap is 0, except M Informative (a raw 8).
-- **Label wrapper:**
-  - S padding is a **raw 4** (equal to `Padding-X` at S).
-  - M padding is bound to `Component/Padding-X`.
-  - The gap is a raw 4 (inert: one child).
-
-  This is the same pattern as Button (D4): padding on both the root and the label wrapper.
-- **Tokens:**
+- **Label wrapper:** S padding is a **raw 4**, M padding is bound to `Component/Padding-X`, gap is a raw 4 (inert). Same pattern as Button (D4).
+- **Tokens today:**
 
   | Variant | Fill | Border | Label |
   |---|---|---|---|
@@ -28,37 +27,110 @@
   | Action | `Surface/Raised` | `Border/Input` 1 px | `Text/Primary` |
   | Action, Selected | `Surface/Brand` | none | `Text/Inverse` |
 
-  Hover / Active use the **retired** `Surface/NeutralHover`, `Surface/Selected` (as pressed), `Border/BrandHover`, `Border/BrandActive`, `Surface/BrandHover` and `Surface/BrandActive`.
+  Hover / Active use the **retired** `Surface/NeutralHover`, `Surface/Selected`, `Border/BrandHover`, `Border/BrandActive`, `Surface/BrandHover`, `Surface/BrandActive`.
 - **Focus:** 2 px at S, **3 px at M**.
-- **Properties:** `Show left icon`, `Left icon` (`check`), `Label`, `Right icon` (`x`), `Show right icon`, `Focus`. The icon layers are `iconLeft` / `iconRight`.
-- **Text:** `Label/XXS Medium` (10 px) at S, a known N4 exception. `Label/S Medium` at M.
-- The icon slots are hidden, so a read-only check can't see ghost bindings inside them. The rebuild verifier shows them temporarily, as it did for Button.
+- **Properties:** `Show left icon`, `Left icon` (`check`), `Label`, `Right icon` (`x`), `Show right icon`, `Focus`. Layers `iconLeft` / `iconRight`.
+- **Text:** `Label/XXS Medium` (10 px) at S (known N4 exception), `Label/S Medium` at M.
+- **Status tag (`369:6576`):** published, `Size=M` only, Status = Neutral / Success / Alert / Error, a `Show status icon` toggle, height-bound (4/4).
 
-## Decisions needed
+## Locked decisions (Eki, boards 2–3)
+
+### Look
+
+| Tag | Fill | Border | Label / icon | Hover | Pressed |
+|---|---|---|---|---|---|
+| **Informative** | `Surface/Raised` | none | `Text/Secondary` | n/a (static) | n/a |
+| **Informative + Status** | `Surface/{Status}Subtle` | none | `Text/{Status}` + `Graphic/{Status}` icon, **icon mandatory** | n/a | n/a |
+| **Link** | none | `Border/Brand`, `Component/Stroke` | `Text/Brand` / `Graphic/Brand` | state layer `Graphic/Brand` × `Opacity/Hover` | × `Opacity/Pressed` |
+| **Selectable** (unselected) | `Surface/Raised` | `Border/Input`, `Component/Stroke` | `Text/Primary` / `Graphic/Primary` | border → `Border/Strong`, same weight | see T10 |
+| **Selectable, selected** | **none** (takes the surface beneath) | `Border/Contrast`, **`Component/Stroke-Selected`** (2 px at S/M) | `Text/Primary` / `Graphic/Primary` | see T9 (board: `Surface/Raised` fill) | see T10 |
+| **Focus (keyboard)** | | `Border/Focus` 2 px ring, 2 px outset, `:focus-visible` only | | | |
+
+- **Shape and type stay:** square corners, UPPERCASE `Label/*` styles.
+- **No mandatory check or plus icons** on selectable tags. Start / end icons stay optional.
+- **Status values: Success / Warning / Danger.** Neutral isn't a status: the plain Informative tag covers it. (Info: see T8.) Status label colour is `Text/{Status}` (Eki's board edit; S1 had `Text/Primary`). Contrast is fine: label and icon ≥ 5.73 (Light) / 6.20 (Dark) on their subtle fill.
+- **The Link tag looks like a Secondary Brand button.** Accepted: the semantic difference is small.
+- **Selectable tags hover with a border, not a state layer.** That's an exception to the Conventions §4 "Controls" row, so tags read as part of the input family. `Border/Strong` is very close to `Border/Contrast` today (Light 13.7 vs 19.8 on Background), so hover and selected differ mostly by weight. **Eki will adjust `Border/Strong` in Foundations**; nothing to do in this plan.
+- **Usage rule:** avoid Neutral Secondary buttons next to tags and segmented controls. A 2 px black outline is the selected look here.
+
+### Border model (tags, segments and inputs)
+
+| Size | Rest | Hover | Selected / active (editing) | Keyboard focus |
+|---|---|---|---|---|
+| S / M | 1 px `Border/Input` | 1 px `Border/Strong` | 2 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
+| L / XL | 2 px | 2 px `Border/Strong` | 4 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
+
+- **New token `Component/Stroke-Selected`** (Size collection): S 2 · M 2 · L 4 · XL 4. Double `Component/Stroke`. It replaces the `Component/Stroke-Focus` (2/2/3/3) fallback that S1-c2 option a) proposed.
+- **Inputs (revises S1-c):** the active field drops its fill (transparent, like a selected tag), and the border goes to `Border/Contrast` at `Component/Stroke-Selected`. Eki may revisit the transparent fill in use. Danger / Success fields still take the neutral focus border.
+- **Rose ring on inputs:** keyboard only, see T11.
+
+## Decisions still needed
 
 | # | Question | Recommendation | Why |
 |---|---|---|---|
-| T1 | State values | **Enabled / Hover / Pressed / Disabled** (`Active` → `Pressed`). Informative stays Enabled only. Link and Action get all four. | Conventions §2. Link is clickable but has no states today. Disabled is missing (audit 3.2). |
-| T2 | Hover / pressed | **S1 state layer** in the label's `Graphic/*` counterpart, the same as Button. Retire the hover / active colours. | It's the decided mechanism. |
-| T3 | Selected look (Action) | **Keep `Surface/Brand` + `Text/Inverse`** (filled), with the state layer on top for hover / pressed. | A clear selected state with strong contrast, matching Button Primary. The Conventions §4 "Selected" row (`Surface/Selected`) gets a note: "or a component-specific selected fill (Tag: `Surface/Brand`)". |
-| T4 | A non-colour cue for Selected | **Show a `check` start icon in Selected = True** (an unlinked layer, like the Loading loader). | WCAG 1.4.1: selection shouldn't rely on the colour change alone. Tag already defaults its start icon to `check`. Same mechanism as Loading, because boolean defaults are per set. |
-| T5 | Names | `Show start icon` / `Start icon` / `End icon` / `Show end icon`, and layers `iconStart` / `iconEnd`. **Keep** Informative / Action / Link. | Conventions §1. The variant names are clear enough. Say if you want e.g. `Static` / `Filter` / `Link`. |
-| T6 | Size and padding | Height on `Component/Height` at M too. Bind the S label-wrapper padding to `Padding-X`. Root gap 0 everywhere (fix M Informative), label-wrapper gap 0. | The height model, and Button's D4 pattern. |
-| T7 | Disabled look | **D3, as on Button:** `Surface/DisabledSubtle` (Informative / Link) or no fill with `Border/Disabled` (Action), `Text/Disabled`, no Focus. | Consistent with Button. |
+| T8 | **Info status:** board 3 dropped it along with Neutral. Keep it? | **Drop it.** An Informative tag with an `info-circle` start icon covers the rare case. Status = Success / Warning / Danger. | Info and Neutral would share the Informative look anyway (S1 put both on the same fill). Fewer values, and no "which grey tag do I use" question. |
+| T9 | **Selected hover** is drawn as a `Surface/Raised` fill + the 2 px Contrast border. On a Raised surface that's identical to Selected (1.00:1), and on Background / Foreground it's 1.06–1.30:1. | **Use the state layer instead:** `Graphic/Primary` × `Opacity/Hover` over the transparent selected tag. | It's visible on every surface, in both modes, and it's the same mechanism as Link and buttons. The board's first version showed it (Light 8 % tint). |
+| T10 | **Pressed on Selectable.** Not drawn on the board. Today there are 4 `Active` variants (Action × Selected × S/M). | **No Pressed state for Selectable.** A click toggles Selected right away, the same as inputs having no pressed state. The 4 `Active` variants become the `Disabled` ones in place (keys kept); first count their instances and reset any to Enabled. Link keeps Pressed. | Fewer variants, and no third border look to define. Converting in place avoids orphaned instances. |
+| T11 | **Rose ring on inputs, keyboard only** (Eki asked whether that's possible). | **Yes, with a small script in code.** Figma just uses the `Focus` boolean as on every other component. | CSS `:focus-visible` alone **doesn't** do it for text inputs: browsers match it on mouse click too, because the field expects keyboard input. Code needs input-modality tracking (a `keydown` / `pointerdown` listener sets `data-modality` on `<html>`, then `[data-modality="keyboard"] .field:focus-within` shows the ring). Select triggers are buttons, so plain `:focus-visible` works there. Accessibility is covered either way: the 2 px Contrast border already meets WCAG 2.4.7 for mouse and keyboard. |
+| T12 | Variant names | **`Informative` / `Selectable` / `Link`** (rename `Action` → `Selectable`). New variant property `Status` = None / Success / Warning / Danger (only Informative uses the non-None values). | "Action" says nothing about selection, and the code prop reads better (`variant="selectable"`). Renaming a value keeps the component keys. |
 
-**Result:** Informative 2 + Link 8 (S / M × 4 states) + Action 16 (S / M × 4 states × Selected) = **26 variants** (from 16).
+**Carried over from the first draft (unchanged):**
+- **T1** State values Enabled / Hover / Pressed / Disabled (`Active` → gone, see T10). Informative stays Enabled only.
+- **T5** Property names `Show start icon` / `Start icon` / `End icon` / `Show end icon`, layers `iconStart` / `iconEnd` (Conventions §1).
+- **T6** Height on `Component/Height` at M too. Bind the S label-wrapper padding to `Padding-X`. Root gap 0 (fix M Informative), label-wrapper gap 0.
+- **T7** Disabled: no fill, `Border/Disabled` (Selectable: at the selected weight when Selected), `Text/Disabled`, no Focus. Link Disabled the same, with no state layer.
+- **Dropped:** T3 (filled `Surface/Brand` selected) and T4 (mandatory check icon on Selected).
+
+**Variant count** (with T8–T10 as recommended):
+
+| Variant | Axes | Variants |
+|---|---|---|
+| Informative | Size 2 × Status 4 (None / Success / Warning / Danger) | 8 |
+| Link | Size 2 × State 4 | 8 |
+| Selectable | Size 2 × State 3 (Enabled / Hover / Disabled) × Selected 2 | 12 |
+| **Total** | | **28** (from 16) |
 
 ## Steps (each needs a "proceed")
-1. **Reference:** Link Enabled S / M and Action Enabled S / M (Selected False / True).
-   - T5 renames (with an override test)
-   - T6 bindings
-   - State layer + standard Focus, icons on the `Graphic/*` counterpart (shown temporarily for the ghost-binding check)
-   - T4 check icon on Selected
-   - `Active` → `Pressed`
-2. **Rebuild the existing Hover / Pressed** (Action) in place, from the references. Add Link Hover / Pressed / Disabled and Action Disabled (cloned, refs restored).
-3. **Verify:**
-   - structure = reference, tokens, no retired / local / raw colours, no explicit icon modes
-   - contrast: label and icon, state layer, the Selected vs unselected difference
-   - a review grid
-4. **Docs:** Conventions §4 Selected note (T3) in the md and on the Figma page, skill, audit (item 5).
-5. **Eki publishes.**
+0. **Foundations (Eki or me after "proceed"):** add `Component/Stroke-Selected` (2 / 2 / 4 / 4) to the Size collection, scoped to stroke weight. Eki publishes Foundations. Optional at the same time: Eki's `Border/Strong` adjustment.
+1. **Reference variants:** Selectable Enabled S / M (Selected False / True), Link Enabled S / M, Informative S / M.
+   - T12 value rename (`Action` → `Selectable`), T5 property renames, with an override test.
+   - T6 bindings; border weights on `Component/Stroke` / `Component/Stroke-Selected`.
+   - Tokens per the Look table. Selected = no fill.
+   - Link: `State layer` (first child, `Graphic/Brand`, hidden in Enabled). Selectable Selected: the T9 state layer (`Graphic/Primary`, hidden in Enabled).
+   - Standard `Focus` (2 px, 2 px outset) on Selectable and Link (M is 3 px today).
+   - Icons on the label's `Graphic/*` counterpart, shown temporarily for the ghost-binding check.
+2. **States:**
+   - Rebuild the existing Hover variants in place from the references (Selectable: `Border/Strong`; Selected hover: state layer).
+   - T10: count `Active` instances, reset them, convert the 4 `Active` variants in place to `Disabled`.
+   - Add Link Hover / Pressed / Disabled (cloned, refs restored).
+3. **Status merge:**
+   - Add `Status` (variant property). Clone Informative S / M × Success / Warning / Danger.
+   - The start icon in those variants is **unlinked** from `Show start icon` / `Start icon`, always visible and fixed per status (`circle-check`, `alert-triangle`, `alert-octagon`), the same mechanism as the Loading loader.
+   - **Deprecate the `Status tag` set** (quarantine protocol, it's published): description starts with `Status: Deprecated. Use Tag (Variant = Informative, Status = …).` List its instances. Mapping for the swap: Neutral → Informative, Success → Success, Alert → Warning, Error → Danger. Quarantine it once the count is 0.
+   - Decide whether Status tag had an S use: it's M only, Tag adds S for free.
+4. **Verify:**
+   - structure = reference, tokens per the Look table, border weights on the two stroke tokens, no retired / local / raw colours, no explicit icon modes
+   - contrast: label and icon on each fill, borders vs the three surfaces, selected vs unselected in both modes
+   - a review grid on the Tag page (Light / Dark × Background / Foreground / Raised)
+5. **Docs:**
+   - Conventions (md and Figma page): §2 `Status` on Tag; §4 a Tags row (border hover exception, transparent selected, T9), the Text fields row (revised S1-c: transparent + `Stroke-Selected`, T11 keyboard ring), the `Selected` row; §3 the `Component/Stroke-Selected` token; the Neutral Secondary button rule.
+   - Audit: item 5 done, item 6 merged into Tag, item 11 (TextField) gets the new border model, a new SegmentedControl item; S1-c and S1-c2 marked revised.
+   - Skill draft.
+6. **Eki publishes** Components (Tag + deprecated Status tag).
+
+## SegmentedControl (next plan, outline only)
+- New v1 component. Joined segments, single choice (radio-group semantics: `role="radiogroup"`, arrow keys move the selection).
+- Built on the Selectable tag look: segments `Surface/Raised` + `Border/Input` with 1 px dividers; the selected segment gets the 2 px `Border/Contrast` on all sides and no fill; hover `Border/Strong` on the hovered segment.
+- Neighbouring borders overlap (−1 px spacing), so a hovered or selected segment doesn't double up with its neighbour's divider (board 3 shows the doubled line).
+- Sizes S / M to match Tag; items with an optional start icon.
+- Its own plan follows after Tag is signed off.
+
+## Risks and what can't be undone
+- Library edits are undoable only through version history. **Eki names a Figma version before step 1.**
+- Visible changes for consumers:
+  - **Selected tags change look completely** (filled brand → transparent + black border).
+  - `Action` → `Selectable`, and the icon property names change (values and overrides survive; checked in step 1).
+  - `Active` variants disappear (T10).
+  - Status tag is deprecated; its instances keep working until swapped.
+- Option order can't be set through the API: Eki reorders `Status` (None, Success, Warning, Danger) and `State` after step 3.
+- `Component/Stroke-Selected` needs a Foundations publish **before** the Components publish, or the binding points at an unpublished variable.
