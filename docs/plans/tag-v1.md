@@ -1,6 +1,6 @@
 # Tag v1: plan
 
-**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–1 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–2 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
 **Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
 
 **Not in this plan (recorded here, built later):**
@@ -99,7 +99,7 @@
    - Link: `State layer` (first child, `Graphic/Brand`, hidden in Enabled). Selectable has no state layer (hover is border / fill, T9).
    - Standard `Focus` (2 px, 2 px outset) on Selectable and Link (M is 3 px today).
    - Icons on the label's `Graphic/*` counterpart, shown temporarily for the ghost-binding check.
-2. **States:**
+2. ✅ **States:**
    - Rebuild the existing Hover variants in place from the references (Selectable: `Border/Strong`; Selected hover: `Surface/Raised` fill, T9).
    - T10: count `Active` instances, reset them, convert the 4 `Active` variants in place to `Disabled`.
    - Add Link Hover / Pressed / Disabled (cloned, refs restored).
@@ -158,4 +158,14 @@
   - **Link:** `State layer` added as the first child (`Graphic/Brand`, opacity on `Opacity/Hover`, Stretch / Stretch, hidden), Focus second.
   - **Check:** all 8 references have Foundations-only colours (no local, missing, raw or retired), no explicit modes on icons, icon refs intact. Icon vectors were shown temporarily to recolour and check them.
   - **Preview:** `TEMP Tag step 1 review` on the Tag page (Light / Dark × Background / Foreground / Raised, S and M, with a focus example). Hover / Active variants are untouched until step 2, so they still show the old look.
+- **Step 2 (2026-11-04):** 22 variants (Informative 2, Link 8, Selectable 12).
+  - **T10:** 3 local instances used `Active` (all unselected) and were reset to `Enabled`. 2 are in the EDS Overview "Tag and Status label" showcase; 1 is in the **Tag page's Specifications › States table › "Pressed" row**, which now shows Enabled, so that table needs a rewrite in step 5 (Selectable has no Pressed any more). The 4 `Active` variants were then converted in place to `State=Disabled` (keys kept): no fill, `Border/Disabled` (on `Component/Stroke`, or `Stroke-Selected` when Selected), `Text/Disabled`, icons `Graphic/Disabled`, Focus removed. Consumer files that still have an instance on `Active` will see it turn Disabled after the publish. Eki can't see that from here, so it goes in the publish note.
+  - **Selectable Hover rebuilt in place:** unselected = `Surface/Raised` + `Border/Strong` on `Component/Stroke`; selected = `Surface/Raised` + `Border/Contrast` on `Component/Stroke-Selected` (T9). Labels `Text/Primary`, icons `Graphic/Primary`.
+  - **Link Hover / Pressed / Disabled S / M added** (cloned from Enabled). State layer visible on `Opacity/Hover` / `Opacity/Pressed`; Disabled = `Border/Disabled`, `Text/Disabled`, `Graphic/Disabled`, no Focus, state layer hidden.
+  - **Pitfall (again):** cloning dropped half the property links; my index-based restore drifted at the `Label` frame (the frame and its text share the name). Fixed by matching on name / text type and comparing with the Enabled source: all 6 clones now link `Focus` (except Disabled), `iconStart`, `Label` text, `iconEnd`. **For the skill:** restore refs by a stable key (name + type), never by index.
+  - **Set layout:** changed from a wrapping auto-layout to a free-form grid (984 × 344): rows Informative / Link / Selectable / Selected, columns S then M × Enabled / Hover / Pressed / Disabled. 0 overlaps (focus rings included). Room below for the Status rows in step 3.
+  - **Sweep:** 22 / 22 with Foundations-only colours, no retired tokens, border weights on the two stroke variables, Focus only on interactive non-disabled variants, state layers correct, height bound everywhere.
+  - **Review:** `TEMP Tag step 2 review` (Light / Dark × Foreground / Raised). Expected and accepted: the Disabled border is very faint on Light Foreground (1.12:1, Eki's conservative tokens), so Disabled selected and unselected look alike there; Selected hover = Selected on a Raised surface (T9).
+  - **Note:** a screenshot of the component set itself renders wrong (mixed modes, the transparent Selected tag vanishes). Review through instances in a moded frame instead.
+  - `State` options are now Enabled, Hover, Disabled, Pressed: Eki reorders to Enabled, Hover, Pressed, Disabled.
 
