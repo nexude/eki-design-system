@@ -1,6 +1,6 @@
 # Tag v1: plan
 
-**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–2 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–3 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
 **Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
 
 **Not in this plan (recorded here, built later):**
@@ -103,10 +103,10 @@
    - Rebuild the existing Hover variants in place from the references (Selectable: `Border/Strong`; Selected hover: `Surface/Raised` fill, T9).
    - T10: count `Active` instances, reset them, convert the 4 `Active` variants in place to `Disabled`.
    - Add Link Hover / Pressed / Disabled (cloned, refs restored).
-3. **Status merge:**
+3. ✅ **Status merge:**
    - Add `Status` (variant property). Clone Informative S / M × Success / Warning / Danger.
    - The start icon in those variants is **unlinked** from `Show start icon` / `Start icon`, always visible and fixed per status (`circle-check`, `alert-triangle`, `alert-octagon`), the same mechanism as the Loading loader.
-   - **Deprecate the `Status tag` set** (quarantine protocol, it's published): description starts with `Status: Deprecated. Use Tag (Variant = Informative, Status = …).` List its instances. Mapping for the swap: Neutral → Informative, Success → Success, Alert → Warning, Error → Danger. Quarantine it once the count is 0.
+   - **Deprecate the `Status tag` set** (quarantine protocol, it's published): description starts with `Status: Deprecated. Use Tag (Variant = Informative, Status = …).` List its instances. Mapping for the swap: Neutral → Status = None, Success → Success, Alert → Warning, Danger → Danger (the old set's values are Success / Alert / Danger / Neutral). Quarantine it once the count is 0.
    - Decide whether Status tag had an S use: it's M only, Tag adds S for free.
 4. **Verify:**
    - structure = reference, tokens per the Look table, border weights on the two stroke tokens, no retired / local / raw colours, no explicit icon modes
@@ -168,4 +168,25 @@
   - **Review:** `TEMP Tag step 2 review` (Light / Dark × Foreground / Raised). Expected and accepted: the Disabled border is very faint on Light Foreground (1.12:1, Eki's conservative tokens), so Disabled selected and unselected look alike there; Selected hover = Selected on a Raised surface (T9).
   - **Note:** a screenshot of the component set itself renders wrong (mixed modes, the transparent Selected tag vanishes). Review through instances in a moded frame instead.
   - `State` options are now Enabled, Hover, Disabled, Pressed: Eki reorders to Enabled, Hover, Pressed, Disabled.
+- **Step 3 (2026-11-04):** Tag has **28 variants**.
+  - **`Status` variant property** (None / Success / Warning / Danger, default None). All 22 existing variants got `Status=None`.
+  - **6 status variants** (Informative Enabled S / M × Success / Warning / Danger), cloned from Informative None:
+    - fill `Surface/{Status}Subtle`, label `Text/{Status}`
+    - `iconStart` **unlinked** from `Show start icon` / `Start icon`, always visible, swapped to `circle-check` / `alert-triangle` / `alert-octagon`, vectors on `Graphic/{Status}`, size still on `Icon/Size` (16 / 24), no explicit modes
+    - `Label` text and `iconEnd` links restored (matched by type + name)
+    - grid rows 5–7 under Selected; the set is 984 × 560
+  - **Review:** `TEMP Tag step 3 review` (Light / Dark × Background / Foreground / Raised, S and M, None + the three statuses). The icon shows even with `Show start icon` off, as intended.
+  - **Status tag deprecated:** description starts with `Status: Deprecated. Use Tag with Variant = Informative.` plus the mapping (Success → Success, Alert → Warning, Danger → Danger, Neutral → None).
+  - **Instances:** 393 in this file, but only **32 are direct placements**; the rest are nested copies that follow their source:
+
+    | Source | Direct instances |
+    |---|---|
+    | Tag page › Examples | 12 |
+    | EDS Overview page | 8 |
+    | Table › `.Table.Cell` (component, Neutral) | 6 (feeds Table column, the orphaned `.Table.Column…`, CookieConsent selection) |
+    | Documentation › `.Status labels` (component) | 5 (feeds the 4-label header on almost every page, ~180 nested) |
+    | Header › `.Dropdown.link` (component, Danger) | 1 |
+
+    Swapping these 32 to Tag clears all 393. Proposed as a follow-up (needs a "proceed"); then the Status tag set can move to `🧊 Quarantine`.
+  - Option order: `Status` reads None, Success, Warning, Danger already.
 
