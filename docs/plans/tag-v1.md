@@ -1,6 +1,6 @@
 # Tag v1: plan
 
-**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–3 done. · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (T8, T10–T12 as recommended; T9 Eki's way). Steps 0–4 done (plus the Status tag swap). · **Scope:** `Tag` component set (`369:6342`) and the `Status tag` set (`369:6576`, merged into Tag) on the Tag page of EDS Components. Plus one new Foundations token. · **Date:** 2026-11-04
 **Reference board:** Design System Playground, Scratch page, `Tag + input states · surfaces · scratch` (`928:6504`), as adjusted by Eki. Earlier boards: `916:6965` (options A–D, S1/S2), `919:6033` (D refined + segmented).
 
 **Not in this plan (recorded here, built later):**
@@ -108,7 +108,7 @@
    - The start icon in those variants is **unlinked** from `Show start icon` / `Start icon`, always visible and fixed per status (`circle-check`, `alert-triangle`, `alert-octagon`), the same mechanism as the Loading loader.
    - **Deprecate the `Status tag` set** (quarantine protocol, it's published): description starts with `Status: Deprecated. Use Tag (Variant = Informative, Status = …).` List its instances. Mapping for the swap: Neutral → Status = None, Success → Success, Alert → Warning, Danger → Danger (the old set's values are Success / Alert / Danger / Neutral). Quarantine it once the count is 0.
    - Decide whether Status tag had an S use: it's M only, Tag adds S for free.
-4. **Verify:**
+4. ✅ **Verify:**
    - structure = reference, tokens per the Look table, border weights on the two stroke tokens, no retired / local / raw colours, no explicit icon modes
    - contrast: label and icon on each fill, borders vs the three surfaces, selected vs unselected in both modes
    - a review grid on the Tag page (Light / Dark × Background / Foreground / Raised)
@@ -189,4 +189,32 @@
 
     Swapping these 32 to Tag clears all 393. Proposed as a follow-up (needs a "proceed"); then the Status tag set can move to `🧊 Quarantine`.
   - Option order: `Status` reads None, Success, Warning, Danger already.
+- **Status tag swap (2026-11-04, Eki: "proceed swap"):** 31 of the 32 direct instances swapped to Tag (Informative, M, Status mapped, label text kept, extra icons off). **1 left on the old component on purpose:** `12172:131491` in Header › `.Dropdown.link`, a fixed 24 px Danger tag with the label "2". It's a **count badge**, not a status, and Tag's mandatory icon wouldn't fit. It needs a Badge (or an IconButton count) in the Header rework; until then the Status tag set can't be quarantined (1 instance left, down from 393).
+  - **Pitfall:** I set the swapped instances to Hug × Hug, which overrode the `Component/Height` binding (they collapsed to 24 / 19 px). Fixed: vertical sizing back to Fixed and height re-bound (all 40 px). **For the skill:** after `swapComponent`, don't touch vertical sizing on height-bound components.
+  - Tag page › Examples now shows the new status tags in its old "Status label" section. The section text still says Info / Alert / Error; the docs pass rewrites it.
+- **Step 4 (2026-11-04):**
+  - **Verifier, 28 / 28** (after one fix). It checks per variant: layer order per group, fill / border / border-weight variable / label / every icon vector against the Look table, state layer (colour, opacity variable, visibility), Focus (present only on interactive non-disabled variants, 2 px, 2 px outset, linked), icon size bindings, no explicit icon modes, icon property links (status start icons unlinked and visible), root height / padding and label-wrapper padding bound, gaps 0, label text linked.
+  - **Found and fixed:** the 6 status variants' **end icons were still `Graphic/Secondary`** (cloned from Informative None). Now `Graphic/{Status}`, matching the label.
+  - **Contrast** (Light / Dark; ranges over Background, Foreground, Raised):
+
+    | Pair | Light | Dark |
+    |---|---|---|
+    | Informative label / icon on `Surface/Raised` | 6.79 | 5.35 |
+    | Status label / icon on its subtle fill | 5.73–6.24 | 6.20–6.78 |
+    | Link label, Enabled / Hover / Pressed | 5.67–6.68 / 5.06–5.92 / **4.77**–5.56 | 6.14–7.97 / 5.34–7.11 / 4.95–6.63 |
+    | Link border (`Border/Brand`) vs surface | **2.90** (Foreground) – 3.41 | 4.24–5.49 |
+    | Selectable / Selected label | 17.84–21 | 14.46–18.75 |
+    | `Border/Input` vs surface | 3.56–4.19 | 3.45–4.47 |
+    | `Border/Strong` / `Border/Contrast` vs surface | 12.29–14.46 / 17.84–21 | 10.26–13.30 / 14.46–18.75 |
+    | Selection change (`Input` → `Contrast`) | 5.01 | 4.19 |
+    | Hover → Selected (`Strong` → `Contrast`) | 1.45 | 1.41 |
+    | Focus ring vs surface | 5.05–5.95 | 5.34–6.92 |
+    | Disabled label / border vs surface | 5.86–6.90 / 1.00–1.18 | 5.27–6.83 / 1.01–1.20 |
+
+    - **One sub-3:1:** the Link tag's `Border/Brand` on a Light **Foreground** surface is **2.90:1**. The label (5.67:1) still identifies the tag, so it isn't a hard 1.4.11 failure, but it's the same border as the Secondary Brand button, so the fix (if any) is the `Border/Brand` token, Eki's call.
+    - Hover → Selected is weight-led (1.45 / 1.41), as known; Eki is tuning `Border/Strong`.
+    - Disabled borders are near-invisible (accepted, conservative tokens).
+  - **Review grid:** `TEMP Tag review` on the Tag page, right of the Tag doc frame: all 28 variants (rows × Enabled / Hover / Pressed / Disabled, M and S), Light / Dark × Background / Foreground / Raised.
+  - **Housekeeping:** the step 1–3 review frames had been created on the EDS Overview page (scripts append new nodes to the *current* page, not the set's page). Deleted. **For the skill:** `setCurrentPageAsync` to the target page before creating review frames.
+  - **Pitfall:** a `use_figma` script that throws is rolled back **as a whole**, including edits made before the error. My first end-icon fix vanished that way. **For the skill:** keep fixes and fragile reads in separate calls, and read back after writing.
 
