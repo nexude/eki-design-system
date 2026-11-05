@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–3 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–4 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -64,7 +64,7 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 1. ✅ **Spike** in the Playground: A vs B for checkbox and radio, S and M rows, rest / hover / checked / indeterminate / disabled / focus, 1 px vs 2 px rest border, a multi-line uppercase label vs a short label + description, in Light / Dark × Background / Foreground / Raised, plus the contrast numbers. Eki picks.
 2. ✅ **Checkbox:** convert the 9 variants in place to the M references (renames, tokens, `Component/Height` row, box alignment, focus ring, properties), then add S and fill the matrix (18). Override test.
 3. ✅ **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
-4. **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
+4. ✅ **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
 5. **Verify:** verifier, contrast table, review grid.
 6. **Docs:** Conventions (§2 `Checked`, §4 a Checkbox / Radio row replacing the halo mention), Checkbox and RadioButton descriptions and spec tables, audit items 7–8, skill.
 7. **Eki publishes.**
@@ -104,5 +104,8 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - **Fixed: label-hidden checkboxes → Size S** (the exact old 24 × 24 footprint): direct instances in `.Table.Cell`, `.Menu item`, `.CookieConsent.Selection`, `.xx_Dropdown.Option` and the orphaned `.Menu heading/Heading/*` and `.Multiselect.Option/Heading/Enabled` (orphans accepted the edit), then the remaining nested overrides on EDS Overview (9) and CookieConsent (10). All label-hidden instances are now 24 px and their parents are back to 24 px.
   - **Override scan:** 36 `fills` overrides point at the removed inner rectangle (dead, harmless); 4 check-icon stroke overrides on EDS Overview were reset to the main colour (Figma still lists them as overrides, but the value is identical); the orphaned menu / multiselect option labels override the label font (left for the Menu rework); prototype reactions and `.Menu item` positioning are expected.
   - **SelectionGroup:** the first item of the horizontal checkbox group was an instance of the orphaned **`Checkbox/Selected/Focus/Bussi`** (audit Phase 3.1) and showed the old teal + a focus ring. Swapped to Checkbox M Short checked, label kept, Focus off. The radio group's selected option had a focus ring baked in (the moved `State=Focus` instance): Focus turned off. Two more `Bussi` instances remain, in the Checkbox page's Specifications and Examples (rebuilt in step 6).
-  - **Open (Eki):** the size of the label-shown instances in SelectionGroup (11 + 12) and in Select / `.Select menu` / multiselect / menu headings (~30).
+  - **Eki, 2026-11-05:** label-shown instances stay **M**, including Select / menu rows, and **the rows follow the sizing system**.
+    - **SelectionGroup:** the vertical `Container` gap 16 → 0 (both vertical variants), so options sit 40 px apart (the M row includes its own 8 px top / bottom). Horizontal gap 20 unchanged.
+    - **Menu option rows:** the orphaned `.Menu heading/Default/*` and `.Multiselect.Option/Default/*` definitions had a raw 12 px top / bottom padding around the checkbox (64 px rows); padding set to 0, so a row is the 40 px M checkbox (`Component/Height` M). Select and `.Select menu` follow (all their rows are 40 px).
+  - **Second pass with every page loaded:** the earlier counts missed unloaded pages; the file has **547** Checkbox instances. 95 more label-hidden ones were still M (CookieConsent Usage, InputField Examples, Menu, the orphaned `.Select.OptionGroup/True/Multiselect`): set to S, least nested first, until none were left. **Final: 341 label-hidden at S (24 × 24), 206 label-shown at M; RadioButton 43, all label-shown at M.** No failures, no overflow left.
 
