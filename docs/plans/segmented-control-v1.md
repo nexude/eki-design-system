@@ -1,6 +1,6 @@
 # SegmentedControl v1: plan
 
-**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–5 done. Waiting for Eki's publish · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–5 done. **Published by Eki 2026-11-05** · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
 **Origin:** Eki, Tag redesign (scratch boards 2–3, `919:6033` and `928:6504` in the Design System Playground). Audit Phase 4, item 5b.
 
 ## Problem
@@ -134,4 +134,4 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
   - Conventions (md and Figma page): a SegmentedControl bullet in §4; §2 `Variant` row notes Tag's values.
   - Audit item 5b done; skill draft: a SegmentedControl paragraph and three pitfalls (booleans can't toggle stroke sides, Fill on hidden children doesn't stick / moved hidden layers can turn absolute, hidden instance children are unreadable).
   - `TEMP SegmentedControl review` is kept on the page, right of the Usage frame, for Eki to delete before publishing.
-
+- **Published by Eki, 2026-11-05.**
