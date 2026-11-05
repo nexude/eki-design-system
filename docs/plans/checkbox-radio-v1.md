@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–2 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–3 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -63,7 +63,7 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 ## Steps (each needs a "proceed")
 1. ✅ **Spike** in the Playground: A vs B for checkbox and radio, S and M rows, rest / hover / checked / indeterminate / disabled / focus, 1 px vs 2 px rest border, a multi-line uppercase label vs a short label + description, in Light / Dark × Background / Foreground / Raised, plus the contrast numbers. Eki picks.
 2. ✅ **Checkbox:** convert the 9 variants in place to the M references (renames, tokens, `Component/Height` row, box alignment, focus ring, properties), then add S and fill the matrix (18). Override test.
-3. **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
+3. ✅ **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
 4. **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
 5. **Verify:** verifier, contrast table, review grid.
 6. **Docs:** Conventions (§2 `Checked`, §4 a Checkbox / Radio row replacing the halo mention), Checkbox and RadioButton descriptions and spec tables, audit items 7–8, skill.
@@ -91,4 +91,12 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - **Verifier 36 / 36** (after binding all four stroke sides of the 12 unchecked boxes: Figma stores width bindings per side). **Override test:** "Subscribe" + a description + Focus kept through Checked True → Size S → Format Long → M Indeterminate.
   - **Review:** `TEMP Checkbox review` on the Checkbox page: all states, S and M, Long with and without description, focus; Light / Dark × three surfaces. Checked hover in Light is subtle (8 % white over black), as on Button Primary Neutral.
   - Set layout: a free-form grid (Short M, Short S, Long M, Long S blocks; rows Checked, columns State), 3500 × 296.
+- **Step 3, RadioButton (2026-11-05):** `RadioButton` (`374:6448`) has **24 variants**: `Size` S / M × `Format` Short / Long × `Checked` False / True × `State` Enabled / Hover / Disabled. Default = M / Short / False / Enabled. The set changed from a horizontal auto-layout row to a free-form grid (as Checkbox).
+  - **`State=Focus` removed:** a `Focus` boolean was added first, and the 5 instances on the Focus variants (4 in the RadioButton docs, 1 in a SelectionGroup example on EDS Overview) were switched to Enabled + Focus on. The 2 Focus variants were then converted into **Short S Enabled** (unchecked / checked), so their keys are reused, not deleted. A consumer file that still has an instance on one of them will see it become Short S Enabled.
+  - **The 6 Enabled / Hover / Disabled variants converted in place into Short M** (text layers kept). Same anatomy as Checkbox: `Row` (gap `Component/Gap`, padding `Component/Padding-Y` at M, 0 at S) → `Circle` + `Text` (`Label` row min 24, `Description`). No `Required`, no error (C9).
+  - `Circle` 24 × 24, corners on `Radius/Full` (was a raw 20). Unselected: `Surface/Raised` + 1 px `Border/Input` (`Component/Stroke`), hover `Border/Strong`, disabled no fill + `Border/DisabledStrong`. Selected: no fill, 2 px `Border/Contrast` on `Component/Stroke-Selected` + a 12 px `Graphic/Primary` `Dot`; disabled `Border/DisabledStrong` + `Graphic/Disabled`. `State layer` (ellipse, `Graphic/Primary`, `Opacity/Hover`, visible in Hover) and `Focus` (2 px ring, 2 px outset, linked to `Focus`, absent in Disabled) inside the circle.
+  - Properties: `AssistiveText` → `Description`, `Show Assistive text` → `Show description` (IDs kept); `Type` → `Checked` (Unselected → False, Selected → True); new `Focus`.
+  - **16 clones** (S Short Hover / Disabled, M Long, S Long), links restored (4 each, 3 for Disabled). Styles via unlink → style → relink, all 24 checked.
+  - **Verifier 24 / 24. Override test:** "Express delivery" + "Arrives tomorrow." + Focus kept through Checked True → Size S → Long M.
+  - **Review:** `TEMP RadioButton review` on the RadioButton page (Light / Dark × three surfaces).
 
