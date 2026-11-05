@@ -142,3 +142,10 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - **Verifier: Checkbox 27 / 27, RadioButton 24 / 24** with the flat anatomy (root = indicator + Text, layout bindings, heights 40 / 24, no leftover layers). Override test (label, description, Focus through Checked / Size / Format) passed. No child-less instances remain.
   - A loose label-hidden M Checkbox instance sits at the top level of the Checkbox page (`17405:65377`, at −1434, −1355), not inside any component: left for Eki.
   - Descriptions: the Checkbox one now carries the new error rule; the code notes in both were rewritten without angle brackets (Figma had escaped them into `&amp;lt;input…`).
+- **Eki, 2026-11-05 (manual adjustments + decisions):**
+  - **No S Long Checkbox** (Eki removed the 9 variants; confirmed intentional) and **no Long format on RadioButton at all** (Eki removed the Long radios; the now-empty `Format` axis was dropped by renaming the variants). **Checkbox: 27 variants** (Short S / M, Long M). **RadioButton: 12 variants** (`Size` × `Checked` × `State`, no `Format` property). No instances used the removed variants.
+  - **Checkbox Long label → `Body/S Regular`** (was `UI/M Regular`).
+  - **Gap at S → 8 px** on Checkbox and RadioButton (was `Component/Gap` S = 4). It's a **raw 8** in the S variants (M is still `Component/Gap` = 8). Raised with Eki: there's no Size token that's 8 at S.
+  - Both grids re-laid out without gaps (Checkbox 2330 × 296, RadioButton 1160 × 224); descriptions and Conventions (md + Figma) `Format` row updated.
+  - **Correction:** the "child-less instances" were not a defect. 21 instances report no child layers through the API while their size matches the main component: their layers just weren't loaded. Only the 5 radios squeezed to 26 px by an old height override needed fixing; the `resetOverrides()` on the other 16 was unnecessary (it cost the orphaned menu options their label font override). The skill note is corrected.
+
