@@ -148,4 +148,11 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - **Gap at S → 8 px** on Checkbox and RadioButton (was `Component/Gap` S = 4). It's a **raw 8** in the S variants (M is still `Component/Gap` = 8). Raised with Eki: there's no Size token that's 8 at S.
   - Both grids re-laid out without gaps (Checkbox 2330 × 296, RadioButton 1160 × 224); descriptions and Conventions (md + Figma) `Format` row updated.
   - **Correction:** the "child-less instances" were not a defect. 21 instances report no child layers through the API while their size matches the main component: their layers just weren't loaded. Only the 5 radios squeezed to 26 px by an old height override needed fixing; the `resetOverrides()` on the other 16 was unnecessary (it cost the orphaned menu options their label font override). The skill note is corrected.
+- **Eki, 2026-11-05 (more adjustments):**
+  - **Gap at S → the `Space/8` primitive** (Eki bound the RadioButton S variants; the 9 Checkbox S variants were still raw 8 and were bound to the same variable).
+  - **New `Checked=Done`** (Eki): a markdown-style to-do item for his projects, not a typical UI checkbox. Checkbox Long M only (3 variants: Enabled / Hover / Disabled); checked box (`Surface/Inverse` + check, `Surface/DisabledStrong` when disabled) and a struck-through `Body/S Regular` label in `Text/Secondary`. Checkbox now has **30 variants**. The audit's old "remove `Type=Done`" note is superseded.
+  - **Open issues in the Done variants (not changed, proposed to Eki):** the label text isn't linked to the `Label` property (instances can't change the text), and Done has no `Description` or `RequiredIndicator` layers (so `Show label` / `Show description` / `Required` do nothing there). The strikethrough is set on the layer; linking the label would expose it to text-property style propagation, so the robust fix is a `Body/S Regular Strikethrough` text style (the Link underline pattern).
+- **Docs (2026-11-05):**
+  - **Usage frames** on the Checkbox and RadioButton pages (right of Specifications): when to use, format and size, states, labels / required / errors, code.
+  - Checkbox description: a Done line. Conventions (md + Figma page): `Checked` row with Done. Audit item 7 (30 variants, Done decision), skill (Done, `Space/8` at S).
 
