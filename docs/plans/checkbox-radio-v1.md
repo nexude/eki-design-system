@@ -155,4 +155,11 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 - **Docs (2026-11-05):**
   - **Usage frames** on the Checkbox and RadioButton pages (right of Specifications): when to use, format and size, states, labels / required / errors, code.
   - Checkbox description: a Done line. Conventions (md + Figma page): `Checked` row with Done. Audit item 7 (30 variants, Done decision), skill (Done, `Space/8` at S).
+- **Eki, 2026-11-05: "Format To-do, fix Done".**
+  - New text style **`Body/S Regular Strikethrough`** (copy of `Body/S Regular` incl. its font variable bindings, plus strikethrough), the same pattern as the Link underline styles: text bound to a text property can't carry its own decoration.
+  - **`Format=To-do`**: 6 variants cloned from Long M (Checked False / True × Enabled / Hover / Disabled), property links restored (label, description, required, show label / description, focus). Unchecked: `Body/S Regular`, `Text/Primary`. Checked: `Body/S Regular Strikethrough`, `Text/Secondary` (disabled `Text/Disabled`); the `*` stays without strikethrough. Set via unlink → style → relink; no other variant picked up the strikethrough.
+  - The 3 `Checked=Done` variants were deleted (no instances); `Checked` is False / True / Indeterminate again. **Checkbox: 33 variants.**
+  - **Found and fixed:** in the Long variants (and so in the To-do copies) the label text had reverted to hug width (`WIDTH_AND_HEIGHT`), the description was fixed size and `Text` clipped, so long labels were cut off instead of wrapping. Now label and description Fill + `HEIGHT`, no clipping: long consent text and long to-dos wrap with the box on the first line (checked visually, Light / Dark).
+  - Override test: a custom to-do text + description survived Checked False → True (strikethrough appears) → Disabled → Long.
+  - Docs: description (To-do in the Format line), Usage frame, Conventions (md + Figma: `Checked` without Done, `Format` with To-do), audit, skill.
 

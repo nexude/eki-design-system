@@ -41,8 +41,8 @@ This page is the contract between Figma and code. A component that follows it ca
 | `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton) | CSS `:hover`, `:active`, `disabled`; `isLoading` | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. |
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
-| `Checked` | False / True / Indeterminate / Done (Checkbox), False / True (RadioButton) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. **Done** = a to-do item (markdown task list): checked box + struck-through `Text/Secondary` label; Checkbox Long M only, for notes and task lists, not forms. |
-| `Format` | Short / Long (Checkbox only) | `format="short" \| "long"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). RadioButton has no `Format`: options are always short. One format per group. |
+| `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
+| `Format` | Short / Long / To-do (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). **To-do** = a markdown-style task item for notes and task lists (not forms): `Body/S` label that wraps, struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`), M only. RadioButton has no `Format`. One format per group. |
 | `Status` (inputs) | None / Info / Success / Warning / Danger | `status={{ type, message }}` | Danger sets `aria-invalid`. |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
