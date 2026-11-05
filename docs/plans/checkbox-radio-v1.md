@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Step 1 (spike) in progress · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Step 1 (spike) done, waiting for Eki's review · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -61,10 +61,19 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 - Library edits are undoable only through version history: **Eki names a Figma version before step 1.**
 
 ## Steps (each needs a "proceed")
-1. **Spike** in the Playground: A vs B for checkbox and radio, S and M rows, rest / hover / checked / indeterminate / disabled / focus, 1 px vs 2 px rest border, a multi-line uppercase label vs a short label + description, in Light / Dark × Background / Foreground / Raised, plus the contrast numbers. Eki picks.
+1. ✅ **Spike** in the Playground: A vs B for checkbox and radio, S and M rows, rest / hover / checked / indeterminate / disabled / focus, 1 px vs 2 px rest border, a multi-line uppercase label vs a short label + description, in Light / Dark × Background / Foreground / Raised, plus the contrast numbers. Eki picks.
 2. **Checkbox:** convert the 9 variants in place to the M references (renames, tokens, `Component/Height` row, box alignment, focus ring, properties), then add S and fill the matrix (18). Override test.
 3. **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
 4. **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
 5. **Verify:** verifier, contrast table, review grid.
 6. **Docs:** Conventions (§2 `Checked`, §4 a Checkbox / Radio row replacing the halo mention), Checkbox and RadioButton descriptions and spec tables, audit items 7–8, skill.
 7. **Eki publishes.**
+
+## Log
+- **Step 1, spike (2026-11-05):** board `Checkbox + Radio spike · scratch` (`945:9477`) on the Playground Scratch page, below the SegmentedControl spike. Light / Dark × Background / Foreground / Raised. Sections: Checkbox M Short (8 states incl. checked hover, indeterminate, disabled, disabled checked, focus), Radio M Short (7), S Short (both), Long M / Long S (wrapping, box on the first line), Short + Description, and the 2 px rest-border fallback.
+  - Built from plain frames with library tokens and text styles (`Label/S|XS Medium`, `UI/M|S Regular`), `check` / `minus` icons.
+  - Row: M = 8 px above and below the 24 px box (40 px), S = the box itself (24 px); the text column gets top padding so a single line centres on the box and further lines wrap below.
+  - **Contrast** (per surface, Light / Dark): checked box (`Surface/Inverse`) 13.30–17.72 / 13.66–17.72, check on Inverse 18.75 / 19.84, radio ring and dot 14.46–19.84, labels 14.46–19.84, disabled labels 4.89–6.83, disabled checked fill 1.95–2.72 (exempt), focus 4.22–6.92.
+  - **Finding: `Border/Input` on Light `Surface/Background` is now 2.97:1** (under 3:1). Light `Surface/Background` resolves to `#cfdcd9` (darker than when Tag was verified on 2026-11-04: Text/Primary on it was 19.84, now 14.89), and `Surface/Raised` to `#f6f9f9`. This affects every outlined control on the Background surface (inputs, tags, segments, checkboxes), not just this component. Raised to Eki.
+  - Same pitfall as before: the 8 % state-layer opacity didn't stick on creation; patched afterwards (12 layers).
+
