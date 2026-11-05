@@ -1,6 +1,6 @@
 # SegmentedControl v1: plan
 
-**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–2 done · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–3 done · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
 **Origin:** Eki, Tag redesign (scratch boards 2–3, `919:6033` and `928:6504` in the Design System Playground). Audit Phase 4, item 5b.
 
 ## Problem
@@ -66,7 +66,7 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
 ## Steps (each needs a "proceed")
 1. ✅ **Spike in the Playground:** build G1 + G2 from real tokens next to board 3, in Light / Dark on the three surfaces, with a selected segment at the start, middle and end, a hovered segment, icon-only, Fill width and the focus ring. Eki confirms the construction before anything goes into the library.
 2. ✅ **`.SegmentedControl/Segment`** (12 variants) on a new `SegmentedControl` page in EDS Components: tokens per the Look table, height model, label wrapper like Tag, `iconStart` on `Icon/Size`, icons on the `Graphic/*` counterpart, `Show divider` linked to the right-border layer. Override test.
-3. **`SegmentedControl`** (4 variants): auto-layout of 5 segment instances, segment 1 selected by default, `Show segment 3–5` booleans, `Focus` ring layer, nested instances exposed, explicit Size mode per variant, Fill = segments set to Fill. Test: change labels, select segment 3, turn off segment 2's divider, switch Size, all survive.
+3. ✅ **`SegmentedControl`** (4 variants): auto-layout of 5 segment instances, segment 1 selected by default, `Show segment 3–5` booleans, `Focus` ring layer, nested instances exposed, explicit Size mode per variant, Fill = segments set to Fill. Test: change labels, select segment 3, turn off segment 2's divider, switch Size, all survive.
 4. **Verify:** structure, tokens, bindings, no local / raw / retired colours, contrast table, review grid (Light / Dark × surfaces).
 5. **Docs:**
    - Conventions §4: SegmentedControl in the "Selectable tags, segments" row, plus the divider rule and the control-level focus ring.
@@ -108,4 +108,12 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
   - **Override test:** an instance with "Grid", the `layout-grid` icon and the divider off kept all three through Selected → Hover → Size S. Deleted afterwards.
   - **Review:** `TEMP Segment review` on the page: controls hand-assembled from segment instances (selected first / middle / last, hover, disabled G7b, icon-only 40 × 40, Size S) in Light / Dark × Background / Foreground / Raised.
   - No Figma version was named for this step (Eki said "proceed"); it only adds new nodes on a new page, nothing existing was touched.
+- **Step 3 (2026-11-05):** `SegmentedControl` (`17382:18037`, key `fb0cfac2…`) under the Segment set on the SegmentedControl page. 4 variants: `Size` S / M × `Width` Hug / Fill.
+  - Each variant: a horizontal auto-layout, gap 0, no fill, no clipping, explicit Size mode (copied from the matching segment). Children `Segment 1`–`Segment 5` (segment instances, all **exposed as nested instances**) and an absolute `Focus` ring (`Border/Focus`, 2 px outside, 2 px outset, Stretch / Stretch).
+  - Defaults: labels "Option 1"–"Option 5", segment 1 Selected with `Show start border` on, 3 segments shown.
+  - **Properties:** `Focus` (default off), `Show segment 3` (on), `Show segment 4` (off), `Show segment 5` (off). Size and Width are variants.
+  - Fill variants are fixed width (S 280, M 400) with segments set to Fill and content centred; designers resize the control.
+  - Description (status Draft): when to use vs Tabs and Tag, how to select a segment and turn off the divider before it, the radio-group code note.
+  - **Override test:** an M Hug instance with segment 4 shown, labels Day / Week / Month / Year, Month selected via the nested instance, Week's divider off and Focus on kept all of it through Size S and Width Fill; the focus ring followed the control's size each time (288 × 44 → 187 × 28 → 284 × 28). Deleted afterwards.
+  - **Review:** `TEMP SegmentedControl review` (replaces the step 2 one): default, selected middle with icons, selected last + Focus, icon-only, 4 options with the 4th disabled, Fill 400, Size S, in Light / Dark × Background / Foreground / Raised.
 
