@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Step 1 (spike) done, waiting for Eki's review · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–2 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -62,7 +62,7 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 
 ## Steps (each needs a "proceed")
 1. ✅ **Spike** in the Playground: A vs B for checkbox and radio, S and M rows, rest / hover / checked / indeterminate / disabled / focus, 1 px vs 2 px rest border, a multi-line uppercase label vs a short label + description, in Light / Dark × Background / Foreground / Raised, plus the contrast numbers. Eki picks.
-2. **Checkbox:** convert the 9 variants in place to the M references (renames, tokens, `Component/Height` row, box alignment, focus ring, properties), then add S and fill the matrix (18). Override test.
+2. ✅ **Checkbox:** convert the 9 variants in place to the M references (renames, tokens, `Component/Height` row, box alignment, focus ring, properties), then add S and fill the matrix (18). Override test.
 3. **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
 4. **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
 5. **Verify:** verifier, contrast table, review grid.
@@ -79,4 +79,16 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 - **Eki, 2026-11-05 (spike adjustments, `945:10023`):** a disabled unchecked box and the ring of a disabled radio (unselected and selected) use the new Foundations token **`Border/DisabledStrong`** (Light `#9c9c9c`, Dark `#5a5a5a`) instead of `Border/Input`. The checked-hover state layer's 8 % sits on the layer opacity (built as the `Opacity/Hover` binding). **Rest border 1 px.**
 - **Eki:** the `Border/Input` vs Light `Surface/Background` contrast (2.97:1) is left for Eki to adjust in Foundations later.
 - **Instance survey (2026-11-05):** 214 Checkbox instances; 141 hide the label (all CookieConsent, Table, most Menu uses), 73 show 1–3 words. That revised the C11 mapping (see the table).
+- **Step 2, Checkbox (2026-11-05):** `Checkbox` (`164:2477`) has **36 variants**: `Size` S / M × `Format` Short / Long × `Checked` False / True / Indeterminate × `State` Enabled / Hover / Disabled. Default = M / Short / False / Enabled.
+  - **The 9 existing variants were converted in place into Short M** (keys and text layers kept, so label overrides on the 214 instances survive):
+    - `Row` (horizontal, top-aligned, gap `Component/Gap`, padding top / bottom `Component/Padding-Y` at M = 8, so 40 px; S = 0, so 24 px) → `Box` + `Text` (`Label` row with min height 24 so a single line centres on the box, then `Description`); `Error message` below the row; root gap `Component/Gap`, explicit Size mode.
+    - `Box` 24 × 24 at both sizes. Unchecked: `Surface/Raised` + 1 px `Border/Input` (all four sides on `Component/Stroke`), hover `Border/Strong`, disabled no fill + `Border/DisabledStrong`. Checked / Indeterminate: `Surface/Inverse` + `check` / `minus` on `Graphic/Inverse`, disabled `Surface/DisabledStrong` + `Graphic/Disabled`. The icon is pinned to Size mode M so it stays 24 px at S (C1).
+    - `State layer` in checked / indeterminate boxes (`Graphic/Inverse`, opacity on `Opacity/Hover`, visible in Hover). `Focus`: 2 px `Border/Focus` ring, 2 px outset, linked to `Focus`, absent in Disabled.
+    - Label + required: `Label/S Medium` (Short M), `Label/XS Medium` (Short S), `UI/M Regular` (Long M), `UI/S Regular` (Long S); `Text/Primary`, `Text/Disabled` when disabled. Description: `UI/S Regular` (M) / `UI/XS Regular` (S), `Text/Secondary`.
+    - Properties renamed (IDs kept): `Show Label` → `Show label`, `AssistiveText` → `Description`, `Show Assistive text` → `Show description`, `ErrorText` → `Error`, `Show Error` → `Show error`. `Type` → `Checked` (Unselected → False, Selected → True, Indeterminate).
+  - **27 new variants** cloned (Short S, Long M, Long S), 7 property links restored on each (matched by type + name). Long: root fixed 320 px, `Row` / `Text` / `Label` / label text / description set to Fill, text wraps (`HEIGHT`), the required `*` sits top-right of a wrapped label.
+  - **Text styles per variant** set with the unlink → style → relink sequence (text bound to a text property shares its style across variants otherwise); all 36 checked afterwards.
+  - **Verifier 36 / 36** (after binding all four stroke sides of the 12 unchecked boxes: Figma stores width bindings per side). **Override test:** "Subscribe" + a description + Focus kept through Checked True → Size S → Format Long → M Indeterminate.
+  - **Review:** `TEMP Checkbox review` on the Checkbox page: all states, S and M, Long with and without description, focus; Light / Dark × three surfaces. Checked hover in Light is subtle (8 % white over black), as on Button Primary Neutral.
+  - Set layout: a free-form grid (Short M, Short S, Long M, Long S blocks; rows Checked, columns State), 3500 × 296.
 
