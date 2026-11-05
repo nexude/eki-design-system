@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–5 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–6 done. Waiting for Eki's publish · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -66,7 +66,7 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 3. ✅ **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
 4. ✅ **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
 5. ✅ **Verify:** verifier, contrast table, review grid.
-6. **Docs:** Conventions (§2 `Checked`, §4 a Checkbox / Radio row replacing the halo mention), Checkbox and RadioButton descriptions and spec tables, audit items 7–8, skill.
+6. ✅ **Docs:** Conventions (§2 `Checked`, §4 a Checkbox / Radio row replacing the halo mention), Checkbox and RadioButton descriptions and spec tables, audit items 7–8, skill.
 7. **Eki publishes.**
 
 ## Log
@@ -127,4 +127,10 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 
     Everything passes except **`Border/Input` on Light `Surface/Background` (2.97)**, the known Foundations issue Eki will adjust (it affects every outlined control). The unchecked box's Raised fill is 1.00–1.33 against the surface, so the 1 px border is what defines it there.
   - **Review:** `TEMP Checkbox review` (Checkbox page) and `TEMP RadioButton review` (RadioButton page), Light / Dark × three surfaces; SelectionGroup and `.Select menu` rendered and checked in step 4.
+- **Step 6, docs (2026-11-05):**
+  - **Checkbox page spec table:** the Focus and Error columns used 6 orphaned `Checkbox/{Unselected,Selected,Indeterminate}/{Focus,Error}/Bussi` instances; swapped to Checkbox M Short Enabled with `Focus` / `Show error` on, labels kept. Row headers Unselected / Selected → Unchecked / Checked. No orphan checkbox instances left on the page. The RadioButton spec table was already right (its Focus column uses Enabled + `Focus`).
+  - **Descriptions:** Checkbox and RadioButton `Status: Beta` with purpose, Short / Long, the size rule (box-only = S), the standalone required / error rule, and the code note.
+  - **Conventions (md and Figma page):** §2 `Checked` and `Format` rows; §3 "selection is neutral" (BrandTeal is for clickable / current, not selected); §4 Controls row no longer lists checkbox / radio, a new Checkbox / RadioButton row, and a bullet with the full rules.
+  - **Audit:** items 7–8 done, handoff line, the `Bussi` orphan note. **Skill:** a Checkbox / Radio paragraph and three pitfalls (load all pages before instance surveys, check the old height before converting in place, swap top-level instances only).
+  - `TEMP Checkbox review` and `TEMP RadioButton review` stay on their pages for Eki to delete before publishing.
 
