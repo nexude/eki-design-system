@@ -438,7 +438,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
 7. - [x] **Checkbox.** Rebuilt 2026-11-05 with RadioButton, following `docs/plans/checkbox-radio-v1.md`; waiting for Eki to publish.
    - 36 variants: `Size` S / M × `Format` Short / Long × `Checked` False / True / Indeterminate × `State` Enabled / Hover / Disabled. Fixed 24 px box; rows 40 (M) / 24 (S). Short = uppercase label, hugs; Long = sentence case, wraps, 320 px.
    - Neutral selection (`Surface/Inverse` + `Graphic/Inverse` check), 1 px `Border/Input` rest, `Border/Strong` hover, state layer on checked hover, `Border/DisabledStrong` disabled, standard focus ring. `Type=Done` was already gone.
-   - Description, Required and Error kept for the standalone case (C9). 547 instances in the file: 341 box-only ones set to S (old 24 × 24 footprint), 206 labelled at M; menu option rows now 40 px; orphaned `Checkbox/*/Bussi` instances swapped (SelectionGroup + the spec table).
+   - Description and Required kept; **no error message** (errors live on the group / form, Eki 2026-11-05); flat anatomy (root = Box + Text, no Row). 547 instances in the file: 341 box-only ones set to S (old 24 × 24 footprint), 206 labelled at M; menu option rows now 40 px; orphaned `Checkbox/*/Bussi` instances swapped (SelectionGroup + the spec table).
 8. - [x] **Radio.** Rebuilt with Checkbox: 24 variants (no Indeterminate), `State=Focus` → `Focus` boolean, circle radius on `Radius/Full`, selected = 2 px `Border/Contrast` ring + `Graphic/Primary` dot. No Required / error (group-level, C9).
 
 9. - [ ] **Toggle.** Split `Type=On | Off | On Horizontal | Off Horizontal` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.

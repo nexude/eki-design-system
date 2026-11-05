@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–6 done. Waiting for Eki's publish · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–6 done, plus Eki's simplification (no error, no Row). Waiting for Eki's publish · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -133,4 +133,12 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - **Conventions (md and Figma page):** §2 `Checked` and `Format` rows; §3 "selection is neutral" (BrandTeal is for clickable / current, not selected); §4 Controls row no longer lists checkbox / radio, a new Checkbox / RadioButton row, and a bullet with the full rules.
   - **Audit:** items 7–8 done, handoff line, the `Bussi` orphan note. **Skill:** a Checkbox / Radio paragraph and three pitfalls (load all pages before instance surveys, check the old height before converting in place, swap top-level instances only).
   - `TEMP Checkbox review` and `TEMP RadioButton review` stay on their pages for Eki to delete before publishing.
+- **Eki, 2026-11-05: simplification after step 6.**
+  - **No error message on Checkbox** ("complicates them too much"): the `Error message` block and the `Show error` / `Error` properties are deleted. **C9 revised:** errors always live on the group (SelectionGroup, also around a single consent checkbox) or in the form; `Required` stays on Checkbox for the standalone case.
+  - **No `Row` layer** on either component: with the error gone, the root *is* the row. In all variants `Box` / `Circle` and `Text` moved into the root (IDs kept, so overrides survive), the root became horizontal (gap `Component/Gap`, padding `Component/Padding-Y` at M / 0 at S, top-aligned; Long = fixed 320 with `Text` and `Description` on Fill), `Row` deleted. `Text` had kept a fixed 86 px height from inside the old row and was set to Hug (it made Long M 102 px tall for a moment).
+  - The Checkbox spec table's Error column was removed.
+  - **Found: the 9 `Size=S, Format=Long` Checkbox variants were no longer in the set** before this change (their nodes exist detached, renamed `Checkbox/S/Long/…`, no parent, no instances). Not recreated; asked Eki. Checkbox has 27 variants, RadioButton 24 (incl. S Long).
+  - **Instances after the restructure:** 21 instances (5 radios and 16 checkboxes in SelectionGroup and the orphaned menu / multiselect option definitions) had **no child layers** until re-synced; the radios also kept an old fixed 26 px height. `swapComponent` to their own main didn't rebuild them; `resetOverrides()` + restoring their component properties did. The orphaned option definitions lost their label font override and prototype reactions in the process (Menu rework).
+  - **Verifier: Checkbox 27 / 27, RadioButton 24 / 24** with the flat anatomy (root = indicator + Text, layout bindings, heights 40 / 24, no leftover layers). Override test (label, description, Focus through Checked / Size / Format) passed. No child-less instances remain.
+  - A loose label-hidden M Checkbox instance sits at the top level of the Checkbox page (`17405:65377`, at −1434, −1355), not inside any component: left for Eki.
 
