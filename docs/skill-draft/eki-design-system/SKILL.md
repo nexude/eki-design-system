@@ -59,6 +59,7 @@ The Figma libraries below are canonical. Eki maintains them.
 - A component boolean can only show or hide a layer, not change a stroke width or side. For toggleable borders, use thin layers (e.g. `Divider`) linked to the boolean.
 - Sizing set on a **hidden** auto-layout child (e.g. Fill) doesn't stick. Show it, set the sizing, hide it again. Moving hidden layers between frames can also turn them absolute: check `layoutPositioning`.
 - An instance doesn't expose its hidden children (`findOne` returns null). Read their state from `componentProperties`.
+- Component descriptions are stored as rich text: `<`, `>` and quotes get HTML-escaped, and again on every rewrite (`&amp;lt;`). Write code notes in descriptions without angle brackets.
 - **Restructuring a component (moving layers, removing a wrapper) can leave instances with no child layers** until they're re-synced; an old size override then squeezes them. Scan for `children.length === 0` afterwards. `swapComponent` to the same main doesn't rebuild them; `resetOverrides()` + restoring `componentProperties` does (it also drops their other overrides, so record those first).
 - `getInstancesAsync` only finds instances on **loaded** pages. Load every page (`page.loadAsync()`) before counting or fixing instances, or the survey misses whole pages.
 - When converting a component in place, check its old height first: a component that grows (e.g. 24 → 40 px rows) resizes every instance and every parent that hugs it.

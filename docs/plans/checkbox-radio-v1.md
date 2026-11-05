@@ -141,4 +141,4 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - **Instances after the restructure:** 21 instances (5 radios and 16 checkboxes in SelectionGroup and the orphaned menu / multiselect option definitions) had **no child layers** until re-synced; the radios also kept an old fixed 26 px height. `swapComponent` to their own main didn't rebuild them; `resetOverrides()` + restoring their component properties did. The orphaned option definitions lost their label font override and prototype reactions in the process (Menu rework).
   - **Verifier: Checkbox 27 / 27, RadioButton 24 / 24** with the flat anatomy (root = indicator + Text, layout bindings, heights 40 / 24, no leftover layers). Override test (label, description, Focus through Checked / Size / Format) passed. No child-less instances remain.
   - A loose label-hidden M Checkbox instance sits at the top level of the Checkbox page (`17405:65377`, at −1434, −1355), not inside any component: left for Eki.
-
+  - Descriptions: the Checkbox one now carries the new error rule; the code notes in both were rewritten without angle brackets (Figma had escaped them into `&amp;lt;input…`).
