@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). **Tag rebuilt and published 2026-11-04 (item 5, Status tag merged in as item 6).** Next: SegmentedControl (new item 5b) or Checkbox (item 7).
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). **Tag rebuilt and published 2026-11-04 (item 5, Status tag merged in as item 6).** SegmentedControl built 2026-11-05 (item 5b), waiting for publish. Next: Checkbox (item 7).
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -430,7 +430,10 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Height model, `Start icon` / `End icon`, standard Focus, Disabled added; `Action` → `Selectable`, `Active` → removed (converted to Disabled in place).
    - Verifier 28 / 28. Contrast: all labels ≥ 4.77; the one sub-3:1 value is the Link tag's `Border/Brand` on Light Foreground (2.90, a token question shared with Secondary Brand buttons).
    - Follow-ups: Eki tunes `Border/Strong` (hover vs selected is only 1.45:1); the Tag page's examples and docs text still describe the old Action / Status label look (docs pass).
-5b. - [ ] **SegmentedControl** (new v1 component, Eki 2026-11-04). Joined segments, single choice (radio-group semantics), built on the Selectable tag look: segments `Surface/Raised` + `Border/Input` with 1 px dividers, the selected segment 2 px `Border/Contrast` all round and no fill, hover `Border/Strong`. Overlap neighbours by −1 px. S / M, optional start icon. Its own plan comes next.
+5b. - [x] **SegmentedControl** (new v1 component, Eki 2026-11-04). Built 2026-11-05 following `docs/plans/segmented-control-v1.md`; waiting for Eki to publish.
+   - `SegmentedControl` (Size S / M × Width Hug / Fill; `Label`, `Show label`, `Required`, `Focus`, `Show segment 3–5`; 5 exposed segment instances) and the private `.SegmentedControl/Segment` (Size × State Enabled / Hover / Disabled × Selected; `Label`, `Show label`, `Show start icon`, `Start icon`, `Show divider`, `Show start border`).
+   - Tag Selectable look and border model; the divider before the selected segment is toggled off; disabled segments keep `Border/Input` (G7b); the focus ring wraps the segments (Figma) / the individual segment (code).
+   - Verifier 4 / 4 + 12 / 12; usage notes on the page; Conventions §4 bullet.
 6. - [x] **StatusTag → merged into Tag** (2026-11-04). `Variant = Informative` + `Status` = None / Success / Warning / Danger (no Info or Neutral; a plain Informative tag covers them). Status fill `Surface/{Status}Subtle`, label `Text/{Status}`, icon fixed and always shown. The `Status tag` set is deprecated; 31 of its 32 direct instances were swapped (393 → 1). The last one is a count badge in Header › `.Dropdown.link`, which needs a Badge in the Header rework before the set can be quarantined.
 7. - [ ] **Checkbox.** Remove `Type=Done` (strikethrough is to-do app logic, not checkbox). Move it to the consuming app. Field anatomy (Label, Description, Status). Raw spacing (120).
 8. - [ ] **Radio.** Move Focus out of State. Add Status. Bind the circle radius to `Radius/Full` (raw 20 today).

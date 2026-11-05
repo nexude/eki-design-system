@@ -1,6 +1,6 @@
 # SegmentedControl v1: plan
 
-**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–4 done · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–5 done. Waiting for Eki's publish · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
 **Origin:** Eki, Tag redesign (scratch boards 2–3, `919:6033` and `928:6504` in the Design System Playground). Audit Phase 4, item 5b.
 
 ## Problem
@@ -68,7 +68,7 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
 2. ✅ **`.SegmentedControl/Segment`** (12 variants) on a new `SegmentedControl` page in EDS Components: tokens per the Look table, height model, label wrapper like Tag, `iconStart` on `Icon/Size`, icons on the `Graphic/*` counterpart, `Show divider` linked to the right-border layer. Override test.
 3. ✅ **`SegmentedControl`** (4 variants): auto-layout of 5 segment instances, segment 1 selected by default, `Show segment 3–5` booleans, `Focus` ring layer, nested instances exposed, explicit Size mode per variant, Fill = segments set to Fill. Test: change labels, select segment 3, turn off segment 2's divider, switch Size, all survive.
 4. ✅ **Verify:** structure, tokens, bindings, no local / raw / retired colours, contrast table, review grid (Light / Dark × surfaces).
-5. **Docs:**
+5. ✅ **Docs:**
    - Conventions §4: SegmentedControl in the "Selectable tags, segments" row, plus the divider rule and the control-level focus ring.
    - Component description (status Beta, when to use vs Tabs and Tag, the radio-group code note).
    - A short usage section on the new page.
@@ -127,4 +127,11 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
   - **Override test:** an M Hug instance with label "View", Required off, Focus on, all 5 segments, segment 4 renamed "Year" and selected, segment 3's divider off: no overlaps, everything kept through Size S and Width Fill, and the ring followed the segments each time (469 × 44 → 312 × 28 → 284 × 28). In Fill, segments share the width equally; one whose label doesn't fit its share keeps its text width.
   - **Contrast:** the same tokens as Tag (see `tag-v1.md`, step 4). The group label is `Text/Primary` on the surface: 17.84–21 (Light) / 14.46–18.75 (Dark). The disabled segment (G7b) keeps `Border/Input` (3.45–4.47), and its label is `Text/Disabled` (5.27–6.90).
   - **Review:** `TEMP SegmentedControl review` now shows the group label in every case (the instances follow the component).
+- **Step 5 (2026-11-05):**
+  - `Required` default → **false** (Eki: a segmented control always has a selection).
+  - Descriptions: `SegmentedControl` **Status: Beta** (purpose, when to use vs Tabs / Tag / Select, how to select and the divider rule, the code note); `.SegmentedControl/Segment` Beta, private.
+  - **Usage** frame on the SegmentedControl page: when to use, anatomy, in Figma (the divider toggle, focus / hover compromises, G7b, the Neutral Secondary rule), in code (radio group, roving tabindex, `:has` divider, per-segment hover and focus).
+  - Conventions (md and Figma page): a SegmentedControl bullet in §4; §2 `Variant` row notes Tag's values.
+  - Audit item 5b done; skill draft: a SegmentedControl paragraph and three pitfalls (booleans can't toggle stroke sides, Fill on hidden children doesn't stick / moved hidden layers can turn absolute, hidden instance children are unreadable).
+  - `TEMP SegmentedControl review` is kept on the page, right of the Usage frame, for Eki to delete before publishing.
 

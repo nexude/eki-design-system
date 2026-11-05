@@ -36,7 +36,7 @@ This page is the contract between Figma and code. A component that follows it ca
 |---|---|---|---|
 | `Size` | S / M / L (XL only where needed) | `size="sm" \| "md" \| "lg" \| "xl"` | Each variant sets an explicit mode on the Foundations **Size** collection. |
 | `Breakpoint` | XL / L / M / S / XS | layout via CSS media queries | Only for breakpoint-driven components. Each variant sets an explicit **Responsive** mode. Never "Size" with px labels, "Device" or "Desktop/Mobile". |
-| `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. |
+| `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
 | `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton) | CSS `:hover`, `:active`, `disabled`; `isLoading` | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. |
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
@@ -108,6 +108,7 @@ This page is the contract between Figma and code. A component that follows it ca
   Rest and hover weights are `Component/Stroke`, selected / active is `Component/Stroke-Selected`.
 - **Keyboard-only ring on text inputs (code):** `:focus-visible` also matches a text input on mouse click, so it can't be used there. Track input modality instead: a `keydown` listener sets `data-modality="keyboard"` on `<html>`, a `pointerdown` listener sets `"pointer"`, and the ring shows on `[data-modality="keyboard"] .field:focus-within`. Select triggers are buttons, so plain `:focus-visible` works for them. The `Border/Contrast` active border is the focus indicator for everyone either way (WCAG 2.4.7).
 - **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags and segmented controls: their outline reads as a selected tag.
+- **SegmentedControl:** one choice out of 2–5 for a view mode or filter of the same content (Tabs switch content panels, Tag Selectable is multi-select). Segments follow the border model above; the segment **before** the selected one hides its divider (Figma: `Show divider` off; code: `:has(+ [aria-checked="true"])`). A disabled segment keeps `Border/Input` so the outline holds. Group label and required indicator as on inputs. **Figma** draws the focus ring around all segments and leaves a hovered segment's left edge grey; **code** puts the hover border and the focus ring around the individual segment. Code: `role="radiogroup"`, roving tabindex, arrow keys move focus and selection.
 - Focus is never an overlay.
 - Text, graphic and border colours don't change on hover. The overlay is the signal.
 - Inputs, selectable tags and segments are the exception: they change border colour.
