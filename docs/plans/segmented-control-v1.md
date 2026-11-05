@@ -1,6 +1,6 @@
 # SegmentedControl v1: plan
 
-**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–3 done · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–4 done · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
 **Origin:** Eki, Tag redesign (scratch boards 2–3, `919:6033` and `928:6504` in the Design System Playground). Audit Phase 4, item 5b.
 
 ## Problem
@@ -67,7 +67,7 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
 1. ✅ **Spike in the Playground:** build G1 + G2 from real tokens next to board 3, in Light / Dark on the three surfaces, with a selected segment at the start, middle and end, a hovered segment, icon-only, Fill width and the focus ring. Eki confirms the construction before anything goes into the library.
 2. ✅ **`.SegmentedControl/Segment`** (12 variants) on a new `SegmentedControl` page in EDS Components: tokens per the Look table, height model, label wrapper like Tag, `iconStart` on `Icon/Size`, icons on the `Graphic/*` counterpart, `Show divider` linked to the right-border layer. Override test.
 3. ✅ **`SegmentedControl`** (4 variants): auto-layout of 5 segment instances, segment 1 selected by default, `Show segment 3–5` booleans, `Focus` ring layer, nested instances exposed, explicit Size mode per variant, Fill = segments set to Fill. Test: change labels, select segment 3, turn off segment 2's divider, switch Size, all survive.
-4. **Verify:** structure, tokens, bindings, no local / raw / retired colours, contrast table, review grid (Light / Dark × surfaces).
+4. ✅ **Verify:** structure, tokens, bindings, no local / raw / retired colours, contrast table, review grid (Light / Dark × surfaces).
 5. **Docs:**
    - Conventions §4: SegmentedControl in the "Selectable tags, segments" row, plus the divider rule and the control-level focus ring.
    - Component description (status Beta, when to use vs Tabs and Tag, the radio-group code note).
@@ -116,4 +116,15 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
   - Description (status Draft): when to use vs Tabs and Tag, how to select a segment and turn off the divider before it, the radio-group code note.
   - **Override test:** an M Hug instance with segment 4 shown, labels Day / Week / Month / Year, Month selected via the nested instance, Week's divider off and Focus on kept all of it through Size S and Width Fill; the focus ring followed the control's size each time (288 × 44 → 187 × 28 → 284 × 28). Deleted afterwards.
   - **Review:** `TEMP SegmentedControl review` (replaces the step 2 one): default, selected middle with icons, selected last + Focus, icon-only, 4 options with the 4th disabled, Fill 400, Size S, in Light / Dark × Background / Foreground / Raised.
+- **Eki, 2026-11-05 (manual, before step 4):** added a group label to `SegmentedControl`, following Text field: a `Label` frame (`Text label` + `RequiredIndicator` "*", `Label/XS Medium` at S, `Label/S Medium` at M, `Text/Primary`) above a new `Segments` frame, with `Show Label` and `Required` (default true, as Text field) properties. Root is now vertical, gap 4 (raw, as Text field).
+- **Step 4 (2026-11-05):**
+  - **Found and fixed after Eki's edit:**
+    - Segments 4 and 5 had become **absolutely positioned** (in the Fill variants, segment 4 fixed width and 5 absolute), so turning them on would have stacked them on top of the others. Back in the auto-layout flow: Hug in Hug variants, Fill + centred in Fill variants. Figma ignores a Fill setting on a hidden layer, so they were shown briefly while setting it.
+    - The **focus ring** was still a child of the root, so it stretched around the label too. Moved into `Segments` (absolute, Stretch / Stretch), so it wraps the segments only (G2).
+    - The group label text wasn't linked to a property. New **`Label`** text property (as Text field; in code it's the group's accessible name, `aria-labelledby` or `<legend>`).
+    - `Show Label` → **`Show label`** (sentence case, ID kept).
+  - **Verifier:** SegmentedControl 4 / 4 (layer order, Size modes, label / required / show-label links, label styles and colours per size, segment main components match the variant size, all 5 segments in the flow with the right sizing and exposed, segment 1 selected with its start border, visibility links for segments 3–5, the focus ring layer, no raw / local / missing colours). Segment set 12 / 12 from step 2 (unchanged since).
+  - **Override test:** an M Hug instance with label "View", Required off, Focus on, all 5 segments, segment 4 renamed "Year" and selected, segment 3's divider off: no overlaps, everything kept through Size S and Width Fill, and the ring followed the segments each time (469 × 44 → 312 × 28 → 284 × 28). In Fill, segments share the width equally; one whose label doesn't fit its share keeps its text width.
+  - **Contrast:** the same tokens as Tag (see `tag-v1.md`, step 4). The group label is `Text/Primary` on the surface: 17.84–21 (Light) / 14.46–18.75 (Dark). The disabled segment (G7b) keeps `Border/Input` (3.45–4.47), and its label is `Text/Disabled` (5.27–6.90).
+  - **Review:** `TEMP SegmentedControl review` now shows the group label in every case (the instances follow the component).
 
