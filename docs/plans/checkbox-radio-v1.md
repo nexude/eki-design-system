@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–4 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–5 done · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -65,7 +65,7 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
 2. ✅ **Checkbox:** convert the 9 variants in place to the M references (renames, tokens, `Component/Height` row, box alignment, focus ring, properties), then add S and fill the matrix (18). Override test.
 3. ✅ **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
 4. ✅ **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
-5. **Verify:** verifier, contrast table, review grid.
+5. ✅ **Verify:** verifier, contrast table, review grid.
 6. **Docs:** Conventions (§2 `Checked`, §4 a Checkbox / Radio row replacing the halo mention), Checkbox and RadioButton descriptions and spec tables, audit items 7–8, skill.
 7. **Eki publishes.**
 
@@ -108,4 +108,23 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
     - **SelectionGroup:** the vertical `Container` gap 16 → 0 (both vertical variants), so options sit 40 px apart (the M row includes its own 8 px top / bottom). Horizontal gap 20 unchanged.
     - **Menu option rows:** the orphaned `.Menu heading/Default/*` and `.Multiselect.Option/Default/*` definitions had a raw 12 px top / bottom padding around the checkbox (64 px rows); padding set to 0, so a row is the 40 px M checkbox (`Component/Height` M). Select and `.Select menu` follow (all their rows are 40 px).
   - **Second pass with every page loaded:** the earlier counts missed unloaded pages; the file has **547** Checkbox instances. 95 more label-hidden ones were still M (CookieConsent Usage, InputField Examples, Menu, the orphaned `.Select.OptionGroup/True/Multiselect`): set to S, least nested first, until none were left. **Final: 341 label-hidden at S (24 × 24), 206 label-shown at M; RadioButton 43, all label-shown at M.** No failures, no overflow left.
+- **Step 5, verify (2026-11-05):**
+  - **Verifiers: Checkbox 36 / 36, RadioButton 24 / 24.** Anatomy, indicator fill / stroke per state, per-side stroke-weight bindings (`Component/Stroke`; radio selected `Component/Stroke-Selected`), state layer (colour, `Opacity/Hover`, visible in Hover only), check / minus (24 px, colour) and dot, Focus (absent in Disabled), label style per Size × Format and colour, description style and colour, property links, Size modes, row padding, Long width, and no raw / local / missing / retired colours anywhere in either set.
+  - **Contrast** (ranges over Background / Foreground / Raised):
+
+    | Pair | Light | Dark | Rule |
+    |---|---|---|---|
+    | Unchecked border (`Border/Input`) vs surface | **2.97**–3.96 | 3.45–4.47 | 3:1 (1.4.11) |
+    | Hover border (`Border/Strong`) | 10.26–13.66 | 10.26–13.30 | 3:1 |
+    | Checked box (`Surface/Inverse`) vs surface | 13.30–17.72 | 13.66–17.72 | 3:1 |
+    | Check on Inverse / with the 8 % hover | 18.75 / 15.40 | 19.84 / 16.59 | 3:1 |
+    | Radio ring and dot vs surface / dot with hover | 14.89–19.84 / 12.52–16.59 | 14.46–18.75 / 11.35–15.40 | 3:1 |
+    | Label (`Text/Primary`) | 14.89–19.84 | 14.46–18.75 | 4.5:1 |
+    | Description (`Text/Secondary`) | 4.81–6.41 | 5.35–6.94 | 4.5:1 |
+    | Focus ring vs surface | 4.22–5.62 | 5.34–6.92 | 3:1 |
+    | Disabled border / checked fill (`*/DisabledStrong`) | 1.95–2.59 | 2.10–2.72 | exempt |
+    | Disabled check on its fill / disabled dot / disabled label | 2.51 / 4.89–6.52 / 4.89–6.52 | 2.51 / 5.27–6.83 / 5.27–6.83 | exempt |
+
+    Everything passes except **`Border/Input` on Light `Surface/Background` (2.97)**, the known Foundations issue Eki will adjust (it affects every outlined control). The unchecked box's Raised fill is 1.00–1.33 against the surface, so the 1 px border is what defines it there.
+  - **Review:** `TEMP Checkbox review` (Checkbox page) and `TEMP RadioButton review` (RadioButton page), Light / Dark × three surfaces; SelectionGroup and `.Select menu` rendered and checked in step 4.
 
