@@ -1,6 +1,6 @@
 # SegmentedControl v1: plan
 
-**Status:** signed off 2026-11-04 (G1–G8 as recommended). Step 1 (spike) done, waiting for Eki's review · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
+**Status:** signed off 2026-11-04 (G1–G8 as recommended). Steps 1–2 done · **Scope:** a new public `SegmentedControl` and a private `.SegmentedControl/Segment` in EDS Components (new page) · **Date:** 2026-11-04
 **Origin:** Eki, Tag redesign (scratch boards 2–3, `919:6033` and `928:6504` in the Design System Playground). Audit Phase 4, item 5b.
 
 ## Problem
@@ -65,7 +65,7 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
 
 ## Steps (each needs a "proceed")
 1. ✅ **Spike in the Playground:** build G1 + G2 from real tokens next to board 3, in Light / Dark on the three surfaces, with a selected segment at the start, middle and end, a hovered segment, icon-only, Fill width and the focus ring. Eki confirms the construction before anything goes into the library.
-2. **`.SegmentedControl/Segment`** (12 variants) on a new `SegmentedControl` page in EDS Components: tokens per the Look table, height model, label wrapper like Tag, `iconStart` on `Icon/Size`, icons on the `Graphic/*` counterpart, `Show divider` linked to the right-border layer. Override test.
+2. ✅ **`.SegmentedControl/Segment`** (12 variants) on a new `SegmentedControl` page in EDS Components: tokens per the Look table, height model, label wrapper like Tag, `iconStart` on `Icon/Size`, icons on the `Graphic/*` counterpart, `Show divider` linked to the right-border layer. Override test.
 3. **`SegmentedControl`** (4 variants): auto-layout of 5 segment instances, segment 1 selected by default, `Show segment 3–5` booleans, `Focus` ring layer, nested instances exposed, explicit Size mode per variant, Fill = segments set to Fill. Test: change labels, select segment 3, turn off segment 2's divider, switch Size, all survive.
 4. **Verify:** structure, tokens, bindings, no local / raw / retired colours, contrast table, review grid (Light / Dark × surfaces).
 5. **Docs:**
@@ -77,8 +77,8 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
 
 ## Code notes (for the code PRD)
 - `<div role="radiogroup" aria-label="…">` with `<button role="radio" aria-checked>` segments, or native `<input type="radio">` in a `<fieldset>`. Roving tabindex; arrow keys move focus **and** selection.
-- The divider before the selected segment is hidden with `:has(+ [aria-checked="true"])`; hover recolours all four borders (the segment raises its `z-index`).
-- Focus ring: the keyboard-only ring on the group (`:focus-within` + input modality, as for inputs), not on the segment.
+- The divider before the selected segment is hidden with `:has(+ [aria-checked="true"])`.
+- **Eki, 2026-11-05: in code, the hover border and the keyboard focus ring encircle the individual segment** (all four sides; the segment raises its `z-index` so neighbours don't cover it). G2 / G3 are Figma-only compromises, because auto-layout can't do this.
 
 ## Risks
 - **The `Show divider` toggle is manual in Figma.** A forgotten toggle shows a double line next to the selected segment. It only affects mockups, and the description says so. If it bothers in use, G1's per-position variants are the fallback.
@@ -92,4 +92,20 @@ Height `Component/Height`, padding `Component/Padding-X`, label style as Tag (`L
   - **G2 works:** the ring around the whole control is visible on every side and surface.
   - **G3** is acceptable: the hovered segment's left edge stays `Border/Input`; in Light the 3-sided `Border/Strong` is clearly readable.
   - **Finding, disabled segment:** with Tag's Disabled look (`Border/Disabled`, 1.00–1.20:1), a disabled segment loses its outline and the control looks like it ends one segment early. **Proposed G7b:** inside a SegmentedControl a disabled segment keeps `Border/Input` borders (the control's structure) and only its label and icon go `Text/Disabled` / `Graphic/Disabled`, no fill. Shown as the "Alternative" row.
+- **Eki, 2026-11-05:**
+  - **G7b accepted:** inside a SegmentedControl a disabled segment keeps `Border/Input` borders; only label and icon dim, no fill.
+  - **G2 / G3 accepted for Figma only.** In the code library, hover borders and focus rings go around the individual segment.
+- **Step 2 (2026-11-05):** `.SegmentedControl/Segment` (`17381:17063`, key `aa603358…`) on a new **SegmentedControl** page (after Tag). 12 variants: `Size` S / M × `State` Enabled / Hover / Disabled × `Selected` False / True.
+  - **Built from copies of Tag's 12 Selectable variants**, so height, padding, label wrapper, text styles (`Label/XXS Medium` / `Label/S Medium`), icon slot and Size modes match Tag exactly. `Focus` and `iconEnd` removed (focus lives on the control, G2).
+  - **Borders (G1):** a boolean can only show or hide a layer, not change a stroke width, so the side borders of an unselected segment are layers:
+    - root stroke: top and bottom only, on `Component/Stroke`
+    - `Divider`: right edge, width on `Component/Stroke`, Stretch vertically, linked to `Show divider` (default on)
+    - `Start border`: left edge, linked to **`Show start border`** (default off; the control turns it on for segment 1). This is one property more than G8 listed.
+    - Selected segments keep the root stroke on all four sides at `Component/Stroke-Selected` and have no side layers.
+  - **Colours:** Enabled `Border/Input`, Hover `Border/Strong` (root stroke and side layers), Selected `Border/Contrast`, selected hover adds `Surface/Raised`. **Disabled (G7b): `Border/Input`**, no fill, `Text/Disabled` / `Graphic/Disabled`. A selected disabled segment keeps the 2 px weight in `Border/Input` (my reading of G7b; Tag uses `Border/Disabled` there).
+  - **Properties:** `Label` (text), `Show label` (hides the label wrapper for icon-only; the text stays as the accessible name), `Show start icon`, `Start icon` (default `check`, as Tag), `Show divider`, `Show start border`.
+  - **Verifier 12 / 12:** fills, root stroke colour, per-side weight bindings, side-layer colour / width binding / position / constraints / links, label colour and style per size, icon colours, icon size binding and links, height / padding bindings, Size modes.
+  - **Override test:** an instance with "Grid", the `layout-grid` icon and the divider off kept all three through Selected → Hover → Size S. Deleted afterwards.
+  - **Review:** `TEMP Segment review` on the page: controls hand-assembled from segment instances (selected first / middle / last, hover, disabled G7b, icon-only 40 × 40, Size S) in Light / Dark × Background / Foreground / Raised.
+  - No Figma version was named for this step (Eki said "proceed"); it only adds new nodes on a new page, nothing existing was touched.
 
