@@ -1,0 +1,68 @@
+# Checkbox + RadioButton v1: plan
+
+**Status:** draft, waiting for sign-off · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
+**Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
+
+## Current state (read 2026-11-05)
+
+| | Checkbox | RadioButton |
+|---|---|---|
+| Variants | 9: `Type` Unselected / Selected / Indeterminate × `State` Enabled / Hover / Disabled (the old `Type=Done` is already gone) | 8: `Type` Unselected / Selected × `State` Enabled / Hover / **Focus** / Disabled |
+| Box | 24 px, `Surface/Background` fill, 2 px `Border/Input` | 24 px circle (raw radius 20), 2 px `Border/Strong` |
+| Selected | `Surface/Brand` fill + `check` on `Graphic/Inverse`; Indeterminate = `minus` | 2 px `Graphic/Brand` ring + 12 px `Surface/Brand` dot |
+| Hover | retired `Border/BrandHover`, `Surface/BrandHover` | Unselected: no change. Selected: retired `*/BrandHover` |
+| Disabled | `Surface/DisabledSubtle` fill, no border (≈ invisible) | `Surface/DisabledStrong`, `Border/Disabled` |
+| Focus | `Focus` boolean, **4 px** ring | a `State` value, 2 px ring |
+| Label | `UI/M Regular`, `Text/Primary`, + `RequiredIndicator` | `UI/M Regular`, no required |
+| Extras | `AssistiveText`, an `Error message` block (`Show Error`) | `AssistiveText` |
+| Size | none (one size) | none |
+| Local instances | **214**, mostly nested: Menu / `.Select menu` / `.Menu item` (54), Table (34), CookieConsent (97), Select, SelectionGroup (11), docs | **36**: SelectionGroup (12), docs |
+
+The two disagree on almost everything (border colour, selected colour, focus, properties). Both use brand teal for selected, which the Tag work moved away from.
+
+## Success criteria
+- [ ] One shared look and rule set for both, documented once in Conventions.
+- [ ] Sizes S / M: row height `Component/Height` (24 / 40), label text grows, **box stays the same size**.
+- [ ] Uppercase `Label/*` styles for the option label.
+- [ ] Selection, hover, focus and disabled built from tokens already in use (no new tokens).
+- [ ] Contrast: box border and indicator ≥ 3:1 against every surface (WCAG 1.4.11; the box is the only boundary of the control), labels ≥ 4.5:1, Light and Dark.
+- [ ] Existing instances keep working (keys kept, overrides survive); the nested uses in Menu, Select, Table and CookieConsent checked visually.
+- [ ] Properties follow Conventions §1 (`Show label`, `Description`, `Focus` boolean, no `Focus` state).
+
+## Out of scope
+- `SelectionGroup` redesign (only re-pointed at the new sizes and checked). The shared field parts (`.Field/Label`, `.Field/Message`, audit item 10) come later.
+- Toggle (item 9), which follows these rules in its own pass.
+- Menu / Select / Table internals beyond checking that the nested checkboxes still look right.
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| C1 | **Box size** | **24 px at both sizes** (today's size), the check / minus / dot fixed inside it. | Your rule (only text and container grow). 24 is today's size, so nothing shifts in the 250 existing instances, and it's a comfortable target. At S the row is 24 tall, so the box fills it; at M it sits in a 40 px row. |
+| C2 | **Selected look.** Two ways to "reflect what we have": **A (border model)**: no fill, 2 px `Border/Contrast`, `Graphic/Primary` check / dot, exactly like a selected tag or segment. **B (filled contrast)**: `Surface/Inverse` box (black in Light, white in Dark) with a `Graphic/Inverse` check; radio = 2 px `Border/Contrast` ring + `Graphic/Primary` dot. | **Spike both, lean B.** | A is the purest match, but a 24 px box with a thin check and a slightly thicker border is hard to scan in dense lists (Table rows, multi-select menus), where checkboxes mostly live here. B uses the same neutral contrast colour, just filled, so it still reads as the same family, and it matches Button Primary Neutral (same fill, same state layer). Both drop brand teal for selection, consistent with Tag. |
+| C3 | **Hover** | Unchecked: box border → `Border/Strong` (the border model). Checked (B): the state layer on the box (`Graphic/Inverse` × `Opacity/Hover`), as on Button Primary Neutral. Radio the same. | Uses both existing mechanisms where each fits. Conventions §4 currently lists checkbox and radio under the state-layer "halo"; that row gets updated. |
+| C4 | **Rest border** | 1 px `Border/Input` on `Component/Stroke` (today 2 px). | The border model, same as tags and inputs. `Border/Input` is 3.45–4.47:1, so it passes 1.4.11. 1 px on a 24 px box is lighter than today; the spike shows whether it's enough. Fallback: keep 2 px at rest. |
+| C5 | **Focus** | `Focus` boolean on both (radio's `State=Focus` goes), the standard 2 px `Border/Focus` ring with 2 px outset **around the box**, keyboard only. | Conventions. The ring around the box is the common pattern; around the whole row is noisier in long lists. |
+| C6 | **Disabled** | G7b again: box keeps its outline (`Border/Input`), label and indicator dim (`Text/Disabled`, `Graphic/Disabled`), no fill. Checked disabled (B): `Surface/DisabledStrong` fill + `Graphic/Disabled` check, checked in the spike. | Today's disabled checkbox box is ≈ invisible (1.08–1.12:1). A disabled checkbox still has to read as a checkbox. |
+| C7 | **Labels** | Option label in `Label/XS Medium` (S) / `Label/S Medium` (M), uppercase, `Text/Primary`. `Description` stays sentence case (`UI/XS` / `UI/S Regular`, `Text/Secondary`). | Your call on uppercase. **Pushback:** checkbox labels are often sentences ("I agree to the terms of use and the privacy policy"), especially in CookieConsent here. Multi-line uppercase is hard to read. Rule: keep the label short and put the sentence in `Description`. |
+| C8 | **Multi-line labels** | The row hugs its content with a minimum height of `Component/Height`; the box aligns with the **first text line**, not the centre. | The height model is for single-line controls; a wrapping label must not stretch or re-centre the box. |
+| C9 | **Names** | `Checked` = False / True / Indeterminate (Checkbox), False / True (Radio), replacing `Type`. `Show label`, `Label`, `Required` (Checkbox and Radio), `Description` + `Show description` (was `AssistiveText`), `Focus`. Checkbox keeps its error message (`Show error`, `Error`), Radio gets none (errors are group-level, in SelectionGroup). Radio radius on `Radius/Full`. | Conventions §1 and §2. Renaming keeps IDs, so overrides survive. A single checkbox (consent) needs its own error; a radio never stands alone. |
+| C10 | **What existing instances become** | Every existing instance maps to **M**. | Same box, same row height as today's 24 px box + `UI/M` label; S is new. |
+
+**Variant count:** Checkbox: Size 2 × Checked 3 × State 3 (Enabled / Hover / Disabled) = **18** (from 9). Radio: Size 2 × Checked 2 × State 3 = **12** (from 8).
+
+## Risks
+- **Uppercase lands everywhere at once.** About 100 CookieConsent instances and the form examples show a label; after the publish they all turn uppercase. Menu / Select / Table checkboxes mostly hide their label (checked in step 4).
+- **The selected colour changes from teal to black / white** in every table, menu and consent dialog. That's the intent, but it's the most visible change of the batch.
+- 214 checkbox instances sit in many nested and some orphaned components ("no page" definitions). Edits flow through instances; orphaned ones can't be edited, only checked.
+- Library edits are undoable only through version history: **Eki names a Figma version before step 1.**
+
+## Steps (each needs a "proceed")
+1. **Spike** in the Playground: A vs B for checkbox and radio, S and M rows, rest / hover / checked / indeterminate / disabled / focus, 1 px vs 2 px rest border, a multi-line uppercase label vs a short label + description, in Light / Dark × Background / Foreground / Raised, plus the contrast numbers. Eki picks.
+2. **Checkbox:** convert the 9 variants in place to the M references (renames, tokens, `Component/Height` row, box alignment, focus ring, properties), then add S and fill the matrix (18). Override test.
+3. **RadioButton:** the same (12), `State=Focus` folded into the `Focus` boolean (the 2 Focus variants become Enabled or are removed after checking their instances).
+4. **Instances:** SelectionGroup re-checked; screenshots of the Menu, Select, Table and CookieConsent spots before / after; fix nested overrides that break.
+5. **Verify:** verifier, contrast table, review grid.
+6. **Docs:** Conventions (§2 `Checked`, §4 a Checkbox / Radio row replacing the halo mention), Checkbox and RadioButton descriptions and spec tables, audit items 7–8, skill.
+7. **Eki publishes.**
