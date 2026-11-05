@@ -1,6 +1,6 @@
 # Checkbox + RadioButton v1: plan
 
-**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–6 done, plus Eki's simplification (no error, no Row). Waiting for Eki's publish · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
+**Status:** signed off 2026-11-05 (C2 = B, C9 updated, C11 added, all else as recommended). Steps 1–6 done, plus Eki's simplification (no error, no Row). **Published by Eki 2026-11-05** · **Scope:** `Checkbox` (`164:2477`, Checkbox page) and `RadioButton` (`374:6448`, RadioButton page) in EDS Components, plus the `SelectionGroup` (`904:9513`) that groups them · **Date:** 2026-11-05
 **Eki's direction:** do both together so they stay consistent; sizes S and M where **only the text and the component container grow, not the box**; uppercase labels; selection styles that reflect what Tag, SegmentedControl and the inputs already use.
 **Audit:** Phase 4 items 7 (Checkbox) and 8 (Radio). Item 9 (Toggle) should follow the same rules afterwards.
 
@@ -162,4 +162,4 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - **Found and fixed:** in the Long variants (and so in the To-do copies) the label text had reverted to hug width (`WIDTH_AND_HEIGHT`), the description was fixed size and `Text` clipped, so long labels were cut off instead of wrapping. Now label and description Fill + `HEIGHT`, no clipping: long consent text and long to-dos wrap with the box on the first line (checked visually, Light / Dark).
   - Override test: a custom to-do text + description survived Checked False → True (strikethrough appears) → Disabled → Long.
   - Docs: description (To-do in the Format line), Usage frame, Conventions (md + Figma: `Checked` without Done, `Format` with To-do), audit, skill.
-
+- **Published by Eki, 2026-11-05.**
