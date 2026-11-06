@@ -79,4 +79,15 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
   - `Focus`: 2 px `Border/Focus` ring around the track, 2 px outset, absent in Disabled. Labels `Label/S` / `Label/XS Medium`, `Text/Primary` (`Text/Disabled`); description `UI/S` / `UI/XS Regular`, `Text/Secondary`.
   - **Verifier 36 / 36** (anatomy and order per position, track size / bindings / tokens, thumb size and colour, icon and colour, state layer, focus, text styles / colours / links, Size modes and gaps, no raw / local / retired colours). **Override test:** "Wi-Fi" + "Connected to Home" + Focus kept through Checked True → S End → M Top. The 14 docs instances render at sensible sizes.
   - **Review:** `TEMP Toggle review` on the ToggleButton page (Light / Dark × three surfaces).
+- **Eki, 2026-11-06: simplified and restyled** (on the M Enabled variants): descriptions dropped, **only the Top label** (the `Label position` axis is gone): **12 variants** (`Size` × `Checked` × `State`). New look ("Eki's style"):
+  - Root: vertical, label directly in the root (no Text frame), gap 4.
+  - Track: 1 px border, no padding, sharp. Off: `Surface/Raised` + `Border/Input`. On: **no fill**, `Border/Contrast`.
+  - Thumb: a **block filling half the track** (M 39 × 38) with the icon centred. Off: `Surface/Raised` + a 1 px divider on its right edge (`Border/Input`), `x` in `Graphic/Primary`, on the left. On: `Surface/Inverse`, `check` in `Graphic/Inverse`, on the right.
+- **Propagated to all 12 variants (2026-11-06)** in place (keys and label text layers kept):
+  - Root vertical, gap bound to the **`Space/4`** primitive (Eki's raw 4), explicit Size mode; label `Label/S Medium` (M) / `Label/XS Medium` (S), `Text/Primary` (`Text/Disabled`), linked to `Label` + **`Show label`** (wasn't linked).
+  - Track cloned from the matching reference: M 80 × 40, S 48 × 24 (height `Component/Height`, raw width), all four border sides on `Component/Stroke`. Thumb: M 39 × 38, S 23 × 22, Fill vertically; made a centred auto-layout and the icon bound to **`Icon/Size`** (24 / 16) instead of hand-placed (the reference `x` was 23 × 22).
+  - States: off Hover → track + divider `Border/Strong`; Disabled → no fill, `Border/DisabledStrong`, thumb `Surface/DisabledStrong` when on, icon `Graphic/Disabled`, no Focus.
+  - **On hover:** the state layer moved from the (now transparent) track into the filled thumb (`Graphic/Inverse`, `Opacity/Hover`), as on a checked checkbox. In the track it would have been invisible on light surfaces.
+  - Dead properties removed: `Description`, `Show description` (layers were gone). Properties: `Label`, `Show label`, `Focus`, `Size`, `Checked`, `State`.
+  - Review rebuilt (`TEMP Toggle review`, all 12 + focus, Light / Dark × three surfaces). No instances point at the removed variants.
 
