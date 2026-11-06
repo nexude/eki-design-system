@@ -163,3 +163,5 @@ The two disagree on almost everything (border colour, selected colour, focus, pr
   - Override test: a custom to-do text + description survived Checked False → True (strikethrough appears) → Disabled → Long.
   - Docs: description (To-do in the Format line), Usage frame, Conventions (md + Figma: `Checked` without Done, `Format` with To-do), audit, skill.
 - **Published by Eki, 2026-11-05.**
+- **Eki, 2026-11-06 (after publish): hover without state layers.** Checked / indeterminate checkbox hover → `Surface/Strong` box; selected radio hover → Raised fill, `Border/Strong` ring, `Surface/Strong` dot; the resting radio dot is now `Surface/Inverse`. The state layers are gone from both sets. See `toggle-v1.md` for the token and contrast; Conventions, Usage frames and skill updated.
+
