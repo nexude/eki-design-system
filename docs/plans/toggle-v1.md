@@ -1,6 +1,6 @@
 # Toggle v1: plan
 
-**Status:** signed off 2026-11-06 (W2, W4, W6 Eki's way, all else as recommended). Steps 1–2 and docs done, waiting for Eki's publish · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (W2, W4, W6 Eki's way, all else as recommended). Steps 1–2 and docs done, **published by Eki 2026-11-06** · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
 **Eki's direction:** sharp corners; follow the rules set for Checkbox and RadioButton (`docs/plans/checkbox-radio-v1.md`).
 **Audit:** Phase 4, item 9 ("Split `Type` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.").
 
@@ -99,4 +99,4 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
   - **Checkbox / RadioButton Usage frames:** hover lines changed from the state layer to `Surface/Strong`; the radio dot to `Surface/Inverse`.
   - **Conventions (md + Figma):** the §4 row is now "Checkbox, RadioButton, Toggle" with the `Surface/Strong` hover and "no state layer"; the radio bullet; a Toggle bullet; `Checked` covers Toggle; "selection is neutral" includes toggles.
   - Audit item 9, the item 7 hover note and the handoff line; skill (Toggle paragraph, hover rule).
-
+- **Published by Eki, 2026-11-06.**
