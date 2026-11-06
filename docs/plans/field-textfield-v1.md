@@ -1,6 +1,6 @@
 # Field anatomy + TextField v1: plan
 
-**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done; Eki scrapped the nested parts and dropped Read-only (2026-11-06); steps 2–3 done · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done; Eki scrapped the nested parts and dropped Read-only (2026-11-06); steps 2–4 done, waiting for Eki to publish · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
 **Why together:** TextField is the first input to use the shared anatomy; the anatomy is specified here and proven on TextField, then applied to the other inputs in their own passes.
 
 ## Current state (read 2026-11-06)
@@ -33,10 +33,10 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 - **Width:** fixed 343.
 
 ## Success criteria
-- [ ] One documented field anatomy (label, required, description, status message) with fixed styles per size, used by TextField and then every input.
-- [ ] TextField: full Size × State × Status matrix, the revised S1-c border model, no retired / raw tokens, `Focus` as the keyboard ring.
-- [ ] Existing instances keep working (keys kept, label / value overrides survive).
-- [ ] Contrast for borders, messages and text in Light / Dark.
+- [x] One documented field anatomy (label, required, description, status message) with fixed styles per size, used by TextField and then every input.
+- [x] TextField: full Size × State × Status matrix, the revised S1-c border model, no retired / raw tokens, `Focus` as the keyboard ring.
+- [x] Existing instances keep working (keys kept, label / value overrides survive).
+- [x] Contrast for borders, messages and text in Light / Dark.
 
 ## Out of scope
 - Rebuilding the other inputs (each gets its pass; they adopt the anatomy then).
@@ -72,7 +72,7 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 1. ✅ **Prototype in the Playground:** `.Field/Label` and `.Field/Description` parts + a `TextField (prototype)` set (22 variants) built from them with the Notification Small inline message, nested instances exposed; a test board (Light / Dark × surfaces). Eki tests editing the label, required, description and status from an instance.
 2. ✅ **TextField:** convert the 8 variants in place (keys kept; `Active` → Editing, Error / Success → Status), build to 20, rename, properties, override test.
 3. ✅ **Instances:** the 39 (Fieldset 24, docs), check sizes and overrides; spec table.
-4. **Verify + docs:** verifier, contrast; Conventions §2 (`State` for inputs, `Status`), §4 (inputs row), §6 (the anatomy table with styles and names); description, Usage frame; audit items 10–11; skill.
+4. ✅ **Verify + docs:** verifier, contrast; Conventions §2 (`State` for inputs, `Status`), §4 (inputs row), §6 (the anatomy table with styles and names); description, Usage frame; audit items 10–11; skill.
 5. **Eki publishes.**
 
 ## Risks
@@ -111,4 +111,12 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
   - **Examples:** the error field moved L → M Danger (matches its M neighbour). Switching size lost its message override (the old text couldn't be recovered); it now says **"Rekisterinumero on virheellinen."**. Placeholder copy, so check it.
   - **`Required`:** every instance here relied on the old `true` default, so all asterisks are now off (new default false). Nothing in these docs needs them, so I left them off.
   - Temp review board `TEMP TextField review` kept for Eki; removed in step 4.
+- **Step 4, verify + docs (2026-11-06):**
+  - **Verifier: 764 / 784 checks pass** per variant: root size / gap / Size modes, child order (Message only with a status, not in Disabled), label / required / placeholder / value / description styles, colours and property links, field height / padding / fill / stroke colour / stroke-weight bindings / stroke inside, Focus geometry / stroke / link (absent in Disabled), Message variant / exposed / not dismissible / Fill, no raw paints. The 20 misses are all **hidden `Value` reporting Fixed width**: it has `layoutGrow` 1 and fills on an instance when shown (an API quirk on hidden layers, noted in the skill), so not a defect.
+  - **Contrast** (Background / Foreground / Raised):
+    - Light: `Border/Input` 2.97 / 3.56 / 3.96 (the known Background issue, Eki adjusts later); `Border/Strong` 10.26–13.66; `Border/Contrast` 14.89–19.84; `Border/Danger` 4.09–5.45; `Border/Focus` 4.22–5.62; `Text/Primary` 14.89–19.84; `Text/Secondary` 4.81–6.41 (placeholder on the Raised field 6.41); `Text/Disabled` 4.89–6.52; `Border/DisabledStrong` 1.95–2.59 (disabled, exempt).
+    - Dark: `Border/Input` 4.47 / 4.13 / 3.45; `Border/Strong` 10.26–13.30; `Border/Contrast` 14.46–18.75; `Border/Danger` 5.43–7.04; `Border/Focus` 5.34–6.92; `Text/Primary` 14.46–18.75; `Text/Secondary` 5.35–6.94; `Text/Disabled` 5.27–6.83; `Border/DisabledStrong` 2.10–2.72 (exempt).
+  - **Figma docs:** TextField **description** (Status: Beta, anatomy, sizes, states, status, no read-only, code notes); a **Usage frame** (`17446:25796`, InputField page, right of everything: when to use, anatomy and size, states, in code). Temp review board removed.
+  - **Conventions** (repo + Figma page): §2 `State` adds the text-input values (Editing, no Read-only), `Status` (inputs) = None / Success / Danger and is separate from State; §4 text-field row says Editing; **§6 rewritten** as the standard anatomy (parts, styles per size, colours, property names, order, disabled, no read-only); migration notes updated (`Stroke-Selected` bindings, other inputs still to move to §6).
+  - **Audit:** items 10–11 done; the Text field L Size-mode bug closed. **Skill:** TextField / anatomy paragraph, state naming (`Editing`), border model status, three new pitfalls (no version-save API, hidden layers report Fixed, nested-instance overrides lost on a variant switch).
 

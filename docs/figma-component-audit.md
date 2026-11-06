@@ -28,7 +28,7 @@
 2. Install the updated skill from `docs/skill-draft/eki-design-system/SKILL.md` (Eki, via claude.ai skill settings).
 3. Phase 2: HDS removal (quarantine protocol).
 4. Phase 3: v1 bugs.
-5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). **Tag rebuilt and published 2026-11-04 (item 5, Status tag merged in as item 6).** SegmentedControl built and published 2026-11-05 (item 5b). **Checkbox and RadioButton rebuilt together and published 2026-11-05 (items 7–8).** Toggle rebuilt and published 2026-11-06 (item 9). Next: field anatomy (item 10) / TextField (item 11).
+5. Phase 4: Button and IconButton are rebuilt (items 1–2). **No Spinner component (Eki, 2026-11-01):** loading uses an animated `loader-2` icon (see item 3). Button / IconButton `Loading` done (L2) and the disabled tokens revised. Link rebuilt (item 4). **Tag rebuilt and published 2026-11-04 (item 5, Status tag merged in as item 6).** SegmentedControl built and published 2026-11-05 (item 5b). **Checkbox and RadioButton rebuilt together and published 2026-11-05 (items 7–8).** Toggle rebuilt and published 2026-11-06 (item 9). **Field anatomy (item 10) and TextField (item 11) done 2026-11-06**, waiting for publish.
 6. ✅ **Ghost-binding scan (2026-11-01, read-only, all 37 pages).**
    - **Found:**
      - 1 ghost binding outside Button: `Menu` → `Type=Submenu open` → `Group` (slot, `16941:38666`). Its `paddingTop` / `paddingBottom` (4 px) is bound to the deleted `Responsive/Radius/Minimal`, a radius variable on a padding. Fix it in the Menu rework (Phase 4, item 12) by binding it to the same token as the other Menu variants' Group padding.
@@ -367,7 +367,7 @@ EDS is documented in-file as "heavily based on the Helsinki Design System". Ever
 - [ ] **Menu has a focus ring baked in.** All 16 variants of `16925:10301` have an item with `Focus=true`.
 - [ ] **IconButton covers only 1 state and 1 colour.** It needs parity with Button: the Q3 grid × 4 states.
 - [ ] **.Tab has `State=Enabled` only.** (Tag got Disabled in Tag v1, 2026-11-04.)
-- [ ] **Text field `Size=L` has no Size mode.** It silently renders M tokens. M exists only in `State=Enabled`.
+- [x] **Text field `Size=L` has no Size mode.** It silently renders M tokens. M exists only in `State=Enabled`. (Fixed: TextField v1, every variant sets its Size mode.)
 - [ ] **Accordion (S/M/L) and Dialog (M/S) have Size variants but no Size modes.**
 
 ### 3.3 Dead properties in v1 components
@@ -443,8 +443,8 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
 8. - [x] **Radio.** Rebuilt with Checkbox: 12 variants (`Size` × `Checked` × `State`; no Long format, no Indeterminate), `State=Focus` → `Focus` boolean, circle radius on `Radius/Full`, selected = 2 px `Border/Contrast` ring + `Graphic/Primary` dot. No Required / error (group-level, C9).
 
 9. - [x] **Toggle.** Rebuilt and published 2026-11-06 following `docs/plans/toggle-v1.md`. Renamed `ToggleButton` → `Toggle`; 12 variants (`Size` × `Checked` × `State`), `Focus` boolean; label above only; sharp track M 80 × 40 / S 48 × 24 with a half-width thumb (x / check); hover via `Surface/Strong`; no description / required / error.
-10. - [ ] **Field anatomy** (private: `.Field/Label`, `.Field/Message`). Label + required/optional indicator, Description, status message with icon. Built once and reused by every input, it replaces about 9 copies of the same thing.
-11. - [ ] **TextField.** Fill the Size × State matrix (today 8/14), fix the L mode bug, add `Show label` (visually hidden), `Status`. Drop the `Tags` boolean (that's Select's job). Value text ≥ 16 px (N4). Bind the border weight to `Component/Stroke` (B1). **Active state per S1-c revised:** no fill, `Border/Contrast` on `Component/Stroke-Selected`; keyboard ring via the `Focus` boolean.
+10. - [x] **Field anatomy.** Done 2026-11-06 following `docs/plans/field-textfield-v1.md`. Nested `.Field/*` parts were prototyped in the Playground and **dropped** (Eki): the anatomy is a standard built into each input (Conventions §6: layer names, styles per size, tokens, property names), checked by a verifier. Status message = the Notification Small inline component. The other inputs adopt it in their reworks.
+11. - [x] **TextField.** Done 2026-11-06 following `docs/plans/field-textfield-v1.md` (waiting for publish). Renamed `Text field` → `TextField`, converted in place (keys kept): **20 variants**, `Size` M / L × `State` Enabled / Hover / Editing / Disabled × `Status` None / Danger / Success. **Read-only dropped** (fixed values are text). `Show label` added, `Tags` dropped, `InputText` → `Value`, `AssistiveText` → `Description`, `Required` default false. Border model per S1-c revised, `Focus` = keyboard ring. Verifier and contrast in the plan log.
 12. - [ ] **Select + Menu.** Resolve the duplicates (3.1). Menu: S / M / L only, no baked-in focus. Replace `State=Danger hover` with `Tone=Danger`. Replace `Focus 2`. Rename the `Group` slot. Select: matrix 6/16, no description, uses `.Select menu` and Spinner. Decide one `Menu` primitive that Select, the Header dropdown and context menus all reuse.
 13. - [ ] **Tabs.** Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
 14. - [ ] **Notification.** Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
