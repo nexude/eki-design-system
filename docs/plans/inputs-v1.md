@@ -61,7 +61,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 **Variant count:** TextArea 20, SearchInput 8, NumberInput 20, PasswordInput 20, DateInput 20, PhoneInput 20, SelectionGroup 8 = **116** new, built from one template, plus Select (in place, ~20).
 
 ## Steps (each needs a "proceed"; name a Figma version before step 1, the API can't save one)
-1. **Page + TextArea:** create `Inputs (build)`, rename the old sets `OLD …` (I2), build TextArea (A1) with its test board.
+1. ✅ **Page + TextArea:** create `Inputs (build)`, rename the old sets `OLD …` (I2), build TextArea (A1) with its test board.
 2. **SearchInput + PasswordInput:** the field-control pattern (I4) proven on these two.
 3. **NumberInput + DateInput.**
 4. **PhoneInput + SelectionGroup.**
@@ -81,3 +81,12 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 (TimeInput dropped, SelectionGroup in), A9 FileInput later. **Select added (A10)**, in place. No Figma version named (the API can't save one; autosave history is the fallback).
 
 ## Log
+- **Step 1, page + TextArea (2026-11-06):**
+  - New page **`Inputs (build)`** (`17450:16385`), right after InputField. Old sets renamed: `OLD TextArea`, `OLD SearchInput`, `OLD NumberInput`, `OLD TimeInput`, `OLD PhoneInput`, `OLD PasswordInput`, `OLD DateInput`, `OLD SelectionGroup` (FileInput and Select untouched).
+  - **`TextArea`** (`17450:16386`, in frame `TextArea` `17450:16577`): a clone of the TextField set (cloning a whole set keeps the property links; new keys), so the 20 variants, Size modes, styles, tokens and properties match TextField exactly. Then:
+    - **Field:** vertical, top-aligned, fixed height **120 (M) / 160 (L)** (raw; no height token fits a multi-line field), padding `Space/12` / `Component/Padding-X` sideways and **`Component/Padding-Y`** (8 / 12) top and bottom. Placeholder / Value Fill + wrap. Focus ring resized (324 × h + 4).
+    - **Footer** row (gap `Component/Gap`): `Description` (Fill, wraps) + **`Counter`** (`UI/S` / `UI/M`, `Text/Secondary`, right-aligned, hugs). New properties **`Show counter`** (default off) and **`Counter`** ("0 / 500"). With both off the row collapses.
+    - Danger message default: "Enter at least 20 characters."
+    - Default variant fixed to M Enabled None (Figma takes the top-left variant; the clone came in reversed).
+  - **Test board** in the frame (Light / Dark on `Surface/Raised`): placeholder, editing with a wrapped value + counter, Danger + counter, Disabled, L Hover + Required, L Editing Success + Focus.
+
