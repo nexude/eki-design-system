@@ -1,6 +1,6 @@
 # Toggle v1: plan
 
-**Status:** signed off 2026-11-06 (W2, W4, W6 Eki's way, all else as recommended). Steps 1–2 done · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (W2, W4, W6 Eki's way, all else as recommended). Steps 1–2 and docs done, waiting for Eki's publish · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
 **Eki's direction:** sharp corners; follow the rules set for Checkbox and RadioButton (`docs/plans/checkbox-radio-v1.md`).
 **Audit:** Phase 4, item 9 ("Split `Type` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.").
 
@@ -59,7 +59,7 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
 2. ✅ **Toggle:** convert the 16 variants in place (W9), build to 24, rename (W1), properties (W8), override test.
 3. **Instances:** the 14 docs instances; the spec table.
 4. **Verify:** verifier, contrast, review grid.
-5. **Docs:** description (Status: Beta, toggle vs checkbox, code), Usage frame, Conventions (Toggle in the Checkbox / RadioButton row and rules), audit item 9, skill.
+5. ✅ **Docs:** description (Status: Beta, toggle vs checkbox, code), Usage frame, Conventions (Toggle in the Checkbox / RadioButton row and rules), audit item 9, skill.
 6. **Eki publishes.**
 
 ## Log
@@ -90,4 +90,13 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
   - **On hover:** the state layer moved from the (now transparent) track into the filled thumb (`Graphic/Inverse`, `Opacity/Hover`), as on a checked checkbox. In the track it would have been invisible on light surfaces.
   - Dead properties removed: `Description`, `Show description` (layers were gone). Properties: `Label`, `Show label`, `Focus`, `Size`, `Checked`, `State`.
   - Review rebuilt (`TEMP Toggle review`, all 12 + focus, Light / Dark × three surfaces). No instances point at the removed variants.
+- **Eki, 2026-11-06: hover without state layers.** New Foundations token **`Surface/Strong`** (Light `#132e2a`, Dark `#cfdcd9`). On Checkbox, RadioButton and Toggle, hover on the checked / on part is now a solid `Surface/Strong` fill instead of the 8 % state layer ("state layers didn't work well" there): checked checkbox box → `Surface/Strong`; selected radio → Raised fill + `Border/Strong` ring + `Surface/Strong` dot (the resting dot is now `Surface/Inverse`); toggle on → Raised track + `Border/Strong` + `Surface/Strong` thumb. Unchecked / off hover stays `Border/Strong`.
+  - Contrast: `Surface/Strong` vs the surfaces 10.26–13.66 (Light) / 10.26–13.30 (Dark); `Graphic/Inverse` on it 14.46 / 14.89; vs `Surface/Raised` 13.66 / 10.26; vs `Surface/Inverse` (the hover change) 1.45 / 1.41, as subtle as hover vs selected on tags.
+  - The 4 leftover hidden `State layer` layers in Toggle's On variants were removed.
+- **Docs (2026-11-06):**
+  - **ToggleButton page spec table:** row labels Selected / Unselected → On / Off; the Focus column's instances have `Focus` on. It already used the new variants.
+  - **Toggle description** (Status: Beta, toggle vs checkbox, anatomy, code) and a **Usage frame** right of Specifications.
+  - **Checkbox / RadioButton Usage frames:** hover lines changed from the state layer to `Surface/Strong`; the radio dot to `Surface/Inverse`.
+  - **Conventions (md + Figma):** the §4 row is now "Checkbox, RadioButton, Toggle" with the `Surface/Strong` hover and "no state layer"; the radio bullet; a Toggle bullet; `Checked` covers Toggle; "selection is neutral" includes toggles.
+  - Audit item 9, the item 7 hover note and the handoff line; skill (Toggle paragraph, hover rule).
 
