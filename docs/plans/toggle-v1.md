@@ -1,6 +1,6 @@
 # Toggle v1: plan
 
-**Status:** signed off 2026-11-06 (W2, W4, W6 Eki's way, all else as recommended). Step 1 (spike) done, waiting for Eki's review · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (W2, W4, W6 Eki's way, all else as recommended). Steps 1–2 done · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
 **Eki's direction:** sharp corners; follow the rules set for Checkbox and RadioButton (`docs/plans/checkbox-radio-v1.md`).
 **Audit:** Phase 4, item 9 ("Split `Type` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.").
 
@@ -56,7 +56,7 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
 
 ## Steps (each needs a "proceed")
 1. ✅ **Spike** in the Playground (below the Checkbox + Radio spike): S / M tracks with 16 / 24 px icon thumbs, two icon treatments (line `check` / `x` on a filled square thumb vs filled square icons), off / on × rest / hover / disabled / focus, Top / Start / End labels, next to a checkbox and a radio, Light / Dark × three surfaces, contrast notes.
-2. **Toggle:** convert the 16 variants in place (W9), build to 24, rename (W1), properties (W8), override test.
+2. ✅ **Toggle:** convert the 16 variants in place (W9), build to 24, rename (W1), properties (W8), override test.
 3. **Instances:** the 14 docs instances; the spec table.
 4. **Verify:** verifier, contrast, review grid.
 5. **Docs:** description (Status: Beta, toggle vs checkbox, code), Usage frame, Conventions (Toggle in the Checkbox / RadioButton row and rules), audit item 9, skill.
@@ -69,4 +69,14 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
   - States: off / off hover / on / on hover (8 % state layer) / disabled off / disabled on / keyboard focus; S; label positions Top / Start / End (+ a description); a list next to a checkbox and a radio.
   - **Contrast** (Light / Dark, over the three surfaces): off track border 2.97–3.96 / 3.45–4.47 (the known Light Background `Border/Input` issue); off thumb on Raised 6.41 / 5.35; A's x on the thumb 6.79 / 7.77; on track vs surface 13.30–17.72 / 13.66–17.72; on thumb on the track 18.75 / 19.84; A's check on the thumb 21.00; focus 4.22–6.92; disabled exempt (border 1.95–2.72, thumb 2.51).
   - Same pitfall again: the state layer's 8 % paint opacity didn't survive creation / cloning; set as layer opacity instead (that's also how the library binds `Opacity/Hover`).
+- **Eki, 2026-11-06:** treatment **A** (line `check` / `x` on a filled square thumb); the raw track width (48 / 80) is fine; the full-width Start layout (toggle pushed to the edge) is left for later (a possible `Width` Hug / Fill, as SegmentedControl). Version named.
+- **Step 2 (2026-11-06):** the set is renamed **`Toggle`** (key kept) and has **36 variants**: `Size` S / M × `Checked` False / True × `Label position` Top / Start / End × `State` Enabled / Hover / Disabled.
+  - **Properties:** `Show Text label` → `Show label` (ID kept), `Label` kept; new `Focus`, `Description`, `Show description`. `Type` is gone.
+  - **The 2 instances on `State=Focus` variants** (Specifications) moved to Enabled + `Focus` on. The 16 existing variants were converted in place (keys kept): On / Off × Enabled / Hover / Disabled → M Top (vertical) / M Start (horizontal); the 4 ex-Focus variants → S Top / S Start Enabled. The label text layers were kept (label overrides survive); everything else was rebuilt.
+  - **Anatomy:** root (vertical for Top, horizontal for Start / End; gap `Component/Gap` at M, `Space/8` at S; no padding; explicit Size mode) → `Text` (`Label` row with min height `Component/Height` for Start / End so the label centres on the track, + `Description`) and `Track`.
+  - **Track:** height `Component/Height` (24 / 40), raw width 48 / 80, padding `Component/Padding-X` (4 / 8), corners `Component/Radius` (0); thumb left (off) or right (on). Off: `Surface/Raised` + 1 px `Border/Input` (`Component/Stroke`), hover `Border/Strong`, disabled no fill + `Border/DisabledStrong`. On: `Surface/Inverse`, disabled `Surface/DisabledStrong`; `State layer` (`Graphic/Inverse`, `Opacity/Hover`, visible in On Hover).
+  - **Thumb:** a frame on `Icon/Size` (16 / 24), fill `Graphic/Secondary` (off) / `Graphic/Inverse` (on) / `Graphic/Disabled`; inside, the `x` (off, `Graphic/Inverse`) or `check` (on, `Graphic/Primary`; disabled `Graphic/Inverse`) icon at the same size.
+  - `Focus`: 2 px `Border/Focus` ring around the track, 2 px outset, absent in Disabled. Labels `Label/S` / `Label/XS Medium`, `Text/Primary` (`Text/Disabled`); description `UI/S` / `UI/XS Regular`, `Text/Secondary`.
+  - **Verifier 36 / 36** (anatomy and order per position, track size / bindings / tokens, thumb size and colour, icon and colour, state layer, focus, text styles / colours / links, Size modes and gaps, no raw / local / retired colours). **Override test:** "Wi-Fi" + "Connected to Home" + Focus kept through Checked True → S End → M Top. The 14 docs instances render at sensible sizes.
+  - **Review:** `TEMP Toggle review` on the ToggleButton page (Light / Dark × three surfaces).
 
