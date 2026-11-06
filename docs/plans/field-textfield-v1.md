@@ -1,6 +1,6 @@
 # Field anatomy + TextField v1: plan
 
-**Status:** draft, waiting for sign-off · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 in progress · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
 **Why together:** TextField is the first input to use the shared anatomy; the anatomy is specified here and proven on TextField, then applied to the other inputs in their own passes.
 
 ## Current state (read 2026-11-06)
@@ -48,9 +48,9 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 
 | # | Question | Recommendation | Why |
 |---|---|---|---|
-| F1 | **Shared parts as nested components, or a standard built into each input?** | **Standard anatomy, built into each input** (same layer names, styles, tokens and property names), checked by a verifier, not nested `.Field/*` components. | Nested components move the label and messages into an exposed nested instance in the properties panel (less direct than top-level `Label` / `Required` / `Description` props) and every migration would lose the label-text overrides on ~180 existing input instances. A standard + verifier gives the same consistency. In code it's still one shared `Field` wrapper. If you prefer true nested parts, the plan grows a step to build `.Field/Label` and `.Field/Message` first. |
+| F1 | **Shared parts as nested components, or a standard built into each input?** | ✅ **Eki: nested parts** (`.Field/Label`, `.Field/Description`), **built in the Playground first** so Eki can test the editing experience before the library. | Trade-offs to test: label / required are edited through an exposed nested instance instead of top-level props; migrating existing inputs needs their label text re-applied (scripted). |
 | F2 | **Styles per size** | Label + `*`: `Label/XS` (S) / `Label/S` (M) / `Label/M` (L) Medium, `Text/Primary`. Description: `UI/XS` / `UI/S` / `UI/M` Regular, `Text/Secondary`. Gaps: `Space/4` between label, field, description and message. | The pattern TextField M / L and SegmentedControl already use. |
-| F3 | **Status message** | **Inline icon + text, no box:** `alert-octagon` + `Text/Danger` / `Graphic/Danger`, `circle-check` + `Text/Success` / `Graphic/Success`, description style and size; below the field, replacing the description while shown. | Today's Notification "Small inline" box is heavy under every field and depends on the Notification rework (item 14). An inline message is the common pattern and keeps errors readable (S1-c: the message and icon carry the meaning). |
+| F3 | **Status message** | ✅ **Eki: the existing Notification "Small inline" component** (Status Error / Success, nested and exposed), below the field. | One message component for the system; the Notification rework (item 14) then updates every field. |
 | F4 | **Property names** | `Label`, `Show label` (visually hidden, stays the accessible name), `Required` (default **false**), `Description`, `Show description`, `Message` (the status text). | Conventions §1 / §6; one set of names for every input. |
 
 ### TextField (item 11)
@@ -69,7 +69,7 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 **Variant count:** Size 2 × State 5 × Status 3 = **30** (Read-only and Disabled with Status None only → 2 × (3 × 3 + 2) = **22**). From 8.
 
 ## Steps (each needs a "proceed")
-1. **Spike** in the Playground: TextField M / L in all states × Danger / Success, the inline message vs today's Notification box, label hidden, Light / Dark × surfaces, contrast.
+1. **Prototype in the Playground:** `.Field/Label` and `.Field/Description` parts + a `TextField (prototype)` set (22 variants) built from them with the Notification Small inline message, nested instances exposed; a test board (Light / Dark × surfaces). Eki tests editing the label, required, description and status from an instance.
 2. **TextField:** convert the 8 variants in place (keys kept; `Active` → Editing, Error / Success → Status), build to 22, rename, properties, override test.
 3. **Instances:** the 39 (Fieldset 24, docs), check sizes and overrides; spec table.
 4. **Verify + docs:** verifier, contrast; Conventions §2 (`State` for inputs, `Status`), §4 (inputs row), §6 (the anatomy table with styles and names); description, Usage frame; audit items 10–11; skill.
