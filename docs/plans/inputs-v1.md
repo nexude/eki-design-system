@@ -1,0 +1,82 @@
+# Inputs v1 (rebuild on the TextField anatomy): plan
+
+**Status:** draft, waiting for Eki · **Scope:** the inputs that share the field anatomy, rebuilt from scratch in EDS Components on one build page; Select excluded (in use in projects) · **Date:** 2026-11-06
+**Brief (Eki):** everything except Select can be rebuilt from scratch to match TextField's styling and props (not used in projects yet). Build each in its own frame on the same page; once they're all finished, give each its own component page.
+
+## Current state (read 2026-11-06)
+
+| Input | Set | Variants | Instances (this file) | Special parts | Drift vs TextField |
+|---|---|---|---|---|---|
+| TextArea | `432:6258` | 6 (`State` incl. ReadOnly, Error, Success; no Size) | 7 (docs) | multi-line field, 152 px | `Label/M` only, `ErrorText` / `SuccessText` props, no Size |
+| SearchInput | `740:10867` | 5 (`Size` L/M, `State` incl. Active; M only Enabled) | 13: **8 nested** in `.Select menu` (5), `Menu`, `Select` (Open + Filtering), `SearchModal`; 5 docs | `search` icon, `circle-x` clear, a nested Menu | Label shown at L / hidden in nested uses, `Show Menu` |
+| NumberInput | `366:4090` | 13 (`State`, `Size`, `Steppers`) | 3 (docs) | − / + at both ends, value centred, unit in the label ("Label (€)") | `Number input` text prop, Error / Success as State |
+| TimeInput | `451:7746` | 5 (`Property 1`) | 6 (docs) | none: plain text "09 : 30" | no properties at all |
+| PhoneInput | `761:15219` | 5 | 1 (docs) | a full **Select** instance (country code) next to a separate field, two labels, 516 px wide | nests Select |
+| PasswordInput | `397:6043` | 12 (`State` incl. ReadOnly, `With external button`) | 13 (docs) | dots / plain text, an `IconSwap` (eye), an external Button | |
+| DateInput | `776:12118` | 6 (`State`, `Open`) | 10 (docs) | `calendar` icon, `Calendar` popover (`16685:58925`) in Open | format hint as a hidden layer |
+| FileInput | `2771:141375` | 10 (`Type` Uploader / Drag and drop × `State` incl. Uploading, Processed) | 15 (docs) | Button or dropzone, file list (5 slots), Info notification | a different body; only the label / required / description / message match |
+| SelectionGroup | `904:9513` (own page) | 4 (`Type` Checkbox / Radio × `Property` H / V) | 8 (docs) | option instances, its own "Error message" box | `Property` (default name), its own error |
+| Select | `13082:58266` | 6 | 47 (docs, PhoneInput) | | **excluded: keeps its keys, own pass later** |
+
+Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `eye-off`, `calendar`, `clock`, `minus`, `plus`, `chevron-down`. IconButton has S 24 / M 40 / L 56, Tertiary, Neutral.
+
+## Success criteria
+- [ ] Every rebuilt input has TextField's anatomy, styles, tokens and property names exactly (Conventions §6), checked by one shared verifier.
+- [ ] `Size` M / L, `State` Enabled / Hover / Editing / Disabled, `Status` None / Danger / Success (unless an input has a reason not to), `Focus` ring, no Read-only.
+- [ ] Component-specific parts (icons, buttons) use EDS Icons and IconButton, no raw values.
+- [ ] Nested uses (SearchInput in `.Select menu`, Menu, Select, SearchModal) and docs instances move to the new components; the old sets are deleted.
+- [ ] Contrast for the new parts in Light / Dark.
+
+## Out of scope
+- Select, `.Select menu`, Menu, Calendar (own passes; Select keeps its keys).
+- New behaviour: autocomplete, masks, multi-file upload logic (code concerns).
+
+## Decisions needed
+
+### Shared
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| I1 | **Where to build** | A new page **`Inputs (build)`** in EDS Components, one frame per input (title, the set, a small test board with Light / Dark). After step 6 each set moves to its own component page. | Your brief. New sets get their keys from day one, and moving a set to another page keeps the key. |
+| I2 | **Old sets during the build** | Rename them **`OLD TextArea`** etc. while the new ones are built, so the assets panel doesn't show two of each; delete them in step 6 after the swaps. | Not used in projects, so deleting is safe once nothing in the file points at them. |
+| I3 | **Base** | Every new set starts from a **clone of the TextField variants** (then gets its own parts), so the anatomy, styles, tokens, Size modes and property names match by construction. | One source; the verifier then checks the deltas only. |
+| I4 | **Controls inside the field** (clear, show / hide, steppers, calendar) | **IconButton, Tertiary, Neutral, one size down** (M field → S 24, L field → M 40), at the end of the field, gap `Component/Gap`; Disabled in the Disabled state. Decorative icons (search) are plain icons in `Graphic/Secondary` on `Icon/Size`. | Reuses the button states, focus ring and hit area; nothing new to design. Code extends the S hit area to 44 px (Conventions §5). |
+| I5 | **Variants vs booleans** | Component-specific options are **booleans** (`Show clear`, `Show steppers`, `Show password`, `Show unit`), not variant axes. | Keeps every input at TextField's 20 variants; booleans only toggle layers, so each option is its own layer. |
+
+### Per input
+
+| # | Input | Recommendation | Why |
+|---|---|---|---|
+| A1 | **TextArea** | 20 variants. Field: default height 120 (M) / 160 (L), padding `Space/12` / `Component/Padding-X` horizontally and `Component/Padding-Y` vertically (the density token for variable-height fields), value `UI/M` / `UI/L` wrapping from the top. Optional counter: `Show counter` + `Counter` ("0 / 500"), right-aligned in the description row. No drawn resize handle. | §5 already reserves `Padding-Y` for TextArea. A counter is the one thing a long-text field commonly adds. |
+| A2 | **SearchInput** | **8 variants** (Size × State; **no Status**: search doesn't validate). Leading `search` icon, trailing clear IconButton (`x`) on `Show clear` (default off; code shows it when there's a value). **`Show label` default off** (accessible name via `aria-label`); Description kept, off. The nested Menu goes (Menu / Select compose it). | Every nested use today is label-less M. A search box with an error state is a smell. |
+| A3 | **NumberInput** | 20 variants. **− / + IconButtons together at the end** (`Show steppers`, default on), value left-aligned; optional unit suffix (`Show unit` + `Unit`, `Text/Secondary`) right after the value. | Booleans can't re-align the value, so steppers at both ends with a centred value would need a variant axis. One layout works with and without steppers, and the unit leaves the label. |
+| A4 | **PasswordInput** | 20 variants. Trailing show / hide IconButton; **`Show password`** swaps the dots for the text and `eye` for `eye-off` (two layers each). Drop `With external button` (compose a Button next to it in the layout) and ReadOnly. | Same anatomy; the external button is layout, not the input. |
+| A5 | **DateInput** | 20 variants. Trailing `calendar` IconButton (opens the calendar), placeholder `d.m.yyyy`, default description "Use format d.m.yyyy". **No `Open` variant**: the Calendar popover stays a separate component, reworked in its own pass. | Keeps DateInput a field; the popover is layout (and the Calendar needs its own rework anyway). |
+| A6 | **PhoneInput** | 20 variants, **one field**: a leading country-code segment (`+358` + `chevron-down`, a 1 px `Border/Input` divider) then the number, one `Label` ("Phone number"). `Country code` text prop. No Select inside. | One label and one border read as one input. It stops depending on Select (which isn't being rebuilt). In code the segment is a button opening a list. |
+| A7 | **TimeInput** | **Drop it as a Figma component.** A time is a TextField with placeholder `hh:mm` and the description "Use format hh:mm"; code can still ship a `TimeInput` wrapper (input mode, validation). | Today it's a plain text field with no picker, so a separate set would be TextField under another name. Alternative: keep a thin set with a decorative `clock` icon. |
+| A8 | **SelectionGroup** | **Include it.** Rebuild as the group form of the anatomy: `Label` (+ `Required`) › options (Checkbox / RadioButton instances, 2–5 via `Show option 3–5`) › `Message` (Notification Small inline, Danger only) › `Description`. Variants `Type` Checkbox / Radio × `Direction` Vertical / Horizontal × `Status` None / Danger = 8. | It's where checkbox / radio errors live (decided in Checkbox v1). Same parts, so it should look like the inputs. `Property` → `Direction` fixes a default name. |
+| A9 | **FileInput** | **Its own pass later.** It shares only the label / description / message; the body (button or dropzone, file items, progress, upload states) needs its own subcomponents and decisions. | Keeps this pass to "a field with extras". |
+
+**Variant count:** TextArea 20, SearchInput 8, NumberInput 20, PasswordInput 20, DateInput 20, PhoneInput 20, SelectionGroup 8 = **116**, built from one template.
+
+## Steps (each needs a "proceed"; name a Figma version before step 1, the API can't save one)
+1. **Page + TextArea:** create `Inputs (build)`, rename the old sets `OLD …` (I2), build TextArea (A1) with its test board.
+2. **SearchInput + PasswordInput:** the field-control pattern (I4) proven on these two.
+3. **NumberInput + DateInput.**
+4. **PhoneInput + SelectionGroup.**
+5. **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
+6. **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
+7. **Component pages + docs:** one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
+8. **Eki publishes.**
+
+## Risks
+- Deleting the old sets breaks their keys in any consumer file; you said none use them. Select is untouched.
+- Swapping the SearchInput inside **Select** changes the published Select (same key): its Open + Filtering variant gets the new search field.
+- 116 variants is a lot to review at once, hence one or two inputs per step.
+
+## Open questions
+- I1 page name OK? Any preference on the build-page layout (e.g. one row per input)?
+- A7: drop TimeInput, or keep a thin set?
+- A8 / A9: SelectionGroup in, FileInput later?
+
+## Log
