@@ -1,6 +1,6 @@
 # Field anatomy + TextField v1: plan
 
-**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done; Eki scrapped the nested parts and dropped Read-only (2026-11-06); step 2 done · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done; Eki scrapped the nested parts and dropped Read-only (2026-11-06); steps 2–3 done · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
 **Why together:** TextField is the first input to use the shared anatomy; the anatomy is specified here and proven on TextField, then applied to the other inputs in their own passes.
 
 ## Current state (read 2026-11-06)
@@ -71,7 +71,7 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 ## Steps (each needs a "proceed")
 1. ✅ **Prototype in the Playground:** `.Field/Label` and `.Field/Description` parts + a `TextField (prototype)` set (22 variants) built from them with the Notification Small inline message, nested instances exposed; a test board (Light / Dark × surfaces). Eki tests editing the label, required, description and status from an instance.
 2. ✅ **TextField:** convert the 8 variants in place (keys kept; `Active` → Editing, Error / Success → Status), build to 20, rename, properties, override test.
-3. **Instances:** the 39 (Fieldset 24, docs), check sizes and overrides; spec table.
+3. ✅ **Instances:** the 39 (Fieldset 24, docs), check sizes and overrides; spec table.
 4. **Verify + docs:** verifier, contrast; Conventions §2 (`State` for inputs, `Status`), §4 (inputs row), §6 (the anatomy table with styles and names); description, Usage frame; audit items 10–11; skill.
 5. **Eki publishes.**
 
@@ -105,4 +105,10 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
   - **Review board** `TEMP TextField review` (`17439:25809`, InputField page, next to the set): Light / Dark on `Surface/Raised`, 9 cases. Matches the prototype.
   - **Found:** the file has **two copies of the Size collection** (`…/4:61` and `…/12:1`, both from EDS Foundations). Variables imported by key now bind to `…/12:1`; older components were set on `…/4:61`. Every TextField variant sets both (M `4:2`, L `4:3`) so either binding resolves. Worth checking in Foundations / the library update later.
   - **Not changeable through the API:** variant option order shows `Size` L, M and `State` Enabled, Hover, Disabled, Editing (Figma keeps the first-seen order). A quick drag in the properties panel fixes it.
+- **Step 3, instances (2026-11-06):** 39 TextField instances in this file (plus the 18 on the temp review board).
+  - **Fieldset (24):** 6 visible (3 per `Fieldset` variant) render correctly at 256 × 86 in Light mode. The other 18 sit in hidden slots and still report a stale 112 px height from an old height override; set to Hug, so they'll size correctly when shown. The EDS Overview copies (6, nested in Fieldset instances) inherit.
+  - **Specifications states table (`13099:8918`):** every row now uses **M** at 320. Rows: Enabled, Hover, **Focus** (was an instance of the orphaned `TextInput/Focus`, swapped to TextField + `Focus` on; that component now has 0 instances), **Editing** (the old ReadOnly row, renamed and moved after Focus, value shown), Disabled, **Danger** (was Error), Success.
+  - **Examples:** the error field moved L → M Danger (matches its M neighbour). Switching size lost its message override (the old text couldn't be recovered); it now says **"Rekisterinumero on virheellinen."**. Placeholder copy, so check it.
+  - **`Required`:** every instance here relied on the old `true` default, so all asterisks are now off (new default false). Nothing in these docs needs them, so I left them off.
+  - Temp review board `TEMP TextField review` kept for Eki; removed in step 4.
 
