@@ -1,6 +1,6 @@
 # Field anatomy + TextField v1: plan
 
-**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 in progress · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done, waiting for Eki's test · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
 **Why together:** TextField is the first input to use the shared anatomy; the anatomy is specified here and proven on TextField, then applied to the other inputs in their own passes.
 
 ## Current state (read 2026-11-06)
@@ -69,7 +69,7 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 **Variant count:** Size 2 × State 5 × Status 3 = **30** (Read-only and Disabled with Status None only → 2 × (3 × 3 + 2) = **22**). From 8.
 
 ## Steps (each needs a "proceed")
-1. **Prototype in the Playground:** `.Field/Label` and `.Field/Description` parts + a `TextField (prototype)` set (22 variants) built from them with the Notification Small inline message, nested instances exposed; a test board (Light / Dark × surfaces). Eki tests editing the label, required, description and status from an instance.
+1. ✅ **Prototype in the Playground:** `.Field/Label` and `.Field/Description` parts + a `TextField (prototype)` set (22 variants) built from them with the Notification Small inline message, nested instances exposed; a test board (Light / Dark × surfaces). Eki tests editing the label, required, description and status from an instance.
 2. **TextField:** convert the 8 variants in place (keys kept; `Active` → Editing, Error / Success → Status), build to 22, rename, properties, override test.
 3. **Instances:** the 39 (Fieldset 24, docs), check sizes and overrides; spec table.
 4. **Verify + docs:** verifier, contrast; Conventions §2 (`State` for inputs, `Status`), §4 (inputs row), §6 (the anatomy table with styles and names); description, Usage frame; audit items 10–11; skill.
@@ -79,3 +79,15 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 - Every TextField changes look (borders, retired hover / active tokens gone, messages lose their box).
 - The `State` values change (Active, Error, Success move); instances on Error / Success are moved to `Status` by the conversion, but consumer files with those variants will land on the reused keys (decided in step 2, as with Toggle).
 - **Eki names a Figma version before step 2.**
+
+## Log
+- **Step 1, prototype (2026-11-06):** a new **Field prototype** page in the Design System Playground with:
+  - **`.Field/Label`** (`952:4807`): Size S / M / L; `Label/XS` / `Label/S` / `Label/M` Medium, `Text/Primary`; properties `Label`, `Required` (shows `*`, default off); gap `Space/4`; explicit Size modes.
+  - **`.Field/Description`** (`952:4814`): Size S / M / L; `UI/XS` / `UI/S` / `UI/M` Regular, `Text/Secondary`; property `Description`.
+  - **`TextField (prototype)`** (`952:5135`): 22 variants, Size M / L × State Enabled / Hover / Editing / Disabled / Read-only × Status None / Danger / Success (Disabled and Read-only: None only). Width 320, gap `Space/4`, explicit Size modes.
+    - Anatomy: `Label` (nested `.Field/Label`, **exposed**, visibility on `Show label`) › `Field` (height `Component/Height`, padding `Space/12` at M / `Component/Padding-X` at L, `Placeholder` / `Value` in `UI/M` / `UI/L`, `Focus` ring) › `Message` (nested **Notification "Small inline"** Error / Success, exposed, Dismissible off, default text "Enter a valid email address." / "Looks good.") › `Description` (nested `.Field/Description`, exposed, visibility on `Show description`).
+    - Field per state: Enabled `Surface/Raised` + `Border/Input` (`Component/Stroke`), Hover `Border/Strong`, Editing no fill + `Border/Contrast` on `Component/Stroke-Selected`, Disabled no fill + `Border/DisabledStrong` + `Text/Disabled`, Read-only `Surface/Foreground` without border (padding kept). Status Danger: `Border/Danger` at rest / hover; neutral `Border/Contrast` while editing (S1-c). Success: neutral border, message only.
+    - Top-level properties: `Show label`, `Show description`, `Placeholder`, `Show placeholder`, `Value`, `Show value`, `Focus`. Label / Required / Description / message text are edited on the exposed nested instances.
+  - **Test board** (`952:5136`): Light / Dark × Background / Foreground / Raised, 10 cases (M states, Danger / Success, Disabled, Read-only, L, L editing + Danger + Focus) plus an instance with a description; labels, Required and descriptions were set through the nested instances.
+  - Observations: messages render as the Small inline Notification (left accent bar, fill, icon); Read-only on a Foreground surface has no visible container (its fill is the surface colour).
+
