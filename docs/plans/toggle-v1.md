@@ -1,6 +1,6 @@
 # Toggle v1: plan
 
-**Status:** draft, waiting for sign-off · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
+**Status:** W1, W3, W5, W7 as recommended pending Eki's sign-off; W2, W4, W6 decided by Eki (2026-11-06) · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
 **Eki's direction:** sharp corners; follow the rules set for Checkbox and RadioButton (`docs/plans/checkbox-radio-v1.md`).
 **Audit:** Phase 4, item 9 ("Split `Type` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.").
 
@@ -25,7 +25,7 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
 ## Success criteria
 - [ ] Same family as Checkbox / RadioButton: same rows (40 px M / 24 px S, flat anatomy: indicator + Text), same tokens, same label styles, same rules for disabled and focus.
 - [ ] **Sharp corners** on the track and the thumb (`Component/Radius`, 0).
-- [ ] Track and thumb fixed at both sizes (only the text and the row grow), like the 24 px checkbox box.
+- [ ] Track and thumb follow S / M (24 / 40 px track, 16 / 24 px thumb), unlike the fixed checkbox box (Eki, W2).
 - [ ] `Focus` is a boolean, not a state. No retired or raw colours, no raw spacing.
 - [ ] Contrast: track border, thumb and checked track ≥ 3:1 against every surface, Light and Dark.
 
@@ -34,16 +34,16 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
 | # | Question | Recommendation | Why |
 |---|---|---|---|
 | W1 | **Name** | Rename the set **`ToggleButton` → `Toggle`** (key kept). | Conventions §1 already lists `Toggle`. "Toggle button" usually means a pressed / unpressed *button* (`aria-pressed`), a different component. |
-| W2 | **Track and thumb size** | Track **48 × 24** (2:1), thumb **16 × 16** square with a 4 px inset, travelling left (off) to right (on). Fixed at S and M. Spike alternative: thumb 20 × 20 with a 2 px inset. | 24 px matches the checkbox box and radio circle, so a toggle lines up with them in a settings list. 2:1 gives the thumb a clear travel. |
+| W2 | **Size** (Eki) | ✅ **The track follows the height model:** S = 24 px tall with a **16 px** thumb, M = 40 px tall with a **24 px** thumb. Height on `Component/Height`, inset on `Component/Padding-X` (S 4, M 8), the thumb on `Icon/Size` (S 16, M 24). Track width 2 × height (S 48, M 80). | Eki: S and M sizing applies to the toggle itself, not only the label row. The thumb sizes match `Icon/Size`, so the thumb can be the icon (W4). The width has no token (2 × `Component/Height`): a raw 48 / 80 unless Eki wants a token. |
 | W3 | **Look** (option B from Checkbox, sharp) | **Off:** track `Surface/Raised` + 1 px `Border/Input`, thumb `Graphic/Secondary`. **On:** track `Surface/Inverse`, thumb `Graphic/Inverse` (the checked-checkbox pair). | Neutral selection, the same tokens as a checked checkbox, so they read as one family. The on / off change is a strong lightness change plus the thumb position, not colour alone (WCAG 1.4.1). |
-| W4 | **Icon in the thumb** (today: check / x) | **No icon.** A plain square thumb. | Position plus the fill change already carry the state; a 16 px thumb has no room for a legible icon. The spike shows an icon version for comparison. |
+| W4 | **Icon in the thumb** (Eki) | ✅ **Keep icons:** check when on, x when off, filling the square thumb (16 px at S, 24 px at M). The spike decides the exact icons (`check` / `x` on a filled square thumb, or filled square icons from EDS Icons) and their colours. | Eki: a 16 px icon fits in the S thumb. The icon also adds a non-colour cue on top of the thumb position. |
 | W5 | **Hover / focus / disabled** | As Checkbox: off hover → `Border/Strong`; on hover → 8 % `Graphic/Inverse` state layer on the track. Focus: 2 px `Border/Focus` ring around the track, keyboard only (`Focus` boolean). Disabled: `Border/DisabledStrong` track outline (off) or `Surface/DisabledStrong` track (on), thumb `Graphic/Disabled`, label `Text/Disabled`. | Same mechanisms as the other selection controls. |
-| W6 | **Label position** (replaces `Type`'s Horizontal) | `Label position` = **End** (default, label after the track, like Checkbox) / **Start** (label first, the settings-list layout). The label-above version goes. | A toggle with its label above reads like a form field. In code this is layout, not a component prop; Figma needs it to place the label. |
+| W6 | **Label position** (Eki) | ✅ `Label position` = **Top** (label above the track, as today) / **Start** (label before, the settings-list layout) / **End** (new: label after, like Checkbox). The label is optional in all three via `Show label`. | Eki needs the top label and wants an after-label option too. |
 | W7 | **Labels and sizes** | Label `Label/S Medium` (M) / `Label/XS Medium` (S), uppercase, plus an optional `Description` (`UI/S` / `UI/XS`, `Text/Secondary`). No `Required`, no error. Rows 40 / 24 px, gap `Component/Gap` (M) / `Space/8` (S), as Checkbox. | A toggle applies immediately, so "required" and validation errors don't apply. Same anatomy and tokens as Checkbox Short. |
-| W8 | **Properties** | `Label`, `Show label`, `Description`, `Show description`, `Focus`, `Size` (S / M), `Checked` (False / True), `Label position` (End / Start), `State` (Enabled / Hover / Disabled). | Conventions; `Checked` like Checkbox / RadioButton. |
-| W9 | **Existing variants** | Convert in place: On / Off → `Checked` True / False; vertical → `Label position` End, horizontal → Start; all at **M**. `State=Focus` (4 variants) → Enabled + `Focus` on for their instances, then reused as S variants (keys kept), as with RadioButton. | Only 14 instances, all docs; keeps keys. |
+| W8 | **Properties** | `Label`, `Show label`, `Description`, `Show description`, `Focus`, `Size` (S / M), `Checked` (False / True), `Label position` (Top / Start / End), `State` (Enabled / Hover / Disabled). | Conventions; `Checked` like Checkbox / RadioButton. |
+| W9 | **Existing variants** | Convert in place: On / Off → `Checked` True / False; vertical → `Label position` Top, horizontal → Start; all at **M**. `State=Focus` (4 variants) → Enabled + `Focus` on for their instances, then reused (keys kept), as with RadioButton. | Only 14 instances, all docs; keeps keys. |
 
-**Variant count:** Size 2 × Checked 2 × Label position 2 × State 3 = **24** (from 16).
+**Variant count:** Size 2 × Checked 2 × Label position 3 × State 3 = **36** (from 16).
 
 ## Out of scope
 - A loading state (a toggle that saves asynchronously): later, with the Loading pattern if needed.
@@ -55,7 +55,7 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
 - **Eki names a Figma version before step 2.**
 
 ## Steps (each needs a "proceed")
-1. **Spike** in the Playground (below the Checkbox + Radio spike): W2 sizes (16 vs 20 px thumb), W3 / W4 (plain vs icon thumb), off / on × rest / hover / disabled / focus, End / Start labels, S / M, next to a checkbox and a radio for alignment, Light / Dark × three surfaces, contrast notes.
+1. **Spike** in the Playground (below the Checkbox + Radio spike): S / M tracks with 16 / 24 px icon thumbs, two icon treatments (line `check` / `x` on a filled square thumb vs filled square icons), off / on × rest / hover / disabled / focus, Top / Start / End labels, next to a checkbox and a radio, Light / Dark × three surfaces, contrast notes.
 2. **Toggle:** convert the 16 variants in place (W9), build to 24, rename (W1), properties (W8), override test.
 3. **Instances:** the 14 docs instances; the spec table.
 4. **Verify:** verifier, contrast, review grid.
