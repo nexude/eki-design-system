@@ -1,6 +1,6 @@
 # Field anatomy + TextField v1: plan
 
-**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done, waiting for Eki's test · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done; Eki scrapped the nested parts (2026-11-06) · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
 **Why together:** TextField is the first input to use the shared anatomy; the anatomy is specified here and proven on TextField, then applied to the other inputs in their own passes.
 
 ## Current state (read 2026-11-06)
@@ -48,7 +48,7 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 
 | # | Question | Recommendation | Why |
 |---|---|---|---|
-| F1 | **Shared parts as nested components, or a standard built into each input?** | ✅ **Eki: nested parts** (`.Field/Label`, `.Field/Description`), **built in the Playground first** so Eki can test the editing experience before the library. | Trade-offs to test: label / required are edited through an exposed nested instance instead of top-level props; migrating existing inputs needs their label text re-applied (scripted). |
+| F1 | **Shared parts as nested components, or a standard built into each input?** | ✅ **Standard anatomy built into each input** (Eki, 2026-11-06, after testing the nested-parts prototype: "the nested parts don't make much sense"). Same layer names, styles, tokens and property names in every input, checked by a verifier. | Label / Required / Description / message text stay top-level properties; existing label overrides survive the migrations. |
 | F2 | **Styles per size** | Label + `*`: `Label/XS` (S) / `Label/S` (M) / `Label/M` (L) Medium, `Text/Primary`. Description: `UI/XS` / `UI/S` / `UI/M` Regular, `Text/Secondary`. Gaps: `Space/4` between label, field, description and message. | The pattern TextField M / L and SegmentedControl already use. |
 | F3 | **Status message** | ✅ **Eki: the existing Notification "Small inline" component** (Status Error / Success, nested and exposed), below the field. | One message component for the system; the Notification rework (item 14) then updates every field. |
 | F4 | **Property names** | `Label`, `Show label` (visually hidden, stays the accessible name), `Required` (default **false**), `Description`, `Show description`, `Message` (the status text). | Conventions §1 / §6; one set of names for every input. |
@@ -90,4 +90,6 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
     - Top-level properties: `Show label`, `Show description`, `Placeholder`, `Show placeholder`, `Value`, `Show value`, `Focus`. Label / Required / Description / message text are edited on the exposed nested instances.
   - **Test board** (`952:5136`): Light / Dark × Background / Foreground / Raised, 10 cases (M states, Danger / Success, Disabled, Read-only, L, L editing + Danger + Focus) plus an instance with a description; labels, Required and descriptions were set through the nested instances.
   - Observations: messages render as the Small inline Notification (left accent bar, fill, icon); Read-only on a Foreground surface has no visible container (its fill is the surface colour).
+- **Eki, 2026-11-06:** the prototype "looks mostly great", but **nested parts are scrapped** (F1 → standard anatomy). Eki asked whether Read-only has a real use case or Disabled could cover it.
+  - **Answer:** read-only values (IDs, generated keys, computed totals, locked fields, a review step) are real, but Disabled is the wrong substitute: not focusable (keyboard / screen reader users skip it), usually not selectable or copyable, not submitted with an HTML form, and it means "unavailable now", not "fixed value". **Recommended: drop `Read-only` from TextField** and show fixed values as text (the field label above a `Text/Primary` value, no box); a label / value list for review steps; code can still use `readonly` when a value must be submitted. TextField would have **18 variants** (M / L × Enabled / Hover / Editing × None / Danger / Success + Disabled). Waiting for Eki's call.
 
