@@ -64,7 +64,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 1. ✅ **Page + TextArea:** create `Inputs (build)`, rename the old sets `OLD …` (I2), build TextArea (A1) with its test board.
 2. ✅ **SearchInput + PasswordInput:** the field-control pattern (I4) proven on these two.
 3. ✅ **NumberInput + DateInput.**
-4. **PhoneInput + SelectionGroup.**
+4. ✅ **PhoneInput + SelectionGroup.**
 4b. **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
 5. **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
 6. **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
@@ -100,4 +100,8 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
   - **Small deviation from A3:** the unit sits at the **end of the value area** (just before the steppers), not directly after the number: with a Fill value it can't follow the text without an extra wrapper frame. It reads as a suffix ("1 250 … €"), the usual end-adornment placement.
   - **`DateInput`** (`17454:17875`, frame `17454:17874`): trailing **`Calendar`** IconButton (`calendar`, "Choose date"). Defaults: `Placeholder` "d.m.yyyy", `Value` "6.11.2026", `Description` "Use format d.m.yyyy". Danger message "Enter a date in the format d.m.yyyy.". No Open variant (A5).
   - Text layer names re-applied after the default changes (the auto-rename pitfall).
+- **Step 4, PhoneInput + SelectionGroup (2026-11-06):** own frames, titles, Light / Dark test boards.
+  - **`PhoneInput`** (`17456:18630`, frame `17456:18629`): 20 variants from TextField. Field = **`Country code`** segment (`Code` text in the value style, `Text/Primary`, + a `chevron-down` on `Icon/Size` one step down, `Graphic/Secondary`; gap `Space/4`) › **`Divider`** (full-height, width `Component/Stroke`, `Border/Input`; `Border/DisabledStrong` when disabled) › Placeholder / Value. New property **`Country code`** ("+358"). Defaults: placeholder / value "40 123 4567"; Danger message "Enter a valid phone number.". No Select inside.
+  - **`SelectionGroup`** (`17456:19006`, frame `17456:19005`): **8 variants**, `Type` Checkbox / Radio × `Direction` Vertical / Horizontal × `Status` None / Danger. Built from TextField's M Enabled variants with the Field removed: `Label` (+ `Required`) › **`Options`** (5 Checkbox Short M / RadioButton M instances, option 1 checked; vertical gap 0 (rows are 40 px), horizontal gap `Space/16`; **`Show option 3`** on, **`Show option 4 / 5`** off) › `Message` (Danger: "Select at least one option." / "Select an option.") › `Description`. Vertical variants 320 wide, horizontal ones hug. Properties: `Label`, `Show label`, `Required`, `Description`, `Show description`, `Show option 3–5`. Option labels are edited on the nested option instances.
+  - **Fixed during the build:** cloning the base variants dropped the links on the `Label` frame and `Description` (their parent names differ between variants, so the name-and-parent match missed them); relinked by hand and checked on the test board.
 
