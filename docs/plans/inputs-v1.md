@@ -68,7 +68,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 4b. ✅ **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
 5. ✅ **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
 6. ✅ **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
-7. **Component pages + docs** (split: 7a TextArea / SearchInput / PasswordInput ✅, 7b NumberInput / DateInput / PhoneInput, 7c SelectionGroup / Select / TextField + cleanup and docs): one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
+7. **Component pages + docs** (split: 7a TextArea / SearchInput / PasswordInput ✅, 7b NumberInput / DateInput / PhoneInput ✅, 7c SelectionGroup / Select / TextField + cleanup and docs): one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
 8. **Eki publishes.**
 
 ## Risks
@@ -147,4 +147,5 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
   - **Component frame** (`.Documentation header` with Name + Definition, the set moved in; keys kept) · **Specifications** (sections States: Enabled / Hover / Focus / Editing / Disabled; Status: Danger / Success + the input's own case (TextArea counter, PasswordInput shown); Size: M / L (SearchInput: + with label); M instances with real copy; columns hug, rows wrap) · **Usage** (when to use, anatomy and size, states, in code).
   - **Set descriptions** written (Status: Beta, anatomy, sizes, states, code notes).
   - Pages slotted alphabetically between the `---` markers: PasswordInput, SearchInput, TextArea. Their build frames were removed from `Inputs (build)`.
+- **Step 7b, pages for NumberInput, DateInput, PhoneInput (2026-11-06):** same template and sections. NumberInput adds an **Options** section (unit "kg"; no steppers with a "€" price and a description); PhoneInput's Status section adds another country (+46). Set descriptions written. Pages slotted alphabetically; build frames removed (only SelectionGroup is left on `Inputs (build)`).
 
