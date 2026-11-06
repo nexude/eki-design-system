@@ -63,7 +63,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 ## Steps (each needs a "proceed"; name a Figma version before step 1, the API can't save one)
 1. ✅ **Page + TextArea:** create `Inputs (build)`, rename the old sets `OLD …` (I2), build TextArea (A1) with its test board.
 2. ✅ **SearchInput + PasswordInput:** the field-control pattern (I4) proven on these two.
-3. **NumberInput + DateInput.**
+3. ✅ **NumberInput + DateInput.**
 4. **PhoneInput + SelectionGroup.**
 4b. **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
 5. **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
@@ -95,4 +95,9 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
   - **`PasswordInput`** (`17453:17083`, frame `17453:17082`): 20 variants. Trailing **`Toggle visibility`** IconButton (`eye`, label "Show password"), **exposed**: switch its icon to `eye-off` (label "Hide password") when the password is shown. Defaults: `Value` "••••••••••••", `Show value` on, `Show placeholder` off. Messages: "Use at least 12 characters." / "Strong password.".
   - **Deviation from A4:** a `Show password` boolean can't swap the dots for text and `eye` for `eye-off`: booleans only show / hide one layer each and can't be inverted. Instead the value is typed (dots or text) and the exposed button's icon is swapped in the instance panel. The alternative is a `Visibility` variant axis (40 variants).
   - **Found:** a text layer without an explicit name follows its text, so changing a property default renamed SearchInput's `Placeholder` layer to "Search". Renamed back; every linked text layer checked (TextArea, PasswordInput fine).
+- **Step 3, NumberInput + DateInput (2026-11-06):** both cloned from TextField (20 variants each), own frames with titles and Light / Dark test boards.
+  - **`NumberInput`** (`17454:17183`, frame `17454:17182`): Field = Placeholder / Value (Fill) › **`Unit`** (same text style as the value, `Text/Secondary`, hugs; `Show unit` default off, `Unit` "€") › **`Steppers`** (− "Decrease" / + "Increase" IconButtons, gap `Space/4`; `Show steppers` default on). Defaults: `Value` "1" shown, placeholder off. Danger message "Enter a number from 1 to 10.".
+  - **Small deviation from A3:** the unit sits at the **end of the value area** (just before the steppers), not directly after the number: with a Fill value it can't follow the text without an extra wrapper frame. It reads as a suffix ("1 250 … €"), the usual end-adornment placement.
+  - **`DateInput`** (`17454:17875`, frame `17454:17874`): trailing **`Calendar`** IconButton (`calendar`, "Choose date"). Defaults: `Placeholder` "d.m.yyyy", `Value` "6.11.2026", `Description` "Use format d.m.yyyy". Danger message "Enter a date in the format d.m.yyyy.". No Open variant (A5).
+  - Text layer names re-applied after the default changes (the auto-rename pitfall).
 
