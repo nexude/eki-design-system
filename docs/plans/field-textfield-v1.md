@@ -1,6 +1,6 @@
 # Field anatomy + TextField v1: plan
 
-**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done; Eki scrapped the nested parts and dropped Read-only (2026-11-06); steps 2–4 done, waiting for Eki to publish · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (F1 nested parts, prototyped in the Playground first; F3 Notification Small inline; T3 `Editing`; all else as recommended). Step 1 (prototype) done; Eki scrapped the nested parts and dropped Read-only (2026-11-06); all steps done, **published 2026-11-06** · **Scope:** the shared input anatomy (audit Phase 4, item 10) and `Text field` (`366:4066`, InputField page; item 11) in EDS Components · **Date:** 2026-11-06
 **Why together:** TextField is the first input to use the shared anatomy; the anatomy is specified here and proven on TextField, then applied to the other inputs in their own passes.
 
 ## Current state (read 2026-11-06)
@@ -73,7 +73,7 @@ Same layer names everywhere (`Label` › `Text label` + `RequiredIndicator`, `As
 2. ✅ **TextField:** convert the 8 variants in place (keys kept; `Active` → Editing, Error / Success → Status), build to 20, rename, properties, override test.
 3. ✅ **Instances:** the 39 (Fieldset 24, docs), check sizes and overrides; spec table.
 4. ✅ **Verify + docs:** verifier, contrast; Conventions §2 (`State` for inputs, `Status`), §4 (inputs row), §6 (the anatomy table with styles and names); description, Usage frame; audit items 10–11; skill.
-5. **Eki publishes.**
+5. ✅ **Eki publishes** (2026-11-06).
 
 ## Risks
 - Every TextField changes look (borders, retired hover / active tokens gone, messages lose their box).
