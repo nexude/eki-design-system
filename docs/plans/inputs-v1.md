@@ -66,7 +66,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 3. ✅ **NumberInput + DateInput.**
 4. ✅ **PhoneInput + SelectionGroup.**
 4b. ✅ **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
-5. **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
+5. ✅ **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
 6. **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
 7. **Component pages + docs:** one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
 8. **Eki publishes.**
@@ -132,4 +132,9 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
   - **Override test:** "City" + "Oulu" + Required kept through M Enabled None → L Open Danger.
   - **Instances:** all 47 (37 docs, 10 in `OLD PhoneInput`) still linked; 3 open docs instances had a fixed height and now hug. The InputField docs (Examples rows such as "With tooltip", the Specifications focus / measurements diagrams) are cleaned up with the component page in step 7.
   - Temp review board `TEMP Select review` next to the set (Light / Dark, 7 cases); removed in step 5.
+- **Step 5, verify (2026-11-06):**
+  - **Shared verifier, 0 fails in 5,122 checks:** TextArea 722, SearchInput 326, PasswordInput 762, NumberInput 762, DateInput 762, PhoneInput 762, SelectionGroup 144, Select 882. Per variant: root width / gap / Size modes; child order (Label › Options or Field › Menu › Tags › Message › Description / Footer) and Message only with a status; label frame + text styles, colours, links; field height (TextArea 120 / 160 + `Padding-Y`), padding, gap, fill, stroke colour and weights per state (Editing / Open on `Stroke-Selected`), Focus geometry and link (absent in Disabled); Placeholder / Value styles, colours, links, width; IconButtons Tertiary Neutral one size down (Disabled in Disabled); Tags Informative S; decorative icons on `Icon/Size` one step down in `Graphic/Secondary` / `Graphic/Disabled`; extra field texts (Unit, Code) in the value style; SelectionGroup options and links; Message variant / exposed / not dismissible; Description; no raw paints. Nested parts checked separately (NumberInput steppers, PhoneInput chevron and divider): all correct.
+  - **Contrast** (Background / Foreground / Raised): `Graphic/Secondary` icons and chevrons Light 4.81 / 5.77 / 6.41, Dark 6.94 / 6.40 / 5.35; unit / counter (`Text/Secondary` on the Raised field) 6.41 / 5.35; PhoneInput divider (`Border/Input` on Raised) 3.96 / 3.45; `Graphic/Disabled` 4.89–6.52 / 5.27–6.83 (exempt). Everything else is TextField's (step 4 of the TextField plan).
+  - **Override tests, all 8 pass:** label, description, required, value, focus and the input's own options (counter, unit, country code, clear, option 4) survive a switch to an L / Editing-or-Open / status variant (SelectionGroup: Radio Horizontal Danger).
+  - `TEMP Select review` removed.
 
