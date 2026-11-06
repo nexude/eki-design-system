@@ -68,7 +68,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 4b. ✅ **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
 5. ✅ **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
 6. ✅ **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
-7. **Component pages + docs** (split: 7a TextArea / SearchInput / PasswordInput ✅, 7b NumberInput / DateInput / PhoneInput ✅, 7c SelectionGroup / Select / TextField + cleanup and docs): one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
+7. ✅ **Component pages + docs** (split: 7a TextArea / SearchInput / PasswordInput ✅, 7b NumberInput / DateInput / PhoneInput ✅, 7c SelectionGroup / Select / TextField + cleanup and docs ✅): one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
 8. **Eki publishes.**
 
 ## Risks
@@ -148,4 +148,11 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
   - **Set descriptions** written (Status: Beta, anatomy, sizes, states, code notes).
   - Pages slotted alphabetically between the `---` markers: PasswordInput, SearchInput, TextArea. Their build frames were removed from `Inputs (build)`.
 - **Step 7b, pages for NumberInput, DateInput, PhoneInput (2026-11-06):** same template and sections. NumberInput adds an **Options** section (unit "kg"; no steppers with a "€" price and a description); PhoneInput's Status section adds another country (+46). Set descriptions written. Pages slotted alphabetically; build frames removed (only SelectionGroup is left on `Inputs (build)`).
+- **Step 7c, pages + cleanup + docs (2026-11-06, Eki: "proceed step 7c"):**
+  - **New pages:** **TextField** (set, new spec, its existing Usage frame), **Select** (set, spec with States incl. Open, Status, Options (icon / multi-select / tags), Size; new Usage; `.Multiselect.Tags`), **SelectionGroup** (page rebuilt: Types, Status, Options; old frames deleted), **FileInput** (its frame + `.FileContainer`, waiting for its pass), **Fieldset** (its frame).
+  - **Moved:** Calendar, `.Calendar date number`, Year browser → DateInput; SearchModal → SearchInput; `.Multiselect.Tags` → Select; `.FileContainer` → FileInput (keys kept).
+  - **Deleted:** the **InputField** page (only old docs were left: 6 Specifications, 6 Examples, 2 Usage, `Multiselect proto`, the old `Input Fields` / `SelectField` / `Subcomponents` wrappers; checked that no component was left on it) and the empty **Inputs (build)** page.
+  - Live instances after the cleanup: TextField 41, TextArea 11, SearchInput 16, PasswordInput 12, NumberInput 12, DateInput 11, PhoneInput 11, SelectionGroup 9, Select 14.
+  - **Docs:** Conventions §6 gets the controls-in-field rule and the per-input table; migration notes updated (all inputs on the anatomy except FileInput; menus / Calendar keep the old look). Mirrored on the Figma Conventions page. Audit item **11b** added, item 12 narrowed to the menu. Skill: the input list and five new API pitfalls (whole-set clones keep links, auto-renamed text layers, default = top-left variant, Fill height after moving out of a wrapper, frame clones duplicate sets).
+- **Next:** Eki reviews and publishes (step 8); then the PR.
 

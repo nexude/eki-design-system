@@ -167,6 +167,22 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms).
 - Disabled: every text in `Text/Disabled`, field without fill, `Border/DisabledStrong`, no Focus layer.
 - A value the user can't change is text, not an input (label above, value below).
+- **Controls inside the field** (clear, show / hide, steppers, calendar): IconButton Tertiary Neutral, **one size down** (S in M fields, M in L fields), at the end, gap `Component/Gap`; Disabled in the Disabled state. Decorative icons (search, chevron, leading icon) are plain icons on `Icon/Size` one step down (an explicit Size mode on the icon), `Graphic/Secondary` / `Graphic/Disabled`.
+- **Per input** (all on this anatomy, 2026-11-06):
+
+  | Input | Variants | Its own parts |
+  |---|---|---|
+  | TextField | 20 | none: the reference |
+  | TextArea | 20 | field 120 / 160 px, `Padding-Y`, wraps; `Footer` row with `Description` + optional `Counter` |
+  | SearchInput | 8 (no `Status`) | leading search icon, `Show clear`; label off by default |
+  | PasswordInput | 20 | show / hide IconButton, exposed (swap its icon to `eye-off`); value dots by default |
+  | NumberInput | 20 | `Show unit` / `Unit` suffix, `Show steppers` (− / +) |
+  | DateInput | 20 | calendar IconButton; placeholder `d.m.yyyy`; the Calendar is a separate component |
+  | PhoneInput | 20 | `Country code` segment + divider inside the field |
+  | Select | 20 (`State` Open instead of Editing) | leading `Icon`, `Show overflow` (Tag), `Show clear`, chevron, `Show tags`, the `.Select menu` in Open (`Show menu`) |
+  | SelectionGroup | 8 (`Type` × `Direction` × `Status` None / Danger) | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field |
+
+  Time: TextField with `hh:mm` (no TimeInput). FileInput: its own pass later.
 
 ---
 
@@ -209,8 +225,8 @@ The first line of every component description is `Status: <status>`.
 ---
 
 ### Migration notes (remove when done)
-- `Component/Stroke` is bound on Button (Secondary), Tag, SearchInput, NumberInput and TextField. Other inputs keep raw borders until their rework.
-- `Component/Stroke-Selected` is bound on Tag, SegmentedControl, RadioButton and TextField. The other inputs still show the old active state (1 px `Border/Contrast` with a fill) until their reworks.
-- Inputs other than TextField still have their own label / description styles and `AssistiveText`-style property names; they move to the section 6 anatomy in their reworks.
+- `Component/Stroke` is bound on Button (Secondary), Tag and every input on the section 6 anatomy. FileInput keeps raw borders until its rework.
+- `Component/Stroke-Selected` is bound on Tag, SegmentedControl, RadioButton and every input on the section 6 anatomy.
+- FileInput still has its own label / description styles and property names; it moves to the section 6 anatomy in its rework. `.Select menu`, Menu, `.Multiselect.Tags` and Calendar keep their old look until the Menu / Calendar passes.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
