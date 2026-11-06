@@ -67,7 +67,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 4. ✅ **PhoneInput + SelectionGroup.**
 4b. ✅ **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
 5. ✅ **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
-6. **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
+6. ✅ **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
 7. **Component pages + docs:** one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
 8. **Eki publishes.**
 
@@ -137,4 +137,10 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
   - **Contrast** (Background / Foreground / Raised): `Graphic/Secondary` icons and chevrons Light 4.81 / 5.77 / 6.41, Dark 6.94 / 6.40 / 5.35; unit / counter (`Text/Secondary` on the Raised field) 6.41 / 5.35; PhoneInput divider (`Border/Input` on Raised) 3.96 / 3.45; `Graphic/Disabled` 4.89–6.52 / 5.27–6.83 (exempt). Everything else is TextField's (step 4 of the TextField plan).
   - **Override tests, all 8 pass:** label, description, required, value, focus and the input's own options (counter, unit, country code, clear, option 4) survive a switch to an L / Editing-or-Open / status variant (SelectionGroup: Radio Horizontal Danger).
   - `TEMP Select review` removed.
+- **Step 6, swap + delete (2026-11-06, Eki: "proceed step 6"):**
+  - **A. Nested definitions (7):** the OLD SearchInput inside `.Select menu` (Default, Groups, No options, Error, Loading), `Menu` (Multiselect) and `SearchModal` swapped to **SearchInput M Enabled**, label and description off, placeholders kept ("Filter options" / "Search"), widths kept (308 / 248 / 470). The 14 copies inside instances (Select's open menu, Examples) follow their definitions.
+  - **B. Docs instances (52):** OLD TextArea 7 → TextArea L, OLD SearchInput 4 (same size), OLD NumberInput 3 (same size, `Steppers=False` → `Show steppers` off), **OLD TimeInput 6 → TextField L** (placeholder `hh:mm`, value "09:30", description "Use format hh:mm"), OLD PhoneInput 1 → PhoneInput L, OLD PasswordInput 13 → PasswordInput L (external button dropped), OLD DateInput 10 → DateInput L (`Open` → Enabled), OLD SelectionGroup 8 → SelectionGroup (`Property` → `Direction`). States mapped Error → Danger, Success → Success, Active → Editing, ReadOnly → Disabled; labels carried over, widths kept, heights hug. **0 instances left on any OLD set.**
+  - **C. Deleted:** the 8 OLD sets (TextArea, SearchInput, NumberInput, TimeInput, PhoneInput, PasswordInput, DateInput, SelectionGroup). The 5 orphaned `PhoneInput/*` parts accepted `remove()` but persist (orphaned definitions live outside the page tree); harmless.
+  - **Quirk:** `getInstancesAsync` still lists instances inside deleted nodes (page-less), so Select reports 47; **37 are on pages** (Examples 20, Specifications 15, EDS Overview 2).
+  - The InputField docs (Specifications / Examples) now hold the new components in the old layouts; step 7 replaces them with per-component pages.
 
