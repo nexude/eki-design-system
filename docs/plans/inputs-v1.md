@@ -80,6 +80,26 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 ## Decisions (Eki, 2026-11-06)
 All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 (TimeInput dropped, SelectionGroup in), A9 FileInput later. **Select added (A10)**, in place. No Figma version named (the API can't save one; autosave history is the fallback).
 
+## Select addendum (step 4b, read 2026-11-06, waiting for Eki)
+
+**Today:** `Select` (`13082:58266`), 6 variants: `State` Enabled / Hover / Disabled / Error (closed) + Enabled `Open` (with a `.Select menu` inside) + Enabled `Open` + `Filtering` (menu with a search field). Only one size (56 px field, L), 288 wide. Anatomy: `Label and tooltip` (label + `*` + a `help-circle` tooltip icon) › `Field` (`Left`: optional `map-pin` icon, placeholder, `Selection` text + "+5" overflow; then a clear IconButton M and `chevron-down`) › `Assistive text` › `.Multiselect.Tags` (hidden) › menu (Open only). Properties: `Label`, `Required` (default true), `Show Tooltip` (default **true**), `Show Icon`, `PlaceholderText`, `Show Placeholder`, `SelectionText`, `Show Selection`, `Overflow Indicator`, `OverflowText`, `Clearable`, `Show Tags`, `AssistiveText`, `Show Assistive text`.
+
+**Instances (47):** 19 Examples, 15 Specifications, 3 EDS Overview, 10 inside `OLD PhoneInput` and its orphaned `PhoneInput/*` parts (they go when those are deleted). By variant: Enabled closed 24, Hover 1, Disabled 4, Error 2, Open 11, Open + Filtering 5. Tags used by 4, the leading icon by 3, clear by 2, a selection by ~17.
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| S1 | **Variants** | `Size` M / L × `State` Enabled / Hover / **Open** / Disabled × `Status` None / Danger / Success = **20**, converted in place. Keys: Enabled → L Enabled None, Hover → L Hover None, Disabled → L Disabled None, Error → **L Enabled Danger**, Open → **L Open None**, Open + Filtering → **M Open None** (closest free landing; the 5 docs instances move there). `Filtering` stops being an axis. | Same matrix as the other inputs. `Open` is Select's "Editing": the list is showing. Filtering is the menu's job (`.Select menu` already has a `Filtering` boolean). |
+| S2 | **Open look + menu** | Open = the Editing look (no fill, `Border/Contrast` on `Component/Stroke-Selected`) and the chevron flips to `chevron-up`. Keep the **`.Select menu` inside the Open variants**, below the field, **exposed** (switch its `Filtering` / options there), on `Show menu` (default on). It's reworked with Menu later. | The 16 open mockups keep working; designers can still show a filtered menu. |
+| S3 | **Tooltip icon next to the label** | **Drop it** (`Show Tooltip` deleted). Help text goes in `Description`. | Not in the shared anatomy; a hover-only `?` is hard to reach on touch and for screen readers, and most instances only show it because it defaulted on. Alternative: add an optional info icon to the anatomy for every input. |
+| S4 | **Leading icon** | Keep: `Show icon` + an `Icon` swap property, a plain icon one size down in `Graphic/Secondary` (like SearchInput). | Used (location, country), and harmless. |
+| S5 | **Value display** | `Placeholder` / `Show placeholder`, **`Value`** (was `SelectionText`) / `Show value`. The "+5" becomes a **Tag** (Informative, S) on `Show overflow` + `Overflow` text. | Same names as the other inputs; the overflow count reuses Tag instead of a one-off frame. |
+| S6 | **Multi-select tags** (`.Multiselect.Tags`) | Keep the nested instance for now on `Show tags`, placed between the field and the message; its rework (to Tag, removable) goes with the Menu / Select menu pass. | Out of scope here (it's a component of its own); 4 instances use it. |
+| S7 | **Controls** | Clear = IconButton one size down (`x`) on **`Show clear`** (was `Clearable`); `chevron-down` (Open: `chevron-up`) = a decorative icon one size down in `Graphic/Secondary` at the end. | Same pattern as SearchInput / DateInput. The whole field is the button, so the chevron isn't a separate control. |
+| S8 | **Properties** | `Label`, `Show label` (new), `Required` (default **false**), `Show icon`, `Icon`, `Placeholder`, `Show placeholder`, `Value`, `Show value`, `Show overflow`, `Overflow`, `Show clear`, `Show tags`, `Show menu`, `Description`, `Show description`, `Focus` (new), `Size`, `State`, `Status`. Renames keep the property IDs, so existing overrides survive. | Conventions §1 / §6. |
+| S9 | Width | 320 (from 288). | Same as the other inputs. |
+
+**Impact on consumers (on publish):** every Select changes look; Error instances become Danger; Open + Filtering instances land on M Open (smaller); the tooltip icon disappears; `Required` asterisks that relied on the default disappear (as with TextField).
+
 ## Log
 - **Step 1, page + TextArea (2026-11-06):**
   - New page **`Inputs (build)`** (`17450:16385`), right after InputField. Old sets renamed: `OLD TextArea`, `OLD SearchInput`, `OLD NumberInput`, `OLD TimeInput`, `OLD PhoneInput`, `OLD PasswordInput`, `OLD DateInput`, `OLD SelectionGroup` (FileInput and Select untouched).
