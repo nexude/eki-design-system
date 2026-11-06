@@ -62,7 +62,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 
 ## Steps (each needs a "proceed"; name a Figma version before step 1, the API can't save one)
 1. ✅ **Page + TextArea:** create `Inputs (build)`, rename the old sets `OLD …` (I2), build TextArea (A1) with its test board.
-2. **SearchInput + PasswordInput:** the field-control pattern (I4) proven on these two.
+2. ✅ **SearchInput + PasswordInput:** the field-control pattern (I4) proven on these two.
 3. **NumberInput + DateInput.**
 4. **PhoneInput + SelectionGroup.**
 4b. **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
@@ -89,4 +89,10 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
     - Danger message default: "Enter at least 20 characters."
     - Default variant fixed to M Enabled None (Figma takes the top-left variant; the clone came in reversed).
   - **Test board** in the frame (Light / Dark on `Surface/Raised`): placeholder, editing with a wrapped value + counter, Danger + counter, Disabled, L Hover + Required, L Editing Success + Focus.
+- **Step 2, SearchInput + PasswordInput (2026-11-06):** both cloned from TextField, each in its own frame with a title and a Light / Dark test board.
+  - **Field controls (I4) as built:** IconButton Tertiary Neutral, **S in M fields, M in L fields** (State Disabled in the Disabled variants), last in the Field; Field gap `Component/Gap`.
+  - **`SearchInput`** (`17453:16783`, frame `17453:16782`): **8 variants** (`Size` × `State`; the Status variants were deleted and `Status` dropped from the names). Leading **`Search icon`** (`search`, `Graphic/Secondary`, `Graphic/Disabled` when disabled, stroke `Icon/Stroke`, size `Icon/Size` on an explicit Size mode **one step down**, so 16 at M / 24 at L, matching the clear button's icon). Trailing **`Clear`** IconButton (`x`, label "Clear search") on **`Show clear`** (default off). Defaults: `Show label` **off**, `Show description` off, `Placeholder` "Search".
+  - **`PasswordInput`** (`17453:17083`, frame `17453:17082`): 20 variants. Trailing **`Toggle visibility`** IconButton (`eye`, label "Show password"), **exposed**: switch its icon to `eye-off` (label "Hide password") when the password is shown. Defaults: `Value` "••••••••••••", `Show value` on, `Show placeholder` off. Messages: "Use at least 12 characters." / "Strong password.".
+  - **Deviation from A4:** a `Show password` boolean can't swap the dots for text and `eye` for `eye-off`: booleans only show / hide one layer each and can't be inverted. Instead the value is typed (dots or text) and the exposed button's icon is swapped in the instance panel. The alternative is a `Visibility` variant axis (40 variants).
+  - **Found:** a text layer without an explicit name follows its text, so changing a property default renamed SearchInput's `Placeholder` layer to "Search". Renamed back; every linked text layer checked (TextArea, PasswordInput fine).
 
