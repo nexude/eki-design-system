@@ -38,12 +38,12 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Breakpoint` | XL / L / M / S / XS | layout via CSS media queries | Only for breakpoint-driven components. Each variant sets an explicit **Responsive** mode. Never "Size" with px labels, "Device" or "Desktop/Mobile". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
-| `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton) | CSS `:hover`, `:active`, `disabled`; `isLoading` | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. |
+| `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton). Text inputs: Enabled / Hover / **Editing** / Disabled | CSS `:hover`, `:active`, `disabled`; `isLoading`; Editing = the input has focus | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. Editing = the user is typing (mouse or keyboard). No Read-only state: show a fixed value as text. |
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
 | `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Toggle) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
 | `Format` | Short / Long / To-do (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). **To-do** = a markdown-style task item for notes and task lists (not forms): `Body/S` label that wraps, struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`), M only. RadioButton has no `Format`. One format per group. |
-| `Status` (inputs) | None / Info / Success / Warning / Danger | `status={{ type, message }}` | Danger sets `aria-invalid`. |
+| `Status` (inputs) | None / Success / Danger (Info / Warning only if a need comes up) | `status={{ type, message }}` | Separate from `State` (an invalid field can be hovered or edited). Danger sets `aria-invalid`. The message is the Notification **Small inline** component. |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
 **Never variants:**
@@ -71,7 +71,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | **Controls** (buttons, IconButton, Link tags, menu items, tabs, accordion headers, pagination) | state layer × `Opacity/Hover` (8) | state layer × `Opacity/Pressed` (12) | `Border/Focus` ring, keyboard only |
 | **Checkbox, RadioButton, Toggle** | unchecked / off: border `Border/Input` → `Border/Strong`; checked / on: the filled part (box, dot, thumb) → `Surface/Strong` (radio and toggle also get a `Surface/Raised` fill + `Border/Strong`). **No state layer.** | n/a | `Border/Focus` ring around the box / circle / track, keyboard only |
 | **Selectable tags, segments** | border `Border/Input` → `Border/Strong`, same weight | n/a (a click toggles Selected) | `Border/Focus` ring, keyboard only |
-| **Text fields, Select** | border `Border/Input` → `Border/Strong`, same weight | n/a | **Active (editing):** no fill + `Border/Contrast` on `Component/Stroke-Selected`, inside the field, mouse and keyboard. **Plus** the `Border/Focus` ring on keyboard focus only (see below). |
+| **Text fields, Select** | border `Border/Input` → `Border/Strong`, same weight | n/a | **Editing** (`State=Editing`): no fill + `Border/Contrast` on `Component/Stroke-Selected`, inside the field, mouse and keyboard. **Plus** the `Border/Focus` ring on keyboard focus only (see below). |
 | **Links** | 1 px underline at rest, plus a state layer tinted `Graphic/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
 | **Disabled** | none | none | not focusable |
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
@@ -153,15 +153,20 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 6. Input anatomy
 
-Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the same parts:
+Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the same parts, **built into each input** (not nested components: tried and dropped 2026-11-06). Same layer names, styles, tokens and property names everywhere; a verifier checks them. TextField is the reference.
 
-1. **Label.** Required. `Show label` = False hides it visually but keeps it for screen readers.
-2. **Required / optional indicator.**
-3. **Field.** Height `Component/Height`, border `Component/Stroke`, states per section 4.
-4. **Description.** Optional helper text.
-5. **Status message.** With an icon, shown when `Status` ≠ None.
+| Part (layer) | M | L | Colour | Property |
+|---|---|---|---|---|
+| `Label` › `Text label` | `Label/S Medium` | `Label/M Medium` | `Text/Primary` | `Label`, `Show label` (off = visually hidden, stays the accessible name) |
+| `Label` › `RequiredIndicator` (`*`) | same as the label | same | `Text/Primary` | `Required` (default false) |
+| `Field` | height `Component/Height`, padding `Space/12` | height `Component/Height`, padding `Component/Padding-X` | states per section 4 | `State`, `Focus` |
+| `Field` › `Placeholder` / `Value` | `UI/M Regular` | `UI/L Regular` | `Text/Secondary` / `Text/Primary` | `Placeholder`, `Show placeholder`, `Value`, `Show value` |
+| `Message` | Notification **Small inline** (Error / Success), exposed, not dismissible | same | from Notification | `Status` (shown when ≠ None); edit the text on the exposed layer |
+| `Description` | `UI/S Regular` | `UI/M Regular` | `Text/Secondary` | `Description`, `Show description` |
 
-These live once as private parts (`.Field/Label`, `.Field/Message`) and are reused. They aren't rebuilt per input.
+- Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms).
+- Disabled: every text in `Text/Disabled`, field without fill, `Border/DisabledStrong`, no Focus layer.
+- A value the user can't change is text, not an input (label above, value below).
 
 ---
 
@@ -204,7 +209,8 @@ The first line of every component description is `Status: <status>`.
 ---
 
 ### Migration notes (remove when done)
-- `Component/Stroke` is bound on Button (Secondary), Tag, SearchInput, NumberInput and Text field. Other inputs keep raw borders until their rework.
-- `Component/Stroke-Selected` is bound on Tag only. Text field and the other inputs still show the old active state (1 px `Border/Contrast` with a fill) until their reworks.
+- `Component/Stroke` is bound on Button (Secondary), Tag, SearchInput, NumberInput and TextField. Other inputs keep raw borders until their rework.
+- `Component/Stroke-Selected` is bound on Tag, SegmentedControl, RadioButton and TextField. The other inputs still show the old active state (1 px `Border/Contrast` with a fill) until their reworks.
+- Inputs other than TextField still have their own label / description styles and `AssistiveText`-style property names; they move to the section 6 anatomy in their reworks.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
