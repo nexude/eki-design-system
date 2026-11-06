@@ -1,6 +1,6 @@
 # Toggle v1: plan
 
-**Status:** W1, W3, W5, W7 as recommended pending Eki's sign-off; W2, W4, W6 decided by Eki (2026-11-06) · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
+**Status:** signed off 2026-11-06 (W2, W4, W6 Eki's way, all else as recommended). Step 1 (spike) done, waiting for Eki's review · **Scope:** the `ToggleButton` set (`400:6060`) on the ToggleButton page of EDS Components · **Date:** 2026-11-06
 **Eki's direction:** sharp corners; follow the rules set for Checkbox and RadioButton (`docs/plans/checkbox-radio-v1.md`).
 **Audit:** Phase 4, item 9 ("Split `Type` into `Checked` × `Label position`. Move Focus out of State. Raw padding 10, radius 16/18.").
 
@@ -55,9 +55,18 @@ A switch that **takes effect immediately** (a setting turns on now). In a form t
 - **Eki names a Figma version before step 2.**
 
 ## Steps (each needs a "proceed")
-1. **Spike** in the Playground (below the Checkbox + Radio spike): S / M tracks with 16 / 24 px icon thumbs, two icon treatments (line `check` / `x` on a filled square thumb vs filled square icons), off / on × rest / hover / disabled / focus, Top / Start / End labels, next to a checkbox and a radio, Light / Dark × three surfaces, contrast notes.
+1. ✅ **Spike** in the Playground (below the Checkbox + Radio spike): S / M tracks with 16 / 24 px icon thumbs, two icon treatments (line `check` / `x` on a filled square thumb vs filled square icons), off / on × rest / hover / disabled / focus, Top / Start / End labels, next to a checkbox and a radio, Light / Dark × three surfaces, contrast notes.
 2. **Toggle:** convert the 16 variants in place (W9), build to 24, rename (W1), properties (W8), override test.
 3. **Instances:** the 14 docs instances; the spec table.
 4. **Verify:** verifier, contrast, review grid.
 5. **Docs:** description (Status: Beta, toggle vs checkbox, code), Usage frame, Conventions (Toggle in the Checkbox / RadioButton row and rules), audit item 9, skill.
 6. **Eki publishes.**
+
+## Log
+- **Step 1, spike (2026-11-06):** board `Toggle spike · scratch` (`951:9544`) on the Playground Scratch page, below the Checkbox + Radio spike. Light / Dark × Background / Foreground / Raised.
+  - Built from plain frames with library tokens: track `Component/Height` tall and 2 × as wide (S 48 × 24, M 80 × 40), sharp, inset 4 / 8, thumb 16 / 24.
+  - **A:** a filled square thumb (`Graphic/Secondary` off, `Graphic/Inverse` on) with a line `x` / `check` (`Graphic/Inverse` on the grey thumb, `Graphic/Primary` on the light one). **B:** filled square icons (`square-check-filled`, and `square-rounded-x-filled` because EDS Icons has no sharp `square-x-filled`); the cut-out shows the track.
+  - States: off / off hover / on / on hover (8 % state layer) / disabled off / disabled on / keyboard focus; S; label positions Top / Start / End (+ a description); a list next to a checkbox and a radio.
+  - **Contrast** (Light / Dark, over the three surfaces): off track border 2.97–3.96 / 3.45–4.47 (the known Light Background `Border/Input` issue); off thumb on Raised 6.41 / 5.35; A's x on the thumb 6.79 / 7.77; on track vs surface 13.30–17.72 / 13.66–17.72; on thumb on the track 18.75 / 19.84; A's check on the thumb 21.00; focus 4.22–6.92; disabled exempt (border 1.95–2.72, thumb 2.51).
+  - Same pitfall again: the state layer's 8 % paint opacity didn't survive creation / cloning; set as layer opacity instead (that's also how the library binds `Opacity/Hover`).
+
