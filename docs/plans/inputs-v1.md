@@ -1,7 +1,7 @@
 # Inputs v1 (rebuild on the TextField anatomy): plan
 
-**Status:** draft, waiting for Eki · **Scope:** the inputs that share the field anatomy, rebuilt from scratch in EDS Components on one build page; Select excluded (in use in projects) · **Date:** 2026-11-06
-**Brief (Eki):** everything except Select can be rebuilt from scratch to match TextField's styling and props (not used in projects yet). Build each in its own frame on the same page; once they're all finished, give each its own component page.
+**Status:** signed off 2026-11-06 (all as recommended; **Select added**: revamped in place, keys kept) · **Scope:** the inputs that share the field anatomy, rebuilt from scratch in EDS Components on one build page, plus Select converted in place · **Date:** 2026-11-06
+**Brief (Eki):** everything except Select can be rebuilt from scratch to match TextField's styling and props (not used in projects yet). **Select also needs a revamp to match the styles and structure**, but it's used in projects, so it's converted in place (keys kept). Build each in its own frame on the same page; once they're all finished, give each its own component page.
 
 ## Current state (read 2026-11-06)
 
@@ -16,7 +16,7 @@
 | DateInput | `776:12118` | 6 (`State`, `Open`) | 10 (docs) | `calendar` icon, `Calendar` popover (`16685:58925`) in Open | format hint as a hidden layer |
 | FileInput | `2771:141375` | 10 (`Type` Uploader / Drag and drop × `State` incl. Uploading, Processed) | 15 (docs) | Button or dropzone, file list (5 slots), Info notification | a different body; only the label / required / description / message match |
 | SelectionGroup | `904:9513` (own page) | 4 (`Type` Checkbox / Radio × `Property` H / V) | 8 (docs) | option instances, its own "Error message" box | `Property` (default name), its own error |
-| Select | `13082:58266` | 6 | 47 (docs, PhoneInput) | | **excluded: keeps its keys, own pass later** |
+| Select | `13082:58266` | 6 (`State` Enabled / Hover / Error / Disabled × `Open` × `Filtering`) | 47 (docs, PhoneInput) | trigger with `chevron-down`, tags (multi-select), overflow, clear, tooltip, nested `.Select menu` + SearchInput | **in use in projects: revamped in place (keys kept)** |
 
 Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `eye-off`, `calendar`, `clock`, `minus`, `plus`, `chevron-down`. IconButton has S 24 / M 40 / L 56, Tertiary, Neutral.
 
@@ -28,7 +28,7 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 - [ ] Contrast for the new parts in Light / Dark.
 
 ## Out of scope
-- Select, `.Select menu`, Menu, Calendar (own passes; Select keeps its keys).
+- `.Select menu`, Menu, Calendar (own passes). Select's trigger is in scope (A10); its menu isn't.
 - New behaviour: autocomplete, masks, multi-file upload logic (code concerns).
 
 ## Decisions needed
@@ -55,15 +55,17 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 | A6 | **PhoneInput** | 20 variants, **one field**: a leading country-code segment (`+358` + `chevron-down`, a 1 px `Border/Input` divider) then the number, one `Label` ("Phone number"). `Country code` text prop. No Select inside. | One label and one border read as one input. It stops depending on Select (which isn't being rebuilt). In code the segment is a button opening a list. |
 | A7 | **TimeInput** | **Drop it as a Figma component.** A time is a TextField with placeholder `hh:mm` and the description "Use format hh:mm"; code can still ship a `TimeInput` wrapper (input mode, validation). | Today it's a plain text field with no picker, so a separate set would be TextField under another name. Alternative: keep a thin set with a decorative `clock` icon. |
 | A8 | **SelectionGroup** | **Include it.** Rebuild as the group form of the anatomy: `Label` (+ `Required`) › options (Checkbox / RadioButton instances, 2–5 via `Show option 3–5`) › `Message` (Notification Small inline, Danger only) › `Description`. Variants `Type` Checkbox / Radio × `Direction` Vertical / Horizontal × `Status` None / Danger = 8. | It's where checkbox / radio errors live (decided in Checkbox v1). Same parts, so it should look like the inputs. `Property` → `Direction` fixes a default name. |
+| A10 | **Select** (added by Eki) | **Convert in place (keys kept)** to the TextField anatomy: same Label / Field / Message / Description, `Size` M / L, `State` Enabled / Hover / **Open** (the Editing look: no fill + `Border/Contrast` on `Stroke-Selected`) / Disabled, `Status` None / Danger / Success. Trigger: value / placeholder + trailing `chevron-down` (decorative, `Graphic/Secondary`), clear IconButton on `Show clear`. The menu (`.Select menu`) stays a separate component under the field, reworked with Menu. Tags / overflow / filtering: detailed in a short Select addendum before its step, after reading its 47 instances. | Used in projects, so keys and as many overrides as possible survive. Detailed calls (multi-select tags, filtering) need the instance survey first. |
 | A9 | **FileInput** | **Its own pass later.** It shares only the label / description / message; the body (button or dropzone, file items, progress, upload states) needs its own subcomponents and decisions. | Keeps this pass to "a field with extras". |
 
-**Variant count:** TextArea 20, SearchInput 8, NumberInput 20, PasswordInput 20, DateInput 20, PhoneInput 20, SelectionGroup 8 = **116**, built from one template.
+**Variant count:** TextArea 20, SearchInput 8, NumberInput 20, PasswordInput 20, DateInput 20, PhoneInput 20, SelectionGroup 8 = **116** new, built from one template, plus Select (in place, ~20).
 
 ## Steps (each needs a "proceed"; name a Figma version before step 1, the API can't save one)
 1. **Page + TextArea:** create `Inputs (build)`, rename the old sets `OLD …` (I2), build TextArea (A1) with its test board.
 2. **SearchInput + PasswordInput:** the field-control pattern (I4) proven on these two.
 3. **NumberInput + DateInput.**
 4. **PhoneInput + SelectionGroup.**
+4b. **Select (in place):** a short addendum (instances, tags / filtering) first, then the conversion; its 47 instances checked.
 5. **Verify:** one shared verifier across all sets, contrast for the new parts, override tests.
 6. **Swap + delete (destructive, separate proceed):** the 8 nested SearchInputs (`.Select menu`, Menu, Select, SearchModal) and the docs / EDS Overview instances to the new sets, then delete the `OLD` sets (and TimeInput if A7 holds). Listed first, then done.
 7. **Component pages + docs:** one page per input (moved from the build page, keys kept), descriptions, Usage frames, spec tables; Conventions, audit, skill.
@@ -72,11 +74,10 @@ Icons exist in EDS Icons for every part: `search`, `x` / `circle-x`, `eye` / `ey
 ## Risks
 - Deleting the old sets breaks their keys in any consumer file; you said none use them. Select is untouched.
 - Swapping the SearchInput inside **Select** changes the published Select (same key): its Open + Filtering variant gets the new search field.
+- **Select is in use:** its conversion changes every Select in consumer files on publish (look, State values). Same playbook as TextField: keys kept, closest landing for removed variants.
 - 116 variants is a lot to review at once, hence one or two inputs per step.
 
-## Open questions
-- I1 page name OK? Any preference on the build-page layout (e.g. one row per input)?
-- A7: drop TimeInput, or keep a thin set?
-- A8 / A9: SelectionGroup in, FileInput later?
+## Decisions (Eki, 2026-11-06)
+All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 (TimeInput dropped, SelectionGroup in), A9 FileInput later. **Select added (A10)**, in place. No Figma version named (the API can't save one; autosave history is the fallback).
 
 ## Log
