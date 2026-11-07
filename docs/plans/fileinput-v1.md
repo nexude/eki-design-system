@@ -1,6 +1,6 @@
 # FileInput v1: plan
 
-**Status:** signed off 2026-11-07 (all as recommended); steps 1–2 done · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
+**Status:** signed off 2026-11-07 (all as recommended); steps 1–3 done · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
 **Context:** the last input that isn't on the shared field anatomy (Conventions §6). Left out of Inputs v1 (A9) because its body is different: a button or a dropzone, plus a file list.
 
 ## Current state (read 2026-11-07)
@@ -46,7 +46,7 @@
 ## Steps (each needs a "proceed")
 1. ✅ **`.FileItem`** (6 variants) next to the old set, with a test board.
 2. ✅ **`FileInput`** (28 variants) built from TextField's label / message / description, with the Button and Dropzone bodies and the file list; test board.
-3. **Swap + delete:** the 2 cover instances → new FileInput; delete the old FileInput and `.FileContainer` (listed first, destructive).
+3. ✅ **Swap + delete:** the 2 cover instances → new FileInput; delete the old FileInput and `.FileContainer` (listed first, destructive).
 4. **Verify + docs:** verifier, contrast, override tests; the FileInput page (component frame, spec, Usage, `.FileItem` frame); descriptions; Conventions §6 table, audit, skill.
 5. **Eki publishes.**
 
@@ -68,4 +68,6 @@
   - Properties: `Label`, `Show label`, `Required` (false), `Selection`, `Prompt`, `Description`, `Show description` (off), `Show files` (off), `Show file 2`, `Show file 3`, `Focus`.
   - **Test board** (Light / Dark on `Surface/Raised`) in the build frame. **Override test:** label, required, prompt, show files kept through Dropzone M Enabled → L Drag over Danger → Button.
   - **Sparse matrix (U3):** switching Type to Button while State is Drag over has no target variant; the API refuses it (the Figma UI snaps to the nearest variant). Switching via Enabled works.
+- **Step 3, swap + delete (2026-11-07, Eki: "proceed step 3"):** the 2 EDS Overview cover instances swapped: Drag and drop → **Dropzone L Enabled** (288 wide), Uploader → **Button L Enabled** (268 wide); labels kept ("Choose a file"), description shown ("Only .jpg and .png files, max 5 MB."). The nested `.FileContainer` went with them. Checked 0 live instances, then **deleted the old `FileInput` set and `.FileContainer`** (with its subcomponent frame). Left on the FileInput page: the old `FileInput` doc frame (header only, replaced in step 4) and `FileInput (build)`.
+  - On the cover the Button row truncates "No file chosen" at 268; fine.
 
