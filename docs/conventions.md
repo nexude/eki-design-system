@@ -164,22 +164,23 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 | `Message` | Notification **Small inline** (Error / Success), exposed, not dismissible | same | from Notification | `Status` (shown when ≠ None); edit the text on the exposed layer |
 | `Description` | `UI/S Regular` | `UI/M Regular` | `Text/Secondary` | `Description`, `Show description` |
 
-- Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms).
+- Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms). `Show description` is **off by default** (Eki, 2026-11-07).
 - Disabled: every text in `Text/Disabled`, field without fill, `Border/DisabledStrong`, no Focus layer.
 - A value the user can't change is text, not an input (label above, value below).
-- **Controls inside the field** (clear, show / hide, steppers, calendar): IconButton Tertiary Neutral, **one size down** (S in M fields, M in L fields), at the end, gap `Component/Gap`; Disabled in the Disabled state. Decorative icons (search, chevron, leading icon) are plain icons on `Icon/Size` one step down (an explicit Size mode on the icon), `Graphic/Secondary` / `Graphic/Disabled`.
+- **Fields with buttons are split** (Eki, 2026-11-07, after the Astryx Date Input): `Field` (no border; `Surface/Raised` fill at rest) › **`Input`** (the text, its own full border in the state colour, its own `Focus` ring) › trailing **buttons** (IconButton Tertiary Neutral, S in M fields / M in L fields, **fixed 40 / 56 square**, border top / right / bottom in `Border/Input`, `Border/Danger` with Danger, `Border/DisabledStrong` + the IconButton's Disabled state when disabled). Each button is its own focus stop; clicking the input or the button can do the same thing (DateInput opens the calendar either way). PhoneInput's country code is a leading segment with its own border, hover state layer and `Focus country code` ring. Hover / Editing / Open apply to the `Input` only.
+- **Decorative icons** (search, chevron) sit inside the `Input` on `Icon/Size` one step down (an explicit Size mode on the icon), `Graphic/Secondary` / `Graphic/Disabled`.
 - **Per input** (all on this anatomy, 2026-11-06):
 
   | Input | Variants | Its own parts |
   |---|---|---|
   | TextField | 20 | none: the reference |
   | TextArea | 20 | field 120 / 160 px, `Padding-Y`, wraps; `Footer` row with `Description` + optional `Counter` |
-  | SearchInput | 8 (no `Status`) | leading search icon, `Show clear`; label off by default |
-  | PasswordInput | 20 | show / hide IconButton, exposed (swap its icon to `eye-off`); value dots by default |
-  | NumberInput | 20 | `Show unit` / `Unit` suffix, `Show steppers` (− / +) |
-  | DateInput | 20 | calendar IconButton; placeholder `d.m.yyyy`; the Calendar is a separate component |
-  | PhoneInput | 20 | `Country code` segment + divider inside the field |
-  | Select | 20 (`State` Open instead of Editing) | leading `Icon`, `Show overflow` (Tag), `Show clear`, chevron, `Show tags`, the `.Select menu` in Open (`Show menu`) |
+  | SearchInput | 8 (no `Status`) | search icon at the end of the `Input`, separate `Clear` button (`Show clear`); label off by default |
+  | PasswordInput | 20 | separate show / hide button, exposed (swap its icon to `eye-off`); value dots by default |
+  | NumberInput | 20 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
+  | DateInput | 20 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; the Calendar is a separate component |
+  | PhoneInput | 20 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
+  | Select | 20 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags`, the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
   | SelectionGroup | 8 (`Type` × `Direction` × `Status` None / Danger) | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field |
 
   Time: TextField with `hh:mm` (no TimeInput). FileInput: its own pass later.
