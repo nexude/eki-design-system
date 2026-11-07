@@ -79,7 +79,7 @@ One component for both would carry every option of both (shortcut, caret, check,
 4. ✅ **`ListItem`.**
 5. ✅ **Swap + delete** (destructive, listed first): the old Menu ×2, `.Select menu`, `.Menu item`, heading, divider, orphans; rename SideNavigation's `.Menu item`.
 6. ✅ **Verify + docs:** verifier, contrast, override tests; Menu and ListItem pages; Conventions (§4 menu items / list rows, a row-anatomy section), audit item 12, skill.
-7. **Eki publishes.**
+7. ✅ **Eki publishes** (2026-11-07).
 
 ## Risks
 - Select is in use: its open variants get the new Menu (look changes, keys stay).
@@ -136,4 +136,4 @@ One component for both would carry every option of both (shortcut, caret, check,
   - **Override tests:** `.Menu/Item` label / shortcut / selected / submenu through M Enabled → L Hover Danger; `Menu` Show search + slot through M → L; ListItem (step 4).
   - **Pages:** the **Menu** page rebuilt (component frame with `Menu`; Specifications: Content (items, with search, loading, empty, error), Item states, Item options (Danger, Selected, Submenu, Checkbox), Size S / M / L; Usage; a **Menu parts** frame with `.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`); a new **ListItem** page (component frame; Specifications: Trailing, States, Static, Tone and selection, Size; Usage). `Menu (build)` removed. Eki's richer default slot content (a "Turn into" heading group) kept.
   - **Docs:** set descriptions; Conventions §4 Selected rows (menu item check, ListItem bar + Bold) and a new **§6b Row anatomy**; audit item 12 done; skill (Menu / ListItem, slots via the API, nested instance positioning).
-
+- **Eki published 2026-11-07.**
