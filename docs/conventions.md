@@ -76,7 +76,9 @@ This page is the contract between Figma and code. A component that follows it ca
 | **Disabled** | none | none | not focusable |
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
 | **Selected** (tags, segments) | no fill (takes the surface beneath) + `Border/Contrast` on `Component/Stroke-Selected`; hover adds a `Surface/Raised` fill | n/a | same as the control |
-| **Selected** (tabs, menu items: decided in their reworks) | `Surface/Selected` + state layer on top | same | same as the control |
+| **Selected** (menu items, single select) | a trailing `check`, no fill; hover / pressed = the state layer | same | inset ring |
+| **Selected** (ListItem, navigation lists) | a 2 px `Surface/Inverse` leading bar + Bold label; hover / pressed = the state layer | same | inset ring |
+| **Selected** (tabs: decided in their rework) | `Surface/Selected` + state layer on top | same | same as the control |
 
 ### State layer recipe
 - **Figma:**
@@ -188,6 +190,24 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   Time: TextField with `hh:mm` (no TimeInput).
 
 ---
+
+## 6b. Row anatomy (Menu items, ListItem)
+
+`.Menu/Item` (inside `Menu`) and `ListItem` (permanent lists) share one row anatomy, built into each (2026-11-07):
+
+| Part | Menu item | ListItem |
+|---|---|---|
+| Height | `Component/Height` (24 / 40 / 56), fixed | hugs; min `Component/Height` (40 / 56), `Component/Padding-Y` above / below |
+| Padding | `Component/Padding-X` on the row and on the label block; root gap 0 | same |
+| Leading icon | `Icon/Size`, `Graphic/Primary` (Danger `Graphic/Danger`) | same (Static: `Graphic/Secondary`) |
+| Label | uppercase `Label/XS` / `S` / `M Medium`, truncates | uppercase `Label/S` / `M Medium` (Bold when Selected) + optional Description `UI/S` / `UI/M` `Text/Secondary` (max two lines; one line next to a Value or Tag) |
+| Trailing | shortcut (`Text/Secondary`), `check` (Selected), `chevron-right` (Submenu) | Chevron, Value (+ chevron), Toggle S / M, Checkbox S, RadioButton S; Static: Value, Tag |
+| States | Enabled / Hover / Pressed (state layer) / Disabled; `Tone` Danger | same + **Static** (informational: no states, no focus, `Text/Secondary` label) |
+| Focus | inset 2 px `Border/Focus` ring | same |
+| Divider | `.Menu/Divider` (1 px `Border/Subtle`, `Space/4` around) | `Show divider`: full-width 1 px `Border/Subtle` |
+
+- **Menu:** one component for actions, single / multi select and Select's dropdown: `Surface/Raised`, `Border/Input` on `Component/Stroke`, Shadow M, sharp; an **`Items` slot** (`.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`); `Show search`; `Content` Items / Loading / Empty / Error. Opened menus are absolutely positioned under their trigger and cover what's below.
+- **Menu item vs ListItem:** transient choice from a trigger → Menu; part of the page (settings, navigation lists) → ListItem.
 
 ## 7. Lifecycle
 
