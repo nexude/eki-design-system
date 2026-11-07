@@ -1,6 +1,6 @@
 # FileInput v1: plan
 
-**Status:** signed off 2026-11-07 (all as recommended); steps 1–3 done · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
+**Status:** signed off 2026-11-07 (all as recommended); steps 1–4 done, waiting for Eki to publish · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
 **Context:** the last input that isn't on the shared field anatomy (Conventions §6). Left out of Inputs v1 (A9) because its body is different: a button or a dropzone, plus a file list.
 
 ## Current state (read 2026-11-07)
@@ -47,7 +47,7 @@
 1. ✅ **`.FileItem`** (6 variants) next to the old set, with a test board.
 2. ✅ **`FileInput`** (28 variants) built from TextField's label / message / description, with the Button and Dropzone bodies and the file list; test board.
 3. ✅ **Swap + delete:** the 2 cover instances → new FileInput; delete the old FileInput and `.FileContainer` (listed first, destructive).
-4. **Verify + docs:** verifier, contrast, override tests; the FileInput page (component frame, spec, Usage, `.FileItem` frame); descriptions; Conventions §6 table, audit, skill.
+4. ✅ **Verify + docs:** verifier, contrast, override tests; the FileInput page (component frame, spec, Usage, `.FileItem` frame); descriptions; Conventions §6 table, audit, skill.
 5. **Eki publishes.**
 
 ## Risks
@@ -70,4 +70,10 @@
   - **Sparse matrix (U3):** switching Type to Button while State is Drag over has no target variant; the API refuses it (the Figma UI snaps to the nearest variant). Switching via Enabled works.
 - **Step 3, swap + delete (2026-11-07, Eki: "proceed step 3"):** the 2 EDS Overview cover instances swapped: Drag and drop → **Dropzone L Enabled** (288 wide), Uploader → **Button L Enabled** (268 wide); labels kept ("Choose a file"), description shown ("Only .jpg and .png files, max 5 MB."). The nested `.FileContainer` went with them. Checked 0 live instances, then **deleted the old `FileInput` set and `.FileContainer`** (with its subcomponent frame). Left on the FileInput page: the old `FileInput` doc frame (header only, replaced in step 4) and `FileInput (build)`.
   - On the cover the Button row truncates "No file chosen" at 268; fine.
+- **Eki's edits after step 3 (found in step 4, kept as the design):** FileInput's button is **Secondary Brand** (Disabled stays the neutral disabled button); `.FileItem` rows have **no border** (also in Error), padding-left `Component/Padding-X`, icons at full `Icon/Size` (24 / 32), the Error icon is **`alert-octagon`** (as in Notification), IconButtons at the **row's own size** (M in M rows, L in L rows, natural 40 / 56), Error's buttons grouped in a frame. FileInput variants set one Size-collection mode; sizes resolve correctly (gaps 8 / 12, label 16 / 18).
+- **Step 4, verify + docs (2026-11-07):**
+  - **Verifier 0 / 420 fails** (FileInput 384, `.FileItem` 36) against the edited design: Size modes, no raw paints, root width / gap, child order and Message presence, label styles / colours / links, description, Files list (3 exposed items of the right size, `Show files` link), message variant, Button variant (Secondary Brand / Disabled Neutral) and Selection, Dropzone border colour / dash / weight per state, height, Focus link, prompt vs "Drop to upload", browse colour; `.FileItem` height, no border, `Surface/Raised`, filename link / truncation, button count and size, status icon.
+  - **Contrast:** "browse" (`Text/Brand` on Raised) 6.31 Light / 6.14 Dark; error text and icon (`Text/Danger`, `Graphic/Danger` on Raised) 7.31 / 5.43; the dashed `Border/Input` 2.97 / 3.56 / 3.96 Light (Background / Foreground / Raised, the known Background case), 4.47 / 4.13 / 3.45 Dark.
+  - **Page:** the FileInput page rebuilt from the template: component frame, **Specifications** (Types: Button, disabled Button, Dropzone; Dropzone states: Hover, Focus, Drag over, Disabled; Status and files: Success + files, Danger + files; Size M / L), **Usage** (when to use, anatomy and size, states, in code), and a **`.FileItem`** frame. The old FileInput frame and `FileInput (build)` (with its test board) removed.
+  - Descriptions on FileInput (and `.FileItem` from step 1). Conventions §6 table row + migration notes (FileInput no longer an exception), audit item **11c**, skill.
 
