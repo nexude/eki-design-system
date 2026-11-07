@@ -1,6 +1,6 @@
 # FileInput v1: plan
 
-**Status:** signed off 2026-11-07 (all as recommended); steps 1–4 done, waiting for Eki to publish · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
+**Status:** signed off 2026-11-07 (all as recommended); all steps done, **published 2026-11-07** · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
 **Context:** the last input that isn't on the shared field anatomy (Conventions §6). Left out of Inputs v1 (A9) because its body is different: a button or a dropzone, plus a file list.
 
 ## Current state (read 2026-11-07)
@@ -48,7 +48,7 @@
 2. ✅ **`FileInput`** (28 variants) built from TextField's label / message / description, with the Button and Dropzone bodies and the file list; test board.
 3. ✅ **Swap + delete:** the 2 cover instances → new FileInput; delete the old FileInput and `.FileContainer` (listed first, destructive).
 4. ✅ **Verify + docs:** verifier, contrast, override tests; the FileInput page (component frame, spec, Usage, `.FileItem` frame); descriptions; Conventions §6 table, audit, skill.
-5. **Eki publishes.**
+5. ✅ **Eki publishes** (2026-11-07).
 
 ## Risks
 - The sparse matrix (U3) can confuse in the properties panel (Button + Hover snaps to another variant). If it does, split into two sets.
