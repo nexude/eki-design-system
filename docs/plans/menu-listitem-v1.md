@@ -1,6 +1,6 @@
 # Menu + ListItem v1: plan
 
-**Status:** draft, waiting for Eki · **Scope:** the Menu family on the Menu page (EDS Components) and a new public `ListItem`; one shared row anatomy for both · **Date:** 2026-11-07
+**Status:** signed off 2026-11-07 (all as recommended; **one Menu for everything**; **ListItem gets `Tone=Danger` too**; Eki marked the old menus OLD in Figma); step 1 done · **Scope:** the Menu family on the Menu page (EDS Components) and a new public `ListItem`; one shared row anatomy for both · **Date:** 2026-11-07
 **Brief (Eki):** inspect and plan the Menu rework (audit item 12, Select's menu). Add a **ListItem** for permanent lists and views (e.g. a settings view), with variants such as toggles, planned together with the menu items so the styling stays consistent.
 
 ## Current state (read 2026-11-07)
@@ -73,7 +73,7 @@ One component for both would carry every option of both (shortcut, caret, check,
 - Header dropdowns (`.Dropdown.link`, `.Header.Actionbar.Dropdown`), `.Multiselect.Tags` (Select tags), Context menu triggers.
 
 ## Steps (each needs a "proceed")
-1. **Spike in the Playground:** the row anatomy as `.Menu/Item` and `ListItem` side by side (states, Danger, selected, checkbox type, two-line list rows, each trailing control), a Menu surface with heading / divider / search, a small settings view built from ListItems, Light / Dark. Eki tests and adjusts.
+1. ✅ **Spike in the Playground:** the row anatomy as `.Menu/Item` and `ListItem` side by side (states, Danger, selected, checkbox type, two-line list rows, each trailing control), a Menu surface with heading / divider / search, a small settings view built from ListItems, Light / Dark. Eki tests and adjusts.
 2. **`.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`** in the library (build page).
 3. **`Menu`** (merged, content states); swap Select's 7 open menus; check Select.
 4. **`ListItem`.**
@@ -92,3 +92,11 @@ One component for both would carry every option of both (shortcut, caret, check,
 - Anything else the settings view needs (avatar / image leading, badges, a destructive "Delete account" row → `Tone=Danger` on ListItem too?).
 
 ## Log
+- **Eki, 2026-11-07:** all as recommended; one Menu for everything; a Danger variant for ListItems too; the old menus are marked OLD in Figma. Proceed step 1.
+- **Step 1, spike (2026-11-07):** Design System Playground, page **`Menu + ListItem spike`** (`955:4795`).
+  - **`.Menu/Item (spike)`** (`955:5595`), 28 variants: `Size` S / M / L × `Type` Default × `State` Enabled / Hover / Pressed / Disabled × `Tone` Neutral / Danger, plus `Type=Checkbox` at M (4 states). Row = height `Component/Height`, padding `Component/Padding-X`, gap `Component/Gap`, no fill; **state layer** (`Graphic/Primary`, `Graphic/Danger` for Danger, opacity `Opacity/Hover` / `Opacity/Pressed`); leading icon on `Icon/Size` (16 / 24 / 32); label `UI/S` / `UI/M` / `UI/L` (truncates), `Text/Danger` for Danger; shortcut `Text/Secondary`; trailing `check` (`Selected`) and `chevron-right` (`Submenu`); **inset** 2 px `Border/Focus` ring. Properties `Label`, `Show icon`, `Icon`, `Show shortcut`, `Shortcut`, `Selected`, `Submenu`, `Focus`. Checkbox type: a leading Checkbox S, box only.
+  - **`ListItem (spike)`** (`955:6222`), 40 variants: `Size` M (all states) / L (Enabled) × `Trailing` None / Chevron / Value / Toggle / Checkbox / Radio × `State` × `Tone` (Danger with None / Chevron). Row = min height `Component/Height`, padding `Component/Padding-Y` / `Padding-X`, gap `Component/Gap`; state layer; icon; `Text` (label + optional description `UI/S` / `UI/M`, wraps); trailing: Value text + chevron, chevron, Toggle (S in M rows, M in L rows, label off), Checkbox S, RadioButton S; `Selected` = a 2 px `Surface/Inverse` bar on the leading edge; `Show divider` = 1 px `Border/Subtle`, inset by the leading padding; inset focus ring.
+  - **Spike board** (`957:6054`), Light / Dark on `Surface/Background`: menus (actions with shortcut / submenu / hover / focus / divider / Danger / disabled; single select with a heading and a check; multi select with SearchInput + checkboxes; loading; empty) and a **settings view** (Notifications toggles with descriptions, Language value, Dark mode toggle, a Theme radio group, Account chevrons with Profile selected, Log out, Danger Delete account).
+  - Built with: menu surface `Surface/Raised` + 1 px `Border/Input` + **Shadow M**, padding `Space/4`; heading `Label/XS Medium` `Text/Secondary`; divider 1 px `Border/Subtle` with `Space/4` around it.
+  - Found: `resize()` on new auto-layout frames resets hug (the menus collapsed until set back); nested checkbox labels need `Show label` off per instance too.
+
