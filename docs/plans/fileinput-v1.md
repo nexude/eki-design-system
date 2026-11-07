@@ -1,6 +1,6 @@
 # FileInput v1: plan
 
-**Status:** draft, waiting for Eki · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
+**Status:** signed off 2026-11-07 (all as recommended); steps 1–2 done · **Scope:** `FileInput` (`2771:141375`) and its private `.FileContainer` (FileInput page, EDS Components) · **Date:** 2026-11-07
 **Context:** the last input that isn't on the shared field anatomy (Conventions §6). Left out of Inputs v1 (A9) because its body is different: a button or a dropzone, plus a file list.
 
 ## Current state (read 2026-11-07)
@@ -44,8 +44,8 @@
 **Variant count:** Button 2 sizes × (Enabled × 3 statuses + Disabled) = 8; Dropzone 2 × ((Enabled, Hover, Drag over) × 3 + Disabled) = 20 → **28**. `.FileItem`: 2 sizes × 3 statuses = **6**.
 
 ## Steps (each needs a "proceed")
-1. **`.FileItem`** (6 variants) next to the old set, with a test board.
-2. **`FileInput`** (28 variants) built from TextField's label / message / description, with the Button and Dropzone bodies and the file list; test board.
+1. ✅ **`.FileItem`** (6 variants) next to the old set, with a test board.
+2. ✅ **`FileInput`** (28 variants) built from TextField's label / message / description, with the Button and Dropzone bodies and the file list; test board.
 3. **Swap + delete:** the 2 cover instances → new FileInput; delete the old FileInput and `.FileContainer` (listed first, destructive).
 4. **Verify + docs:** verifier, contrast, override tests; the FileInput page (component frame, spec, Usage, `.FileItem` frame); descriptions; Conventions §6 table, audit, skill.
 5. **Eki publishes.**
@@ -55,3 +55,17 @@
 - A spinning loader can't animate in Figma; the Uploading item shows a static `loader-2` (as Button Loading).
 
 ## Log
+- **Eki, 2026-11-07:** all as recommended; proceed steps 1 and 2. No Figma version named (the API can't save one).
+- **Step 1, `.FileItem` (2026-11-07):** new set `17479:16186` in the frame **`FileInput (build)`** (`17479:16187`, FileInput page). 6 variants, `Size` M / L × `Status` Uploaded / Uploading / Error.
+  - Row: height `Component/Height`, width 320 (Fill in the list), `Surface/Raised` + 1 px `Border/Input` (`Border/Danger` in Error), padding left `Space/12` / `Padding-X`, right 0, gap `Component/Gap`, explicit Size modes.
+  - `Icon` (`file-text` / `loader-2` / `alert-circle`, one Size mode down, `Graphic/Secondary` / `Graphic/Danger`) › `Text` (gap `Space/8`: `Filename` (`UI/S` / `UI/M`, `Text/Primary`, Fill, truncates to one line) + the status text: `File size` / `Progress` (`Text/Secondary`) or `Error message` (`Text/Danger`)) › IconButtons Tertiary S / M, fixed 40 / 56: Remove (`x`, "Remove file"), Cancel (`x`, "Cancel upload"), Error adds Retry (`refresh`, "Retry upload").
+  - Properties: `Filename`, `File size`, `Progress`, `Error message` (one per status, so each variant shows sensible default copy).
+  - Note: at L in the 320 default, the Error row truncates the name hard; fine at real widths.
+- **Step 2, `FileInput` (2026-11-07):** new set `17480:18194` in the build frame. **28 variants**, sparse: `Type` Button (Enabled / Disabled) / Dropzone (Enabled / Hover / Drag over / Disabled) × `Size` M / L × `Status` None / Danger / Success (Disabled: None).
+  - Anatomy: `Label` (+ `*`) › body › `Message` (Notification Small inline, exposed: "Upload failed. Try again." / "2 files added.") › `Description` (off) › **`Files`** (3 exposed `.FileItem`: Uploaded, Uploading, Error; `Show files` off, `Show file 2` / `3` on). Width 320, gap `Space/4`, Size modes. Styles per Conventions §6.
+  - **Button body:** `Field` row (gap `Component/Gap`): Button Secondary Neutral M / L with `upload` start icon, "Choose file" (Disabled state when disabled) + `Selection` ("No file chosen", `UI/S` / `UI/M`, `Text/Secondary`, truncates).
+  - **Dropzone body:** 120 / 160 tall, `Surface/Raised`, **dashed** (4 / 4) border on `Component/Stroke`: `Border/Input` → Hover `Border/Strong` → **Drag over** `Border/Contrast` on `Stroke-Selected` with "Drop to upload" (`UI/M Medium`) instead of the prompt; Danger `Border/Danger`; Disabled no fill + `Border/DisabledStrong`. Content: `upload` icon (`Icon/Size`, `Graphic/Secondary`) + `Prompt row`: `Prompt` ("Drag files here or", `UI/M`, `Text/Secondary`) + `Browse` ("browse", `UI/M Medium Underline`, `Text/Brand`). `Focus` ring (2 px outside) except Disabled.
+  - Properties: `Label`, `Show label`, `Required` (false), `Selection`, `Prompt`, `Description`, `Show description` (off), `Show files` (off), `Show file 2`, `Show file 3`, `Focus`.
+  - **Test board** (Light / Dark on `Surface/Raised`) in the build frame. **Override test:** label, required, prompt, show files kept through Dropzone M Enabled → L Drag over Danger → Button.
+  - **Sparse matrix (U3):** switching Type to Button while State is Drag over has no target variant; the API refuses it (the Figma UI snaps to the nearest variant). Switching via Enabled works.
+
