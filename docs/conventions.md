@@ -183,7 +183,9 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   | Select | 20 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags`, the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
   | SelectionGroup | 8 (`Type` × `Direction` × `Status` None / Danger) | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field |
 
-  Time: TextField with `hh:mm` (no TimeInput). FileInput: its own pass later.
+  | FileInput | 28 (sparse: `Type` Button: Enabled / Disabled; Dropzone: Enabled / Hover / Drag over / Disabled) | Button (Secondary Brand, Choose file) + `Selection` text, or a dashed Dropzone (Drag files here or browse); `Files` list of exposed `.FileItem` rows (Uploading / Uploaded / Error) |
+
+  Time: TextField with `hh:mm` (no TimeInput).
 
 ---
 
@@ -226,8 +228,8 @@ The first line of every component description is `Status: <status>`.
 ---
 
 ### Migration notes (remove when done)
-- `Component/Stroke` is bound on Button (Secondary), Tag and every input on the section 6 anatomy. FileInput keeps raw borders until its rework.
+- `Component/Stroke` is bound on Button (Secondary), Tag and every input on the section 6 anatomy.
 - `Component/Stroke-Selected` is bound on Tag, SegmentedControl, RadioButton and every input on the section 6 anatomy.
-- FileInput still has its own label / description styles and property names; it moves to the section 6 anatomy in its rework. `.Select menu`, Menu, `.Multiselect.Tags` and Calendar keep their old look until the Menu / Calendar passes.
+- `.Select menu`, Menu, `.Multiselect.Tags` and Calendar keep their old look until the Menu / Calendar passes.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
