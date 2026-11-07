@@ -76,7 +76,7 @@ One component for both would carry every option of both (shortcut, caret, check,
 1. ✅ **Spike in the Playground:** the row anatomy as `.Menu/Item` and `ListItem` side by side (states, Danger, selected, checkbox type, two-line list rows, each trailing control), a Menu surface with heading / divider / search, a small settings view built from ListItems, Light / Dark. Eki tests and adjusts.
 2. ✅ **`.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`** in the library (build page).
 3. ✅ **`Menu`** (merged, content states); swap Select's 7 open menus; check Select.
-4. **`ListItem`.**
+4. ✅ **`ListItem`.**
 5. **Swap + delete** (destructive, listed first): the old Menu ×2, `.Select menu`, `.Menu item`, heading, divider, orphans; rename SideNavigation's `.Menu item`.
 6. **Verify + docs:** verifier, contrast, override tests; Menu and ListItem pages; Conventions (§4 menu items / list rows, a row-anatomy section), audit item 12, skill.
 7. **Eki publishes.**
@@ -115,4 +115,13 @@ One component for both would carry every option of both (shortcut, caret, check,
   - **`Show search`** (off): a `SearchInput` (M for S / M menus, L for L) inside `Space/4` padding at the top, placeholder "Filter".
   - Content states: **Loading** (`loader-2` + "Loading…"), **Empty** ("No options"), **Error** ("Couldn't load options." stacked above a Tertiary "Retry" button with `refresh`; side by side clipped at L); rows padded `Component/Padding-X` / `Padding-Y`, gap `Component/Gap`, text `UI/XS` / `UI/S` / `UI/M`, `Text/Secondary`.
   - **Select:** its 6 open variants and the cover instance (7, all on the orphaned `.Select menu/Default`) swapped to **Menu M / L Items**, width 320 / 288 kept, still absolute right under the field; slot filled with single-select options (Helsinki ✓, Tampere, Turku, Oulu, Jyväskylä; no icons). **0 instances left on the orphan.** In the Danger / Success open variants the menu covers the message, as designed.
+- **Eki, 2026-11-07:** Selected label = **Bold**. Proceed step 4.
+- **Step 4, ListItem (2026-11-07):** **`ListItem`** (`17494:18076`) in `Menu (build)`, **82 variants**, sparse: `Size` M / L × `Trailing` × `State` × `Tone` × `Selected`:
+  - interactive: `Trailing` None / Chevron / Value (+ chevron) / Toggle / Checkbox / Radio × `State` Enabled / Hover / Pressed / Disabled (Neutral);
+  - **Danger**: None / Chevron × the four states;
+  - **Static**: None / Value (no chevron) / **Tag** (exposed Tag, Informative Success "Connected", S in M rows, M in L rows); no state layer, no focus;
+  - **Selected=True**: None / Chevron × Enabled / Hover / Pressed: the 2 px `Surface/Inverse` leading bar + label **`Label/S Bold` / `Label/M Bold`**.
+  - Structure per Eki's spike fix: width 400, **hug height** with min `Component/Height`, padding `Component/Padding-Y` / `Padding-X`, gap `Component/Gap`; `Text` centred with a 20 px min height (label `Label/S` / `Label/M Medium` uppercase, description `UI/S` / `UI/M` `Text/Secondary`, wraps); full-width `Divider` (`Border/Subtle`); state layer `Graphic/Primary` / `Graphic/Danger` × `Opacity/Hover` / `Pressed`; inset focus ring; Toggle S / M, Checkbox S, RadioButton S with labels off; Value `UI/S` / `UI/M` `Text/Secondary`. Explicit Size modes.
+  - Properties: `Label`, `Show icon`, `Icon`, `Description`, `Show description` (**on**, per the spike), `Value`, `Show divider`, `Focus`. Default M None Enabled Neutral False.
+  - **Override test:** label, description, divider and value kept through Chevron → Hover → Selected → L → Value → Static.
 
