@@ -75,7 +75,7 @@ One component for both would carry every option of both (shortcut, caret, check,
 ## Steps (each needs a "proceed")
 1. ✅ **Spike in the Playground:** the row anatomy as `.Menu/Item` and `ListItem` side by side (states, Danger, selected, checkbox type, two-line list rows, each trailing control), a Menu surface with heading / divider / search, a small settings view built from ListItems, Light / Dark. Eki tests and adjusts.
 2. ✅ **`.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`** in the library (build page).
-3. **`Menu`** (merged, content states); swap Select's 7 open menus; check Select.
+3. ✅ **`Menu`** (merged, content states); swap Select's 7 open menus; check Select.
 4. **`ListItem`.**
 5. **Swap + delete** (destructive, listed first): the old Menu ×2, `.Select menu`, `.Menu item`, heading, divider, orphans; rename SideNavigation's `.Menu item`.
 6. **Verify + docs:** verifier, contrast, override tests; Menu and ListItem pages; Conventions (§4 menu items / list rows, a row-anatomy section), audit item 12, skill.
@@ -109,4 +109,10 @@ One component for both would carry every option of both (shortcut, caret, check,
   - **`.Menu/Item`** (`17491:17464`), **36 variants**: `Size` S / M / L × `Type` Default (× `Tone` Neutral / Danger) / Checkbox (Neutral) × `State` Enabled / Hover / Pressed / Disabled. Height `Component/Height`, padding `Component/Padding-X`, gap `Component/Gap`, explicit Size modes, width 248 (Fill in a Menu), no fill. **State layer** (`Graphic/Primary` / `Graphic/Danger`, opacity `Opacity/Hover` / `Opacity/Pressed`, shown in Hover / Pressed). Leading `Icon` (`Icon/Size`; hidden in the Checkbox type, which has a leading **Checkbox S**, box only). **Label uppercase**: `Label/XS` / `Label/S` / `Label/M Medium` (truncates), `Text/Primary` / `Text/Danger` / `Text/Disabled`. `Shortcut` `UI/XS` / `UI/S` / `UI/M`, `Text/Secondary`. Trailing `Check` (`Selected`) and `Submenu` (`chevron-right`, `Graphic/Secondary`). **Inset** 2 px `Border/Focus` ring. Properties `Label`, `Show icon`, `Icon`, `Show shortcut`, `Shortcut`, `Selected`, `Submenu`, `Focus`. Default M Default Enabled Neutral.
   - **`.Menu/Heading`** (`17491:17471`): `Size` S / M / L, one size below the items (`Label/XXS` / `Label/XS` / `Label/S Medium`), `Text/Secondary`, padding `Component/Padding-X`, `Space/8` top / `Space/4` bottom; one `Label` property (fixes the 9 dead ones).
   - **`.Menu/Divider`** (`17491:17472`): a 1 px `Border/Subtle` line with `Space/4` above and below.
+- **Step 3, Menu (2026-11-07):** **`Menu`** (`17493:17550`) in `Menu (build)`: **12 variants**, `Size` S / M / L × `Content` Items / Loading / Empty / Error.
+  - Surface: `Surface/Raised`, `Border/Input` on `Component/Stroke` (1 / 1 / 2 px), **Shadow M**, sharp, padding `Space/4` top / bottom, width 248, clips content, explicit Size modes.
+  - **`Items` slot** (a real SLOT property; preferred values `.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`) with default content: a heading, three items (one with a shortcut), a divider and a Danger "Delete".
+  - **`Show search`** (off): a `SearchInput` (M for S / M menus, L for L) inside `Space/4` padding at the top, placeholder "Filter".
+  - Content states: **Loading** (`loader-2` + "Loading…"), **Empty** ("No options"), **Error** ("Couldn't load options." wrapping + a Tertiary "Retry" button with `refresh`); rows padded `Component/Padding-X` / `Padding-Y`, gap `Component/Gap`, text `UI/XS` / `UI/S` / `UI/M`, `Text/Secondary`.
+  - **Select:** its 6 open variants and the cover instance (7, all on the orphaned `.Select menu/Default`) swapped to **Menu M / L Items**, width 320 / 288 kept, still absolute right under the field; slot filled with single-select options (Helsinki ✓, Tampere, Turku, Oulu, Jyväskylä; no icons). **0 instances left on the orphan.** In the Danger / Success open variants the menu covers the message, as designed.
 
