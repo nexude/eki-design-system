@@ -165,4 +165,4 @@ All as recommended: I1 `Inputs (build)` page, I2 `OLD` prefix, I3–I5, A1–A8 
   - **Check:** 1,698 structural checks across the six sets, 0 fails (field shell, Input border colour / weights / height / padding, focus size and link, button count / variant / size / border / label, PhoneInput segment and focus link, Select menu position and no leading icon).
   - Docs: NumberInput spec values turned back on (the new default shows the placeholder), Select spec's Icon example removed; Usage anatomy text and set descriptions updated; Conventions §6 and the skill updated.
 - **Subcomponent frames (2026-11-07):** documentation frames (the component-frame template) around the subcomponents: **Calendar parts** (Calendar, `.Calendar date number`, Year browser) on DateInput, **SearchModal** on SearchInput, **`.Multiselect.Tags`** on Select, **`.FileContainer`** on FileInput.
-
+- **Eki published 2026-11-07** (step 8 done).
