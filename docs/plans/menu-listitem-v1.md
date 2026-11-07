@@ -77,7 +77,7 @@ One component for both would carry every option of both (shortcut, caret, check,
 2. ✅ **`.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`** in the library (build page).
 3. ✅ **`Menu`** (merged, content states); swap Select's 7 open menus; check Select.
 4. ✅ **`ListItem`.**
-5. **Swap + delete** (destructive, listed first): the old Menu ×2, `.Select menu`, `.Menu item`, heading, divider, orphans; rename SideNavigation's `.Menu item`.
+5. ✅ **Swap + delete** (destructive, listed first): the old Menu ×2, `.Select menu`, `.Menu item`, heading, divider, orphans; rename SideNavigation's `.Menu item`.
 6. **Verify + docs:** verifier, contrast, override tests; Menu and ListItem pages; Conventions (§4 menu items / list rows, a row-anatomy section), audit item 12, skill.
 7. **Eki publishes.**
 
@@ -125,4 +125,7 @@ One component for both would carry every option of both (shortcut, caret, check,
   - Properties: `Label`, `Show icon`, `Icon`, `Description`, `Show description` (**on**, per the spike), `Value`, `Show divider`, `Focus`. Default M None Enabled Neutral False.
   - **Override test:** label, description, divider and value kept through Chevron → Hover → Selected → L → Value → Static.
 - **Sizing fix (Eki, 2026-11-07):** my ListItem build missed the hug height: `resize()` after setting Auto height reset every variant to a **fixed 40 / 56** (the known pitfall), clipping two-line rows. Eki corrected `Size=M, Trailing=None, State=Enabled, Tone=Neutral, Selected=False` (`17494:16939`): hug height and a **40 px max height on `Text`**. Propagated to all 82 variants (hug, `Text` min 20 / max **40 at M, 48 at L** (40 would cut the L label + description, 22 + 22 px)), absolute layers re-fitted, grid re-flowed. Heights now M 54, L 68 (72 where the L Tag row's description wraps and hits the max).
+- **Eki, 2026-11-07:** truncate the description in Tag / Value rows; proceed step 5.
+  - **Truncation:** the `Description` in the 12 `Trailing=Tag` / `Value` variants truncates to one line (unlinked, set, re-linked; the other 70 keep wrapping). Found: `Show description` now **defaults off** (changed with Eki's fix), so single-line rows are 40 / 56 and grow when a description is shown.
+- **Step 5, delete (2026-11-07):** checked 0 live instances outside the old family, then deleted `OLD Menu` (`16925:10301`), the unmarked duplicate `Menu` (`13082:59168`), `OLD Select menu` (`13082:59053`, with its nested SearchInputs), `.Menu item` (`16925:9758`), `.Menu heading`, `.Menu divider`, and the old docs frames `Menu (work in progress)` and the two `Menu` frames. **Renamed** SideNavigation's `.Menu item` (`1166:26099`) → **`.SideNavigation/Item`** (key kept). The Menu page now holds only `Menu (build)`. The orphaned `.Select menu/Default` definition has no live instances.
 
