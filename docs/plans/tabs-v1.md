@@ -91,3 +91,18 @@ If you want a contained variant later, **C** could become a `Style` = Underline 
     - The overflow fade and button backing are `Surface/Background`; inside a card they need `Surface/Raised` (an override, or a `Surface` axis).
     - The L indicator is 4 px (`Component/Stroke-Selected`).
     - The count is plain text, not a badge.
+- **2026-11-08 · Spike review (Eki):**
+  - **Count = an Informative Tag** (not plain text).
+  - The other two questions weren't answered, so they follow my recommendations: in cards, override the fade / backing colour (no `Surface` axis), and the L indicator stays 4 px (`Component/Stroke-Selected`).
+- **2026-11-08 · Step 3: `.Tab` converted in place** (`1168:27344`). **The original 4 variants keep their node IDs and keys** (`1168:27321`, `1168:27345`, `17064:20108`, `17064:20111`) and are now the Enabled variants.
+  - Renamed `Type` Unselected / Selected → **`Selected` False / True**. Added Hover / Pressed (both) and Disabled (unselected) as clones, **14 variants** in all.
+  - **Anatomy:** optional `Start icon` › `Label` › `Count` + `Indicator` (absolute) + `Focus` (inset, absolute), with a state layer on Hover / Pressed.
+    - `Count` is an **exposed Informative Tag, Size S**, at both tab sizes. An M tag (40 px) is too heavy inside a 56 px tab, and Informative Tags have no Disabled variant.
+  - The old per-tab bottom strokes, the outset focus rect and the `Content` wrapper are removed.
+  - The label keeps its node, so the `Label` overrides on the 76 instances survive ("University", "Basic education" on EDS Overview). It's restyled `Label/S` / `M` Medium (Bold when selected), with the raw `Font/*` bindings removed.
+  - New properties: `Show start icon`, `Start icon` (default `layout-dashboard`), `Show count`.
+  - **Verified:**
+    - 0 raw or retired paints.
+    - A check flagged `fontFamily` / `fontSize` bindings on the labels. That was a false positive: the EDS text styles bind `Font/UI` and `Text/Size/*` themselves, and every styled text reports them.
+    - An icon + count instance renders correctly.
+  - The indicator is offset inside the current `Tabs` variants because of old slot-instance overrides. Step 4 resets them.
