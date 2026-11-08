@@ -106,3 +106,20 @@ A period stepper ("‹ 2026 ›", "‹ November 2026 ›", "‹ Week 46 ›") ha
     - **Fill with page size:** the arrows spread to the edges, so in a table footer Previous and Next end up far apart.
     - **`Show first / last` defaults off on Input too:** one boolean can't have a different default per variant (Astryx has it on for Input).
     - Slots (Pages, Dots) aren't in the spike yet; they get built and tested in steps 2 and 3.
+- **2026-11-08 · Spike review (Eki):** all as recommended:
+  - **Fill keeps the arrows at the edges.** Table footers use Hug, right-aligned in the footer row.
+  - **`Show first / last` off by default everywhere.** The docs say to turn it on for Input.
+  - **Ellipsis stays a cell state.**
+- **2026-11-08 · Step 2: `.Pagination/Page`** (`17522:16147`, 16 variants) and **`.Pagination/Dot`** (`17522:16160`, 4 variants) built on the Pagination page, matching the spike.
+  - The old sets are renamed **`Pagination (old)`** and **`.Pagination number (old)`**, to keep names unique until step 4.
+- **2026-11-08 · Step 3: `Pagination`** (`17523:17860`), 20 variants:
+  - `Type` Pages / Count / Compact / Input / Dots × `Size` M / L × `Width` Hug / Fill.
+  - Booleans `Show page size` and `Show first / last`; texts `Range`, `Readout`, `Page`, `Total`; `Focus input`.
+  - **Slots:** `Pages` (preferred `.Pagination/Page`) and `Dots` (preferred `.Pagination/Dot`). They're frames in the main component and SLOT nodes in instances. With Fill, the slot stretches and centres.
+  - Uses the local IconButton and Select.
+  - **Verified:**
+    - 0 raw or retired paints and 0 unstyled texts across all three sets.
+    - Slot editing works: a 3-page pagination (`1 2 3`) built in an instance.
+    - Toggling page size, first / last and focus works.
+    - A Fill year stepper resized to 320 works.
+  - **Known:** slot contents keep their own Size. Switching the Pagination to L leaves the page cells or dots at M, so set the cells' Size too (same as Menu items; this goes in Usage).
