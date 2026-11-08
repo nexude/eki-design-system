@@ -1,6 +1,6 @@
 # Tabs v1: plan
 
-**Status:** draft, styling direction open · **Scope:** `Tabs` (`2720:139984`) and `.Tab` (`1168:27344`) on the Tabs page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08: **option A** (neutral underline), everything else as recommended; step 2 done · **Scope:** `Tabs` (`2720:139984`) and `.Tab` (`1168:27344`) on the Tabs page (EDS Components) · **Date:** 2026-11-08
 
 ## Current state (read 2026-11-08)
 
@@ -72,3 +72,22 @@ If you want a contained variant later, **C** could become a `Style` = Underline 
 ## Log
 - **2026-11-08 · Inspection and options board** (Playground page "Tabs options", Light / Dark, options A–D at M and L).
   - Option C's selected tab still shows the strip rail under it (a seam). That would be fixed in the build if C is chosen.
+- **2026-11-08 · Eki picked A**; everything else as recommended.
+- **2026-11-08 · Step 2 (spike)**, Playground page "Tabs spike":
+  - **`.Tab (spike)`** (`979:4939`, 14 variants): `Size` M / L × `Selected` False / True × `State` Enabled / Hover / Pressed (+ Disabled, unselected only).
+    - Hugs; height `Component/Height`; `Component/Padding-X` on both sides; `Component/Gap`.
+    - Label uppercase `Label/S` / `M` Medium in `Text/Secondary`. Selected: **Bold** `Text/Primary`. Disabled: `Text/Disabled`.
+    - **Indicator:** `Graphic/Primary`, height `Component/Stroke-Selected` (2 px M / 4 px L).
+    - State layer `Graphic/Primary` at `Opacity/Hover` / `Pressed`. Inset 2 px `Focus`.
+    - Optional **start icon** (`Icon/Size`; `Graphic/Secondary`, `Graphic/Primary` when selected) and **count** (`UI/S` / `UI/M` `Text/Secondary`).
+    - Properties `Label`, `Focus`, `Show start icon`, `Start icon`, `Show count`, `Count`.
+  - **`Tabs (spike)`** (`979:5210`, 4 variants): `Size` M / L × `Width` Hug / Fill.
+    - A **`Tabs` slot** of `.Tab`. Fill = equal widths (each tab grows).
+    - **`Show divider`** (on): one 1 px `Border/Subtle` rail on `Component/Stroke`, drawn by the strip.
+    - **`Show overflow`** (off): an end **fade** plus a Tertiary IconButton `chevron-right` ("More tabs") on a `Surface/Background` backing.
+    - **Fade lesson:** binding gradient stops to a colour variable makes both stops opaque, so the fade became a hard cut. The fade is now a `Surface/Background` fill under an **alpha-gradient mask**, which keeps it on tokens.
+  - Board in Light / Dark: states (icon + count, hover, focus, disabled); L Fill; overflow at 320 wide; no divider; inside a `Surface/Raised` card.
+  - **Open:**
+    - The overflow fade and button backing are `Surface/Background`; inside a card they need `Surface/Raised` (an override, or a `Surface` axis).
+    - The L indicator is 4 px (`Component/Stroke-Selected`).
+    - The count is plain text, not a badge.
