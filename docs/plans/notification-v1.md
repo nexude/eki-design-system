@@ -1,6 +1,6 @@
 # Notification v1: plan
 
-**Status:** draft, needs sign-off · **Scope:** `Notification` (`785:13972`) on the Notification page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (all as recommended: one Notification with Type; Emphasis Strong; accent b); step 1 done · **Scope:** `Notification` (`785:13972`) on the Notification page (EDS Components) · **Date:** 2026-11-08
 **Question (Eki):** do inline notifications, banners and toasts need to be separate, or can they all be variants of one Notification?
 
 ## Current state (read 2026-11-08)
@@ -71,3 +71,28 @@
 
 ## Log
 - **2026-11-08 · Inspection.** 20 variants, 178 live instances in 15 places (input messages ~140, Stepper 25, Header 7, CookieConsent 4, Card 1, docs). Astryx read: Banner (persistent, no status-derived live role, `role="alert"` only for urgent messages), Toast (`useToast`, `info` / `error`, auto-hide 5 s for info, F6, swipe, max 5 visible).
+- **2026-11-08 · Signed off: all as recommended.**
+- **2026-11-08 · Step 1 (spike)**, Playground page "Notification spike" (Light / Dark boards, built as frames, not components):
+  - Accent options (a) 8 px start stripe, (b) 4 px start stripe (`Space/4`), (c) 1 px `Border/{Status}` frame. Each is shown on:
+    - Inline × 4 statuses (title + text + dismiss);
+    - a field message (Danger, one line, no title or dismiss);
+    - a Banner (Warning + "Details" action, Fill 560);
+    - a Toast (Success, one line, "Undo" + dismiss, 360, Shadow M).
+  - A Strong row: Danger banner + Retry; Info / Success / Warning toasts.
+  - **Anatomy used:**
+    - `Icon` (filled status icon, `Icon/Size`, `Graphic/{Status}`; Info = Brand tokens, since there is no `Surface/InfoSubtle`) › `Content` (title `UI/S` / `M` **Bold**, text `UI/S` / `M` Regular, wrapping) › `Action` (Button Tertiary S) › `Dismiss` (IconButton Tertiary S, `x`).
+    - Padding `Component/Padding-X`; `Space/12` top / bottom with a title, `Space/8` for one-liners; gap `Component/Gap`.
+  - **Contrast:**
+
+    | Pair | Light | Dark |
+    |---|---|---|
+    | Subtle: text | 16.6–17.8:1 | 12.3–16.5:1 |
+    | Subtle: stripe / icon vs surface | 5.6–6.2:1 | 5.2–6.8:1 |
+    | Strong: on-colour text, Brand / Success / Danger | 5.8–6.8:1 (white) | 7.9–9.1:1 (black) |
+    | **Strong Warning, current tokens** | black 10.8:1 | **white 1.95:1, fails** |
+    | **Action on Strong Danger (Tertiary Neutral)** | **black 3.6:1, fails** | |
+
+  - **Findings:**
+    - Strong Warning needs a constant dark foreground. Strong also needs **on-colour actions**: the action and dismiss buttons can't be Tertiary Neutral on a solid status fill.
+    - Fix options: a `Text/OnWarning` + `Graphic/OnWarning` token pair (or `*/OnStatus`, as the audit's Phase 1 item suggests), plus Strong-specific button colours (`Text/Inverse` labels).
+    - The resize-resets-hug pitfall again (frames stuck at 40 px tall); fixed.
