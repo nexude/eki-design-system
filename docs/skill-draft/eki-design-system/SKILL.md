@@ -188,6 +188,11 @@ Variables live in four layers:
     - `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L.
     - Subtle surface with a 1 px status edge: Inline start, Banner bottom, Toast top + Shadow M.
     - Props `Show title`, `Show action` (exposed Button), `Show dismiss` (IconButton). Field messages = Inline with title and dismiss off. Strong is v2.
+- **Card and Accordion (2026-11-08, Conventions §6g):**
+    - **`Card` Content:** `Surface` Raised / Outline / Muted × `Interaction` Static / Clickable (Hover / Pressed) / Selectable (Selected, Radio indicator) × `Layout` Vertical / Horizontal × `Size`. Header: icon, title UI Bold, description, Tag, menu or arrow. Body slot; footer Buttons; media.
+    - **`Card` Panel:** for dashboards. Uppercase `Label/L` Bold title + arrow + Action + menu, a divider, Body.
+    - **`Accordion`:** Flush / Contained with an Items slot of `.Accordion/Item` (Open, State, Focus, Body slot).
+    - Text card / Image card / Section card / LinkBox / the old Accordion no longer exist.
 - **SegmentedControl:** single choice of 2–5 (view modes, filters of the same content; not Tabs, not multi-select). Group `Label` + `Required` like inputs. Select a segment through its nested instance and turn off `Show divider` on the segment before it. `Show segment 3–5` set the count, `Width` Hug / Fill. A disabled segment keeps `Border/Input`. In code it's a radio group, and hover / focus go around the individual segment.
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.

@@ -474,7 +474,11 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - Original item text: Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
 15. - [ ] **Tooltip.** The component today is a 24 px trigger icon with the bubble absolutely positioned. Build the **bubble** as the component, with a `Placement` property. Remove the `Hide tooltip` variant, merge "Tooltip small" in as `Size`, apply the `Shadow` style (raw today).
 16. - [ ] **Dialog.** Split `Type` into `Tone` (Neutral / Danger) and `Show scroll`. Use the `Scrollbar` component instead of the hand-drawn 3.5 px handle. Give the title a text style (hardcoded IBM Plex Sans today). Size modes.
-17. - [ ] **Accordion.** Size modes. `Style=Header` exists only at S (14/18). Rename `Show Focus ring` → `Focus`. Height model for the header row.
+17. - [x] **Card + Accordion v1** (`docs/plans/card-accordion-v1.md`, 2026-11-08). Rebuilt from scratch with a shared container standard (Conventions §6g):
+    - **`Card`** (76 variants): Content (Surface Raised / Outline / Muted × Interaction Static / Clickable / Selectable × Layout × Size) + Panel (strong dashboard header; Outline / Muted).
+    - **`Accordion`** + **`.Accordion/Item`**: Flush / Contained, Open, full states, Body / Items slots.
+    - Text card, Image card, Section card, `.Card header`, Linkbox (and its page) and the old Accordion are deleted; 19 instances swapped.
+    - Original item text: Size modes. `Style=Header` exists only at S (14/18). Rename `Show Focus ring` → `Focus`. Height model for the header row.
 
 ---
 
@@ -514,9 +518,9 @@ Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than p
 - **Table:** Zebra variants use 10 orphaned `.Table.Column/Dark/*`, 144 hidden cells.
 - [x] ~~**Pagination:** dead `Show 2nd row`, gaps 60 / 1 px, radius 40/48.~~ Done in Pagination v1 (12c).
 - **Breadcrumb:** sizes named with px, padding 18/20, matrix 5/9. Uses 26 `.NavigationLink` instances (deprecated 2026-11-01): swap them to Link in the rework.
-- **Cards:** Text, Image and Section card overlap with Linkbox. Decide on one Card with slots.
+- [x] ~~**Cards:** Text, Image and Section card overlap with Linkbox. Decide on one Card with slots.~~ Done: one `Card` (17).
 - **SideNavigation:** `Theme=Light`, duplicate `.Menu item`, matrix 6/18.
-- **Stepper, Highlight, Linkbox:** already the reference implementations. Only `.Step label` needs a text style.
+- **Stepper, Highlight:** already the reference implementations (Linkbox merged into Card, 17). Only `.Step label` needs a text style.
 - **Breakpoint naming:** applies to all of the above. Today there are ten formats, e.g. `Desktop (≥ 768 px)`, `XS (≥ 320)`, `XXL Desktop`, `XS-M (≥ 320)`, `Device=Desktop`.
 
 ---

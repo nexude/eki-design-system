@@ -1,6 +1,6 @@
 # Card + Accordion v1: plan
 
-**Status:** signed off 2026-11-08 (all as recommended); step 1 done · **Scope (EDS Components):**
+**Status:** signed off 2026-11-08 (all as recommended); steps 1–5 done, awaiting publish · **Scope (EDS Components):**
 - Card page: `Text card` (`382:5947`), `Image card` (`389:6505`), `Section card` (`16840:28288`), `.Card header` (`16840:28191`).
 - LinkBox page: `Linkbox` (9 variants).
 - Accordion page: `Accordion` (`636:10452`).
@@ -192,3 +192,23 @@ The accessible name already comes from the IconButton's `Label` (`aria-label`), 
     - LinkBox page: LinkBox + Examples, holding Linkbox.
     - Accordion page: Accordion + Examples + Specifications, holding the old Accordion.
   - The new `Card`, `.Accordion/Item` and `Accordion` sets are intact. **The LinkBox page is now empty**; step 5 removes it (or Eki keeps it as a redirect note).
+- **2026-11-08 · Step 5: verify + docs.**
+  - **The LinkBox page is deleted** (empty after step 4; Eki's call).
+  - **Contrast:**
+
+    | Pair | Light | Dark |
+    |---|---|---|
+    | Titles (`Text/Primary`) on Raised / Muted / Background | 14.9–19.8:1 | 14.5–18.8:1 |
+    | Descriptions (`Text/Secondary`) on Raised / Muted / Background | 4.8–6.4:1 | 5.4–6.9:1 |
+
+    - The selection ring is `Border/Contrast` (14:1 or more).
+    - Outline cards' `Border/Input` is the known 2.97:1 (Foundations item); the content carries the meaning.
+  - **Card page:**
+    - Component frame: the 76-variant set.
+    - Specifications `17556:17196`: Surface; Interaction (clickable, hover, pressed, focus, selectable, selected); Layout and media; Panel (Outline with Action, Muted); Size.
+    - Usage `17556:18884`: when to use, anatomy, states and options, the code rules (stretched link, radio group, heading levels).
+  - **Accordion page:**
+    - Component frame: Accordion + `.Accordion/Item`.
+    - Specifications: Style; Item states; Options (icon, description, tag); Size.
+    - Usage: when to use / not; anatomy; no Close button; code (`aria-expanded`, `single` / `multiple`, `hidden="until-found"`).
+  - **Repo:** Conventions **§6g Containers** (also on the Figma Conventions page); audit item 17 and the Card / Linkbox Phase 6 lines; the skill.
