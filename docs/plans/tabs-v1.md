@@ -1,6 +1,6 @@
 # Tabs v1: plan
 
-**Status:** signed off 2026-11-08: **option A** (neutral underline), everything else as recommended; steps 1–5 done, awaiting publish · **Scope:** `Tabs` (`2720:139984`) and `.Tab` (`1168:27344`) on the Tabs page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08: **option A** (neutral underline), everything else as recommended; done, published 2026-11-08 · **Scope:** `Tabs` (`2720:139984`) and `.Tab` (`1168:27344`) on the Tabs page (EDS Components) · **Date:** 2026-11-08
 
 ## Current state (read 2026-11-08)
 

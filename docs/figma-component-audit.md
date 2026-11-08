@@ -460,7 +460,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - Private `.Pagination/Page` (Calendar-style cell, Ellipsis state) and `.Pagination/Dot` (hollow / filled, 24 / 32 px target).
     - **Year browser = `Type=Compact`.**
     - The old Pagination (Desktop / Mobile axis, brand selection, retired tokens), `.Pagination number` and `Year browser` are deleted.
-13. - [x] **Tabs v1** (`docs/plans/tabs-v1.md`, 2026-11-08). Converted in place (keys kept: Card and EDS Overview nest it):
+13. - [x] **Tabs v1** (`docs/plans/tabs-v1.md`, published 2026-11-08). Converted in place (keys kept: Card and EDS Overview nest it):
     - Neutral underline (option A of four, chosen in the Playground).
     - `.Tab`: 14 variants (Size × Selected × State); optional icon and Informative Tag count; inset focus.
     - `Tabs`: `Show divider` rail, `Show overflow` (a masked fade replacing the raw-gradient scroll button).
