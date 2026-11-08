@@ -176,3 +176,19 @@ The accessible name already comes from the IconButton's `Label` (`aria-label`), 
   - **Verified:**
     - 0 raw paints, all text styled.
     - Preview: Flush with open, hover, disabled and focused-with-tag items; Contained with a description.
+- **2026-11-08 · Step 4: migrate + delete.**
+  - **Swapped 19 instances** outside the old docs frames to the new components, carrying title, text and toggles across. 0 failures; 0 old instances left outside the frames.
+
+    | Old | New |
+    |---|---|
+    | 6 Text cards (3 on EDS Overview, 3 inside the unused `[Documentation note]` component) | `Card` Content Static (Border None → Raised, Default → Outline; body text into the Body slot; footer if the old card showed a button) |
+    | 1 Image card | Content Static Outline + media |
+    | 4 Linkboxes | Content **Clickable** Outline (title, description, media) |
+    | 8 Accordions | `.Accordion/Item` (Basic → Flush, Card → Contained, S → M, Open kept, body text into the slot) |
+
+    Two accordions nested inside other accordion instances went with their parents.
+  - **Deleted 8 docs frames, with the old sets inside them:**
+    - Card page: Card + 2 Examples, holding Text card, Image card, Section card and `.Card header`.
+    - LinkBox page: LinkBox + Examples, holding Linkbox.
+    - Accordion page: Accordion + Examples + Specifications, holding the old Accordion.
+  - The new `Card`, `.Accordion/Item` and `Accordion` sets are intact. **The LinkBox page is now empty**; step 5 removes it (or Eki keeps it as a redirect note).
