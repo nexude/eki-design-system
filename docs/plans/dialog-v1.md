@@ -98,3 +98,24 @@
     - Palette result labels are **uppercase**, inherited from Menu items (§6b).
     - Drawer placements (End / Start / Bottom) and sizes.
     - The neutral Alert has no icon.
+- **2026-11-08 · Spike review (Eki):**
+  - Palette results stay **uppercase** (Menu consistency) for now.
+  - **Kbd dropped as a component:** key hints use the **Informative Tag, Size S**.
+  - Asked why Start / End and not Left / Right: Conventions §1. The names follow reading direction, so they mirror in right-to-left languages (`inset-inline-start` / `-end`), and they match `Start icon` / `End icon`.
+  - **Eki restructured the header and footer** (Playground `987:5414`), now the standard for Dialog and Drawer:
+    - **Header:** a fixed `Component/Height` (40) bar with a bottom 1 px `Border/Subtle` divider, padding 16 start / `Component/Padding-X` end. Title `UI/M` Bold; close = IconButton Tertiary **S**.
+    - **Body:** `Space/24` padding all round, gap `Space/16`, text `UI/M`.
+    - **Footer:** a fixed 64 bar with a top divider, padding 24 start / 12 end, actions at the end (Button M).
+- **2026-11-08 · Step 2 (library):**
+  - **`Dialog`** (`17564:16619`, Dialog page; the old set is renamed `Dialog (old)`), **10 variants**:
+    - `Type=Standard`: `Size` S 400 / M 560 / L 720 × `Overflow` False / True. Overflow fixes the body at 240 and adds the `Scrollbar` component; the dividers are always present.
+    - `Type=Alert`: `Size` S / M × `Tone` Neutral / Danger. No close button; Danger adds an `alert-triangle` (`Graphic/Danger`) and a **Primary Danger** button.
+    - Surface: `Surface/Raised` + `Border/Subtle` + **Shadow L**, sharp.
+    - Footer: an exposed Checkbox (`Footer start`, hidden), an exposed Tertiary Secondary action and an exposed **Primary Brand** action.
+    - Properties: `Title`, `Show footer start`, `Show secondary action`, `Show footer`, `Body` (slot).
+  - **`Drawer`** (`17565:15827`, **new Drawer page** after Dialog), **5 variants**:
+    - `Placement` End / Start × `Size` M 400 / L 560 (full height 720; a 1 px edge on the inner side).
+    - `Placement=Bottom` (390, mobile): top edge, a 32 × 4 `Border/Strong` drag handle, a full-width Primary.
+    - Same header / body / footer as Dialog; Shadow L.
+    - Properties: `Title`, `Show close`, `Show secondary action`, `Show footer`, `Body` (slot).
+  - **Verified:** 0 raw paints / effects, all text styled, one Body slot per instance.
