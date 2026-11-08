@@ -1,0 +1,113 @@
+# Card + Accordion v1: plan
+
+**Status:** draft, needs sign-off · **Scope (EDS Components):**
+- Card page: `Text card` (`382:5947`), `Image card` (`389:6505`), `Section card` (`16840:28288`), `.Card header` (`16840:28191`).
+- LinkBox page: `Linkbox` (9 variants).
+- Accordion page: `Accordion` (`636:10452`).
+
+**Date:** 2026-11-08
+**Brief (Eki):** rework Accordion together with Card; they should share styling. Both are a mess. Come up with feature and structure ideas.
+
+## Current state (read 2026-11-08)
+
+| Component | Variants / props | Instances | Problems |
+|---|---|---|---|
+| `Text card` | `Border` None / Default; top icon, category tag, title, text, button, bottom icon (11 props) | 8 (Card page, EDS Overview, an unused `[Documentation note]`) | Fixed anatomy; arrow icons top *and* bottom; raw `Font/*` sizes; `Component/Radius`; no clickable / selected state. |
+| `Image card` | `Border` None / Default; image, category, tags, info, support text ("Ohjeteksti", a leftover in Finnish) | 2 | A separate component for the same card with media. |
+| `Section card` + `.Card header` | one variant; a header bar (title, arrow, two Tags, a menu) + body (Notification, title, text, button) | 0 (+2 headers) | A one-off layout baked into a component. |
+| `Linkbox` | `Type` Default / With border / No background × `Size` S / M / L | 26 (LinkBox page, EDS Overview) | **Is a clickable card**, under another name; no hover or focus states. |
+| `Accordion` | `Style` Basic / Card / Header × `Size` S / M / L × `Open`; title, text, icon, image, a bottom "Close" text button, `Show Focus ring` | 22 (Accordion page, EDS Overview) | Three styles that overlap with Card; a redundant Close button; heading fonts via raw variables; no hover / pressed / disabled; outset focus. |
+
+Nothing outside the docs pages and EDS Overview uses any of them, so **everything can be rebuilt from scratch** and the old sets deleted after their docs instances are swapped or rebuilt.
+
+## Astryx reference
+- **`Card`:** a plain container: `variant` (default = border; transparent; muted; colour tints), `padding` on the spacing scale, `elevation` none / low / med / high. Content is free (children).
+- **`ClickableCard`:** the whole card is a link or button.
+- **`SelectableCard`:** an inset selection ring.
+- **`Collapsible` + `CollapsibleGroup`:** `single` / `multiple` open mode, optional divider chrome, density, chevron position (start / end).
+
+## The shared idea: one container anatomy, two components
+
+Card and Accordion share a **container standard** (like §6b's row anatomy), built into each, not nested:
+
+| Part | Card | Accordion item |
+|---|---|---|
+| **Surface** | `Surface` = **Raised** (`Surface/Raised` + 1 px `Border/Subtle`) / **Outline** (no fill + 1 px `Border/Input`) / **Muted** (`Surface/Foreground`, no border). Sharp, no shadow. | the same three, on the item (Contained), or none (Flush rows with dividers) |
+| **Header** | optional `Start` (icon or avatar) › `Title` (`UI/M` / `L` Bold, sentence case, wraps) + `Description` (`UI/S` / `M` `Text/Secondary`) › `Trailing` (Tag, IconButton menu) | the same header + a `chevron-down` / `chevron-up` at the end; **the whole header is the button** |
+| **Body** | a **slot** (any content) | a **slot**, shown when `Open=True` |
+| **Footer** | optional actions row (Buttons, a Link) | n/a |
+| **Media** | optional image, `Media` = None / Top / Start (horizontal card), 16:9 / 1:1 | n/a |
+| **Spacing** | padding `Space/16` (M) / `Space/24` (L); gaps `Space/8` / `Space/12` | the same padding; header min height `Component/Height` |
+| **States** | Static; **Clickable** (state layer over the card, inset `Focus` ring, `Border/Strong` on hover); **Selectable** (border model: `Border/Contrast` on `Component/Stroke-Selected` + a check, like Tag / segments) | header: Enabled / Hover / Pressed (state layer) / Disabled; inset `Focus` |
+
+A **Contained Accordion item is visually a Card with a collapsible body**, which is the shared styling Eki asked for. A **Flush Accordion** is a list of rows (dividers, no surface), which also fits FAQs and settings.
+
+## Feature ideas (for Eki to pick)
+
+**Card**
+1. **One `Card`** replacing Text card, Image card, Section card and LinkBox. Toggles: `Show header`, `Show media`, `Show footer`, plus a **body slot**.
+2. **`Interaction`** = Static / Clickable / Selectable:
+   - **Clickable** replaces LinkBox: one link target, with an optional end arrow or chevron in the header.
+   - **Selectable** is for option cards: plan pickers, "choose a template". It complements RadioButton / Checkbox when options need more than a label.
+3. **`Surface`** = Raised / Outline / Muted (Astryx default / transparent / muted, minus the colour tints; status colour belongs to Notification).
+4. **Media:** `Media` = None / Top / Start (a horizontal card for lists), with an aspect-ratio frame. The image fills and crops.
+5. **Header actions:** a Tag (status or category) and an IconButton `dots-vertical` menu. In a clickable card, the menu is the only allowed nested control.
+6. **`Header divider`:** a 1 px rail under the header, replacing Section card's header bar.
+7. **Size** M / L (padding and type scale), not S / M / L.
+8. *(Later)* a loading skeleton state, and a "stat card" pattern (big number + label) as a doc example, not a component.
+
+**Accordion**
+1. **`Accordion`** (group, a slot of items) + **`.Accordion/Item`**. `Style` = **Flush** (rows with dividers, no surface) / **Contained** (each item a Card surface, `Space/8` apart).
+2. **Item:**
+   - Header: optional icon, title, description, an optional Tag or count, chevron at the end.
+   - `Open` False / True; `State` Enabled / Hover / Pressed / Disabled; `Focus`.
+   - The body is a slot.
+3. **Drop the bottom "Close" text button.** The header toggles; for very long bodies the docs suggest splitting into more items.
+4. **Chevron position:** end only in Figma (Astryx allows start). Keep one.
+5. **Code:** `type="single" | "multiple"`; headers are buttons with `aria-expanded` / `aria-controls`, inside a heading element at the right level; Enter / Space toggle.
+6. **Not** a Card variant: Accordion has group semantics (single / multiple), and Flush has no surface.
+
+## Decisions needed
+
+| # | Question | Recommendation |
+|---|---|---|
+| C1 | Consolidate Text card, Image card, Section card, LinkBox → **one `Card`** | Yes. Rebuild from scratch; swap the docs / Overview instances; delete the old sets. |
+| C2 | Card axes | `Surface` Raised / Outline / Muted × `Interaction` Static / Clickable / Selectable × `Size` M / L (+ `State` Hover / Pressed for Clickable, `Selected` for Selectable). Media and header / footer are toggles. **~30 variants** (sparse). |
+| C3 | Media | `Show media` + `Media position` Top / Start (variant), 16:9 frame (Top) / 1:1 (Start). |
+| C4 | Title style | `UI/M` / `L` **Bold**, sentence case (same as Notification titles). Not the Heading styles: card titles are labels of a unit, and the page's heading levels belong to code (`as="h3"`). |
+| C5 | Clickable card affordance | The whole card is the target; a trailing `arrow-right` in the header (on by default, can be hidden); hover = state layer + `Border/Strong`; focus = inset ring. No nested buttons except the overflow menu. |
+| C6 | Radius and shadow | **Sharp, no shadow** (EDS is flat; shadows are for floating things: menus, toasts, popovers). |
+| A1 | Accordion structure | `Accordion` (slot) + `.Accordion/Item`; `Style` Flush / Contained; `Size` M / L. |
+| A2 | Item header | Shared header anatomy + end chevron; the whole header toggles; state layer; inset focus. |
+| A3 | Close button at the bottom | **Drop it.** |
+| A4 | Open mode | Code only (`single` / `multiple`); docs show both. |
+
+## Out of scope
+- Tooltip (parked; see the note below).
+- Hero, Highlight, Dialog (their own items).
+- Card grids / masonry (layout).
+- Drag-to-reorder cards.
+
+## Tooltip note (Eki asked whether browser defaults are enough)
+
+Parking the Figma Tooltip is fine. But **the native `title` tooltip isn't enough in code** for EDS's icon-only IconButtons:
+- it never appears on keyboard focus;
+- it never appears on touch;
+- it shows after a long, unstyled delay;
+- screen readers treat `title` inconsistently.
+
+The accessible name already comes from the IconButton's `Label` (`aria-label`), so nothing breaks. But sighted keyboard and mouse users don't see what an icon does until the tooltip arrives. When the code library starts, use a small tooltip primitive (on hover and focus, dismissable with Esc, WCAG 1.4.13) for icon-only controls. The Figma side can stay parked until then.
+
+## Steps (each needs a "proceed")
+1. **Options board + spike** in the Playground:
+   - Card surfaces × interactions (static, clickable hover / focus, selectable on / off), media top / start, header with Tag + menu, header divider, footer.
+   - Accordion Flush vs Contained, open / closed, states.
+   - A combined page example; Light / Dark.
+2. **`Card`** in the library (new page content on the Card page).
+3. **`Accordion` + `.Accordion/Item`** in the library.
+4. **Migrate + delete:** swap or rebuild the docs / EDS Overview instances; delete Text card, Image card, Section card, `.Card header`, Linkbox, the old Accordion and their docs (listed first, with counts).
+5. **Verify + docs:** verifier, contrast; Card and Accordion pages; the LinkBox page removed or redirected; Conventions (new container section); audit (17 Accordion; Card / LinkBox in Phase 6); skill.
+6. **Eki publishes.**
+
+## Log
+- **2026-11-08 · Inspection.** Instances are only on docs pages and EDS Overview: Accordion 22, Text card 8, Image card 2, Section card 0, `.Card header` 2, Linkbox 26. Astryx Card / ClickableCard / SelectableCard / Collapsible / CollapsibleGroup read.
