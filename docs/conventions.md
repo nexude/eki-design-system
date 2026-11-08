@@ -268,6 +268,27 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - Info / Success auto-hide after 5 s; Warning / Danger stay. Pause on hover and focus.
   - Never the only place an error is shown.
 
+## 6g. Containers (Card, Accordion)
+
+`Card`, `Accordion` and `.Accordion/Item` (rebuilt 2026-11-08) share one container standard, built into each, not nested:
+- **Surface:** sharp, no shadow (shadows are for floating things).
+  - **Raised:** `Surface/Raised` + 1 px `Border/Subtle`.
+  - **Outline:** no fill + 1 px `Border/Input` (Content) or `Border/Subtle` (Panel).
+  - **Muted:** `Surface/Foreground`, no border.
+- **Header:** optional start icon › title `UI/M` / `L` **Bold**, sentence case + description `UI/S` / `M` `Text/Secondary` › trailing parts (an exposed Informative Tag S; an IconButton menu; a Radio indicator, an arrow, or a chevron).
+  - **Panel header:** title in **`Label/L` Bold, uppercase** › link arrow › Tag › Action (Primary Brand S) › menu, then a full-width 1 px `Border/Subtle` divider.
+- **Body:** a slot. **Footer:** exposed Buttons at the container's size.
+- **Size:** M / L. Padding `Space/16` / `Space/24`; gaps `Space/12` / `Space/16`; Accordion headers have min height `Component/Height`.
+- **Interaction:**
+  - **Clickable card:** state layer + `Border/Strong` on hover / pressed; inset `Focus`. The only nested control allowed is the overflow menu.
+  - **Selectable card:** an always-visible RadioButton (or Checkbox); Selected adds an inset `Border/Contrast` ring on `Component/Stroke-Selected`.
+  - **Accordion header:** the whole header is the toggle.
+- **Accordion styles:** **Flush** = rows with `Border/Subtle` rails. **Contained** = each item a Raised card, `Space/8` apart. Slot items keep their own Style / Size.
+- **Code:**
+  - Card titles and accordion headers sit in headings at the right level.
+  - A clickable card has one stretched link.
+  - Accordion items are buttons with `aria-expanded` / `aria-controls`, in `single` or `multiple` mode.
+
 ## 7. Lifecycle
 
 | Status | Meaning |
