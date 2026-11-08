@@ -36,7 +36,7 @@ This page is the contract between Figma and code. A component that follows it ca
 |---|---|---|---|
 | `Size` | S / M / L (XL only where needed) | `size="sm" \| "md" \| "lg" \| "xl"` | Each variant sets an explicit mode on the Foundations **Size** collection. |
 | `Breakpoint` | XL / L / M / S / XS | layout via CSS media queries | Only for breakpoint-driven components. Each variant sets an explicit **Responsive** mode. Never "Size" with px labels, "Device" or "Desktop/Mobile". |
-| `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable.) |
+| `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
 | `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton). Text inputs: Enabled / Hover / **Editing** / Disabled | CSS `:hover`, `:active`, `disabled`; `isLoading`; Editing = the input has focus | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. Editing = the user is typing (mouse or keyboard). No Read-only state: show a fixed value as text. |
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
@@ -44,6 +44,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Toggle) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
 | `Format` | Short / Long / To-do (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). **To-do** = a markdown-style task item for notes and task lists (not forms): `Body/S` label that wraps, struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`), M only. RadioButton has no `Format`. One format per group. |
 | `Status` (inputs) | None / Success / Danger (Info / Warning only if a need comes up) | `status={{ type, message }}` | Separate from `State` (an invalid field can be hovered or edited). Danger sets `aria-invalid`. The message is the Notification **Inline** (title and dismiss off). |
+| `Danger` (SelectionGroup) | boolean | `status={{ type: 'danger', message }}` | **Exception (Eki, 2026-11-08):** groups have no Success state and the options don't change, so a boolean shows the message without doubling the variants. Possible future pattern for every input: a `Status` boolean (default Danger) that shows the message, with the type switched on the nested message, as long as the field itself doesn't need a per-status look. |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
 **Never variants:**
@@ -112,10 +113,10 @@ This page is the contract between Figma and code. A component that follows it ca
 
   Rest and hover weights are `Component/Stroke`, selected / active is `Component/Stroke-Selected`.
 - **Keyboard-only ring on text inputs (code):** `:focus-visible` also matches a text input on mouse click, so it can't be used there. Track input modality instead: a `keydown` listener sets `data-modality="keyboard"` on `<html>`, a `pointerdown` listener sets `"pointer"`, and the ring shows on `[data-modality="keyboard"] .field:focus-within`. Select triggers are buttons, so plain `:focus-visible` works for them. The `Border/Contrast` active border is the focus indicator for everyone either way (WCAG 2.4.7).
-- **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags and segmented controls: their outline reads as a selected tag.
+- **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags and segments: their outline reads as a selected tag. The add button in a SelectionGroup is a Tertiary IconButton.
 - **Checkbox and RadioButton:** a fixed 24 px box / circle at both sizes; the row is 40 px at M (`Component/Padding-Y` above and below) and 24 px at S. A box without a visible label (tables, menu items, cookie toggles) uses S; a labelled one uses M, or S in dense contexts. Rest: `Surface/Raised` + 1 px `Border/Input`. Checked checkbox: `Surface/Inverse` + `Graphic/Inverse` check / minus. Selected radio: no fill, 2 px `Border/Contrast` (`Component/Stroke-Selected`) + a 12 px `Surface/Inverse` dot. Hover on a checked / selected control uses `Surface/Strong`, not a state layer. Disabled: `Border/DisabledStrong` outline, checked `Surface/DisabledStrong` + `Graphic/Disabled`, `Text/Disabled` label. Neither has an error message: errors live on the group (SelectionGroup, also around a single consent checkbox, `fieldset` / `legend` in code) or in the form. `Required` exists on a standalone Checkbox only; radios and grouped checkboxes take it from the group label.
 - **Toggle:** a switch that applies a setting immediately (in a form that's submitted later, use Checkbox). Label above the track (`Label/S` / `Label/XS`); track M 80 × 40 / S 48 × 24 (`Component/Height`, raw width), sharp, 1 px border; the thumb fills half the track with `x` (off, left) or `check` (on, right). Off: `Surface/Raised` + `Border/Input`; on: `Border/Contrast` + a `Surface/Inverse` thumb; hover `Border/Strong` / `Surface/Strong`. No description, required or error. Code: `role="switch"` + `aria-checked`.
-- **SegmentedControl:** one choice out of 2–5 for a view mode or filter of the same content (Tabs switch content panels, Tag Selectable is multi-select). Segments follow the border model above; the segment **before** the selected one hides its divider (Figma: `Show divider` off; code: `:has(+ [aria-checked="true"])`). A disabled segment keeps `Border/Input` so the outline holds. Group label and required indicator as on inputs. **Figma** draws the focus ring around all segments and leaves a hovered segment's left edge grey; **code** puts the hover border and the focus ring around the individual segment. Code: `role="radiogroup"`, roving tabindex, arrow keys move focus and selection.
+- **Segments (`.Choice`, inside SelectionGroup `Type=Tag`):** a joined pick-one group of 2+ segments (a scale or a mode of the same content; Tabs switch content panels, a Tag Selectable is a single on / off toggle). Segments follow the border model above. Every segment shows its end divider, the first also its start border; the segment **before** the selected one hides its divider (Figma: `Show divider` off; code: `:has(+ [aria-checked="true"])`). A disabled segment keeps `Border/Input` so the outline holds. **Figma** draws the focus ring around the whole group and leaves a hovered segment's start edge grey; **code** puts the hover border and the focus ring around the individual segment. Code: `role="radiogroup"` with its own name, roving tabindex, arrow keys move focus and selection. SegmentedControl is retired (2026-11-08).
 - Focus is never an overlay.
 - Text, graphic and border colours don't change on hover. The overlay is the signal.
 - Inputs, selectable tags and segments are the exception: they change border colour.
@@ -182,8 +183,8 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   | NumberInput | 20 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
   | DateInput | 20 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
   | PhoneInput | 20 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
-  | Select | 20 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags`, the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
-  | SelectionGroup | 8 (`Type` × `Direction` × `Status` None / Danger) | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field |
+  | Select | 20 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags` (`.Select/Tags`, §6i), the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
+  | SelectionGroup | 6 (`Type` Checkbox / Radio × `Direction`, M; `Type` Tag Horizontal × `Size` M / S); `Danger` is a boolean | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field; Tag: an `Items` slot (§6i) |
 
   | FileInput | 28 (sparse: `Type` Button: Enabled / Disabled; Dropzone: Enabled / Hover / Drag over / Disabled) | Button (Secondary Brand, Choose file) + `Selection` text, or a dashed Dropzone (Drag files here or browse); `Files` list of exposed `.FileItem` rows (Uploading / Uploaded / Error) |
 
@@ -248,7 +249,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - In Figma, Fill = equal widths with one-line, truncated labels.
   - In code, Fill shares the leftover space (`flex: 1 1 auto`).
   - **A tab's minimum width is its selected (bold) width**, so selection never shifts the layout (a hidden bold copy of the label reserves it).
-- **Tabs vs SegmentedControl:** Tabs switch views or sections. SegmentedControl switches a mode or filter of the same content.
+- **Tabs vs `.Choice`:** Tabs switch views or sections. A `.Choice` group (SelectionGroup Tag) switches a mode or filter of the same content.
 
 ## 6f. Notification
 
@@ -310,6 +311,22 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Drawer:** `Placement` End / Start / Bottom (start / end mirror in RTL). Bottom = the mobile sheet with a drag handle and a full-width primary.
 - **CommandPalette:** results reuse `.Menu/Item` / `.Menu/Heading` / `.Menu/Divider`. Key hints are Informative Tags S. Content Results / Empty / Loading.
 
+## 6i. Selection (SelectionGroup Tag, .Select/Tags)
+
+SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (2026-11-08). SegmentedControl is retired: its segments live on as `.Choice` inside SelectionGroup.
+- **SelectionGroup `Type=Tag`** (Size M / S, Horizontal only):
+  - The field anatomy (Label + required, Message, Description) around a wrapping **`Items` slot** (`Space/8` both ways).
+  - The slot mixes **Tag (Selectable)** for single on / off toggles, **`.Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
+  - `Danger` is a boolean that shows the error message.
+- **`.Choice`:** 2+ `.Choice/Segment`, exactly one selected (see §4 Segments). A single toggle is a Tag, never a one-segment `.Choice`.
+- **Code:** toggles are buttons with `aria-pressed`; each `.Choice` is a named `radiogroup`; the add button needs a label ("Add topic").
+- **`.Select/Tags`** (Size M / L follows the field):
+  - Removable Tags S (M fields) / M (L fields) in a wrapping list.
+  - Collapsed shows the first rows + "Show all (n)" (`chevron-down`); Expanded shows every pick + "Show less" (`chevron-up`); "Clear all".
+  - Actions are **Tertiary Neutral**: clearing a filter isn't destructive.
+  - Disabled: disabled tags, no remove buttons, no actions.
+- **Removable Tag:** the Informative look + a separate Tertiary IconButton `x` (accessible name "Remove <label>"), its own focus stop. The tag itself isn't interactive (after Astryx Token).
+
 ## 7. Lifecycle
 
 | Status | Meaning |
@@ -350,7 +367,7 @@ The first line of every component description is `Status: <status>`.
 
 ### Migration notes (remove when done)
 - `Component/Stroke` is bound on Button (Secondary), Tag and every input on the section 6 anatomy.
-- `Component/Stroke-Selected` is bound on Tag, SegmentedControl, RadioButton and every input on the section 6 anatomy.
-- `.Multiselect.Tags` keeps its old look until its pass (Menu and Calendar are done). `Year browser` is now Pagination `Type=Compact`.
+- `Component/Stroke-Selected` is bound on Tag, `.Choice/Segment`, RadioButton and every input on the section 6 anatomy.
+- `Year browser` is now Pagination `Type=Compact`.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.

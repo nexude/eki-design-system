@@ -288,7 +288,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 |---|---|
 | ✅ Height-bound | **Button (144/144, 2026-11-01)**, **IconButton (144/144, 2026-11-01)**, **Tag (28/28, 2026-11-04)**, Status tag (4/4, deprecated), .Tab (4/4), SearchInput (5/5), NumberInput (13/13) |
 | ⚠️ Partial | Text field 1/8. Select 1/6. |
-| ⏳ Old min/max + Padding-Y rule | .Menu item, Tabs, Accordion, PasswordInput, DateInput, FileInput, .Multiselect.Tags |
+| ⏳ Old min/max + Padding-Y rule | .Menu item, Tabs, Accordion, PasswordInput, DateInput, FileInput (.Multiselect.Tags done: now `.Select/Tags`, 2026-11-08) |
 | ❌ Raw | Checkbox, RadioButton, ToggleButton, Notification, Tooltip, Dialog, Link (inline, exempt from the size pattern) |
 | ❓ Check | Fieldset has 6 `Component/Height` bindings. A fieldset isn't a control, so this is probably a mis-bind. |
 
@@ -303,7 +303,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
   | Tag M, Status tag M | Label/S | ✅ |
   | Checkbox, Radio, Toggle | UI/M (+ UI/S error) | ✅ |
   | Text field M / L | Label S/M, value UI/M / UI/L (16 / 18 px), description UI/S / UI/M | ✅ value ≥ 16 |
-  | Select | Label/M, value UI/L, **plus `Label/XXS` (10 px) from the Tag S instances inside Multiselect tags**, and one unstyled text layer | ❌ Use Tag M inside Select, and style the stray layer |
+  | Select | Label/M, value UI/L, **plus `Label/XXS` (10 px on mobile) from the Tag S instances inside `.Select/Tags` M** (still open after the 2026-11-08 pass: M fields use Removable Tag S, L fields Tag M), and one unstyled text layer | ❌ Use Tag M inside Select, and style the stray layer |
   | Menu item M / L | UI/M / UI/M | ✅. **L doesn't scale up from M** (both UI/M, unlike Button L = Label/M). Decide whether that's intentional. |
   | Tabs M / L | Label/S, Label/M | ✅ |
   | Notification, Tooltip | UI/M bold title, UI/S body | ✅ |
@@ -434,6 +434,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - `SegmentedControl` (Size S / M × Width Hug / Fill; `Label`, `Show label`, `Required`, `Focus`, `Show segment 3–5`; 5 exposed segment instances) and the private `.SegmentedControl/Segment` (Size × State Enabled / Hover / Disabled × Selected; `Label`, `Show label`, `Show start icon`, `Start icon`, `Show divider`, `Show start border`).
    - Tag Selectable look and border model; the divider before the selected segment is toggled off; disabled segments keep `Border/Input` (G7b); the focus ring wraps the segments (Figma) / the individual segment (code).
    - Verifier 4 / 4 + 12 / 12; usage notes on the page; Conventions §4 bullet.
+   - **Superseded 2026-11-08** (item 18): SegmentedControl → private `.Choice` (Segments slot, Size S / M) inside SelectionGroup `Type=Tag`; `.Segment` → `.Choice/Segment`. The SegmentedControl page is deleted.
 6. - [x] **StatusTag → merged into Tag** (2026-11-04). `Variant = Informative` + `Status` = None / Success / Warning / Danger (no Info or Neutral; a plain Informative tag covers them). Status fill `Surface/{Status}Subtle`, label `Text/{Status}`, icon fixed and always shown. The `Status tag` set is deprecated; 31 of its 32 direct instances were swapped (393 → 1). The last one is a count badge in Header › `.Dropdown.link`, which needs a Badge in the Header rework before the set can be quarantined.
 7. - [x] **Checkbox.** Rebuilt 2026-11-05 with RadioButton, following `docs/plans/checkbox-radio-v1.md`; published 2026-11-05.
    - 33 variants: Short (S / M), Long (M) and To-do (M, Checked False / True) × `Checked` False / True / Indeterminate × `State` Enabled / Hover / Disabled. Fixed 24 px box; rows 40 (M) / 24 (S). Short = uppercase label, hugs; Long = sentence-case `Body/S`, wraps, 320 px.
@@ -485,6 +486,13 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - Text card, Image card, Section card, `.Card header`, Linkbox (and its page) and the old Accordion are deleted; 19 instances swapped.
     - Original item text: Size modes. `Style=Header` exists only at S (14/18). Rename `Show Focus ring` → `Focus`. Height model for the header row.
 
+18. - [x] **Select tags + SelectionGroup Tag v1** (`docs/plans/select-tags-v1.md`, published 2026-11-08):
+    - **Tag** gains `Variant=Removable` (S / M × Enabled / Disabled): the Informative look + a Tertiary IconButton `x`.
+    - **`.Multiselect.Tags` → `.Select/Tags`** (converted in place, keys kept): `Size` M / L × `Expanded` × `State`; Tertiary Neutral "Show all (n)" / "Show less" / "Clear all".
+    - **SelectionGroup** gains `Type=Tag` (Size M / S; Items slot of Tag Selectable, `.Choice` and an add IconButton). Eki restructured the set to 6 variants: `Size` axis, `Status` → a `Danger` boolean.
+    - **SegmentedControl → `.Choice`** (Segments slot, Size S / M; `Width` dropped by Eki), `.Segment` → `.Choice/Segment`; both on the SelectionGroup page. The SegmentedControl page (docs only, no live instances) is deleted.
+    - **Backlog: status as a boolean** (Eki, 2026-11-08). SelectionGroup's `Danger` boolean is a deliberate exception to §2. Later, consider a `Status` boolean (default Danger, type switched on the nested Notification Inline) for every input, which would halve the variants. Check first that no field needs a per-status look, such as a Danger border at rest.
+    - Docs: SelectionGroup Specifications (Tag + Subcomponents rows) and Usage (+ In Figma); Tag state table (Removable row); Select page `.Select/Tags` header; stale SegmentedControl mentions fixed on 7 pages; Conventions §6i.
 ---
 
 ## Phase 5: Readiness rubric (lightweight Astryx-style)
