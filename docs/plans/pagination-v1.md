@@ -123,3 +123,7 @@ A period stepper ("‹ 2026 ›", "‹ November 2026 ›", "‹ Week 46 ›") ha
     - Toggling page size, first / last and focus works.
     - A Fill year stepper resized to 320 works.
   - **Known:** slot contents keep their own Size. Switching the Pagination to L leaves the page cells or dots at M, so set the cells' Size too (same as Menu items; this goes in Usage).
+- **2026-11-08 · Step 4: deleted.**
+  - Re-checked right before deleting: `Pagination (old)` (2 instances), `.Pagination number (old)` (39) and `Year browser` (0). Every instance was inside the old docs frames; none were anywhere else.
+  - Removed the old Pagination page frames (Pagination, Examples, Specifications, Subcomponents) with the old sets inside them, and the **Year browser** frame on the DateInput page.
+  - The Pagination page now holds only the three new sets; the DateInput page is back to DateInput / Specifications / Usage.
