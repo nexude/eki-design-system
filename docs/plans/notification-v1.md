@@ -1,6 +1,6 @@
 # Notification v1: plan
 
-**Status:** signed off 2026-11-08 (all as recommended: one Notification with Type; Emphasis Strong; accent b); step 1 done · **Scope:** `Notification` (`785:13972`) on the Notification page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (all as recommended: one Notification with Type; Emphasis Strong; accent b); steps 1–3 done, awaiting publish · **Scope:** `Notification` (`785:13972`) on the Notification page (EDS Components) · **Date:** 2026-11-08
 **Question (Eki):** do inline notifications, banners and toasts need to be separate, or can they all be variants of one Notification?
 
 ## Current state (read 2026-11-08)
@@ -139,3 +139,22 @@
   - **Verified:**
     - Visual host sweep: TextField and FileInput messages; Stepper; Section card; CookieConsent; the Header page banner.
     - 0 raw or retired paints, no unstyled text, no raw effects (the old `Persistent/ShadowL` is gone).
+- **2026-11-08 · Eki confirmed the accent** (Dark (c): a 1 px edge per type).
+- **2026-11-08 · Step 3: verify + docs.**
+  - **Contrast (Subtle, from the spike):**
+
+    | Pair | Light | Dark |
+    |---|---|---|
+    | Text | 16.6–17.8:1 | 12.3–16.5:1 |
+    | Status icon vs surface | 5.6–6.2:1 | 5.2–6.8:1 |
+
+    - The 1 px edge is decorative: the status is carried by the icon and the text.
+  - **Notification page rebuilt** from the template:
+    - Component frame `17544:15868`: the set laid out as a grid, one row per Type and Size, statuses across.
+    - Specifications `17544:17234`: Types (Inline, Banner with Details and no dismiss, Toast with Undo); Status; Options (title off, with action, no dismiss); field status message (TextField Danger / Success); Size.
+    - Usage `17544:18108`: when to use each type; anatomy; options (Strong is v2); the code split, toast timing and the a11y rules.
+    - The old Notification and Examples frames are deleted (docs only).
+  - **Conventions:**
+    - Repo: §6 field message wording ("Small inline" → Inline, title and dismiss off) and a new **§6f Notification**.
+    - Figma Conventions page: two texts updated plus a new **6f · Notification** section.
+  - **Audit and skill:** audit item 14 ticked off. Skill: Notification entry, the field-message wording, and the "record instances before converting" pitfall.
