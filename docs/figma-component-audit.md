@@ -474,7 +474,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - Original item text: Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
 15. - [ ] **Tooltip.** The component today is a 24 px trigger icon with the bubble absolutely positioned. Build the **bubble** as the component, with a `Placement` property. Remove the `Hide tooltip` variant, merge "Tooltip small" in as `Size`, apply the `Shadow` style (raw today).
 16. - [ ] **Dialog.** Split `Type` into `Tone` (Neutral / Danger) and `Show scroll`. Use the `Scrollbar` component instead of the hand-drawn 3.5 px handle. Give the title a text style (hardcoded IBM Plex Sans today). Size modes.
-17. - [x] **Card + Accordion v1** (`docs/plans/card-accordion-v1.md`, 2026-11-08). Rebuilt from scratch with a shared container standard (Conventions §6g):
+17. - [x] **Card + Accordion v1** (`docs/plans/card-accordion-v1.md`, published 2026-11-08). Rebuilt from scratch with a shared container standard (Conventions §6g):
     - **`Card`** (76 variants): Content (Surface Raised / Outline / Muted × Interaction Static / Clickable / Selectable × Layout × Size) + Panel (strong dashboard header; Outline / Muted).
     - **`Accordion`** + **`.Accordion/Item`**: Flush / Contained, Open, full states, Body / Items slots.
     - Text card, Image card, Section card, `.Card header`, Linkbox (and its page) and the old Accordion are deleted; 19 instances swapped.

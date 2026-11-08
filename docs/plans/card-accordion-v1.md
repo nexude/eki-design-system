@@ -1,6 +1,6 @@
 # Card + Accordion v1: plan
 
-**Status:** signed off 2026-11-08 (all as recommended); steps 1–5 done, awaiting publish · **Scope (EDS Components):**
+**Status:** signed off 2026-11-08 (all as recommended); done, published 2026-11-08 · **Scope (EDS Components):**
 - Card page: `Text card` (`382:5947`), `Image card` (`389:6505`), `Section card` (`16840:28288`), `.Card header` (`16840:28191`).
 - LinkBox page: `Linkbox` (9 variants).
 - Accordion page: `Accordion` (`636:10452`).
