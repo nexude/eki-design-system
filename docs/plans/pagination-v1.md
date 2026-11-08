@@ -1,6 +1,6 @@
 # Pagination v1 (with Year browser): plan
 
-**Status:** signed off 2026-11-08 (icon-only arrows; Calendar-style square cells; Year browser = Compact; page size included now); steps 1–5 done, awaiting publish · **Scope:** `Pagination` (`13238:147242`) and `.Pagination number` (`13238:147195`) on the Pagination page; `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (icon-only arrows; Calendar-style square cells; Year browser = Compact; page size included now); done, published 2026-11-08 · **Scope:** `Pagination` (`13238:147242`) and `.Pagination number` (`13238:147195`) on the Pagination page; `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
 **Brief (Eki):** rework Pagination together with the Year browser. The Year browser should just be a variant of Pagination. Model it on Astryx's Pagination.
 
 ## Current state (read 2026-11-08)

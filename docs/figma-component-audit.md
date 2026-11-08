@@ -455,7 +455,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - A private **`.Calendar/Day`** (42 variants: State × Selection None / Selected / In range × Today, Bold).
     - Neutral selection. The in-range band follows the state-layer recipe.
     - The old Calendar and `.Calendar date number` are deleted. `Year browser` is kept as a draft for its own pass; it was later folded into Pagination (12c).
-12c. - [x] **Pagination v1** (`docs/plans/pagination-v1.md`, 2026-11-08). Rebuilt from scratch on Astryx's Pagination model:
+12c. - [x] **Pagination v1** (`docs/plans/pagination-v1.md`, published 2026-11-08). Rebuilt from scratch on Astryx's Pagination model:
     - `Pagination`: 20 variants, `Type` Pages / Count / Compact / Input / Dots × Size × `Width` Hug / Fill; page size and first / last options; Pages and Dots slots.
     - Private `.Pagination/Page` (Calendar-style cell, Ellipsis state) and `.Pagination/Dot` (hollow / filled, 24 / 32 px target).
     - **Year browser = `Type=Compact`.**
