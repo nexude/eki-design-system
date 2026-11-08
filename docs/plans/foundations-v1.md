@@ -2,6 +2,8 @@
 
 **Status:** inspection done; decisions needed · **Scope:** every variable and style in EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) and EDS Components (`iJg1kse3qPPqQuzszoG7Qf`) · **Date:** 2026-11-08
 
+**Full per-token tables:** [`foundations-v1-tables.md`](foundations-v1-tables.md): one row per variable, colour primitive and style (281 rows).
+
 ## How the numbers were counted
 - **Whole Components file:** every page, 21,344 nodes and 6,317 instances (7,527 instance overrides).
 - **In components:** bindings on layers inside a component or component set. This covers:
