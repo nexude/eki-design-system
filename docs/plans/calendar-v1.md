@@ -56,3 +56,17 @@ Nothing outside the DateInput page uses them, so the family can be rebuilt from 
 All as recommended, with: `Year browser` kept as a separate period stepper (later pass); outside-month days blank; selection applies on click by default (footer optional, off); cells carry markers only, no text such as prices.
 
 ## Log
+- **2026-11-08 · Step 1 (spike), Design System Playground, page "Calendar spike":**
+  - `.Calendar/Day (spike)` (`964:4908`, 22 variants): `Size` M / L × `State` Enabled / Hover / Pressed (state layer; `Graphic/Inverse` layer on Selected) × `Selection` None / Selected / In range, plus Disabled and **Blank** per size. Booleans `Today` (1 px inset `Border/Contrast`), `Marker` (4 px dot, 8 / 12 px from the bottom), `Focus` (2 px inset `Border/Focus`); text `Day`. Square on `Component/Height`.
+  - **Changed from the plan:**
+    - **In range uses `Surface/ActiveOverlay`**, not `Surface/Strong`. `Surface/Strong` is near-black (#132e2a in Light), which put dark text on a dark band. The overlay is translucent, so the same band works inline (on `Surface/Background`) and raised (on `Surface/Raised`).
+    - **`Range start` / `Range end` dropped from the spike.** With square, touching, sharp cells they look exactly like Selected, so `Selection` is None / Selected / In range.
+  - `Calendar (spike)` (`966:8016`, 12 variants): `Size` M / L × `Surface` None / Raised × `View` Days / Months / Years; `Show week numbers` and `Show footer` (both off).
+    - Header: a Tertiary title Button with `chevron-down`, plus prev / next Tertiary IconButtons, all at the calendar's size.
+    - Weekdays `Label/XS` / `Label/S` Medium, `Text/Secondary`. Week-number column 24 / 32 px with an empty header cell.
+    - Months and Years views: 4 rows × 3 columns, rows 68 / 94 px, so **every view is the same height** (M 280 × 320, L 392 × 440, Raised + padding). Switching views doesn't jump.
+    - Raised: `Surface/Raised`, `Border/Input` on `Component/Stroke`, Shadow M, `Space/8` padding. The stroke counts in layout, so Raised is +18 (M) / +20 (L) wide.
+  - Board in Light and Dark (`966:8017`, `966:9134`): popover single date, range with footer, states (min date, hover, pressed, focus), month view, year view, an L page calendar with week numbers and markers.
+  - **Open:**
+    - Hover on an unselected day and In range are the same grey: both are a 10 % neutral layer.
+    - The title button vs separate month / year buttons.
