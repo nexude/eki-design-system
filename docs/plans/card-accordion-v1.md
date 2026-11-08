@@ -132,3 +132,28 @@ The accessible name already comes from the IconButton's `Label` (`aria-label`), 
     - Footer button size (S in an M card).
     - The selectable indicator: a check only when selected, or a Radio / Checkbox always visible.
     - Outline cards use `Border/Input`, which is 2.97:1 on Light Background (the known Foundations item).
+- **2026-11-08 · Spike review (Eki):**
+  - All as recommended: footer buttons match the card size; Selectable shows an always-visible RadioButton; Outline stays on `Border/Input`.
+  - **New: "stronger card headers for dashboard views"** (Eki's dashboard screenshot: big uppercase titles with a link arrow, a menu at the end, a full-width divider, body below). Added as **`Type=Panel`**, which absorbs the old Section card.
+- **2026-11-08 · Step 2: `Card`** (`17551:20538`, Card page), **78 variants**:
+  - **`Type=Content`** (72): `Surface` Raised / Outline / Muted × `Interaction` (Static; Clickable Enabled / Hover / Pressed; Selectable `Selected` False / True) × `Layout` Vertical / Horizontal × `Size` M / L.
+  - **`Type=Panel`** (6): Static, Vertical, `Surface` × `Size`.
+  - **Content anatomy:**
+    - Media: `Surface/Foreground` + a `photo` placeholder. Vertical: 16:9 on top. Horizontal: 120 / 160 at the start.
+    - Content (padding `Space/16` / `Space/24`; gap `Space/12` / `Space/16`).
+    - Header: optional start icon › title `UI/M` / `L` Bold + description `UI/S` / `M` `Text/Secondary` › Tag (exposed Informative S) › Menu (IconButton `dots-vertical`) or the Selectable **RadioButton** indicator (exposed, Checked = Selected) › Arrow (Clickable).
+    - Body: a slot. Footer: two exposed Buttons (Secondary + Tertiary) at the card's size.
+  - **Panel anatomy:**
+    - Header: title **`Label/L` / `XL` Medium, uppercase** › link arrow › spacer › Tag › Menu. Padding `Space/16`–`24` / `Space/12`–`16`, min height `Component/Height`.
+    - A full-width 1 px `Border/Subtle` divider, then the Body slot + footer.
+  - **States:**
+    - Clickable Hover / Pressed: `Border/Strong` (Raised / Outline) + a `Graphic/Primary` state layer at `Opacity/Hover` / `Pressed`.
+    - Selectable selected: an inset `Border/Contrast` ring on `Component/Stroke-Selected`.
+    - Focus: an inset 2 px `Border/Focus`, behind the `Focus` property.
+  - **Properties:**
+    - Texts: `Title`, `Description`.
+    - Toggles: `Show description` (on), `Show start icon` + `Start icon`, `Show tag`, `Show menu`, `Show arrow` (on), `Show media`, `Show footer`, `Focus`.
+    - Slot: `Body`.
+  - **Verified:**
+    - 0 raw paints, all text styled, one SLOT per instance.
+    - Preview: a full content card, a clickable media card on hover, a selected selectable card, a horizontal clickable card, and Today / Tasks / Inbox panels like Eki's dashboard.
