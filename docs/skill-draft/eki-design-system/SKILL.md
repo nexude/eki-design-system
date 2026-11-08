@@ -169,6 +169,10 @@ Variables live in four layers:
     - Title button: a start icon per view, no chevron. Days outside the month are blank; the grid always has 6 rows.
     - `.Calendar/Day`: Selected `Surface/Inverse`; In range a `Graphic/Primary` band at `Opacity/Pressed`; `Today` is a variant (Bold + 1 px outline); `Marker` dot; inset `Focus`.
     - Set the View first, then the cells: switching View drops cell overrides.
+- **Pagination (2026-11-08, Astryx model):** `Type` Pages / Count / Compact / Input / Dots × `Size` M / L × `Width` Hug / Fill.
+    - Icon-only arrows; `Show page size` (Pages, Count); `Show first / last` (Compact, Input).
+    - Pages and Dots are slots of `.Pagination/Page` (the Calendar cell look; `State=Ellipsis`) and `.Pagination/Dot` (filled current, hollow others). Slot cells keep their own Size.
+    - **Year browser / period stepper = `Type=Compact`** with `Readout` "2026" / "November 2026", usually Width Fill. Table footers use Hug.
 - **SegmentedControl:** single choice of 2–5 (view modes, filters of the same content; not Tabs, not multi-select). Group `Label` + `Required` like inputs. Select a segment through its nested instance and turn off `Show divider` on the segment before it. `Show segment 3–5` set the count, `Width` Hug / Fill. A disabled segment keeps `Border/Input`. In code it's a radio group, and hover / focus go around the individual segment.
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.

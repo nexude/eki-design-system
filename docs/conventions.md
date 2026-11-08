@@ -218,6 +218,22 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Cell:** `State` Enabled / Hover / Pressed / Disabled / Blank × `Selection` None / Selected / In range × `Today` False / True. Number `Label/S` / `M` Medium (Bold when Today). **Selected** `Surface/Inverse` + `Text/Inverse` (neutral). **In range** a `Graphic/Primary` band at `Opacity/Pressed`. Hover / Pressed the state layer (`Graphic/Inverse` on Selected). **Today** bold + 1 px inset `Border/Contrast`. `Marker` a 4 px dot. `Focus` an inset 2 px ring.
 - **Selection:** set on the cells (single, range = Selected ends + In range, multiple). Applies on click; the footer is for confirm-style pickers.
 
+## 6d. Pagination
+
+`Pagination` (public) with `.Pagination/Page` and `.Pagination/Dot` (private), 2026-11-08, after Astryx's Pagination:
+- **Axes:** `Type` Pages / Count / Compact / Input / Dots × `Size` M / L × `Width` Hug / Fill.
+  - `Show page size` (Pages, Count): "ITEMS PER PAGE" + a Select.
+  - `Show first / last` (Compact, Input): off by default; turn it on for Input.
+  - Texts `Range`, `Readout`, `Page`, `Total`.
+- **Arrows:** icon-only IconButtons, Tertiary Neutral (`chevron-left` / `-right`, `chevrons-left` / `-right`). Readouts are `UI/S` / `UI/M`.
+- **Page cell:** the Calendar day-cell style.
+  - Square from `Component/Height`, hugging wider numbers. `Label/S` / `M Medium`.
+  - Selected `Surface/Inverse` + `Text/Inverse`. State layer for hover / pressed; inset `Focus`.
+  - `State=Ellipsis` "…" is not interactive.
+- **Slots:** Pages and Dots are slots. Slot contents keep their own Size, so set the cells' Size when you switch.
+- **Dots:** 8 / 10 px in a 24 / 32 px target. The current dot is filled `Graphic/Primary`; the others are hollow `Graphic/Secondary` rings.
+- **Period stepper (the old Year browser):** `Type=Compact` with the `Readout` text ("2026", "November 2026"). Width Fill puts the arrows at the edges. Table footers use Hug.
+
 ## 7. Lifecycle
 
 | Status | Meaning |
@@ -259,6 +275,6 @@ The first line of every component description is `Status: <status>`.
 ### Migration notes (remove when done)
 - `Component/Stroke` is bound on Button (Secondary), Tag and every input on the section 6 anatomy.
 - `Component/Stroke-Selected` is bound on Tag, SegmentedControl, RadioButton and every input on the section 6 anatomy.
-- `.Multiselect.Tags` keeps its old look until its pass (Menu and Calendar are done). `Year browser` (DateInput page) is a draft until its own pass.
+- `.Multiselect.Tags` keeps its old look until its pass (Menu and Calendar are done). `Year browser` is now Pagination `Type=Compact`.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
