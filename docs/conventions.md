@@ -43,7 +43,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
 | `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Toggle) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
 | `Format` | Short / Long / To-do (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). **To-do** = a markdown-style task item for notes and task lists (not forms): `Body/S` label that wraps, struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`), M only. RadioButton has no `Format`. One format per group. |
-| `Status` (inputs) | None / Success / Danger (Info / Warning only if a need comes up) | `status={{ type, message }}` | Separate from `State` (an invalid field can be hovered or edited). Danger sets `aria-invalid`. The message is the Notification **Small inline** component. |
+| `Status` (inputs) | None / Success / Danger (Info / Warning only if a need comes up) | `status={{ type, message }}` | Separate from `State` (an invalid field can be hovered or edited). Danger sets `aria-invalid`. The message is the Notification **Inline** (title and dismiss off). |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
 **Never variants:**
@@ -163,7 +163,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 | `Label` › `RequiredIndicator` (`*`) | same as the label | same | `Text/Primary` | `Required` (default false) |
 | `Field` | height `Component/Height`, padding `Space/12` | height `Component/Height`, padding `Component/Padding-X` | states per section 4 | `State`, `Focus` |
 | `Field` › `Placeholder` / `Value` | `UI/M Regular` | `UI/L Regular` | `Text/Secondary` / `Text/Primary` | `Placeholder`, `Show placeholder`, `Value`, `Show value` |
-| `Message` | Notification **Small inline** (Error / Success), exposed, not dismissible | same | from Notification | `Status` (shown when ≠ None); edit the text on the exposed layer |
+| `Message` | Notification **Inline** (Danger / Success), `Show title` and `Show dismiss` off, exposed | same | from Notification | `Status` (shown when ≠ None); edit the text on the exposed layer |
 | `Description` | `UI/S Regular` | `UI/M Regular` | `Text/Secondary` | `Description`, `Show description` |
 
 - Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms). `Show description` is **off by default** (Eki, 2026-11-07).
@@ -249,6 +249,24 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - In code, Fill shares the leftover space (`flex: 1 1 auto`).
   - **A tab's minimum width is its selected (bold) width**, so selection never shifts the layout (a hidden bold copy of the label reserves it).
 - **Tabs vs SegmentedControl:** Tabs switch views or sections. SegmentedControl switches a mode or filter of the same content.
+
+## 6f. Notification
+
+`Notification` (converted in place, keys kept), 2026-11-08. **One component in Figma; `InlineNotification`, `Banner` and `Toast` (+ `useToast`) in code**, sharing this look:
+- **Axes:** `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L. Subtle only; **Strong** (solid status fills) is v2 and needs on-status text tokens first (white on `Surface/Warning` is 1.95:1).
+- **Anatomy:** a filled status icon (`Graphic/{Status}`) › `Title` (`UI/S` / `M` Bold, `Show title`) + `Text` (`UI/S` / `M`, wraps) › `Action` (an exposed Button Tertiary, `Show action`) › `Dismiss` (IconButton Tertiary, `Show dismiss`).
+- **Surface:** `Surface/{Status}Subtle` with a 1 px `Border/{Status}` edge on `Component/Stroke`:
+  - Inline: start edge.
+  - Banner: bottom edge.
+  - Toast: top edge + Shadow M.
+
+  Info uses the Brand tokens.
+- **Field status message:** Inline with `Show title` and `Show dismiss` off, at the field's size.
+- **Banners:** usually not dismissible.
+- **Toasts:**
+  - Bottom end, max 5 at a time.
+  - Info / Success auto-hide after 5 s; Warning / Danger stay. Pause on hover and focus.
+  - Never the only place an error is shown.
 
 ## 7. Lifecycle
 

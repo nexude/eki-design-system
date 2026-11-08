@@ -466,7 +466,12 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - `Tabs`: `Show divider` rail, `Show overflow` (a masked fade replacing the raw-gradient scroll button).
     - Fill truncates labels in Figma; in code, Fill shares leftover space and a tab's min width is its bold width.
     - Original item text: Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
-14. - [ ] **Notification.** Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
+14. - [x] **Notification v1** (`docs/plans/notification-v1.md`, published 2026-11-08). Converted in place (keys kept):
+    - 24 variants: `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L.
+    - Eki's thin 1 px status edge per type; filled status icon; title / text; exposed action Button; IconButton dismiss.
+    - All 178 instances re-applied (115 field messages, Stepper, Header, Card, CookieConsent).
+    - Strong emphasis deferred to v2 (needs on-status tokens).
+    - Original item text: Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
 15. - [ ] **Tooltip.** The component today is a 24 px trigger icon with the bubble absolutely positioned. Build the **bubble** as the component, with a `Placement` property. Remove the `Hide tooltip` variant, merge "Tooltip small" in as `Size`, apply the `Shadow` style (raw today).
 16. - [ ] **Dialog.** Split `Type` into `Tone` (Neutral / Danger) and `Show scroll`. Use the `Scrollbar` component instead of the hand-drawn 3.5 px handle. Give the title a text style (hardcoded IBM Plex Sans today). Size modes.
 17. - [ ] **Accordion.** Size modes. `Style=Header` exists only at S (14/18). Rename `Show Focus ring` → `Focus`. Height model for the header row.
