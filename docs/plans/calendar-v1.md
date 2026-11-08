@@ -1,6 +1,6 @@
 # Calendar v1: plan
 
-**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); step 1 in progress · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); steps 1–2 done · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
 **Brief (Eki):** the calendar should work on its own as an element on pages, not only inside DateInput.
 
 ## Current state (read 2026-11-08)
@@ -70,3 +70,23 @@ All as recommended, with: `Year browser` kept as a separate period stepper (late
   - **Open:**
     - Hover on an unselected day and In range are the same grey: both are a 10 % neutral layer.
     - The title button vs separate month / year buttons.
+
+### Spike review (Eki, 2026-11-08)
+- Hover and In range sharing the same grey: **accepted**.
+- **One title button** (no separate month / year buttons).
+- Week-number header cell stays **empty** (no "VK" / "WK" string).
+- The Selected cell stays **chunky** in the Months / Years views (Fill).
+- **Eki's edits in the spike (propagated):**
+  - Day numbers moved to **`Label/S Medium` (M) / `Label/M Medium` (L)**.
+  - Week numbers use the weekday style (`Label/XS` / `Label/S` Medium), and **`Show week numbers` defaults to on**.
+  - **Years view = a decade** (2020–2029) in **2 columns × 5 rows**; the nav labels are "Previous decade" / "Next decade".
+- **Propagated by me:**
+  - The Raised Days week numbers.
+  - The M Years views.
+  - The Months / Years views got 12 / 16 px side spacers linked to `Show week numbers`, and a fixed height. Every view is now exactly the size of the Days view with week numbers on or off: M 304 × 320, L 424 × 440 (Raised +18 / +20). Eki's L None Years had been 460 tall (the Raised height); I set it back to 440.
+
+- **2026-11-08 · Step 2: `.Calendar/Day` in EDS Components** on a new **Calendar** page (`17509:15456`, after Button). Set `17509:15576`, 22 variants:
+  - `Size` M / L × `State` Enabled / Hover / Pressed × `Selection` None / Selected / In range, plus Disabled (None) and Blank per size.
+  - Properties `Day` (text), `Today`, `Marker`, `Focus`.
+  - Square on `Component/Height` (Size mode set per variant). Text `Label/S Medium` / `Label/M Medium`. Selected `Surface/Inverse` + `Text/Inverse`; In range `Surface/ActiveOverlay`. State layer `Graphic/Primary` (`Graphic/Inverse` on Selected) at `Opacity/Hover` / `Opacity/Pressed`. Today 1 px inset `Border/Contrast`; Marker 4 px dot (`Graphic/Inverse` on Selected, `Text/Disabled` when disabled); Focus 2 px inset `Border/Focus` (none on Disabled).
+  - Verified: no raw fills or strokes, sizes bound, text styled. Override test (Today, Marker, Focus, Day text on M / L, Selected / In range / Disabled) renders correctly.
