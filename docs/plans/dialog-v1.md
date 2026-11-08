@@ -1,6 +1,6 @@
 # Dialog v1 (+ CommandPalette): plan
 
-**Status:** draft, needs sign-off · **Scope:** `Dialog` (`780:12035`) on the Dialog page (EDS Components); a new `CommandPalette`; a new `Kbd` · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (Drawer **and a mobile bottom sheet** in v1; **Brand** primary actions; palette reuses `.Menu/Item`); step 1 done · **Scope:** `Dialog` (`780:12035`) on the Dialog page (EDS Components); a new `CommandPalette`; a new `Kbd` · **Date:** 2026-11-08
 **Brief (Eki):** rework Dialog, taking a lot from Astryx. A command-palette-style search dialog is a must.
 
 ## Current state (read 2026-11-08)
@@ -72,3 +72,29 @@
 - **2026-11-08 · Inspection.**
   - 10 variants, 16 instances (docs only).
   - Read Astryx Dialog, Drawer, CommandPalette and parts. EDS already has Shadow S / M / L, `Surface/ModalOverlay`, the `Scrollbar` component, and Menu with `Content` Items / Loading / Empty / Error, which the palette can follow.
+- **2026-11-08 · Decisions (Eki):**
+  - **Drawer in v1**, plus a **bottom-sheet drawer for mobile**, consistent with the side sheet.
+  - **Primary actions Brand.**
+  - **Palette results reuse `.Menu/Item`.**
+  - Full-screen dialog deferred; the bottom sheet covers mobile.
+  - Also found: an orphan **`SearchModal`** (SearchInput page, 0 instances: SearchInput + close + lorem). The CommandPalette replaces it; it goes in step 4.
+- **2026-11-08 · Step 1 (spike)**, Playground page "Dialog spike" (frames, Light / Dark):
+  - **Dialog Standard:**
+    - S 400 confirm; M 560 form (2 TextFields + a footer-start Checkbox "Send a copy to me"); L 720 with **Overflow** (dividers + the `Scrollbar` component, body fixed at 220 and clipped).
+    - Header: title `UI/L` Bold (`UI/XL` at L) + IconButton Tertiary M close. Padding `Space/24`.
+    - Footer: actions at the end at Button M; Primary **Brand**; Tertiary / Secondary Neutral.
+    - `Surface/Raised` + `Border/Subtle` + **Shadow L**, sharp.
+  - **Alert:** no close button. Neutral ("Discard unsaved changes?") and **Danger** (`alert-triangle` filled in `Graphic/Danger` + a **Primary Danger** "Delete project").
+  - **Kbd:** S 20 (`Label/XXS` Medium) / M 24 (`Label/XS` Medium); `Surface/Foreground` + 1 px `Border/Subtle`; min width = height.
+  - **Drawer side sheet (End, 400 × full height):** header + divider, a body (filter form), divider, and a footer (Reset / Apply).
+  - **Bottom sheet:** on a 390 phone with a scrim. Top edge only, a 32 × 4 `Border/Strong` handle, a header with close, `.Menu/Item` L rows, and a full-width Primary at the bottom (32 px bottom inset).
+  - **CommandPalette M 560:**
+    - Input row: `search` icon, `UI/L` value, an `Esc` Kbd. Divider.
+    - Results: `.Menu/Heading` groups + `.Menu/Item` M with icons / shortcuts; the first result in Hover = highlighted.
+    - Footer: `↑` `↓` Navigate · `↵` Select · `Esc` Close in Kbd + `UI/XS`.
+    - Empty: `search-off` + message + hint. Loading: "Searching…".
+  - **In context:** the palette over a page with a `Surface/ModalOverlay` scrim.
+  - **Open:**
+    - Palette result labels are **uppercase**, inherited from Menu items (§6b).
+    - Drawer placements (End / Start / Bottom) and sizes.
+    - The neutral Alert has no icon.
