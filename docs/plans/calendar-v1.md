@@ -114,3 +114,7 @@ All as recommended, with: `Year browser` kept as a separate period stepper (late
     - Overrides on day cells (Selected, In range) survive switching Surface and Size.
     - The week-number and footer toggles resize every view consistently.
     - Switching View drops cell overrides. Expected: the cells are different layers.
+- **2026-11-08 · Today bold (Eki):** the today label should be bold, so on `.Calendar/Day` the `Today` boolean became a **`Today` = False / True variant axis**, matching ListItem's `Selected` axis.
+  - True variants: `Label/S Bold` (M) / `Label/M Bold` (L), with the 1 px `Border/Contrast` outline always on.
+  - 20 True variants were cloned from the non-Blank variants, so the set now has **42**. The `Day`, `Marker` and `Focus` links were re-made on the clones.
+  - The today cells in all 12 Calendar variants (8, NOV, 2026) were set to `Today=True`; their text overrides survived.
