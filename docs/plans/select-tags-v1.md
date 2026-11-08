@@ -1,6 +1,6 @@
 # `.Multiselect.Tags` v1: plan
 
-**Status:** step 3 (docs) done; waiting for Eki to publish · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
+**Status:** published 2026-11-08 · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
 
 ## Current state (read 2026-11-08)
 - **Variants:** 4. `Show all` true / false × `Disabled` false / true. Both are lowercase booleans as variant values, against §2.
@@ -111,6 +111,7 @@
   - **Stale "SegmentedControl" text** fixed in the Checkbox, RadioButton, Menu, Select, TextField and Toggle Usage text, and in the Conventions page note and Tabs section.
   - **Conventions:** new §6i Selection (Figma + `docs/conventions.md`). Also updated §4 Segments, the §6 SelectionGroup and Select rows, and the migration notes.
   - **Audit item 18; skill updated.**
+  - **Decided (Eki):** the SelectionGroup `Danger` boolean stays (fewer variants); it is recorded as an exception in §2. Status-as-boolean for every input is on the backlog (audit item 18).
   - **Open:**
-    - SelectionGroup uses a `Danger` boolean while the other inputs use a `Status` variant (§2).
     - Tag S labels in `.Select/Tags` M are `Label/XXS` (10 px on mobile, N4).
+- **2026-11-08 · Published by Eki.**

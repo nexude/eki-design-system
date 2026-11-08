@@ -486,11 +486,12 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - Text card, Image card, Section card, `.Card header`, Linkbox (and its page) and the old Accordion are deleted; 19 instances swapped.
     - Original item text: Size modes. `Style=Header` exists only at S (14/18). Rename `Show Focus ring` → `Focus`. Height model for the header row.
 
-18. - [x] **Select tags + SelectionGroup Tag v1** (`docs/plans/select-tags-v1.md`, 2026-11-08):
+18. - [x] **Select tags + SelectionGroup Tag v1** (`docs/plans/select-tags-v1.md`, published 2026-11-08):
     - **Tag** gains `Variant=Removable` (S / M × Enabled / Disabled): the Informative look + a Tertiary IconButton `x`.
     - **`.Multiselect.Tags` → `.Select/Tags`** (converted in place, keys kept): `Size` M / L × `Expanded` × `State`; Tertiary Neutral "Show all (n)" / "Show less" / "Clear all".
     - **SelectionGroup** gains `Type=Tag` (Size M / S; Items slot of Tag Selectable, `.Choice` and an add IconButton). Eki restructured the set to 6 variants: `Size` axis, `Status` → a `Danger` boolean.
     - **SegmentedControl → `.Choice`** (Segments slot, Size S / M; `Width` dropped by Eki), `.Segment` → `.Choice/Segment`; both on the SelectionGroup page. The SegmentedControl page (docs only, no live instances) is deleted.
+    - **Backlog: status as a boolean** (Eki, 2026-11-08). SelectionGroup's `Danger` boolean is a deliberate exception to §2. Later, consider a `Status` boolean (default Danger, type switched on the nested Notification Inline) for every input, which would halve the variants. Check first that no field needs a per-status look, such as a Danger border at rest.
     - Docs: SelectionGroup Specifications (Tag + Subcomponents rows) and Usage (+ In Figma); Tag state table (Removable row); Select page `.Select/Tags` header; stale SegmentedControl mentions fixed on 7 pages; Conventions §6i.
 ---
 
