@@ -1,6 +1,6 @@
 # Dialog v1 (+ CommandPalette): plan
 
-**Status:** signed off 2026-11-08 (Drawer **and a mobile bottom sheet** in v1; **Brand** primary actions; palette reuses `.Menu/Item`); steps 1–5 done, awaiting publish · **Scope:** `Dialog` (`780:12035`) on the Dialog page (EDS Components); a new `CommandPalette`; a new `Kbd` · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (Drawer **and a mobile bottom sheet** in v1; **Brand** primary actions; palette reuses `.Menu/Item`); done, published 2026-11-08 · **Scope:** `Dialog` (`780:12035`) on the Dialog page (EDS Components); a new `CommandPalette`; a new `Kbd` · **Date:** 2026-11-08
 **Brief (Eki):** rework Dialog, taking a lot from Astryx. A command-palette-style search dialog is a must.
 
 ## Current state (read 2026-11-08)
