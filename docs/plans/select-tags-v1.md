@@ -1,6 +1,6 @@
 # `.Multiselect.Tags` v1: plan
 
-**Status:** decisions in (removable Tag variant; keep the list, calmer, Tertiary actions); scope extended to SegmentedControl; step 1 done · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
+**Status:** step 2 (build) done; waiting on Eki for the SegmentedControl page cleanup and step 3 · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
 
 ## Current state (read 2026-11-08)
 - **Variants:** 4. `Show all` true / false × `Disabled` false / true. Both are lowercase booleans as variant values, against §2.
@@ -64,3 +64,31 @@
     - **Structure:** SegmentedControl gets an **`Items` slot** (wrapping, gap `Space/8`), replacing `Show segment 3–5`. It accepts a new **`.SegmentedControl/Group`** (joined `.Segment`s, one choice), standalone `.Segment`s (toggles) and an IconButton (add).
     - **Size L (56)** is needed (Eki's screenshot is L; `.Segment` has S / M only).
     - **Naming:** with independent toggles mixed in, the container is no longer strictly a "segmented control" (single choice). Alternatives: keep the name, or a `ChoiceGroup` / `ToggleGroup` container with SegmentedControl = one joined group.
+- **2026-11-08 · Decisions (Eki), structure:**
+  - The container is **SelectionGroup** (the existing set, `17456:19006`), not a new SegmentedControl.
+  - SegmentedControl becomes a private **`.Choice`** subcomponent on the SelectionGroup page.
+  - **No size L:** the screenshot is M.
+- **2026-11-08 · Step 2 (build)**, EDS Components:
+  - **Tag** (`369:6342`): new `Variant=Removable` (State Enabled / Disabled × Size S / M). Enabled has a Tertiary IconButton `x` ("Remove", S / M); Disabled has `Text/Disabled` text and no remove. 32 variants.
+  - **`.Multiselect.Tags` → `.Select/Tags`** (`13082:59191`, converted in place, keys kept):
+    - `Size` M / L × `Expanded` False / True × `State` Enabled / Disabled = 8 variants.
+    - Removable Tags: S in M, M in L. Collapsed shows 5 (M) / 4 (L) of 8.
+    - Actions: Tertiary Neutral "Show all (8)" (`chevron-down`) / "Show less" (`chevron-up`), and "Clear all". Disabled has no actions.
+    - Select L variants use Size=L tags; Select M Disabled uses State=Disabled tags.
+  - **SegmentedControl → `.Choice`** (`17382:18037`, converted in place, keys kept; moved to the SelectionGroup page):
+    - Label, Show label, Required and Show segment 3–5 removed.
+    - `Segments` is now a **SLOT** (preferred `.Choice/Segment`).
+    - Kept: Focus (absolute ring), Size S / M, Width Hug / Fill.
+    - Several segments = a joined pick-one group; one segment = a standalone toggle.
+  - **`.Segment` → `.Choice/Segment`** (`17381:17063`), moved to the SelectionGroup page.
+    - Every segment shows `Show divider` (its end edge; the last one closes the group). Only the first shows `Show start border`. The segment before a selected one turns `Show divider` off (no double line).
+  - **SelectionGroup** gains **`Type=Choice`** (Direction Horizontal / Vertical × Status None / Danger, so 12 variants and no gaps in the matrix):
+    - `Items` SLOT (preferred `.Choice`): wraps in Horizontal (gap and row gap `Space/8`), stacks in Vertical.
+    - Label / Required / Description / Message are kept.
+    - Show option 3–5 are no-ops for Choice (noted in the description).
+    - The description is merged with the old one (Beta, Code notes kept).
+  - **Verify:**
+    - "Verify · Choice (temp)" (`17578:16509`, SelectionGroup page) recreates Eki's screenshot: Day / Habits / Topic, Light.
+    - Token audit on the new variants and `.Choice`: 0 unbound fills, strokes or spacings.
+    - The SegmentedControl page has **no live instances left**, only the docs frames: Usage `17385:18395`, SegmentedControl `17386:53393` and Subcomponents `17386:54027`. Their "In code" / "In Figma" notes (radiogroup, roving tabindex, divider-before-selected) move to the SelectionGroup docs in step 3.
+  - **Pitfall:** cloning a variant turns its SLOT back into a FRAME. Re-bind `slotContentId` on the clone.
