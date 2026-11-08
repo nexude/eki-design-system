@@ -193,6 +193,11 @@ Variables live in four layers:
     - **`Card` Panel:** for dashboards. Uppercase `Label/L` Bold title + arrow + Action + menu, a divider, Body.
     - **`Accordion`:** Flush / Contained with an Items slot of `.Accordion/Item` (Open, State, Focus, Body slot).
     - Text card / Image card / Section card / LinkBox / the old Accordion no longer exist.
+- **Overlays (2026-11-08, Conventions §6h):** Raised + Border/Subtle + Shadow L on a `Surface/ModalOverlay` scrim; header bar (title UI/M Bold, close S), body slot, footer bar (Brand primary at the end).
+    - **`Dialog`:** `Type` Standard / Alert (no close; Tone Danger) × `Width` S / M / L × `Overflow`.
+    - **`Drawer`:** `Placement` End / Start / Bottom × `Width` M / L.
+    - **`CommandPalette`:** input row + a Results slot of Menu items + Tag key hints; `Content` Results / Empty / Loading; `Show value` / `Show placeholder`.
+    - No `Kbd` component: use Tag S.
 - **SegmentedControl:** single choice of 2–5 (view modes, filters of the same content; not Tabs, not multi-select). Group `Label` + `Required` like inputs. Select a segment through its nested instance and turn off `Show divider` on the segment before it. `Show segment 3–5` set the count, `Width` Hug / Fill. A disabled segment keeps `Border/Input`. In code it's a radio group, and hover / focus go around the individual segment.
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.

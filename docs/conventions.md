@@ -289,6 +289,27 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - A clickable card has one stretched link.
   - Accordion items are buttons with `aria-expanded` / `aria-controls`, in `single` or `multiple` mode.
 
+## 6h. Overlays (Dialog, Drawer, CommandPalette)
+
+`Dialog`, `Drawer` and `CommandPalette` (2026-11-08) share one overlay standard, after Astryx. Menu and Toast are lighter overlays (Shadow M, no scrim).
+- **Surface:** `Surface/Raised` + 1 px `Border/Subtle` + **Shadow L**, sharp, on a **`Surface/ModalOverlay`** scrim (a dim, no blur).
+- **Header bar:** `Component/Height`, a bottom `Border/Subtle` divider, title `UI/M` Bold, close IconButton S.
+- **Body:** a slot, `Space/24` padding.
+- **Footer bar:** 64 tall, a top divider. Optional start control, then the secondary and primary actions at the end. **Primary actions are Brand** (Danger in a destructive Alert).
+- **Width:** the only size axis.
+  - Dialog: S 400 / M 560 / L 720.
+  - Drawer: M 400 / L 560.
+  - The content is always M.
+  - Note: `Width` S / M / L means a fixed width here; elsewhere, `Width` Hug / Fill means sizing behaviour.
+- **Dismissal by purpose:**
+  - info: close button, Escape or a scrim click;
+  - form: ignores the scrim click while there's unsaved input;
+  - Alert (`alertdialog`): only its actions.
+
+  Focus moves in on open, stays inside, and returns to the opener on close.
+- **Drawer:** `Placement` End / Start / Bottom (start / end mirror in RTL). Bottom = the mobile sheet with a drag handle and a full-width primary.
+- **CommandPalette:** results reuse `.Menu/Item` / `.Menu/Heading` / `.Menu/Divider`. Key hints are Informative Tags S. Content Results / Empty / Loading.
+
 ## 7. Lifecycle
 
 | Status | Meaning |
