@@ -1,6 +1,6 @@
 # Dialog v1 (+ CommandPalette): plan
 
-**Status:** signed off 2026-11-08 (Drawer **and a mobile bottom sheet** in v1; **Brand** primary actions; palette reuses `.Menu/Item`); step 1 done · **Scope:** `Dialog` (`780:12035`) on the Dialog page (EDS Components); a new `CommandPalette`; a new `Kbd` · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (Drawer **and a mobile bottom sheet** in v1; **Brand** primary actions; palette reuses `.Menu/Item`); steps 1–5 done, awaiting publish · **Scope:** `Dialog` (`780:12035`) on the Dialog page (EDS Components); a new `CommandPalette`; a new `Kbd` · **Date:** 2026-11-08
 **Brief (Eki):** rework Dialog, taking a lot from Astryx. A command-palette-style search dialog is a must.
 
 ## Current state (read 2026-11-08)
@@ -144,3 +144,16 @@
 
     The Dialog page now holds only the new `Dialog` set.
   - **My slip:** my first delete pass used a stale Examples ID (`13653:54597`, the Notification page's Examples frame, already deleted in that pass), so it removed nothing. The correct frame was deleted in a second pass. Nothing else was touched.
+- **2026-11-08 · Eki's edits (kept):**
+  - Dialog `Size` → **`Width` S / M / L**, and Drawer `Size` → **`Width` M / L** (all M content; only the width changes).
+  - A tighter CommandPalette input row (12 / 8) and footer (8).
+  - Flagged: `Width` S / M / L here vs `Width` Hug / Fill elsewhere. Documented in §6h.
+- **2026-11-08 · Step 5: verify + docs.**
+  - **CommandPalette:** added **`Show placeholder`**. Before it, the placeholder layer was always hidden, so turning `Show value` off showed nothing.
+  - **Contrast:** text sits on `Surface/Raised` as in Card (titles 14.5:1 or more, secondary 5.4:1 or more); key-hint Tags are Informative Tags.
+  - **Docs pages** (component frame, Specifications, Usage), each with **In context** scrim examples:
+    - **Dialog:** widths; Alert neutral / danger; overflow; footer-start control; one action; on a scrim.
+    - **Drawer:** End M / Start M / End L; the bottom sheet on a 390 phone with a scrim; an End drawer over a page.
+    - **CommandPalette:** Results / Empty / Loading; placeholder; no footer; L; top centre on a scrim.
+    - Usage covers when to use which, dismissal by purpose, the focus rules, `alertdialog`, the ⌘K combobox / listbox pattern, and RTL start / end.
+  - **Repo:** Conventions **§6h Overlays** (also on the Figma Conventions page); audit 16; skill.
