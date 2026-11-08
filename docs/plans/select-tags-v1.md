@@ -1,6 +1,6 @@
 # `.Multiselect.Tags` v1: plan
 
-**Status:** draft, needs sign-off · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
+**Status:** decisions in (removable Tag variant; keep the list, calmer, Tertiary actions); scope extended to SegmentedControl; step 1 done · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
 
 ## Current state (read 2026-11-08)
 - **Variants:** 4. `Show all` true / false × `Disabled` false / true. Both are lowercase booleans as variant values, against §2.
@@ -45,3 +45,22 @@
 
 ## Log
 - **2026-11-08 · Inspection.** 4 variants, 22 instances (21 in Select variants, 1 on EDS Overview). Astryx MultiSelector + Token read.
+- **2026-11-08 · Decisions (Eki):**
+  - The chip is a **removable Tag variant**.
+  - **Keep the list under the field, calmer, with Tertiary buttons.**
+  - **New scope: SegmentedControl** should support Eki's screenshot: a label over a wrapping area that mixes **joined segment groups** (pick one: Work | Free; 0 / 1 / 2–4 / 5+ drinks), **standalone toggles** (on / off each: Travel, Sick, 7 AM, Strength…) and **add buttons** ("+" under Topic / Tags). Probably via a slot.
+- **2026-11-08 · Step 1 (spike)**, Playground page "Tags + Segments spike" (Light / Dark):
+  - **Removable tag:**
+    - **R1:** one chip, the Informative Tag look, with a Tertiary IconButton `x` inside at the end (S and M).
+    - **R2:** a Tag + a separate IconButton beside it.
+    - **Disabled:** text in `Text/Disabled`, no remove.
+  - **`.Select/Tags`:** a Select (`Show value` "Design, Research, +6") + a wrapping list of R1 chips (S in M fields, M in L fields) + **Tertiary Neutral "Show all (8)" (`chevron-down`) / "Show less" (`chevron-up`) and "Clear all"**. Shown M collapsed / expanded, L collapsed, and Disabled (no actions).
+  - **Mixed SegmentedControl** (M, `.Segment` instances):
+    - **Day:** a joined group [Work (briefcase, selected) | Free (plant)] + standalone Travel (route), Sick (virus).
+    - **Habits:** standalone 7 AM / Strength / Cardio / **Social media post** (selected) / No sweets + a joined group [0 drinks | **1 drink** | 2–4 | 5+].
+    - **Topic / Tags:** label + IconButton Secondary M `plus`.
+    - Joined = first segment `Show start border`, the rest `Show divider`; standalone = `Show start border`.
+  - **Open:**
+    - **Structure:** SegmentedControl gets an **`Items` slot** (wrapping, gap `Space/8`), replacing `Show segment 3–5`. It accepts a new **`.SegmentedControl/Group`** (joined `.Segment`s, one choice), standalone `.Segment`s (toggles) and an IconButton (add).
+    - **Size L (56)** is needed (Eki's screenshot is L; `.Segment` has S / M only).
+    - **Naming:** with independent toggles mixed in, the container is no longer strictly a "segmented control" (single choice). Alternatives: keep the name, or a `ChoiceGroup` / `ToggleGroup` container with SegmentedControl = one joined group.
