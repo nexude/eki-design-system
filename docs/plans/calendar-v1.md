@@ -1,0 +1,60 @@
+# Calendar v1: plan
+
+**Status:** draft, waiting for Eki · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Brief (Eki):** the calendar should work on its own as an element on pages, not only inside DateInput.
+
+## Current state (read 2026-11-08)
+
+| Component | Variants | Instances | Notes |
+|---|---|---|---|
+| `Calendar` | 1 | **0** (DateInput doesn't nest it) | 312 × 353, `Surface/Background` fill, padding 16 (raw). Header: two Tertiary M buttons ("Jan ▾", "2026 ▾") + prev / next IconButtons M. Weekdays `Label/M Medium` `Text/Secondary` (MO–SU, Monday first). 6 week rows × 7 cells. No properties. |
+| `.Calendar date number` | 3: `State` Default / **Picked date** / Disabled | 42 (inside Calendar) | 40 × 40, `UI/M`; Picked = **`Surface/Brand`** fill + `Text/Inverse` (brand on selection, against §3); `Current date` = a 4 px dot; `Focus` = an **outset** rect (clipped / overlapping in a grid); no hover, pressed, range or outside-month state |
+| `Year browser` | 1 | 0 | prev / next + "2026" |
+
+Nothing outside the DateInput page uses them, so the family can be rebuilt from scratch.
+
+## What changes when the calendar lives on pages
+- It may sit **inline** (no surface, on the page background) or in a **popover** (DateInput, a date-range filter): two surfaces.
+- Page uses need a **larger size**, **week numbers** (common in Finland), **range** selection (bookings, reports) and **markers** (days with events / availability).
+- Month / year jumping needs real views, not two dropdown buttons.
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| K1 | Rebuild or convert | **Rebuild from scratch** (new keys); delete the old Calendar, `.Calendar date number` and `Year browser` at the end. | No instances in use. |
+| K2 | **Public Calendar + private cell** | **`Calendar`** (public) and **`.Calendar/Day`** (private cell); the month and year pickers are views of Calendar, not separate components. | One thing to find; the cell carries the states. |
+| K3 | **Surface** | `Surface` = **None** (inline on a page) / **Raised** (popover: `Surface/Raised`, `Border/Input` on `Component/Stroke`, Shadow M, `Space/8` padding, like Menu). | Same component inline and in DateInput's popover. |
+| K4 | **Sizes** | `Size` **M** (40 px cells, 280 wide grid) and **L** (56 px cells, 392) on `Component/Height`. | M fits a popover; L reads on a page and is touch-friendly. S (24) is too small to tap. |
+| K5 | **Header** | One **title button** ("NOVEMBER 2026" + `chevron-down`, Tertiary) that switches to the month / year view, plus prev / next IconButtons (Tertiary, `chevron-left` / `chevron-right`). | One control instead of two dropdowns; the views replace `Year browser`. |
+| K6 | **Views** | `View` = **Days** / **Months** (3 × 4 grid: JAN–DEC) / **Years** (3 × 4: a 12-year page). Month / year cells use the same cell look as days. | The old header dropdowns and `Year browser` become proper pickers. |
+| K7 | **Day cell** (`.Calendar/Day`) | `State` Enabled / Hover / Pressed (state layer) / Disabled (`Text/Disabled`, struck through optional) × **`Selection`** None / **Selected** / **Range start** / **In range** / **Range end**; booleans **`Today`** (a 1 px `Border/Contrast` inset outline), **`Marker`** (a 4 px dot under the number), **`Focus`** (an **inset** 2 px ring). Selected = **`Surface/Inverse` + `Text/Inverse`** (neutral, like a checked checkbox); In range = `Surface/Strong` band with `Text/Primary`; range start / end = Selected with the band continuing on one side. Number `UI/S` (M) / `UI/M` (L). | Neutral selection (§3), the state layer from §4, and the inset ring that works in a dense grid. |
+| K8 | **Outside-month days** | **Blank** cells (no number) by default; the grid is always 6 rows so the height never jumps. | Cleaner, and avoids "which month is this 31" questions. Alternative: dimmed numbers in `Text/Secondary`. |
+| K9 | **Weekdays and week numbers** | Weekdays `Label/XS` (M) / `Label/S` (L) Medium, `Text/Secondary`, Monday first. **`Show week numbers`** (off) adds a narrow left column (`UI/XS` / `UI/S`, `Text/Secondary`). | Finnish calendars use week numbers; off keeps the default compact. |
+| K10 | **Footer** | **`Show footer`** (off): Tertiary "Today" on the left, Secondary "Cancel" + Primary "Apply" on the right, for popover range pickers that apply on confirm. | Single-date pickers apply on click; ranges often need a confirm step. |
+| K11 | **Selection modes** | Not a Calendar variant: designers set day cells to Selected / Range start / In range / Range end. The docs show single, range and multiple. | Keeps the Calendar matrix small (Size × Surface × View). |
+
+**Variant counts (estimate):** `Calendar` 2 sizes × 2 surfaces × 3 views = **12**. `.Calendar/Day` 2 sizes × 4 states × 5 selections = **40** (+ an `Outside` blank variant per size).
+
+## Out of scope
+- Time pickers, multi-month layouts (two months side by side: compose two Calendars), localisation beyond Monday-first (code concern).
+- DateInput stays as built (the calendar button opens a Calendar with `Surface=Raised` under the field).
+
+## Steps (each needs a "proceed")
+1. **Spike in the Playground:** `.Calendar/Day` states and selections, Calendar M / L inline and raised, the month / year views, week numbers, a range example, a marker example; Light / Dark.
+2. **`.Calendar/Day`** in the library.
+3. **`Calendar`** (12 variants).
+4. **Delete** the old Calendar, `.Calendar date number`, `Year browser` (listed first).
+5. **Verify + docs:** verifier, contrast, override tests; a **Calendar page** (the calendar becomes a public component with its own page); DateInput's Usage updated; Conventions, audit, skill.
+6. **Eki publishes.**
+
+## Risks
+- 42 cells per Calendar variant × 12 variants is a heavy set; building it from one template variant keeps it consistent.
+- In-range bands next to selected ends need the cells to touch (no gaps), so the grid has no column gap.
+
+## Open questions
+- K8: blank or dimmed outside-month days?
+- K10: is a footer needed in your use cases, or do all pickers apply immediately?
+- Any page use that needs more than markers (e.g. text in the cells, like prices or availability counts)?
+
+## Log
