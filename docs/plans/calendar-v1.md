@@ -1,6 +1,6 @@
 # Calendar v1: plan
 
-**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); steps 1–4 done · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); steps 1–5 done, awaiting publish · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
 **Brief (Eki):** the calendar should work on its own as an element on pages, not only inside DateInput.
 
 ## Current state (read 2026-11-08)
@@ -123,3 +123,26 @@ All as recommended, with: `Year browser` kept as a separate period stepper (late
   - **`Year browser` (`17003:51580`) kept.** It's now the only item in the DateInput page's "Calendar parts" frame (`17474:20284`). The frame's header text still describes the calendar; it gets renamed and re-described in step 5.
 - **2026-11-08 · Title icons (Eki):** the title button has **no chevron**. Instead it shows a **start icon for the current view**: `calendar-week` (Days), `calendar-month` (Months), `calendar-time` (Years). Eki set this on the M None variants; I propagated it to the other 9.
   - Also found: **`Show week numbers` now defaults to off** (Eki's change in the library). Kept as the design. Default sizes are now M 280 × 320 and L 392 × 440, and every view still matches.
+- **2026-11-08 · Step 5: verify + docs.**
+  - **Token fix:** the In range band was `Surface/ActiveOverlay`, which Conventions §3 lists as **retired** (my miss in step 1). It's now a `Range` layer: `Graphic/Primary` at `Opacity/Pressed` (12 %), the state-layer recipe on current tokens. A side effect: the band (12 %) is now a little darker than hover (8 %), so the two are no longer identical. Both sets now use 0 retired tokens.
+  - **Contrast:**
+
+    | Pair | Result |
+    |---|---|
+    | Day numbers on Background / Raised | 14.5–19.8:1 |
+    | Text on the in-range band | 10.0–15.1:1 |
+    | Selected | 21:1 |
+    | Weekdays / week numbers (`Text/Secondary`) | 4.8–6.9:1 |
+    | Disabled numbers (exempt) | 4.9–6.8:1 |
+    | Today outline | 14.5:1 or more |
+    | Focus ring | 4.2–6.9:1 |
+
+    - **Weak spot:** the band against its background is only 1.3–1.45:1, below 3:1 for non-text. A range is still readable through the Selected ends (21:1) and `aria-selected`, and the band is extra. Noted for Eki.
+  - **Calendar page** (`17509:15456`), cloned from the ListItem page template:
+    - Component frame `17516:17352`: header, both sets; the Calendar set is re-laid out with views as columns and Size / Surface as rows.
+    - Specifications `17516:18255`: Views, Selection (single, range, multiple, min date), Options (week numbers, markers, footer), Day cell (10 states), Size.
+    - Usage `17516:21047`: when to use, anatomy and size, selection and states, in code.
+  - **DateInput page:**
+    - The Usage line now names `Calendar` (Surface Raised, same Size).
+    - The "Calendar parts" frame is renamed **Year browser**, with a draft description.
+  - **Repo and Figma Conventions page:** §6 (DateInput row), a new §6c Calendar (Figma section after 6b), migration notes; the audit (item 12b); the skill.

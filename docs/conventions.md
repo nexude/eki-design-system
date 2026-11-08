@@ -180,7 +180,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   | SearchInput | 8 (no `Status`) | search icon at the end of the `Input`, separate `Clear` button (`Show clear`); label off by default |
   | PasswordInput | 20 | separate show / hide button, exposed (swap its icon to `eye-off`); value dots by default |
   | NumberInput | 20 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
-  | DateInput | 20 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; the Calendar is a separate component |
+  | DateInput | 20 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
   | PhoneInput | 20 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
   | Select | 20 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags`, the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
   | SelectionGroup | 8 (`Type` × `Direction` × `Status` None / Danger) | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field |
@@ -208,6 +208,15 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
 - **Menu:** one component for actions, single / multi select and Select's dropdown: `Surface/Raised`, `Border/Input` on `Component/Stroke`, Shadow M, sharp; an **`Items` slot** (`.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`); `Show search`; `Content` Items / Loading / Empty / Error. Opened menus are absolutely positioned under their trigger and cover what's below.
 - **Menu item vs ListItem:** transient choice from a trigger → Menu; part of the page (settings, navigation lists) → ListItem.
+
+## 6c. Calendar
+
+`Calendar` (public) and `.Calendar/Day` (private cell), 2026-11-08:
+- **Calendar:** `Size` M (40 px cells, 280 × 320) / L (56 px, 392 × 440) × `Surface` None (inline) / Raised (popover: `Surface/Raised`, `Border/Input` on `Component/Stroke`, Shadow M, `Space/8` padding) × `View` Days / Months / Years (a decade). `Show week numbers` (off; ISO, a 24 / 32 px column) and `Show footer` (off; Today / Cancel / Apply). Every view has the same size.
+- **Header:** Tertiary title button with a start icon for the current view (`calendar-week` / `calendar-month` / `calendar-time`), no chevron; it switches Days › Months › Years. Previous / next Tertiary IconButtons.
+- **Grid:** weekdays `Label/XS` / `S` Medium `Text/Secondary`, Monday first; always 6 rows; days outside the month are **blank**; no gaps between cells.
+- **Cell:** `State` Enabled / Hover / Pressed / Disabled / Blank × `Selection` None / Selected / In range × `Today` False / True. Number `Label/S` / `M` Medium (Bold when Today). **Selected** `Surface/Inverse` + `Text/Inverse` (neutral). **In range** a `Graphic/Primary` band at `Opacity/Pressed`. Hover / Pressed the state layer (`Graphic/Inverse` on Selected). **Today** bold + 1 px inset `Border/Contrast`. `Marker` a 4 px dot. `Focus` an inset 2 px ring.
+- **Selection:** set on the cells (single, range = Selected ends + In range, multiple). Applies on click; the footer is for confirm-style pickers.
 
 ## 7. Lifecycle
 
@@ -250,6 +259,6 @@ The first line of every component description is `Status: <status>`.
 ### Migration notes (remove when done)
 - `Component/Stroke` is bound on Button (Secondary), Tag and every input on the section 6 anatomy.
 - `Component/Stroke-Selected` is bound on Tag, SegmentedControl, RadioButton and every input on the section 6 anatomy.
-- `.Select menu`, Menu, `.Multiselect.Tags` and Calendar keep their old look until the Menu / Calendar passes.
+- `.Multiselect.Tags` keeps its old look until its pass (Menu and Calendar are done). `Year browser` (DateInput page) is a draft until its own pass.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
