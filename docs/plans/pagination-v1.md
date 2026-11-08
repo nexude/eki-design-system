@@ -1,6 +1,6 @@
 # Pagination v1 (with Year browser): plan
 
-**Status:** draft, needs sign-off · **Scope:** `Pagination` (`13238:147242`) and `.Pagination number` (`13238:147195`) on the Pagination page; `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (icon-only arrows; Calendar-style square cells; Year browser = Compact; page size included now); step 1 done · **Scope:** `Pagination` (`13238:147242`) and `.Pagination number` (`13238:147195`) on the Pagination page; `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
 **Brief (Eki):** rework Pagination together with the Year browser. The Year browser should just be a variant of Pagination. Model it on Astryx's Pagination.
 
 ## Current state (read 2026-11-08)
@@ -53,7 +53,7 @@ A period stepper ("‹ 2026 ›", "‹ November 2026 ›", "‹ Week 46 ›") ha
 | P7 | **Pages count and truncation** | The Pages type holds the cells in a **`Pages` slot** (as Menu's `Items`): default `1 … 4 [5] 6 … 10` (7 slots, `siblingCount` 1). Designers add or remove cells and set any cell to Ellipsis. | Matches what code renders (at most 7 slots). The slot covers 3 pages as easily as 300. |
 | P8 | **Readouts** | Count: "21–30 of 100". Compact: "Page 3 of 10" (or "2026"). Both in **`UI/S` / `UI/M`** `Text/Primary`, from a **`Readout`** text property. | Astryx's readouts, EDS text styles. |
 | P9 | **Input type** | A visual "PAGE" label (`Label/S` / `M Medium`), a small **built-in input** (the §6 `Input` part: `Border/Input`, `Component/Stroke`, 56 / 72 wide, centred value, `Focus` ring), and "/ 10". First / last on. No nested NumberInput: its steppers and field parts would be noise here. | Astryx's input type in EDS's field look. |
-| P10 | **Dots type** | Dots in a **`Dots` slot** (default 5). **8 px dots inside a 24 px touch target** (fixing Astryx's gap); current = `Surface/Inverse`, others = `Border/Strong` (or the hover state layer). Previous / next stay. | Carousels and onboarding. |
+| P10 | **Dots type** | Dots in a **`Dots` slot** (default 5) of a private **`.Pagination/Dot`** (Size × Selected, `Focus`). **8 / 10 px dots inside a 24 / 32 px touch target** (fixing Astryx's gap). The current dot is filled `Graphic/Primary`; the others are **hollow 1.5 px `Graphic/Secondary` rings**, so they differ by shape, not only by colour (`Border/Strong` turned out near-black in the spike). Previous / next stay. | Carousels and onboarding. |
 | P11 | **Page size** | **`Show page size`** (off) on **Pages** and **Count**: "ITEMS PER PAGE" + a Select (Size matched) at the start. | Tables need it; off keeps the default clean. |
 | P12 | **Size** | `Size` **M** (40) / **L** (56), set as Size modes. No S: 24 px page cells are too small to tap. The old Desktop / Mobile axis goes. On narrow screens use Compact, or let it wrap. | §2 bans Desktop / Mobile; same sizes as Calendar. |
 | P13 | **Width** | **`Width`** Hug / Fill on every type. Fill = previous at the start, next at the end, the middle centred. | Covers the Year browser layout and full-width table footers. |
@@ -80,4 +80,29 @@ A period stepper ("‹ 2026 ›", "‹ November 2026 ›", "‹ Week 46 ›") ha
 - Slots (Pages, Dots) need the instance-slot handling from Menu (append through `slot.children`). Building from one template keeps the variants consistent.
 - Width Fill + a slot: the middle group has to hug while the row fills. Check this in the spike.
 
+## Decisions (Eki, 2026-11-08)
+- Arrows icon-only.
+- Page cells in the Calendar style.
+- Year browser = Compact.
+- **Page size included now.**
+- Everything else as recommended.
+
 ## Log
+- **2026-11-08 · Step 1 (spike)** in the Playground, page "Pagination spike":
+  - `.Pagination/Page (spike)` (`972:4848`, 16 variants). `Size` M / L × `State` Enabled / Hover / Pressed × `Selected`, plus Disabled and **Ellipsis**.
+    - Hugs with a min width of `Component/Height` and `Space/8` side padding, so "100" or "1000" fit.
+    - Number `Label/S` / `M Medium`. Selected `Surface/Inverse` + `Text/Inverse`. State layer (`Graphic/Inverse` on Selected). Inset `Focus`. Ellipsis "…" in `Text/Secondary`, not interactive.
+  - `.Pagination/Dot (spike)` (`972:4861`, 4 variants): hollow / filled, explained in P10 above.
+  - `Pagination (spike)` (`974:7385`, 20 variants): `Type` Pages / Count / Compact / Input / Dots × `Size` M / L × `Width` Hug / Fill.
+    - Fill widths are 640 (M) / 800 (L); the middle part stretches and centres.
+    - Previous / next and first / last (`chevrons-left` / `-right`) are IconButton Tertiary Neutral, at the pagination's size.
+    - Page size: an "ITEMS PER PAGE" label (`Label/S` / `M Medium`) and a Select (96 / 120, no label, value 10), with `Space/16` before the arrows.
+    - Readouts `UI/S` / `UI/M`.
+    - Input: "PAGE" label, a 56 / 72 bordered box (`Surface/Raised`, `Border/Input` on `Component/Stroke`, outset `Focus input` ring) and "/ 10".
+    - Properties: `Show page size`, `Show first / last` (both off), and the texts `Range`, `Readout`, `Page`, `Total`.
+    - Figma shows each property only on the variants that use it.
+  - Board in Light / Dark (9 examples): page 5 of 10; first page with Previous disabled; table footer (Count + page size, Fill); year stepper (Compact Fill 320, "2026"); month stepper ("November 2026"); Compact and Input with first / last; Dots; L Pages + page size, Fill.
+  - **Open:**
+    - **Fill with page size:** the arrows spread to the edges, so in a table footer Previous and Next end up far apart.
+    - **`Show first / last` defaults off on Input too:** one boolean can't have a different default per variant (Astryx has it on for Input).
+    - Slots (Pages, Dots) aren't in the spike yet; they get built and tested in steps 2 and 3.
