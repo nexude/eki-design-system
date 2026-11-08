@@ -100,6 +100,11 @@ The Figma libraries below are canonical. Eki maintains them.
 - A frame moved out of a horizontal wrapper can keep **Fill** height; in a hugging vertical parent that pins the parent at its old height. Set moved children to Hug.
 - Cloning a frame that contains a component set clones the set too (a new duplicate set); remove it from the clone straight away.
 
+- **Replacing a main component's slot contents wipes instance overrides** on those slot layers (labels, selection). Before touching a main's default slot children, record each live instance's slot content and rebuild it afterwards.
+- **One-line truncation on a text layer:** set `layoutSizingHorizontal='FILL'`, then `textAutoResize='HEIGHT'`, then `textTruncation='ENDING'`, then `maxLines=1`, in that order. Setting truncation on an auto-width text flips it to a fixed `TRUNCATE` box. A text with `layoutAlign='STRETCH'` refuses `WIDTH_AND_HEIGHT` until it's set to `INHERIT`.
+- **Gradient stops bound to colour variables become opaque** (the variable's alpha wins). For a tokenised fade, put a token-filled rectangle under an alpha-gradient mask (`isMask`, `maskType='ALPHA'`).
+- The EDS text styles bind `Font/UI` and `Text/Size/*`, so every styled text reports `fontFamily` / `fontSize` bound variables. That's not a raw binding.
+
 ## Tokens
 Variables live in four layers:
 
@@ -173,6 +178,10 @@ Variables live in four layers:
     - Icon-only arrows; `Show page size` (Pages, Count); `Show first / last` (Compact, Input).
     - Pages and Dots are slots of `.Pagination/Page` (the Calendar cell look; `State=Ellipsis`) and `.Pagination/Dot` (filled current, hollow others). Slot cells keep their own Size.
     - **Year browser / period stepper = `Type=Compact`** with `Readout` "2026" / "November 2026", usually Width Fill. Table footers use Hug.
+- **Tabs (2026-11-08):** neutral underline.
+    - `.Tab`: `Selected` + `State`; optional icon; Count = Informative Tag S. Selected = Bold + `Graphic/Primary` indicator (`Component/Stroke-Selected`).
+    - `Tabs`: Hug / Fill, a slot, `Show divider`, `Show overflow` (fade + "More tabs"; `Surface/Raised` in cards).
+    - In code, Fill = `flex: 1 1 auto` and a tab's min width = its bold width. Tabs switch views; SegmentedControl switches modes.
 - **SegmentedControl:** single choice of 2–5 (view modes, filters of the same content; not Tabs, not multi-select). Group `Label` + `Required` like inputs. Select a segment through its nested instance and turn off `Show divider` on the segment before it. `Show segment 3–5` set the count, `Width` Hug / Fill. A disabled segment keeps `Border/Input`. In code it's a radio group, and hover / focus go around the individual segment.
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.

@@ -460,7 +460,12 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - Private `.Pagination/Page` (Calendar-style cell, Ellipsis state) and `.Pagination/Dot` (hollow / filled, 24 / 32 px target).
     - **Year browser = `Type=Compact`.**
     - The old Pagination (Desktop / Mobile axis, brand selection, retired tokens), `.Pagination number` and `Year browser` are deleted.
-13. - [ ] **Tabs.** Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
+13. - [x] **Tabs v1** (`docs/plans/tabs-v1.md`, published 2026-11-08). Converted in place (keys kept: Card and EDS Overview nest it):
+    - Neutral underline (option A of four, chosen in the Playground).
+    - `.Tab`: 14 variants (Size × Selected × State); optional icon and Informative Tag count; inset focus.
+    - `Tabs`: `Show divider` rail, `Show overflow` (a masked fade replacing the raw-gradient scroll button).
+    - Fill truncates labels in Figma; in code, Fill shares leftover space and a tab's min width is its bold width.
+    - Original item text: Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
 14. - [ ] **Notification.** Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
 15. - [ ] **Tooltip.** The component today is a 24 px trigger icon with the bubble absolutely positioned. Build the **bubble** as the component, with a `Placement` property. Remove the `Hide tooltip` variant, merge "Tooltip small" in as `Size`, apply the `Shadow` style (raw today).
 16. - [ ] **Dialog.** Split `Type` into `Tone` (Neutral / Danger) and `Show scroll`. Use the `Scrollbar` component instead of the hand-drawn 3.5 px handle. Give the title a text style (hardcoded IBM Plex Sans today). Size modes.

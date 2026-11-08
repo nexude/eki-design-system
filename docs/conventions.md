@@ -234,6 +234,22 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Dots:** 8 / 10 px in a 24 / 32 px target. The current dot is filled `Graphic/Primary`; the others are hollow `Graphic/Secondary` rings.
 - **Period stepper (the old Year browser):** `Type=Compact` with the `Readout` text ("2026", "November 2026"). Width Fill puts the arrows at the edges. Table footers use Hug.
 
+## 6e. Tabs
+
+`Tabs` and `.Tab` (converted in place, keys kept), 2026-11-08. Neutral underline (option A), after Astryx:
+- **`.Tab`:** `Size` M / L × `Selected` False / True × `State` Enabled / Hover / Pressed / Disabled.
+  - Parts: optional `Start icon` › `Label` › optional `Count` (an exposed Informative Tag, Size S).
+  - Label: uppercase `Label/S` / `M` Medium in `Text/Secondary`. Selected: **Bold** `Text/Primary` + a `Graphic/Primary` indicator on `Component/Stroke-Selected` (2 / 4 px). Never brand.
+  - State layer for hover / pressed; inset `Focus` ring; Disabled = `Text/Disabled` with no state layer.
+- **`Tabs`:** `Size` × `Width` Hug / Fill; a `Tabs` slot.
+  - `Show divider` (on): one `Border/Subtle` rail drawn by the strip, not by each tab.
+  - `Show overflow` (off): an end fade (`Surface/Background` under an alpha mask) + a "More tabs" IconButton. Use `Surface/Raised` inside cards.
+- **Width:**
+  - In Figma, Fill = equal widths with one-line, truncated labels.
+  - In code, Fill shares the leftover space (`flex: 1 1 auto`).
+  - **A tab's minimum width is its selected (bold) width**, so selection never shifts the layout (a hidden bold copy of the label reserves it).
+- **Tabs vs SegmentedControl:** Tabs switch views or sections. SegmentedControl switches a mode or filter of the same content.
+
 ## 7. Lifecycle
 
 | Status | Meaning |
