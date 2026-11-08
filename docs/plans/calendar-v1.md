@@ -1,6 +1,6 @@
 # Calendar v1: plan
 
-**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); steps 1–2 done · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); steps 1–3 done · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
 **Brief (Eki):** the calendar should work on its own as an element on pages, not only inside DateInput.
 
 ## Current state (read 2026-11-08)
@@ -90,3 +90,27 @@ All as recommended, with: `Year browser` kept as a separate period stepper (late
   - Properties `Day` (text), `Today`, `Marker`, `Focus`.
   - Square on `Component/Height` (Size mode set per variant). Text `Label/S Medium` / `Label/M Medium`. Selected `Surface/Inverse` + `Text/Inverse`; In range `Surface/ActiveOverlay`. State layer `Graphic/Primary` (`Graphic/Inverse` on Selected) at `Opacity/Hover` / `Opacity/Pressed`. Today 1 px inset `Border/Contrast`; Marker 4 px dot (`Graphic/Inverse` on Selected, `Text/Disabled` when disabled); Focus 2 px inset `Border/Focus` (none on Disabled).
   - Verified: no raw fills or strokes, sizes bound, text styled. Override test (Today, Marker, Focus, Day text on M / L, Selected / In range / Disabled) renders correctly.
+
+- **2026-11-08 · Step 3: `Calendar`** (set `17512:17509`, Calendar page), 12 variants:
+  - `Size` M / L × `Surface` None / Raised × `View` Days / Months / Years.
+  - Booleans: **`Show week numbers` (on)**, `Show footer` (off).
+  - Built from the spike with Eki's edits:
+    - Header: Tertiary title Button with `chevron-down`, plus prev / next Tertiary IconButtons. Labels per view: month / year / decade.
+    - Weekdays and week numbers `Label/XS` / `Label/S` Medium `Text/Secondary`.
+    - Days: a 6 × 7 grid of `.Calendar/Day` (blank outside days; Today on the 8th).
+    - Months: 4 × 3. Years: a decade, 5 × 2. Both use stretched cells.
+    - Footer: Tertiary "Today", plus Secondary Neutral "Cancel" and Primary Brand "Apply".
+    - Raised: `Surface/Raised`, `Border/Input` on `Component/Stroke`, Shadow M, `Space/8` padding.
+  - **Equal size in every view:** in Months / Years the `Body` has a fixed height (272 M / 376 L) with half-width week-number spacers on each side, linked to `Show week numbers`. Sizes:
+
+    | | Week numbers on | Week numbers off | Footer on |
+    |---|---|---|---|
+    | M | 304 × 320 | 280 wide | 368 tall |
+    | L | 424 × 440 | 392 wide | 504 tall |
+
+    Raised adds 18 / 20 px. The footer adds the same height in every view. (A first version fixed the whole component's height, which would have squashed Months / Years when the footer was on; fixed before moving on.)
+  - Verified:
+    - No raw fills or strokes; every text is styled.
+    - Overrides on day cells (Selected, In range) survive switching Surface and Size.
+    - The week-number and footer toggles resize every view consistently.
+    - Switching View drops cell overrides. Expected: the cells are different layers.
