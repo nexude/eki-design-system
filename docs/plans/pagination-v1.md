@@ -1,6 +1,6 @@
 # Pagination v1 (with Year browser): plan
 
-**Status:** signed off 2026-11-08 (icon-only arrows; Calendar-style square cells; Year browser = Compact; page size included now); step 1 done · **Scope:** `Pagination` (`13238:147242`) and `.Pagination number` (`13238:147195`) on the Pagination page; `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (icon-only arrows; Calendar-style square cells; Year browser = Compact; page size included now); steps 1–5 done, awaiting publish · **Scope:** `Pagination` (`13238:147242`) and `.Pagination number` (`13238:147195`) on the Pagination page; `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
 **Brief (Eki):** rework Pagination together with the Year browser. The Year browser should just be a variant of Pagination. Model it on Astryx's Pagination.
 
 ## Current state (read 2026-11-08)
@@ -127,3 +127,20 @@ A period stepper ("‹ 2026 ›", "‹ November 2026 ›", "‹ Week 46 ›") ha
   - Re-checked right before deleting: `Pagination (old)` (2 instances), `.Pagination number (old)` (39) and `Year browser` (0). Every instance was inside the old docs frames; none were anywhere else.
   - Removed the old Pagination page frames (Pagination, Examples, Specifications, Subcomponents) with the old sets inside them, and the **Year browser** frame on the DateInput page.
   - The Pagination page now holds only the three new sets; the DateInput page is back to DateInput / Specifications / Usage.
+- **2026-11-08 · Step 5: verify + docs.**
+  - **Contrast:**
+
+    | Pair | Result |
+    |---|---|
+    | Page numbers and readouts | 14.5–19.8:1 |
+    | Ellipsis and hollow dots (`Text` / `Graphic/Secondary`) | 4.8–6.9:1 (above 3:1 for non-text) |
+    | Current page / current dot | 14.5:1 or more |
+
+    - The page-input box border is `Border/Input`: the known 2.97:1 on Light Background, as on every input.
+  - **Pagination page** rebuilt from the ListItem template:
+    - Component frame `17526:15744`: the cell and dot sets in a row, then the 20-variant set.
+    - Specifications `17526:17042`: Types; Period stepper (year Fill 320, month, week); Options (page size, first / last, first page, few pages via the slot, Fill); Page cell and dot (10 states); Size.
+    - Usage `17526:18153`: when to use each type, anatomy, Fill vs Hug, setting cell Size, states, the a11y contract.
+  - **Cross-links:** Calendar Usage now points to Pagination Compact for period stepping.
+  - **Figma Conventions page:** new section **6d · Pagination**; the migration note says the Year browser is now Pagination Compact.
+  - **Repo:** Conventions §6d + migration note; audit 12c (and Phase 6 Pagination ticked off); skill.

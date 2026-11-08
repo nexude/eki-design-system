@@ -454,7 +454,12 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - Week numbers and the footer are optional.
     - A private **`.Calendar/Day`** (42 variants: State × Selection None / Selected / In range × Today, Bold).
     - Neutral selection. The in-range band follows the state-layer recipe.
-    - The old Calendar and `.Calendar date number` are deleted. `Year browser` is kept as a draft for its own pass.
+    - The old Calendar and `.Calendar date number` are deleted. `Year browser` is kept as a draft for its own pass; it was later folded into Pagination (12c).
+12c. - [x] **Pagination v1** (`docs/plans/pagination-v1.md`, 2026-11-08). Rebuilt from scratch on Astryx's Pagination model:
+    - `Pagination`: 20 variants, `Type` Pages / Count / Compact / Input / Dots × Size × `Width` Hug / Fill; page size and first / last options; Pages and Dots slots.
+    - Private `.Pagination/Page` (Calendar-style cell, Ellipsis state) and `.Pagination/Dot` (hollow / filled, 24 / 32 px target).
+    - **Year browser = `Type=Compact`.**
+    - The old Pagination (Desktop / Mobile axis, brand selection, retired tokens), `.Pagination number` and `Year browser` are deleted.
 13. - [ ] **Tabs.** Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
 14. - [ ] **Notification.** Replace `Type` (5 values) × `Size=Default|M` with `Type` = Inline / Toast × `Status` = Info / Success / Warning / Danger × `Emphasis` = Subtle / Strong (Astryx tiers). Align the close button.
 15. - [ ] **Tooltip.** The component today is a 24 px trigger icon with the bubble absolutely positioned. Build the **bubble** as the component, with a `Placement` property. Remove the `Hide tooltip` variant, merge "Tooltip small" in as `Size`, apply the `Shadow` style (raw today).
@@ -497,7 +502,7 @@ Findings are kept here so nothing gets lost. Per Q1, re-spec these rather than p
   - SelectionGroup: `Property` → Orientation, orphaned `Checkbox/…/Bussi`, Rajdhani ×8
   - Fieldset: suspect Height binding
 - **Table:** Zebra variants use 10 orphaned `.Table.Column/Dark/*`, 144 hidden cells.
-- **Pagination:** dead `Show 2nd row`, gaps 60 / 1 px, radius 40/48.
+- [x] ~~**Pagination:** dead `Show 2nd row`, gaps 60 / 1 px, radius 40/48.~~ Done in Pagination v1 (12c).
 - **Breadcrumb:** sizes named with px, padding 18/20, matrix 5/9. Uses 26 `.NavigationLink` instances (deprecated 2026-11-01): swap them to Link in the rework.
 - **Cards:** Text, Image and Section card overlap with Linkbox. Decide on one Card with slots.
 - **SideNavigation:** `Theme=Light`, duplicate `.Menu item`, matrix 6/18.
