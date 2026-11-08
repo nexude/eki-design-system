@@ -127,3 +127,20 @@
   - **Footer** (`Show footer`): keyboard hints `↑` `↓` Navigate · `↵` Select · `Esc` Close as **Informative Tags S** + `UI/XS` `Text/Secondary` labels.
   - **Verified:** 0 raw paints, all text styled, one Results slot per instance.
   - Fixed during the build: the Empty message said "zebra invoice" while the shared `Value` property showed "proj"; it's now a generic "No results".
+- **2026-11-08 · Step 4: migrate + delete.**
+  - **Swapped all 16 old Dialog instances** to the new `Dialog`, keeping their titles: 12 on the Dialog page's Examples frame, 1 on Foundation, 3 on EDS Overview.
+
+    | Old | New |
+    |---|---|
+    | Confirm / Info | Standard (Info hides the secondary action) |
+    | Danger | Alert Danger |
+    | Scrollable * | Standard Overflow |
+
+    Sizes kept; body text copied into the Body slot for non-overflow ones.
+  - **Deleted:**
+    - The old Dialog docs frame (`780:12379`) with `Dialog (old)` inside it.
+    - The old **Examples** frame (`13653:53334`).
+    - **`SearchModal`** (0 instances).
+
+    The Dialog page now holds only the new `Dialog` set.
+  - **My slip:** my first delete pass used a stale Examples ID (`13653:54597`, the Notification page's Examples frame, already deleted in that pass), so it removed nothing. The correct frame was deleted in a second pass. Nothing else was touched.
