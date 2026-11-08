@@ -1,6 +1,6 @@
 # Foundations v1: inventory and plan
 
-**Status:** inspection done; decisions needed · **Scope:** every variable and style in EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) and EDS Components (`iJg1kse3qPPqQuzszoG7Qf`) · **Date:** 2026-11-08
+**Status:** decisions in (Eki, 2026-11-08); Eki made the first value and cleanup edits; next: Border/Disabled merge, Size re-map, shadow spike, F11 plan · **Scope:** every variable and style in EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) and EDS Components (`iJg1kse3qPPqQuzszoG7Qf`) · **Date:** 2026-11-08
 
 **Full per-token tables:** [`foundations-v1-tables.md`](foundations-v1-tables.md): one row per variable, colour primitive and style (281 rows).
 
@@ -407,3 +407,32 @@ Font family and size come from Brand / Responsive variables (sizes are the Deskt
   - Inventoried both files: 3 Foundations collections (181 variables), 2 local collections (33), 59 text, 3 effect and 5 grid styles.
   - Usage scan: 21,344 nodes + 7,527 instance overrides, results stored in shared plugin data (`eds.audit` / `foundscan1–3`, `foundscanOv`).
   - Contrast computed for 36 pairs.
+- **2026-11-08 · Eki's decisions and edits** (verified in Foundations):
+  - **Surface/Warning:** fine as is. Text on it is black in both modes, so it needs a mode-fixed black (`Persistent/Black`), not `Text/Primary`.
+  - **Light values changed:** `Border/Input` Light → NeutralTeal/40 (4.82 on Background) and `Border/Brand` Light → BrandTeal/40 (3.52). Eki adjusted these directly, without a spike.
+  - **Disabled:** `Text/Disabled` and `Graphic/Disabled` → Monochrome/050 in both modes. On Raised that's 4.05 Light / 3.37 Dark, now clearly weaker than Secondary (6.41 / 5.35).
+  - **`Surface/Strong` → `Surface/SelectedHover`** (temporary; the hovers still need working out).
+  - **Deleted:**
+    - `[CONTAINER]/*` (Highlight's 12 bindings detached to raw values);
+    - the `Heading/XXS` style;
+    - the S1 hover / active tokens (`*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`).
+  - **Renamed:** UI / Body / Link "Bold" → **SemiBold**. Label and Heading keep Bold (700).
+  - **Primitives:** keep them all (agreed).
+  - **F11:** move type and styles to Foundations. **Yes.**
+  - **Scan after the edits:** 0 bindings to deleted variables in EDS Components (21,344 layers).
+- **Still open after Eki's edits:**
+  - `Surface/HoverOverlay` and `Surface/ActiveOverlay` still exist (0 component uses).
+  - `Surface/SelectedHover` still outputs `var(--color-surface-inverse)`.
+  - `Surface/Selected` (Brand, 0 uses) sits next to the neutral `Surface/SelectedHover`.
+  - `Surface/PrimaryTransparent`: 0 uses.
+- **Asked of Claude:**
+  - **Merge** `Border/DisabledStrong` + `Border/DisabledSubtle` → one **`Border/Disabled`** with the DisabledStrong values (Monochrome/060 / 040).
+  - **Re-map the stale Size collection copy.** Dry run:
+    - 2,919 explicit Size-mode settings (2,430 in components, 489 in docs) point at the old copy `…/4:61`. Another 2,481 instance sublayers inherit it.
+    - 485 nodes also have the current copy `…/12:1` set, always with the same mode (0 conflicts).
+    - The mode IDs are identical, so the fix is: set the same mode on `…/12:1`, then clear `…/4:61`.
+  - **Propose a better shadow scale** for Light and Dark.
+- **Backlog (Eki):**
+  - **Container tokens:** try again later; the containers keep `Space/*` for now.
+  - **Tablet type sizes:** today they're the same as Mobile.
+  - **Hover model:** for `Surface/SelectedHover` and checked / selected hovers.
