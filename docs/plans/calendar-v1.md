@@ -121,3 +121,5 @@ All as recommended, with: `Year browser` kept as a separate period stepper (late
 - **2026-11-08 · Step 4: deleted** the old `Calendar` (`16685:58925`, 0 live instances) and `.Calendar date number` (`776:12260`), re-checked right before deleting.
   - `.Calendar date number`'s 42 instances were all inside the old Calendar, so 0 were left once it was gone.
   - **`Year browser` (`17003:51580`) kept.** It's now the only item in the DateInput page's "Calendar parts" frame (`17474:20284`). The frame's header text still describes the calendar; it gets renamed and re-described in step 5.
+- **2026-11-08 · Title icons (Eki):** the title button has **no chevron**. Instead it shows a **start icon for the current view**: `calendar-week` (Days), `calendar-month` (Months), `calendar-time` (Years). Eki set this on the M None variants; I propagated it to the other 9.
+  - Also found: **`Show week numbers` now defaults to off** (Eki's change in the library). Kept as the design. Default sizes are now M 280 × 320 and L 392 × 440, and every view still matches.
