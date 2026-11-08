@@ -1,6 +1,6 @@
 # Tabs v1: plan
 
-**Status:** signed off 2026-11-08: **option A** (neutral underline), everything else as recommended; step 2 done · **Scope:** `Tabs` (`2720:139984`) and `.Tab` (`1168:27344`) on the Tabs page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08: **option A** (neutral underline), everything else as recommended; steps 1–5 done, awaiting publish · **Scope:** `Tabs` (`2720:139984`) and `.Tab` (`1168:27344`) on the Tabs page (EDS Components) · **Date:** 2026-11-08
 
 ## Current state (read 2026-11-08)
 
@@ -122,3 +122,29 @@ If you want a contained variant later, **C** could become a `Style` = Underline 
     - 0 raw paints. The mask's gradient is intentionally raw black alpha: it's a mask, not a colour.
     - Light-mode check of Hug M / L, Fill (640) and overflow (240 wide): the fade works.
   - **Open:** in Fill, long labels wrap to two lines ("BASIC EDUCATION" in a 740 wide, 5-tab strip on Overview). Truncation or Hug are the alternatives.
+- **2026-11-08 · Width rules (Eki):**
+  - **Figma:** Fill = equal widths with one-line truncated labels (option a).
+  - **Code:** Fill shares the leftover space (option c).
+  - **New code rule:** a tab's minimum width is its selected (bold) width, so selecting never changes widths.
+- **2026-11-08 · Step 5: verify + docs.**
+  - **Truncation:**
+    - The `.Tab` label hugs on one line (auto width) by default.
+    - In Fill strips (the Fill variants' default tabs and the live Fill instances on EDS Overview), labels are Fill + one-line ellipsis: "BASIC EDUC…".
+    - Two API traps on the way, written into the skill: the order of truncation properties, and `layoutAlign=STRETCH` blocking auto width.
+  - **Contrast:**
+
+    | Pair | Result |
+    |---|---|
+    | Unselected labels (`Text/Secondary`) | 4.8:1 (Light Background) to 6.9:1 |
+    | Selected labels and the indicator (`Text` / `Graphic/Primary`) | 14.5–19.8:1 |
+
+    - The rail is decorative. Disabled labels are exempt.
+  - **Tabs page rebuilt** from the ListItem template:
+    - Component frame `17536:16205` holds both sets.
+    - Specifications `17536:17502`: tab states, icon and count, strip (Hug, Fill truncation, no divider, overflow shown on Surface/Raised), Size.
+    - Usage `17536:18476`: when to use, anatomy, states, the code rules including min width = bold width and Fill = `flex: 1 1 auto`.
+    - The old Tabs / Examples / Specifications / Subcomponents frames are deleted. They were docs only; their demo instances went with them.
+  - **Conventions:**
+    - Repo §6e; Figma Conventions page section **6e · Tabs**.
+    - Audit item 13 ticked off.
+    - Skill: Tabs entry plus four API pitfalls.
