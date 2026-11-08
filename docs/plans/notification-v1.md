@@ -96,3 +96,46 @@
     - Strong Warning needs a constant dark foreground. Strong also needs **on-colour actions**: the action and dismiss buttons can't be Tertiary Neutral on a solid status fill.
     - Fix options: a `Text/OnWarning` + `Graphic/OnWarning` token pair (or `*/OnStatus`, as the audit's Phase 1 item suggests), plus Strong-specific button colours (`Text/Inverse` labels).
     - The resize-resets-hug pitfall again (frames stuck at 40 px tall); fixed.
+- **2026-11-08 · Spike review (Eki):**
+  - **Strong postponed to v2** (Subtle only, 24 variants).
+  - **Accent = Eki's version of option C** (the Dark-board (c) row): **a 1 px `Border/{Status}` edge on one side per type**, on `Component/Stroke`, so 2 px at L.
+    - Inline: start edge.
+    - Banner: bottom edge.
+    - Toast: top edge, plus Shadow M.
+  - The Light (c) row with the full 1 px frame was my original; flagged to Eki in case the full frame was meant.
+- **2026-11-08 · Step 2: `Notification` converted in place** (`785:13972`).
+  - **Instances recorded first.** All 178 live instances (old type, status, title, text, dismiss, host, width) went into shared plugin data `eds.audit / notif-v1-instances` on the set.
+  - **Nodes reused:**
+
+    | Old variant | New variant |
+    |---|---|
+    | Small inline | Inline M |
+    | Large inline | Inline L |
+    | Basic toast | Toast M |
+    | Basic inline | Banner M |
+    | Small toast | Toast L |
+
+    Banner L was cloned new. **24 variants:** `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger (Alert → Warning, Error → Danger) × `Size` M / L.
+  - **Anatomy:**
+    - Root: horizontal, top-aligned. Padding `Component/Padding-X` on the sides and `Space/8` / `Space/12` top and bottom; gap `Component/Gap`.
+    - `Icon`: the filled status icon, `Icon/Size`, `Graphic/{Status}` (Info = Brand).
+    - `Content`: `Title` (`UI/S` / `M` Bold, linked to `Show title`) + `Text` (`UI/S` / `M`), both wrapping.
+    - `Action`: an exposed Button Tertiary S, hidden by default.
+    - `Dismiss`: IconButton Tertiary S with `x`, label "Dismiss".
+    - Surfaces `Surface/{Status}Subtle`. Width 400 / 640 (Inline, Banner; instances usually Fill) and 360 / 400 (Toast).
+  - **Properties:** `Title`, `Text`, `Show title` (new, on), `Show action` (new, off), and `Dismissible` → **`Show dismiss`** (on; the docs say to turn it off on Banners).
+  - **State re-applied to all 178 instances, 0 failures:**
+
+    | Old | New | Count |
+    |---|---|---|
+    | Small inline | Inline M, no title | 115 |
+    | Basic inline | Inline M | 22 |
+    | Large inline | Inline L | 19 |
+    | Large inline (Header page, non-dismissible) | Banner L | 5 |
+    | Basic toast | Toast M | 12 |
+    | Small toast | Toast M, no title | 5 |
+
+    Titles, texts, dismiss and fixed widths were restored.
+  - **Verified:**
+    - Visual host sweep: TextField and FileInput messages; Stepper; Section card; CookieConsent; the Header page banner.
+    - 0 raw or retired paints, no unstyled text, no raw effects (the old `Persistent/ShadowL` is gone).
