@@ -1,0 +1,74 @@
+# Tabs v1: plan
+
+**Status:** draft, styling direction open · **Scope:** `Tabs` (`2720:139984`) and `.Tab` (`1168:27344`) on the Tabs page (EDS Components) · **Date:** 2026-11-08
+
+## Current state (read 2026-11-08)
+
+| Component | Variants | Instances | Notes |
+|---|---|---|---|
+| `Tabs` | 4: `Size` L / M × `Width` Fill / Hug; a **`Tabs` slot** | 11: 5 on its page, **5 on EDS Overview, 1 inside `Card`** | Strip = the slot with `.Tab` instances, plus a hidden `scroll-button` frame (chevron + gradient with raw stops, audit item 13). No divider of its own: each tab draws its own bottom stroke. |
+| `.Tab` | 4: `Type` Unselected / Selected × `Size` L / M × **`State` Enabled only** | 76 (51 on its page, 25 on EDS Overview) | Underline tabs. Selected = **`Text/Brand` + `Label Bold` + a 2 px `Graphic/Brand` bottom stroke** (brand on selection, against §3). Unselected = **`Label Light`** `Text/Primary` + a 1 px `Border/Subtle` bottom stroke. **No hover, pressed or disabled.** `Focus` is an **outset** 152 × 60 rect (overlaps neighbours). Raw `Font/UI` / `Text/Size/*` bindings next to the text styles. No icon or count. |
+
+`Card` nests `Tabs`, so the keys matter. **Convert in place** (as Select), not rebuild.
+
+## Astryx Tab / TabList (spec, 2026-10)
+- **Underline indicator** on the selected tab only, drawn by the tab. The strip optionally has a divider rail (`hasDivider`).
+- **The selected label is semibold, and its width is reserved** (a hidden bold twin), so selection doesn't shift the layout.
+- **Hover:** a fill element. **Pressed:** an overlay. **Disabled:** muted, with no hover or pressed.
+- **Optional parts:** `icon` (+ `selectedIcon`) and `endContent` (counts, badges). Icon-only tabs are named by `label`.
+- **Patterns:**
+  - **Tabs** (`role="tablist"` / `tab` / `tabpanel`, `aria-selected`).
+  - **Navigation** (links or buttons with `aria-current="true"`).
+  - Both have **one tab stop**; arrow keys move focus, Home / End reach the ends.
+- **Overflow:** horizontal scrolling with edge fades and scroll controls. `TabMenu` groups extra tabs behind a menu button.
+- **`edge` padded / bleed:** aligns the first tab's text to the page content line.
+
+## Styling options (Playground, page "Tabs options", Light and Dark)
+
+Each option shows an M and an L strip (Overview selected, Activity hover, Members with a count, Files focused, Archive disabled) above a sample panel.
+
+| Option | Selected | Unselected | Strip / panel | Fits EDS? |
+|---|---|---|---|---|
+| **A · Underline, neutral** | `Text/Primary` Bold + **`Graphic/Primary` indicator on `Component/Stroke-Selected`** (2 px M / 4 px L) | `Text/Secondary` Medium; hover / pressed = state layer | 1 px `Border/Subtle` rail under the strip; panel has no frame | Neutral selection (§3), the lightest; clearly different from SegmentedControl (bordered segments) and from Calendar / Pagination (filled cells). The Astryx model. |
+| **B · Underline, brand** | as A, indicator `Graphic/Brand` | as A | as A | Today's look, cleaned up. **Against §3** (brand on selection). Tabs are navigation, so it can be argued, but it would be the only brand-coloured selection in the system. |
+| **C · Folder** | `Surface/Raised` tab with a `Border/Input` frame open at the bottom, joining a framed `Surface/Raised` panel | as A | `Border/Input` rail; the panel is framed | Strong "this content belongs to this tab", good inside cards. Heavier, and the panel becomes part of the component's job (or a pattern). The sharp boxes fit EDS. |
+| **D · Inverse block** | `Surface/Inverse` + `Text/Inverse` (like a Calendar day or a page cell) | as A | no rail | Bold and very clear, but it reads as a **selected chip or segment**: it competes with SegmentedControl and Pagination, and two of them on one screen would be confusing. |
+
+## Recommendation
+
+**A (neutral underline) as the one style.** It follows §3, matches Astryx, stays light inside Cards, and doesn't borrow the filled-selection look that Calendar and Pagination use for "the chosen value".
+
+If you want a contained variant later, **C** could become a `Style` = Underline / Contained axis. That's not v1.
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| T1 | Styling | **A** (see above). | |
+| T2 | Rebuild or convert | **Convert in place** (keys kept): Card nests `Tabs`, and the Overview page uses both. | Same approach as Select. |
+| T3 | `.Tab` axes | `Type` Unselected / Selected → **`Selected` False / True** (§2). `State` **Enabled / Hover / Pressed / Disabled** (Disabled only unselected). **`Focus`** = inset 2 px ring. `Size` M / L. **14 variants.** | Fills the missing states; §2 naming. |
+| T4 | Label | Uppercase **`Label/S` / `M` Medium**; **Bold** when selected (like ListItem Selected). Unselected `Text/Secondary`, selected `Text/Primary`, disabled `Text/Disabled`. Drop the Light weight and the raw `Font/*` bindings. In code, reserve the bold width (Astryx's hidden twin). | §6b row style. Light is used nowhere else. |
+| T5 | Indicator and rail | **The tab draws the indicator** (`Component/Stroke-Selected`: 2 / 4 px, `Graphic/Primary`). **The strip draws the rail** (`Show divider`, on: 1 px `Border/Subtle` under the whole strip, Fill or Hug). Tabs stop drawing their own bottom strokes. | One rail, no 1 px vs 2 px seams between tabs; Astryx `hasDivider`. |
+| T6 | Icon and count | `.Tab` gets **`Show start icon` + `Start icon`** (`Icon/Size`, `Graphic/Secondary` → `Graphic/Primary` when selected) and **`Show count` + `Count`** (`UI/S` / `UI/M` `Text/Secondary`). | Astryx `icon` / `endContent`; counts are common (Members 12). |
+| T7 | Overflow | Replace the hidden `scroll-button` frame (raw gradient) with **`Show overflow`** on `Tabs`: an end fade (`Surface/Background` → transparent, bound) plus a **Tertiary IconButton `chevron-right`**. No TabMenu in v1. | Fixes audit item 13 (raw gradient stops); same control language as Pagination. |
+| T8 | Width and sizes | Keep **`Width` Fill / Hug** and **`Size` M / L**. Fill = equal-width tabs across the strip. | Already there, used by Card. |
+| T9 | Tabs vs SegmentedControl | Docs: **Tabs switch between views or sections** (with panels, or navigation). **SegmentedControl switches a mode or filter of the same content.** | Keeps the two apart. |
+| T10 | In code | Tabs pattern (`tablist` / `tab` / `tabpanel`, `aria-selected`) or navigation pattern (`aria-current="true"`); one tab stop, arrows / Home / End; disabled tabs `aria-disabled` and skipped on activation. | Astryx contract. |
+
+## Out of scope
+- Vertical tabs (SideNavigation covers vertical lists).
+- TabMenu (overflow into a menu).
+- `edge` bleed (a code layout concern).
+- Contained style C (possible v2).
+
+## Steps (each needs a "proceed")
+1. **Options board** (done: "Tabs options" in the Playground). Eki picks a direction.
+2. **Spike** of the chosen style with real states, icon and count, overflow; Light / Dark.
+3. **`.Tab`** converted in place (14 variants; old `Type` → `Selected`).
+4. **`Tabs`** converted in place (divider, overflow, slot kept). Check that Card and the Overview instances still read right.
+5. **Verify + docs:** verifier, contrast, override tests; Tabs page (component frame, Specifications, Usage); Conventions; audit item 13; skill.
+6. **Eki publishes.**
+
+## Log
+- **2026-11-08 · Inspection and options board** (Playground page "Tabs options", Light / Dark, options A–D at M and L).
+  - Option C's selected tab still shows the strip rail under it (a seam). That would be fixed in the build if C is chosen.
