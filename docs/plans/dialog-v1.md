@@ -119,3 +119,11 @@
     - Same header / body / footer as Dialog; Shadow L.
     - Properties: `Title`, `Show close`, `Show secondary action`, `Show footer`, `Body` (slot).
   - **Verified:** 0 raw paints / effects, all text styled, one Body slot per instance.
+- **2026-11-08 · Step 3: `CommandPalette`** (`17568:16193`, **new CommandPalette page** after Checkbox), **6 variants**: `Size` M 560 / L 720 × `Content` Results / Empty / Loading.
+  - **Surface:** `Surface/Raised` + `Border/Subtle` + Shadow L, sharp.
+  - **Input row:** `search` icon (`Graphic/Secondary`) › `Value` (`UI/L` Regular at M / `UI/XL` at L; `Show value`) or `Placeholder` "Search or type a command…" › an **`Esc` Tag S**. Padding `Space/16` × `Space/12` / `Space/16`. A 1 px divider below.
+  - **Results slot:** preferred `.Menu/Item`, `.Menu/Heading`, `.Menu/Divider`, at the palette's size. The default content has Projects + Commands groups with icons and shortcuts; the first item in **Hover** is the highlighted result.
+  - **Empty:** `search-off` icon + "No results" + a hint. **Loading:** `loader-2` (Menu's spinner) + "Searching…".
+  - **Footer** (`Show footer`): keyboard hints `↑` `↓` Navigate · `↵` Select · `Esc` Close as **Informative Tags S** + `UI/XS` `Text/Secondary` labels.
+  - **Verified:** 0 raw paints, all text styled, one Results slot per instance.
+  - Fixed during the build: the Empty message said "zebra invoice" while the shared `Value` property showed "proj"; it's now a generic "No results".
