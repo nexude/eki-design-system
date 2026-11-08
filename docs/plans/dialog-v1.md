@@ -1,0 +1,74 @@
+# Dialog v1 (+ CommandPalette): plan
+
+**Status:** draft, needs sign-off · **Scope:** `Dialog` (`780:12035`) on the Dialog page (EDS Components); a new `CommandPalette`; a new `Kbd` · **Date:** 2026-11-08
+**Brief (Eki):** rework Dialog, taking a lot from Astryx. A command-palette-style search dialog is a must.
+
+## Current state (read 2026-11-08)
+
+`Dialog` is one set with 10 variants: `Type` **Confirm / Danger / Info / Scrollable info / Scrollable confirm** × `Size` **M / S**. Properties: `Title`, `Text`. Instances: 16, all docs (the Dialog page 12, Foundation 1, EDS Overview 3). **It can be rebuilt from scratch.**
+
+**Problems** (audit item 16 and the inspection):
+- **`Type` mixes three things:** tone (Danger), content (Info / Confirm) and overflow (Scrollable).
+- **Width-driven layout:** Size S stacks the buttons full width; M puts them in a row.
+- **Coloured top stripe** in `Border/Brand` / `Border/Danger`, plus brand Primary buttons.
+- **Hardcoded title:** IBM Plex Sans SemiBold 18, no style. Raw `Font/*` bindings.
+- **Hand-drawn scrollbar** instead of the `Scrollbar` component. The `Persistent/ShadowL` variable is used instead of the Shadow L style.
+- **Close:** a bare `x` icon, not an IconButton.
+- **Missing:** no body slot, no form dialog, no footer extras.
+
+## Astryx (read 2026-11-08)
+- **`Dialog`** (+ `DialogHeader`): a controlled modal (native `<dialog>` / `showModal()`).
+  - Initial focus goes to the header title. Focus returns to the invoker on close. Tab cycles inside.
+  - A `--color-overlay` dim backdrop with no blur.
+  - `purpose` = `info` / `form` / `required` decides what dismisses it: Escape, scrim click, platform close. A `required` dialog is announced as an alert dialog.
+  - A full-screen variant exists.
+- **`AlertDialog`:** the confirm / destructive dialog, plus `useImperativeAlertDialog`.
+- **`Drawer`** (+ `DrawerHeader`): a full-height side overlay with the same `purpose` rules. The close button lives in the header.
+- **`CommandPalette`:** composed inside a Dialog from `CommandPaletteInput` (a combobox query field), `CommandPaletteList` (a listbox, present only while results exist), `CommandPaletteItem`, `CommandPaletteGroup` (heading + group), `CommandPaletteEmpty` and `CommandPaletteFooter` (keyboard hints: navigate, select, close). Escape is shared with Dialog's dismissal, closing one layer at a time.
+
+## Proposed structure
+
+| Component | What | Figma variants (estimate) |
+|---|---|---|
+| **`Dialog`** | **Header** (optional icon › title `UI/L` Bold, sentence case › close IconButton) · **Body slot** (scrolls) · **Footer** (actions at the end: Secondary / Tertiary + Primary; an optional start slot, e.g. "Don't ask again"). Raised surface, sharp, **Shadow L**, no stripe. | `Type` **Standard / Alert** · `Size` **S 400 / M 560 / L 720** (+ **Full** later) · `Overflow` False / True (dividers above and below the body + `Scrollbar`) · `Tone` Neutral / Danger (**Alert only**: icon + Danger primary) → ~**10** |
+| **`CommandPalette`** | A dialog at the top centre. **Input row** (search icon › large borderless input › `Esc` Kbd) · a **Results slot** reusing **`.Menu/Item` / `.Menu/Heading` / `.Menu/Divider`** (icon, label, description, shortcut; Hover = the highlighted result) · a **Footer** of keyboard hints (`↑` `↓` navigate · `↵` select · `Esc` close). | `Size` **M 560 / L 720** × `Content` **Results / Empty / Loading** (same idea as Menu's Content) → **6** |
+| **`Kbd`** (new, small) | A keyboard key: `Label/XXS` / `XS`, `Border/Subtle` 1 px, `Surface/Raised`, min width = height. For palette hints, Menu shortcuts (today plain text) and, later, tooltips. | `Size` **S / M** → **2** |
+| *(option)* **`Drawer`** | A side sheet: full height, start or end edge, Header + Body slot + Footer like Dialog. For filters, detail panels, mobile navigation. | `Size` M 400 / L 560 × `Overflow` → **4** |
+
+**Backdrop:** not part of the components. The docs show a page frame with a `Surface/ModalOverlay` scrim (40 % black). In code: a dim, no blur.
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| D1 | Rebuild or convert | **Rebuild from scratch**; swap the 4 non-Dialog-page instances (Foundation, EDS Overview); delete the old set and docs. | Docs-only usage; every axis changes. |
+| D2 | Axes | **`Type` Standard / Alert**, **`Size` S / M / L**, **`Overflow`**, and **`Tone` on Alert only.** The old Info / Confirm / Scrollable types become: a body slot (any content) + the footer (1 or 2 buttons) + Overflow. | Splits `Type` as the audit asked. |
+| D3 | Alert dialog | Compact, **no close X** (the user must choose), an optional status icon, title + text, 2 buttons. Danger = an `alert-triangle` icon + a **Danger Primary** button. Code: `role="alertdialog"`, `purpose="required"`. | Astryx AlertDialog; destructive confirmations. |
+| D4 | Header and title | Title **`UI/L` Bold** (S / M) / `UI/XL` Bold (L), sentence case; an optional icon; close = IconButton Tertiary M. Initial focus = the title (Astryx). | Matches the Card / Notification title styles one step up. |
+| D5 | Footer layout | Buttons at the **end**, in a row, at Button **M**; an optional **start slot** (a checkbox or a link). The S-size full-width stacking goes; on narrow screens code stacks them. | One layout; responsive in code. |
+| D6 | Overflow | `Overflow=True` adds 1 px `Border/Subtle` dividers under the header and above the footer, plus the **`Scrollbar`** component in the body. The header and footer stay put. | Replaces the hand-drawn scrollbar. |
+| D7 | Surface and colour | `Surface/Raised`, 1 px `Border/Subtle`, **Shadow L** style, sharp. **No coloured stripe; Primary buttons Neutral** (Brand only if Eki wants one brand moment). | §3 neutral; the old stripe was decoration. |
+| D8 | CommandPalette results | **Reuse `.Menu/Item`** (it already has icon, label, shortcut, Hover, Selected) and `.Menu/Heading` for groups, in a Results slot. Hover = the active (highlighted) result. | No new row component; it stays in step with Menu (§6b). |
+| D9 | CommandPalette input | **Built-in borderless input row** (search icon, `UI/L` text, placeholder "Search or type a command…", `Esc` Kbd), separated from the results by a divider. Not SearchInput: the palette *is* the field. | The Astryx / Linear / Raycast pattern. |
+| D10 | Kbd | **Add `Kbd`** (S / M). Later, swap Menu items' shortcut text for Kbd (a separate small task). | Needed for the footer hints; useful system-wide. |
+| D11 | Drawer | **Include in v1 or defer?** Recommendation: **defer** to its own pass. Dialog and CommandPalette are the asked scope; Drawer reuses Dialog's anatomy, so it's cheap later. | Keeps v1 focused. |
+| D12 | Full-screen dialog | **Defer** (mobile full-screen is a code layout of `Size=L`). | Fewer variants. |
+
+## Out of scope
+- Drawer (D11), the full-screen dialog (D12), BottomSheet.
+- Toasts (Notification).
+- Popovers (Menu covers the anchored case).
+- Tooltip (parked).
+
+## Steps (each needs a "proceed")
+1. **Spike** in the Playground: Standard S / M / L with a form body; Alert neutral + danger; Overflow; a CommandPalette (Results with groups + shortcuts, Empty, Loading); Kbd; a page-with-scrim example; Light / Dark.
+2. **`Kbd`** + **`Dialog`** in the library.
+3. **`CommandPalette`** in the library.
+4. **Migrate + delete:** swap the 4 instances; delete the old Dialog and its docs (listed first).
+5. **Verify + docs:** Dialog and CommandPalette pages (+ Kbd); Conventions (overlay section: scrim, Shadow L, dismissal by purpose); audit 16; skill.
+6. **Eki publishes.**
+
+## Log
+- **2026-11-08 · Inspection.**
+  - 10 variants, 16 instances (docs only).
+  - Read Astryx Dialog, Drawer, CommandPalette and parts. EDS already has Shadow S / M / L, `Surface/ModalOverlay`, the `Scrollbar` component, and Menu with `Content` Items / Loading / Empty / Error, which the palette can follow.
