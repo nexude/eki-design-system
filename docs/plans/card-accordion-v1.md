@@ -1,6 +1,6 @@
 # Card + Accordion v1: plan
 
-**Status:** draft, needs sign-off · **Scope (EDS Components):**
+**Status:** signed off 2026-11-08 (all as recommended); step 1 done · **Scope (EDS Components):**
 - Card page: `Text card` (`382:5947`), `Image card` (`389:6505`), `Section card` (`16840:28288`), `.Card header` (`16840:28191`).
 - LinkBox page: `Linkbox` (9 variants).
 - Accordion page: `Accordion` (`636:10452`).
@@ -111,3 +111,24 @@ The accessible name already comes from the IconButton's `Label` (`aria-label`), 
 
 ## Log
 - **2026-11-08 · Inspection.** Instances are only on docs pages and EDS Overview: Accordion 22, Text card 8, Image card 2, Section card 0, `.Card header` 2, Linkbox 26. Astryx Card / ClickableCard / SelectableCard / Collapsible / CollapsibleGroup read.
+- **2026-11-08 · Signed off: all as recommended** (one Card replacing four components and LinkBox; Selectable in v1; UI Bold titles; Accordion Flush + Contained).
+- **2026-11-08 · Step 1 (spike)**, Playground page "Card + Accordion spike" (frames, M only, Light / Dark):
+  - **Card surfaces:** Raised (`Surface/Raised` + `Border/Subtle`), Outline (`Border/Input`), Muted (`Surface/Foreground`).
+    - Each shows header (icon › title `UI/M` Bold + description `UI/S` `Text/Secondary` › Informative Tag S › `dots-vertical` IconButton), body text, and footer (Secondary + Tertiary Button S).
+    - Content padding `Space/16`, gaps `Space/12` / `Space/4`.
+  - **Card interaction:**
+    - Clickable: end `arrow-right`. Hover = `Border/Strong` + state layer. Focus = inset 2 px `Border/Focus`.
+    - Selectable: unselected = Raised; selected = inset `Border/Contrast` on `Component/Stroke-Selected` + a filled `circle-check` top-end.
+  - **Media:**
+    - Top: a 16:9 `Surface/Foreground` frame with a `photo` placeholder; on a clickable card.
+    - Start: a 120 px square, horizontal card.
+  - **Header divider:** the Section card replacement, with Primary / Tertiary footer actions.
+  - **Accordion Flush:**
+    - Rows with `Border/Subtle` rails (top of the group, bottom of each item).
+    - Header padding `Space/16` / `Space/12`, min height `Component/Height`; title `UI/M` Bold; end `chevron-down` / `chevron-up`; an optional Tag.
+    - Shown: open, hover and focus rows.
+  - **Accordion Contained:** each item is a Raised card, `Space/8` apart, with descriptions.
+  - **Open:**
+    - Footer button size (S in an M card).
+    - The selectable indicator: a check only when selected, or a Radio / Checkbox always visible.
+    - Outline cards use `Border/Input`, which is 2.97:1 on Light Background (the known Foundations item).
