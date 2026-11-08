@@ -466,7 +466,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - `Tabs`: `Show divider` rail, `Show overflow` (a masked fade replacing the raw-gradient scroll button).
     - Fill truncates labels in Figma; in code, Fill shares leftover space and a tab's min width is its bold width.
     - Original item text: Add `.Tab` states. The scroll-button gradient stops need Color bindings. Height model on Tabs (today min/max).
-14. - [x] **Notification v1** (`docs/plans/notification-v1.md`, 2026-11-08). Converted in place (keys kept):
+14. - [x] **Notification v1** (`docs/plans/notification-v1.md`, published 2026-11-08). Converted in place (keys kept):
     - 24 variants: `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L.
     - Eki's thin 1 px status edge per type; filled status icon; title / text; exposed action Button; IconButton dismiss.
     - All 178 instances re-applied (115 field messages, Stepper, Header, Card, CookieConsent).

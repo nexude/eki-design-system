@@ -1,6 +1,6 @@
 # Notification v1: plan
 
-**Status:** signed off 2026-11-08 (all as recommended: one Notification with Type; Emphasis Strong; accent b); steps 1–3 done, awaiting publish · **Scope:** `Notification` (`785:13972`) on the Notification page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (all as recommended: one Notification with Type; Emphasis Strong; accent b); done, published 2026-11-08 · **Scope:** `Notification` (`785:13972`) on the Notification page (EDS Components) · **Date:** 2026-11-08
 **Question (Eki):** do inline notifications, banners and toasts need to be separate, or can they all be variants of one Notification?
 
 ## Current state (read 2026-11-08)
