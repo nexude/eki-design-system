@@ -1,6 +1,6 @@
 # Calendar v1: plan
 
-**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); steps 1–3 done · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
+**Status:** signed off 2026-11-08 (Year browser kept as its own component; blank outside days; apply on click by default; markers only); steps 1–4 done · **Scope:** `Calendar` (`16685:58925`), `.Calendar date number` (`776:12260`), `Year browser` (`17003:51580`) on the DateInput page (EDS Components) · **Date:** 2026-11-08
 **Brief (Eki):** the calendar should work on its own as an element on pages, not only inside DateInput.
 
 ## Current state (read 2026-11-08)
@@ -118,3 +118,6 @@ All as recommended, with: `Year browser` kept as a separate period stepper (late
   - True variants: `Label/S Bold` (M) / `Label/M Bold` (L), with the 1 px `Border/Contrast` outline always on.
   - 20 True variants were cloned from the non-Blank variants, so the set now has **42**. The `Day`, `Marker` and `Focus` links were re-made on the clones.
   - The today cells in all 12 Calendar variants (8, NOV, 2026) were set to `Today=True`; their text overrides survived.
+- **2026-11-08 · Step 4: deleted** the old `Calendar` (`16685:58925`, 0 live instances) and `.Calendar date number` (`776:12260`), re-checked right before deleting.
+  - `.Calendar date number`'s 42 instances were all inside the old Calendar, so 0 were left once it was gone.
+  - **`Year browser` (`17003:51580`) kept.** It's now the only item in the DateInput page's "Calendar parts" frame (`17474:20284`). The frame's header text still describes the calendar; it gets renamed and re-described in step 5.
