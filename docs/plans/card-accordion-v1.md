@@ -157,3 +157,22 @@ The accessible name already comes from the IconButton's `Label` (`aria-label`), 
   - **Verified:**
     - 0 raw paints, all text styled, one SLOT per instance.
     - Preview: a full content card, a clickable media card on hover, a selected selectable card, a horizontal clickable card, and Today / Tasks / Inbox panels like Eki's dashboard.
+- **2026-11-08 · Eki's Card edits (kept as the design):**
+  - The **Raised Panel is removed** (76 variants now).
+  - Panel Outline uses `Border/Subtle`.
+  - Panel title is **`Label/L` Bold** (uppercase); header gap `Space/12`, padding 12 / 16.
+  - New **`Show Action`**: a Primary Brand Button S in the panel header.
+  - `Show menu` defaults on.
+- **2026-11-08 · Step 3: Accordion** (Accordion page; the old set is renamed `Accordion (old)` until step 4).
+  - **`.Accordion/Item`** (`17554:16619`), **28 variants**: `Style` Flush / Contained × `Size` M / L × `Open` (Enabled / Hover / Pressed) + closed Disabled.
+    - Flush: a bottom 1 px `Border/Subtle` rail. Contained: `Surface/Raised` + `Border/Subtle`.
+    - Header: the whole header is the toggle. Padding `Space/16` / `Space/24` × `Space/12` / `Space/16`, min height `Component/Height`. Content: optional start icon › title `UI/M` / `L` Bold + description (off) › exposed Tag (off) › `chevron-down` / `chevron-up`.
+    - States: state layer at `Opacity/Hover` / `Pressed`; inset `Focus` ring; Disabled in `Text` / `Graphic/Disabled`.
+    - Open adds a Body **slot** (padding on the sides and bottom).
+    - Properties: `Title`, `Description`, `Show description`, `Show start icon`, `Start icon`, `Show tag`, `Focus`, `Body`.
+  - **`Accordion`** (`17554:16920`), 4 variants: `Style` × `Size`, width 560 / 720.
+    - An **`Items` slot** (preferred `.Accordion/Item`). Flush draws a top rail; Contained spaces its items `Space/8`.
+    - Default content: 3 items, the second open.
+  - **Verified:**
+    - 0 raw paints, all text styled.
+    - Preview: Flush with open, hover, disabled and focused-with-tag items; Contained with a description.
