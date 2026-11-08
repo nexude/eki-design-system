@@ -1,6 +1,6 @@
 # `.Multiselect.Tags` v1: plan
 
-**Status:** step 2 (build) done; waiting on Eki for the SegmentedControl page cleanup and step 3 · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
+**Status:** step 3 (docs) done; waiting for Eki to publish · **Scope:** `.Multiselect.Tags` (`13082:59191`, Select page, EDS Components) · **Date:** 2026-11-08
 
 ## Current state (read 2026-11-08)
 - **Variants:** 4. `Show all` true / false × `Disabled` false / true. Both are lowercase booleans as variant values, against §2.
@@ -92,3 +92,25 @@
     - Token audit on the new variants and `.Choice`: 0 unbound fills, strokes or spacings.
     - The SegmentedControl page has **no live instances left**, only the docs frames: Usage `17385:18395`, SegmentedControl `17386:53393` and Subcomponents `17386:54027`. Their "In code" / "In Figma" notes (radiogroup, roving tabindex, divider-before-selected) move to the SelectionGroup docs in step 3.
   - **Pitfall:** cloning a variant turns its SLOT back into a FRAME. Re-bind `slotContentId` on the clone.
+- **2026-11-08 · Eki's adjustments after step 2:**
+  - `.Choice` `Width` dropped (Size S / M only).
+  - SelectionGroup: `Type=Choice` → **`Type=Tag`** (Horizontal, Size M / S). Single toggles are **Tag Selectable**, not one-segment `.Choice`s; the add button is a **Tertiary** IconButton.
+  - SelectionGroup's `Status` axis → a **`Danger` boolean**, plus a `Size` axis (Checkbox / Radio M only). 6 variants; 7 instances, all Checkbox / Radio.
+  - The temporary verify frame is deleted.
+- **2026-11-08 · Step 3 (docs):**
+  - **SelectionGroup page:**
+    - Header Definition now covers tags.
+    - Specifications gets a **Tag** row (M: Day / Habits / Topic; S: Filters; Danger) and a **Subcomponents** row (`.Choice`, `.Choice/Segment`).
+    - Usage: When to use, Anatomy and States rewritten; new **In Figma** section; In code adds aria-pressed / radiogroup / add label.
+  - **Component descriptions:**
+    - SelectionGroup and `.Choice` descriptions rewritten.
+    - Items slot preferred values: `.Choice`, Tag, IconButton.
+  - **SegmentedControl page deleted** (3 docs frames, 0 components, 0 live instances).
+  - **Tag page:** a Removable row in the state table (Enabled / Disabled).
+  - **Select page:** the `.Select/Tags` docs frame and header renamed, with a new definition.
+  - **Stale "SegmentedControl" text** fixed in the Checkbox, RadioButton, Menu, Select, TextField and Toggle Usage text, and in the Conventions page note and Tabs section.
+  - **Conventions:** new §6i Selection (Figma + `docs/conventions.md`). Also updated §4 Segments, the §6 SelectionGroup and Select rows, and the migration notes.
+  - **Audit item 18; skill updated.**
+  - **Open:**
+    - SelectionGroup uses a `Danger` boolean while the other inputs use a `Status` variant (§2).
+    - Tag S labels in `.Select/Tags` M are `Label/XXS` (10 px on mobile, N4).
