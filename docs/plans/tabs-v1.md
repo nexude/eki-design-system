@@ -106,3 +106,19 @@ If you want a contained variant later, **C** could become a `Style` = Underline 
     - A check flagged `fontFamily` / `fontSize` bindings on the labels. That was a false positive: the EDS text styles bind `Font/UI` and `Text/Size/*` themselves, and every styled text reports them.
     - An icon + count instance renders correctly.
   - The indicator is offset inside the current `Tabs` variants because of old slot-instance overrides. Step 4 resets them.
+- **2026-11-08 · Step 4: `Tabs` converted in place** (`2720:139984`, keys kept; 4 variants `Size` L / M × `Width` Fill / Hug).
+  - **Removed** the hidden `scroll-button` frame (raw gradient stops).
+  - The slot holds 4 fresh `.Tab` instances (Overview selected, Activity, Members, Files). Fill = each tab grows (equal widths).
+  - **`Show divider`** (on): one `Border/Subtle` rail on `Component/Stroke`, absolute at the bottom, under the tabs, so the indicator covers it.
+  - **`Show overflow`** (off): an end fade (a `Surface/Background` fill under an alpha-gradient mask) plus a Tertiary IconButton `chevron-right` "More tabs" on a `Surface/Background` backing. The root clips.
+  - New description: when to use, overflow in cards, Tabs vs SegmentedControl.
+  - **Regression I caused, and fixed:**
+    - Rebuilding the main component's slot tabs threw away instance overrides that sat on those tab layers.
+    - The EDS Overview instances lost their tabs. One went from "Daycare / Pre-school / Basic education / Upper secondary / University" to the 4 new defaults; the others went from 5 × "Tab" to 4 defaults.
+    - All five were rebuilt from the labels recorded in the pre-check, with 5 tabs and the first selected.
+    - **Lesson for the skill:** before replacing a main component's slot contents, re-create the slot contents on every live instance (or don't touch the main's slot).
+  - Card's nested `Tabs` (`17065:55737`) is a hidden layer in `Section card` with no slot overrides, so it's unaffected.
+  - **Verified:**
+    - 0 raw paints. The mask's gradient is intentionally raw black alpha: it's a mask, not a colour.
+    - Light-mode check of Hug M / L, Fill (640) and overflow (240 wide): the fade works.
+  - **Open:** in Fill, long labels wrap to two lines ("BASIC EDUCATION" in a 740 wide, 5-tab strip on Overview). Truncation or Hug are the alternatives.
