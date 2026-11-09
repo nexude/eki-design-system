@@ -137,3 +137,11 @@
 
     Their visible ranges are now on Foundations variables. The hidden reference detaches when the local collections are deleted (step 4), with no visible change.
   - **Visible change in 7 of those docs texts:** ranges that rendered in **Rajdhani** (the Timeless font) now render in **IBM Plex**. The Rajdhani was a stale render: their bound `Font/*` has resolved to IBM Plex in Instrument mode all along. Re-applying even the *original* local binding shows IBM Plex, so it was not restorable as a binding. If Rajdhani was intended there, it has to be a raw font.
+- **2026-11-09 · Step 3, consumer files (direct pass done):**
+  - **Files:** the Playground and **UI-Specs** (`AvZzdjGKcv8ebU8GrkziNk`). Eki: the only real project besides the Playground.
+  - **Mapping:** old EDS Components style key → Foundations style key, and old variable / collection key → Foundations by name. Stored in each file's `eds.move` / `map`; originals in `eds.move` / `D_*`.
+  - **UI-Specs** (Foundations already enabled; 14,200 layers outside instances): 144 text + 1 mixed + 5 shadows + 250 variable bindings + 2 mode settings. 0 errors.
+  - **Playground** (15,722 layers): 1,686 text (mostly the spike pages) + 50 shadows + 5 variable bindings. 0 errors.
+  - **Not touched yet:** text inside library instances that still shows the old styles (UI-Specs 1,774). These follow the library once Eki accepts the EDS Components / Foundations updates in each file. Switching them by hand would create overrides that stop following the library.
+
+    **After the updates are accepted:** re-scan and switch only what's left (real overrides).
