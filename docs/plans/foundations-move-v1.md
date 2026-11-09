@@ -1,6 +1,6 @@
 # Foundations move v1: type, fonts and styles → EDS Foundations
 
-**Status:** plan; decisions needed · **Scope:** the `Responsive` and `Brand` collections and all text, effect and grid styles, which today live in EDS Components (`iJg1kse3qPPqQuzszoG7Qf`), move to EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) · **Date:** 2026-11-09 · **Decided:** F11 in `foundations-v1.md` (Eki: "they should be moved to foundations for sure")
+**Status:** step 1 done (Foundations has the full mirror); waiting for Eki to publish Foundations, then step 2 · **Scope:** the `Responsive` and `Brand` collections and all text, effect and grid styles, which today live in EDS Components (`iJg1kse3qPPqQuzszoG7Qf`), move to EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) · **Date:** 2026-11-09 · **Decided:** F11 in `foundations-v1.md` (Eki: "they should be moved to foundations for sure")
 
 ## Why
 - **Foundations should be the single token source.** Today a file that wants the type scale, fonts or shadows has to enable the whole component library.
@@ -100,3 +100,22 @@
 
 ## Log
 - **2026-11-09 · Plan drafted.** Counts from the 2026-11-08 scan. Playground checked read-only: 1,732 uses of 18 Components text styles.
+- **2026-11-09 · Decisions (Eki):** **keep everything and mirror the structure as it is in Components.**
+  - All 58 text styles, all 26 Responsive and all 7 Brand variables.
+  - The collection keeps the name `Responsive`.
+  - So M1, M2 and M3 are "no": no rename, nothing dropped.
+  - M4 (scopes and code syntax) applied, because it doesn't change the structure. M5 and M6 as recommended.
+  - M8: only the Playground is known so far.
+- **2026-11-09 · Step 1 done** (Foundations, additive; nothing in Components changed):
+  - **`Responsive`** collection (Desktop / Tablet / Mobile), 26 variables, same values.
+    - `Layout/*` alias the local `Space/*` primitives.
+    - Scopes: `Text/Size/*` → Font size, `Layout/*` → Gap.
+    - Code syntax: `--text-size-body-m`, `--layout-gap-s`, `--layout-padding-horizontal-m` …
+    - The booleans `DesktopOnly` / `MobileOnly` have no CSS.
+  - **`Brand`** collection (Instrument / Timeless), 7 variables.
+    - Fonts are scoped to Font family (`--font-ui`, `--font-heading` …).
+    - Radii are scoped to Corner radius (`--brand-radius-minimal`, `--brand-radius-full`). The prefix keeps them apart from the primitive `Radius/Full` (`--radius-full`).
+  - **58 text styles:** same names, order and folders; bound to Brand `Font/*` and Responsive `Text/Size/*`.
+  - **Shadow S / M / L:** bound to the local `Shadow/Ambient` and `Shadow/Key`.
+  - **5 grid styles.**
+  - **Verified:** a field-by-field dump of all 66 styles in both files is identical (font, weight, size, line height, letter spacing, case, decoration, paragraph spacing, description, bound variables; shadow layers; grids).
