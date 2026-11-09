@@ -100,3 +100,10 @@ Eki publishes Components after step 7, or after each step if preferred.
     - One alpha swatch (`Surface/ActiveOverlay`) didn't apply the variable's opacity; it's set explicitly now.
   - **Check:** 0 unknown token names left in the three Colour frames.
   - **Note:** `Surface/Selected`, `Surface/HoverOverlay`, `Surface/ActiveOverlay` and `Surface/PrimaryTransparent` still exist in Foundations (0 component uses), so they're listed. Delete them in Foundations and they'll drop out on the next regeneration.
+- **2026-11-09 · Step 2 done (Typography)**, new frame `Typography (v1)` (`17634:15553`) below the old Typography frames, which are deleted in step 7:
+  - **Header:** Name and Definition set; Links off.
+  - **Fonts:** the 5 Brand `Font/*` variables × Instrument / Timeless, each with a live specimen bound to the variable inside a frame set to that Brand mode, plus what it's used by and the CSS name. HWT Artz (Timeless Hero) isn't available in this editor, so it shows as a note.
+  - **Type scale:** the 14 `Text/Size/*` variables with Desktop / Tablet / Mobile px read from the published variables, what uses them, and the CSS name. Sorted Hero → Heading → Body, XL → XXS.
+  - **Style families:** UI, Label, Body, Link, Heading. Each has a when-to-use note and one row per style (all 58 Foundations styles): a live specimen in that style and a spec generated from the style (weight, size / line height, tracking, case, decoration). Sorted by size, then weight.
+  - **Rules:** text styles only; the 12 px / 16 px floors (with the Tag S exception); UI vs Label; line heights; colour is separate from the style.
+  - **Check:** all 58 styles used on the frame are the remote Foundations styles.
