@@ -137,3 +137,8 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
   - **C:** moving to outset: a selected Calendar day (the 12th, set Selected), the current Pagination page, the current dot, a selected Selectable Card. Today inset vs two-tone outset.
   - **D:** staying inset: the selected Tab, a ListItem, a Menu item, an Accordion header. Today vs two-tone with a 1 px halo vs a 2 px halo.
 - **2026-11-09 · Spike review (Eki):** the inset halo is **2 px** too (FR7 changed from 1 px): more consistent, nothing breaks. Next: step 2, the Foundations tokens.
+- **2026-11-09 · Step 2 done** (Foundations):
+  - `Border/FocusHalo`: Color, Light Monochrome/100, Dark NeutralTeal/05; scope stroke colour; `--color-border-focus-halo`.
+  - `Focus/Width` 2: Size, every mode; scope stroke width; `--focus-width`.
+  - `Focus/Offset` 2: Size, every mode; scopes stroke width and gap; `--focus-offset`.
+  - All three have descriptions. Waiting for Eki to publish.
