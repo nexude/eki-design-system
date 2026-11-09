@@ -1,6 +1,6 @@
 # Foundation docs v1: plan
 
-**Status:** decisions in; step 1 (Colour) done; breakpoints proposed (FD5b) · **Scope:** the "Foundation" page in EDS Components: the documentation of colour, type, size and spacing, elevation, interaction and grids · **Date:** 2026-11-09 · **From:** the Foundations pass (`foundations-v1.md`, `foundations-move-v1.md`, `focus-ring-v1.md`)
+**Status:** done (2026-11-09); Eki publishes EDS Components · **Scope:** the "Foundation" page in EDS Components: the documentation of colour, type, size and spacing, elevation, interaction and grids · **Date:** 2026-11-09 · **From:** the Foundations pass (`foundations-v1.md`, `foundations-move-v1.md`, `focus-ring-v1.md`)
 
 ## Current state (read 2026-11-09)
 
@@ -152,3 +152,9 @@ Eki publishes Components after step 7, or after each step if preferred.
     - rules.
   - **Docs:** Conventions §2 `Breakpoint` row and the skill updated.
   - **Breakpoint variables:** not added. CSS custom properties can't be used in media queries, so code keeps the widths as constants.
+- **2026-11-09 · Step 7 done (cleanup, Eki said proceed and to delete the old Grids frame too):**
+  - **Found before deleting:** the old Spacing frame held two legacy HDS components (`xx Parts xx/Spacing`, `xx Parts xx/Layout spacing`) with 30 instances on EDS Overview. They were **detached** there (Overview keeps its look), then the frames were deleted.
+  - **Deleted:** the old Typography (5 frames), Spacing, Shadow, Accessibility (Focus styles) and Grids and breakpoints frames. Undo only through version history.
+  - **Page now** (left to right): Colours · Typography · Size and spacing · Elevation · Interaction · Grids and breakpoints · `.Focus`. The "(v1)" suffixes are removed.
+  - **Header Links** turned off on the remaining 3 Colours headers (FD6).
+  - **Final check:** 1,613 text layers, 0 unknown token names (14 "Text/Size" hits are a regex false positive: `Text/Size/*` exist); 0 bindings to missing variables; 0 local text styles in the file.

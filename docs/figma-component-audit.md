@@ -493,6 +493,15 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **SegmentedControl → `.Choice`** (Segments slot, Size S / M; `Width` dropped by Eki), `.Segment` → `.Choice/Segment`; both on the SelectionGroup page. The SegmentedControl page (docs only, no live instances) is deleted.
     - **Backlog: status as a boolean** (Eki, 2026-11-08). SelectionGroup's `Danger` boolean is a deliberate exception to §2. Later, consider a `Status` boolean (default Danger, type switched on the nested Notification Inline) for every input, which would halve the variants. Check first that no field needs a per-status look, such as a Danger border at rest.
     - Docs: SelectionGroup Specifications (Tag + Subcomponents rows) and Usage (+ In Figma); Tag state table (Removable row); Select page `.Select/Tags` header; stale SegmentedControl mentions fixed on 7 pages; Conventions §6i.
+19. - [x] **Foundations pass** (2026-11-09): `docs/plans/foundations-v1.md`, `foundations-move-v1.md`, `focus-ring-v1.md`, `foundation-docs-v1.md`.
+    - **Tokens:** disabled tokens, `Border/Disabled` merge, shadows rebuilt (`Shadow/Ambient` / `Key`), focus tokens.
+    - **Hygiene:** retired tokens removed, stale Size collection re-mapped.
+    - **Move:** type, fonts and styles moved to Foundations.
+    - **Focus:** two-tone ring with the `.Focus` component (756 rings).
+    - **Breakpoints:** 4 (Phone / Tablet / Laptop / Wide).
+    - **Docs:** the Foundation page rebuilt live.
+    - **Open / backlog:** Container tokens, Tablet type sizes, hover model, motion tokens, Size XL, and Hero onto the new grids.
+
 ---
 
 ## Phase 5: Readiness rubric (lightweight Astryx-style)
