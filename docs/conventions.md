@@ -35,7 +35,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | Property | Values | Code | Notes |
 |---|---|---|---|
 | `Size` | S / M / L (XL only where needed) | `size="sm" \| "md" \| "lg" \| "xl"` | Each variant sets an explicit mode on the Foundations **Size** collection. |
-| `Breakpoint` | XL / L / M / S / XS | layout via CSS media queries | Only for breakpoint-driven components. Each variant sets an explicit **Responsive** mode. Never "Size" with px labels, "Device" or "Desktop/Mobile". |
+| `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop. Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
 | `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton). Text inputs: Enabled / Hover / **Editing** / Disabled | CSS `:hover`, `:active`, `disabled`; `isLoading`; Editing = the input has focus | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. Editing = the user is typing (mouse or keyboard). No Read-only state: show a fixed value as text. |

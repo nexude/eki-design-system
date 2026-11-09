@@ -147,6 +147,8 @@ Variables live in four layers:
    - Bind all component and docs colors to this collection. Switch Light/Dark by setting an explicit mode on the `Color` collection.
    - The old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Anything still bound to them gets rebound to this collection. The old → new name map is in the audit doc.
 
+**Breakpoints** (2026-11-09): Phone ≥ 0 (design at 360), Tablet ≥ 600, Laptop ≥ 1024, Wide ≥ 2400. Grid styles in Foundations with the same names; Responsive modes Mobile / Tablet / Desktop / Desktop. The `Legacy/*` grids (320–1248) are for Hero only.
+
 **Typography and effects live in Foundations** (moved 2026-11-09):
 - `Responsive` and `Brand` are Foundations collections. `Brand` holds the fonts (modes Instrument / Timeless).
 - All 58 text styles, Shadow S / M / L and the 5 layout grids are Foundations styles. EDS Components has no local styles or variables left.

@@ -135,3 +135,20 @@ Eki publishes Components after step 7, or after each step if preferred.
 
     Plus `Border/Focus`, `Border/FocusHalo`, `Focus/Width` and `Focus/Offset`, generated with CSS, the outset / inset CSS, and the `.Focus` usage rule.
   - **Rules:** no hover colours; neutral selection; focus is keyboard-only; disabled vs loading; a motion placeholder (≈ 100–200 ms, reduced motion) until motion tokens exist.
+- **2026-11-09 · Breakpoints approved (Eki):** Phone 0 · Tablet 600 · Laptop 1024 · Wide 2400.
+- **2026-11-09 · Step 6 done (Grids and breakpoints):**
+  - **Foundations:** new grid styles, each with a description; waiting for Eki to publish.
+    - `Phone (≥ 0)`: 4 columns, 16 / 16.
+    - `Tablet (≥ 600)`: 8 columns, 24 / 24.
+    - `Laptop (≥ 1024)`: 12 columns, 24 gutter / 32 margin.
+    - `Wide (≥ 2400)`: 12 centred columns of 104, 32 gutter, i.e. 1600 of content.
+    - The 5 HDS grids are renamed `Legacy/…` and marked "Hero only until its rework". Hero's 42 layers still point at them.
+  - **EDS Components:** new frame `Grids and breakpoints (v1)` (`17641:15553`):
+    - a breakpoint table (width, devices, columns, gutter, margin, max content, mode, grid style);
+    - a proportional range bar 0–3440 with device ticks;
+    - column examples for Phone 360, Tablet 768 and Laptop 1280 at real width, and Wide 2560 at 50 %. The columns are drawn from the same numbers; the new styles can't be imported until Foundations is published;
+    - the breakpoint → Responsive mode table;
+    - code (mobile-first media queries, container queries preferred);
+    - rules.
+  - **Docs:** Conventions §2 `Breakpoint` row and the skill updated.
+  - **Breakpoint variables:** not added. CSS custom properties can't be used in media queries, so code keeps the widths as constants.
