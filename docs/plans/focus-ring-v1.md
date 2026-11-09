@@ -59,7 +59,7 @@ A 2 px `Border/Focus` ring with a 2 px **halo** between the ring and the control
 .focus-ring-inset:focus-visible {
   box-shadow:
     inset 0 0 0 var(--focus-width) var(--color-border-focus),
-    inset 0 0 0 calc(var(--focus-width) * 2) var(--color-border-focus-halo);
+    inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
 }
 ```
 
@@ -92,7 +92,7 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
 | FR3 | Tokens for width and offset (F13) | **Add `Focus/Width` 2 and `Focus/Offset` 2** to the Foundations Size collection (the same in every mode), with code syntax `--focus-width` / `--focus-offset`. Bind the ring's stroke weight to them. | The values exist only as raw numbers in 841 layers today. |
 | FR4 | How to build it in Figma | **A private `.Focus` component** (`Type` Outset / Inset): ring + halo, bound to the tokens. Swap all v1 ring rectangles for instances, keeping each one's link to the component's `Focus` boolean. | The 841 ad-hoc rectangles become one source. A later change (colour, width, a third band) is one edit, and it matches the code mixin. The alternative, adding a halo rectangle next to each ring, doubles the layers and keeps them hand-drawn. |
 | FR5 | Scope of the swap | **v1 components only:** Button, IconButton, all inputs, Tag, `.Choice`, Checkbox, RadioButton, Toggle, Link, Card, ListItem, `.Menu/Item`, `.Tab`, `.Accordion/Item`, `.Calendar/Day`, `.Pagination/Page` / `Dot` (≈ 780 layers). **Leave** the legacy rings (Header parts, SideNavigation, `.Step`, `.NavigationLink`) for their own reworks. | Those components get rebuilt anyway; touching them now is wasted work. |
-| FR7 | Inset halo width | **1 px** (outset stays 2 px). The spike shows 1 px vs 2 px. | Less taken from small cells and tab underlines; the contrast is the same. |
+| FR7 | Inset halo width | **2 px, the same as outset** (Eki, after the spike). | More consistent, and it doesn't break anything in the spike (Tab underline, menu rows). Both ring types use `Focus/Width` for the rose band and `Focus/Offset` for the halo. |
 | FR6 | Outset vs inset rule | **Outset by default.** Inset only for items that span their container edge to edge, or sit in a clipping / scrolling container: ListItem, `.Menu/Item`, `.Accordion/Item`, `.Tab`. **Card, `.Calendar/Day`, `.Pagination/Page` and `.Pagination/Dot` move to outset.** | Checked 2026-11-09: Calendar and Pagination cells touch, but nothing clips them. In code the focused cell gets `z-index`. Card needs its ring outside the clipped frame. Tabs clip, and Menu's item list clips. Outset fixes the "small items" and Card-border cases and keeps the Card Selected border visible. |
 
 ## Out of scope
@@ -136,3 +136,4 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
   - **B:** the same on a `Surface/Brand` band (Hero / banner case). Today the rose touches the fill; two-tone keeps the halo between them.
   - **C:** moving to outset: a selected Calendar day (the 12th, set Selected), the current Pagination page, the current dot, a selected Selectable Card. Today inset vs two-tone outset.
   - **D:** staying inset: the selected Tab, a ListItem, a Menu item, an Accordion header. Today vs two-tone with a 1 px halo vs a 2 px halo.
+- **2026-11-09 · Spike review (Eki):** the inset halo is **2 px** too (FR7 changed from 1 px): more consistent, nothing breaks. Next: step 2, the Foundations tokens.
