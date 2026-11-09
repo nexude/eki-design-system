@@ -63,6 +63,26 @@ A 2 px `Border/Focus` ring with a 2 px **halo** between the ring and the control
 }
 ```
 
+## How the inset ring works (Eki asked)
+It's the outset ring mirrored. In both, **rose faces the surroundings and the halo faces the component's own fill**:
+
+```
+Outset (Button, inputs…):  [control fill] | halo | ROSE | page
+Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
+```
+
+**The failing cases:**
+- **Selected day / current page, Dark:** rose vs halo 6.92 (today rose vs white 2.71); halo vs white 18.8.
+- **The same, Light:** 5.95; halo vs black 21.
+- **Unselected row:** rose vs the container 5.62; the halo blends into the row (1.06), so it looks like today.
+
+**Cost:** an inset ring takes space from inside the item. With a 2 px halo the band is 4 px instead of today's 2 px. Spike checks:
+- the `.Tab` selected underline, 2 / 4 px at the bottom edge (already covered by today's ring);
+- small items: an S `.Calendar/Day` (24 px) and `.Pagination/Dot`;
+- the Card Selected border (2 / 4 px `Border/Contrast`).
+
+**Proposal FR7:** inset rings use a **1 px halo** (`Focus/Width / 2`). That's 3 px inside the item, and the rose still touches only the halo. Outset keeps the 2 px halo, which fills the existing gap at no cost. The spike shows both inset widths.
+
 ## Decisions needed
 
 | # | Question | Recommendation | Why |
@@ -72,6 +92,7 @@ A 2 px `Border/Focus` ring with a 2 px **halo** between the ring and the control
 | FR3 | Tokens for width and offset (F13) | **Add `Focus/Width` 2 and `Focus/Offset` 2** to the Foundations Size collection (the same in every mode), with code syntax `--focus-width` / `--focus-offset`. Bind the ring's stroke weight to them. | The values exist only as raw numbers in 841 layers today. |
 | FR4 | How to build it in Figma | **A private `.Focus` component** (`Type` Outset / Inset): ring + halo, bound to the tokens. Swap all v1 ring rectangles for instances, keeping each one's link to the component's `Focus` boolean. | The 841 ad-hoc rectangles become one source. A later change (colour, width, a third band) is one edit, and it matches the code mixin. The alternative, adding a halo rectangle next to each ring, doubles the layers and keeps them hand-drawn. |
 | FR5 | Scope of the swap | **v1 components only:** Button, IconButton, all inputs, Tag, `.Choice`, Checkbox, RadioButton, Toggle, Link, Card, ListItem, `.Menu/Item`, `.Tab`, `.Accordion/Item`, `.Calendar/Day`, `.Pagination/Page` / `Dot` (≈ 780 layers). **Leave** the legacy rings (Header parts, SideNavigation, `.Step`, `.NavigationLink`) for their own reworks. | Those components get rebuilt anyway; touching them now is wasted work. |
+| FR7 | Inset halo width | **1 px** (outset stays 2 px). The spike shows 1 px vs 2 px. | Less taken from small cells and tab underlines; the contrast is the same. |
 | FR6 | Outset vs inset rule | **Keep it and write it down.** Standalone controls get **outset** (ring outside, halo in the gap). Items inside a container (list rows, menu items, tabs, accordion headers, calendar cells, pagination pages, cards in a grid) get **inset**, because an outset ring would overlap the neighbours or get clipped by the container. | It's already how 95 % of the rings are drawn. |
 
 ## Out of scope
@@ -101,3 +122,4 @@ A 2 px `Border/Focus` ring with a 2 px **halo** between the ring and the control
   - 841 ring layers read: type, geometry, and the fill under each inset ring.
   - Contrast computed for the ring on 7 surfaces, and for two halo candidates.
   - The F3 finding was corrected: Button rings are outset.
+- **2026-11-09 · Eki asked how two-tone works for inset rings.** It's mirrored: rose at the outer edge, the halo inside. Added FR7 (a 1 px inset halo) and the spike checks.
