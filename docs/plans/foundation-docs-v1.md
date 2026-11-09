@@ -1,6 +1,6 @@
 # Foundation docs v1: plan
 
-**Status:** plan; decisions needed · **Scope:** the "Foundation" page in EDS Components: the documentation of colour, type, size and spacing, elevation, interaction and grids · **Date:** 2026-11-09 · **From:** the Foundations pass (`foundations-v1.md`, `foundations-move-v1.md`, `focus-ring-v1.md`)
+**Status:** decisions in; step 1 (Colour) done; breakpoints proposed (FD5b) · **Scope:** the "Foundation" page in EDS Components: the documentation of colour, type, size and spacing, elevation, interaction and grids · **Date:** 2026-11-09 · **From:** the Foundations pass (`foundations-v1.md`, `foundations-move-v1.md`, `focus-ring-v1.md`)
 
 ## Current state (read 2026-11-09)
 
@@ -72,3 +72,31 @@ Eki publishes Components after step 7, or after each step if preferred.
   - 7 sections read: texts, token names checked against the published library, swatch fills (bound vs raw), header properties.
   - **Stale names:** 20 in Semantic colours, 3 in Status, 8 HDS heading names in Typography, plus the HDS spacing, line-height and breakpoint "tokens".
   - **Shadow:** City of Helsinki text.
+- **2026-11-09 · Decisions (Eki):** all as recommended except:
+  - **FD5:** Eki wants breakpoints that cover phone, tablet, laptop / regular monitor and ultrawide.
+  - **FD6:** Eki is thinking of the Figma libraries as the single source for guidelines, with **Figma Sites** as the readable front end.
+- **FD5b · Breakpoint proposal (Claude, needs Eki's call):**
+
+  | Breakpoint | From | Devices | Columns | Margin | Gutter | Responsive mode |
+  |---|---|---|---|---|---|---|
+  | Phone | 0 (designed at 360) | phones in portrait | 4 | 16 | 16 | Mobile |
+  | Tablet | 600 | tablets, big phones in landscape | 8 | 24 | 24 | Tablet |
+  | Laptop | 1024 | laptops and regular monitors up to 1920 | 12 | 32 | 24 | Desktop |
+  | Wide | 2400 | ultrawides (2560 / 3440) | 12 | 48, content capped ~1600 except dashboards | 32 | Desktop |
+
+  - It replaces the 5 HDS grid styles (320 / 576 / 768 / 992 / 1248). Hero is the only user (42) and gets remapped in its rework.
+  - Pair it with the Tablet type-size backlog.
+  - Not built yet.
+- **FD6 note (Claude):** Figma as the visual source plus Sites as the front end is viable. Suggested split: Figma for the visual spec and token values; the repo (`conventions.md`) for rules text, which is diffable and what agents read; later, the code library's demos for behaviour. Proposed a one-section Sites test. The header Links stay off until a destination is chosen.
+- **2026-11-09 · Step 1 done (Colour):**
+  - **Prose fixed** (31 texts + 7 labels):
+    - Brand in UI and its table now use the real steps (text / icons / fills 30 · 60, borders 40 · 50), with contrast from the current values. The hover / active steps are replaced by the state-layer rule.
+    - Status in UI and its table: the same, and Failure → Danger everywhere (scale label, examples, rules).
+    - Family table: no BrandHover / BrandActive / NeutralHover; the Raised note is corrected; the Disabled note is updated for the merged `Border/Disabled`.
+    - Links bullet: state layer, no colour change.
+  - **Token reference regenerated** from the published Color collection: 57 colour tokens in 7 groups (Surface 19, Text 8, Graphic 8, Border 11, Persistent 2, the new Shadow group 2, Graph/Diverging 7).
+    - Each row: Light / Dark swatches bound to the token, alias values per mode, CSS name.
+    - The old hand-typed value column was wrong in at least 6 rows (e.g. `Surface/Background`, `Surface/Brand`, `Surface/Inverse`, `Border/Input`, `Border/Disabled`).
+    - One alpha swatch (`Surface/ActiveOverlay`) didn't apply the variable's opacity; it's set explicitly now.
+  - **Check:** 0 unknown token names left in the three Colour frames.
+  - **Note:** `Surface/Selected`, `Surface/HoverOverlay`, `Surface/ActiveOverlay` and `Surface/PrimaryTransparent` still exist in Foundations (0 component uses), so they're listed. Delete them in Foundations and they'll drop out on the next regeneration.
