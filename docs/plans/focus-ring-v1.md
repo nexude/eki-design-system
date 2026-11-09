@@ -1,6 +1,6 @@
 # Focus ring v1: plan
 
-**Status:** plan; decisions needed · **Scope:** the keyboard focus indicator on every interactive EDS component (841 ring layers in 37 component sets) · **Date:** 2026-11-09 · **From:** Foundations F3 / F13
+**Status:** decisions in (as recommended); spike done, waiting for Eki's review · **Scope:** the keyboard focus indicator on every interactive EDS component (841 ring layers in 37 component sets) · **Date:** 2026-11-09 · **From:** Foundations F3 / F13
 
 ## Correction first
 Foundations F3 said "the focus ring disappears on Brand buttons (1.12:1)". **That was wrong for Button.**
@@ -124,3 +124,15 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
   - The F3 finding was corrected: Button rings are outset.
 - **2026-11-09 · Eki asked how two-tone works for inset rings.** It's mirrored: rose at the outer edge, the halo inside. Added FR7 (a 1 px inset halo) and the spike checks.
 - **2026-11-09 · Eki asked whether Tab / Calendar / Pagination / Card need inset.** Checked gaps and clipping: Card, Calendar day and Pagination page / dot can go **outset**. Tab, ListItem, Menu item and Accordion item stay **inset** (they clip or span edge to edge). FR6 updated. Corrected: the smallest Calendar day is 40 px.
+- **2026-11-09 · Decisions (Eki):** FR1–FR7 as recommended:
+  - two-tone everywhere;
+  - `Border/FocusHalo` (white / NeutralTeal/05);
+  - `Focus/Width` and `Focus/Offset` 2;
+  - a `.Focus` component (Outset / Inset), v1 scope only;
+  - outset by default, inset for edge-to-edge / clipped items;
+  - inset halo 1 px.
+- **2026-11-09 · Spike** (Playground page "Focus ring spike"; Light and Dark panels with real EDS instances; the two-tone rings are drawn as overlays):
+  - **A:** Primary Brand / Danger / Success and Secondary Neutral buttons, plus a TextField, on the page: today vs two-tone outset.
+  - **B:** the same on a `Surface/Brand` band (Hero / banner case). Today the rose touches the fill; two-tone keeps the halo between them.
+  - **C:** moving to outset: a selected Calendar day (the 12th, set Selected), the current Pagination page, the current dot, a selected Selectable Card. Today inset vs two-tone outset.
+  - **D:** staying inset: the selected Tab, a ListItem, a Menu item, an Accordion header. Today vs two-tone with a 1 px halo vs a 2 px halo.
