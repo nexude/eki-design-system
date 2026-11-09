@@ -468,3 +468,16 @@ Font family and size come from Brand / Responsive variables (sizes are the Deskt
     - Key: Light NeutralTeal/05 @ 10 %, Dark black @ 48 %.
     - S = 0 0 1 / 0 1 3 · M = 0 1 2 / 0 4 12 −2 · L = 0 2 4 / 0 16 40 −8.
   - The spike uses raw colours. The build would make `Shadow/Ambient` and `Shadow/Key` per-mode variables and edit the styles in place (style IDs kept).
+- **2026-11-09 · Shadows built in** (Eki approved the spike):
+  - Foundations:
+    - `Persistent/ShadowM` → **`Shadow/Ambient`** (Light NeutralTeal/05 @ 6 %, Dark black @ 32 %; `--color-shadow-ambient`).
+    - `Persistent/ShadowL` → **`Shadow/Key`** (Light NeutralTeal/05 @ 10 %, Dark black @ 48 %; `--color-shadow-key`).
+    - Both are scoped to effect colour. The renames kept their keys.
+    - `Persistent/ShadowS` deleted (0 uses).
+  - EDS Components: **Shadow S / M / L edited in place** (style IDs kept), each an ambient + key drop shadow bound to the two variables:
+    - S: 0 0 1 / 0 1 3
+    - M: 0 1 2 / 0 4 12 −2
+    - L: 0 2 4 / 0 16 40 −8
+
+    The descriptions carry the CSS. The 53 component uses (Menu, Notification, Calendar, Select → M; Dialog, CommandPalette, Drawer → L) update automatically.
+  - Shadow S has no component use yet. It's meant for hover lift (clickable Card) and sticky bars.
