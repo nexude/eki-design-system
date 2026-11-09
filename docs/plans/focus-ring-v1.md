@@ -78,7 +78,7 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
 
 **Cost:** an inset ring takes space from inside the item. With a 2 px halo the band is 4 px instead of today's 2 px. Spike checks:
 - the `.Tab` selected underline, 2 / 4 px at the bottom edge (already covered by today's ring);
-- small items: an S `.Calendar/Day` (24 px) and `.Pagination/Dot`;
+- small items: `.Pagination/Dot` (24 / 32 px; Calendar days are 40 / 56 px, not 24). Both now move to outset (FR6);
 - the Card Selected border (2 / 4 px `Border/Contrast`).
 
 **Proposal FR7:** inset rings use a **1 px halo** (`Focus/Width / 2`). That's 3 px inside the item, and the rose still touches only the halo. Outset keeps the 2 px halo, which fills the existing gap at no cost. The spike shows both inset widths.
@@ -93,7 +93,7 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
 | FR4 | How to build it in Figma | **A private `.Focus` component** (`Type` Outset / Inset): ring + halo, bound to the tokens. Swap all v1 ring rectangles for instances, keeping each one's link to the component's `Focus` boolean. | The 841 ad-hoc rectangles become one source. A later change (colour, width, a third band) is one edit, and it matches the code mixin. The alternative, adding a halo rectangle next to each ring, doubles the layers and keeps them hand-drawn. |
 | FR5 | Scope of the swap | **v1 components only:** Button, IconButton, all inputs, Tag, `.Choice`, Checkbox, RadioButton, Toggle, Link, Card, ListItem, `.Menu/Item`, `.Tab`, `.Accordion/Item`, `.Calendar/Day`, `.Pagination/Page` / `Dot` (≈ 780 layers). **Leave** the legacy rings (Header parts, SideNavigation, `.Step`, `.NavigationLink`) for their own reworks. | Those components get rebuilt anyway; touching them now is wasted work. |
 | FR7 | Inset halo width | **1 px** (outset stays 2 px). The spike shows 1 px vs 2 px. | Less taken from small cells and tab underlines; the contrast is the same. |
-| FR6 | Outset vs inset rule | **Keep it and write it down.** Standalone controls get **outset** (ring outside, halo in the gap). Items inside a container (list rows, menu items, tabs, accordion headers, calendar cells, pagination pages, cards in a grid) get **inset**, because an outset ring would overlap the neighbours or get clipped by the container. | It's already how 95 % of the rings are drawn. |
+| FR6 | Outset vs inset rule | **Outset by default.** Inset only for items that span their container edge to edge, or sit in a clipping / scrolling container: ListItem, `.Menu/Item`, `.Accordion/Item`, `.Tab`. **Card, `.Calendar/Day`, `.Pagination/Page` and `.Pagination/Dot` move to outset.** | Checked 2026-11-09: Calendar and Pagination cells touch, but nothing clips them. In code the focused cell gets `z-index`. Card needs its ring outside the clipped frame. Tabs clip, and Menu's item list clips. Outset fixes the "small items" and Card-border cases and keeps the Card Selected border visible. |
 
 ## Out of scope
 - **The legacy rings** in Later-scope components (FR5).
@@ -123,3 +123,4 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
   - Contrast computed for the ring on 7 surfaces, and for two halo candidates.
   - The F3 finding was corrected: Button rings are outset.
 - **2026-11-09 · Eki asked how two-tone works for inset rings.** It's mirrored: rose at the outer edge, the halo inside. Added FR7 (a 1 px inset halo) and the spike checks.
+- **2026-11-09 · Eki asked whether Tab / Calendar / Pagination / Card need inset.** Checked gaps and clipping: Card, Calendar day and Pagination page / dot can go **outset**. Tab, ListItem, Menu item and Accordion item stay **inset** (they clip or span edge to edge). FR6 updated. Corrected: the smallest Calendar day is 40 px.
