@@ -1,0 +1,103 @@
+# Focus ring v1: plan
+
+**Status:** plan; decisions needed · **Scope:** the keyboard focus indicator on every interactive EDS component (841 ring layers in 37 component sets) · **Date:** 2026-11-09 · **From:** Foundations F3 / F13
+
+## Correction first
+Foundations F3 said "the focus ring disappears on Brand buttons (1.12:1)". **That was wrong for Button.**
+- Button, IconButton, the inputs, Tag, Checkbox, Radio, Toggle and Link use an **outset ring with a 2 px gap**. It sits on the page, not on the button fill.
+- Against the page it passes: 4.22 Light / 6.92 Dark on Background, 5.62 / 5.34 on Raised.
+
+The 1.12 problem is real, but somewhere else (see below).
+
+## Current state (read 2026-11-09)
+
+| Ring type | How it's drawn | Components (ring layers) |
+|---|---|---|
+| **Outset + gap** | A `Focus` rectangle 2 px larger than the control on each side; 2 px stroke outside, so the ring sits 2–4 px outside the edge with a transparent 2 px gap | Button 144, IconButton 144, PhoneInput 36, Checkbox 22, the other inputs 18 each, Tag 14, Link 6, RadioButton 8, Toggle 8, `.Choice` 2 |
+| **Inset** | A `Focus` rectangle the size of the item, 2 px stroke inside | ListItem 60, Card 60, `.Calendar/Day` 36, `.Menu/Item` 24, `.Accordion/Item` 24, `.Tab` 12, `.Pagination/Page` 12, `.Pagination/Dot` 4 |
+| **Legacy** (Later-scope components) | `Focus ring` layers, 3 px, several offsets (−2 / −1 / 0 / +3), some with no gap | Header parts, `.SideNavigation/Item` 24, `.Step` 5, `.NavigationLink` 18, LanguageSelector |
+
+- **Colour:** `Border/Focus` everywhere (BrandRose/40 Light, /60 Dark).
+- **Width and offset:** raw numbers (2 / 2). There are no tokens.
+- **Visibility:** the `Focus` boolean on each component.
+
+## Where the ring fails
+
+| The ring sits on | Light | Dark | Where it happens |
+|---|---|---|---|
+| Page `Background` / `Raised` / `Foreground` | 4.22 / 5.62 / 5.05 | 6.92 / 5.34 / 6.38 | almost everywhere ✅ |
+| `Surface/Inverse` (inset ring on a selected cell) | 3.53 | **2.71 ❌** | selected `.Calendar/Day`, current `.Pagination/Page` |
+| `Surface/Brand` | **1.12 ❌** | **1.15 ❌** | any control placed on a Brand surface (Hero ×15 Brand backgrounds, Brand panels, a future Brand banner) |
+| `Surface/Danger`, `Surface/Success` | **1.03 / 1.14 ❌** | **1.02 / 1.17 ❌** | controls on solid status fills |
+
+**Target:** WCAG 2.2 non-text contrast, 3:1 against the adjacent colours (1.4.11). Also the AAA focus appearance guidance (2.4.13): at least 2 px thick, 3:1 against the unfocused state.
+
+## The fix: a two-tone ring (ring + halo)
+A 2 px `Border/Focus` ring with a 2 px **halo** between the ring and the control, in a new `Border/FocusHalo` colour. Whatever the ring sits on, one of its two bands contrasts.
+
+| `Border/FocusHalo` | Light | Dark |
+|---|---|---|
+| Value | Monochrome/100 (white) | NeutralTeal/05 (the Dark page) |
+| Ring vs halo | 5.95 | 6.92 |
+| Halo vs Brand / Danger / Success fill | 6.68 / 5.77 / 6.77 | 7.97 / 7.04 / 8.11 |
+| Halo vs Inverse | 21.0 | 18.8 |
+| Halo vs page | 1.41 (blends in: looks like today's gap) | 1.00 (same) |
+
+**On a normal page it looks exactly like today:** the halo fills the existing 2 px gap with a near-page colour. It only becomes visible where it's needed (coloured fills, selected cells, photos in Hero).
+
+**Code** (one mixin):
+
+```css
+/* outset (standalone controls) */
+.focus-ring:focus-visible {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* inset (rows, cells, tabs) */
+.focus-ring-inset:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--focus-width) var(--color-border-focus),
+    inset 0 0 0 calc(var(--focus-width) * 2) var(--color-border-focus-halo);
+}
+```
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| FR1 | Two-tone everywhere, or only where it fails? | **Everywhere.** | One rule, nothing to remember per context. It also covers cases nobody drew yet (a button on a photo, a Brand banner). On normal pages it's invisible. |
+| FR2 | Halo colour | **New `Border/FocusHalo`:** Monochrome/100 Light / NeutralTeal/05 Dark. | Highest contrast to the ring and to every solid fill. Reusing `Surface/Raised` would be 1.00 against Raised itself. That's fine as a halo, but it's a surface token used as a border, against the naming model. |
+| FR3 | Tokens for width and offset (F13) | **Add `Focus/Width` 2 and `Focus/Offset` 2** to the Foundations Size collection (the same in every mode), with code syntax `--focus-width` / `--focus-offset`. Bind the ring's stroke weight to them. | The values exist only as raw numbers in 841 layers today. |
+| FR4 | How to build it in Figma | **A private `.Focus` component** (`Type` Outset / Inset): ring + halo, bound to the tokens. Swap all v1 ring rectangles for instances, keeping each one's link to the component's `Focus` boolean. | The 841 ad-hoc rectangles become one source. A later change (colour, width, a third band) is one edit, and it matches the code mixin. The alternative, adding a halo rectangle next to each ring, doubles the layers and keeps them hand-drawn. |
+| FR5 | Scope of the swap | **v1 components only:** Button, IconButton, all inputs, Tag, `.Choice`, Checkbox, RadioButton, Toggle, Link, Card, ListItem, `.Menu/Item`, `.Tab`, `.Accordion/Item`, `.Calendar/Day`, `.Pagination/Page` / `Dot` (≈ 780 layers). **Leave** the legacy rings (Header parts, SideNavigation, `.Step`, `.NavigationLink`) for their own reworks. | Those components get rebuilt anyway; touching them now is wasted work. |
+| FR6 | Outset vs inset rule | **Keep it and write it down.** Standalone controls get **outset** (ring outside, halo in the gap). Items inside a container (list rows, menu items, tabs, accordion headers, calendar cells, pagination pages, cards in a grid) get **inset**, because an outset ring would overlap the neighbours or get clipped by the container. | It's already how 95 % of the rings are drawn. |
+
+## Out of scope
+- **The legacy rings** in Later-scope components (FR5).
+- **Focus *order* and focus trapping:** those are code behaviour, already in Conventions §6h.
+- **Changing the ring colour:** rose stays the one keyboard-only signal.
+
+## Steps (each needs a "proceed")
+1. **Spike** in the Playground, in Light and Dark. The two-tone ring on:
+   - Primary Brand / Danger / Success buttons on the page and on a Brand Hero;
+   - a Secondary button on Raised;
+   - an input;
+   - a selected `.Calendar/Day` and the current `.Pagination/Page` (inset on Inverse);
+   - a ListItem row.
+   
+   Each next to today's ring.
+2. **Foundations:** add `Border/FocusHalo` (Color), and `Focus/Width` and `Focus/Offset` (Size). **Eki publishes.**
+3. **EDS Components:**
+   - Build `.Focus` (Outset / Inset).
+   - Swap the v1 ring rectangles for instances: record each layer's position, its `Focus` boolean link and its parent first, so every swap can be rolled back.
+   - Verify: same geometry, and the `Focus` toggle still works on each component. Screenshot every v1 component with Focus on, in Light and Dark.
+   - **Eki publishes.**
+4. **Docs:** Conventions §4 (focus), the skill, the audit, and F3 / F13 in `foundations-v1.md`.
+
+## Log
+- **2026-11-09 · Inspection.**
+  - 841 ring layers read: type, geometry, and the fill under each inset ring.
+  - Contrast computed for the ring on 7 surfaces, and for two halo candidates.
+  - The F3 finding was corrected: Button rings are outset.
