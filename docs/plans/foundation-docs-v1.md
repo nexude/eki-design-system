@@ -107,3 +107,11 @@ Eki publishes Components after step 7, or after each step if preferred.
   - **Style families:** UI, Label, Body, Link, Heading. Each has a when-to-use note and one row per style (all 58 Foundations styles): a live specimen in that style and a spec generated from the style (weight, size / line height, tracking, case, decoration). Sorted by size, then weight.
   - **Rules:** text styles only; the 12 px / 16 px floors (with the Tag S exception); UI vs Label; line heights; colour is separate from the style.
   - **Check:** all 58 styles used on the frame are the remote Foundations styles.
+- **2026-11-09 · Step 3 done (Size and spacing)**, new frame `Size and spacing (v1)` (`17637:15553`) to the right of Typography (v1); the old Spacing frame is deleted in step 7:
+  - **Header:** Links off.
+  - **Space scale:** the 15 `Space/*` primitives sorted by value, each with a bar whose width is bound to the token, its px value and the CSS name. The intro says role tokens come first; container padding uses `Space/16` / `24` today.
+  - **Size collection:** all 11 Size tokens (including `Focus/Width` / `Offset`) with S / M / L / XL values read from the published aliases, what each one is for, and the CSS name. Sorted by role.
+  - **One mode sizes the whole control:** Secondary Buttons S / M / L with a start icon, each captioned with its Height, Padding-X, Gap, Icon size and Stroke values from the Size collection.
+  - **Layout spacing:** the 10 Responsive `Layout/*` tokens × Desktop / Tablet / Mobile, with what uses them (only Gap S and PaddingHorizontal M today; the rest say "not used yet") and the CSS name.
+  - **Radius:** `Component/Radius` (0 everywhere, the theming hook), the Radius primitives, and the Brand radii (prepared for Timeless, not bound).
+  - **Rules:** the control height model, Padding-Y as density, the Size mode on the component, container padding today, and no raw numbers.
