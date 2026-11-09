@@ -123,3 +123,15 @@ Eki publishes Components after step 7, or after each step if preferred.
   - **How each level is built:** ambient and key values read from the published effect styles, what uses each level, and the CSS for each (`--shadow-s/m/l`).
   - **Shadow colours:** `Shadow/Ambient` and `Shadow/Key` per mode (aliases and opacities read from the variables), with CSS names.
   - **Rules:** shadows only for floating layers; overlays pair the shadow with Raised + `Border/Subtle`; one level per layer; modal layers add the scrim; Shadow S is reserved for the hover lift and isn't adopted yet.
+- **2026-11-09 · Step 5 done (Interaction)**, new frame `Interaction (v1)` (`17640:15553`) to the right of Elevation (v1); it replaces the old Accessibility › Focus styles frame (deleted in step 7):
+  - **State layer:** live Buttons (Primary Brand, Secondary, Tertiary) × Enabled / Hover / Pressed; `Opacity/Hover` / `Pressed` generated from the variables with CSS; the content-colour rule and the code pattern.
+  - **Border model:** live TextField Enabled / Hover / Editing and Tag Selectable Enabled / Hover / Selected; the rest → hover → selected / editing → focus table.
+  - **Disabled:** live disabled Button Primary and Secondary, TextField and Tag; the 5 disabled tokens with Light / Dark aliases and CSS, generated.
+  - **Keyboard focus:** live focused components:
+    - outset Primary Button on the page and a Secondary Button on a Brand surface;
+    - outset TextField;
+    - an inset ListItem;
+    - an outset selected Calendar day on its Inverse fill.
+
+    Plus `Border/Focus`, `Border/FocusHalo`, `Focus/Width` and `Focus/Offset`, generated with CSS, the outset / inset CSS, and the `.Focus` usage rule.
+  - **Rules:** no hover colours; neutral selection; focus is keyboard-only; disabled vs loading; a motion placeholder (≈ 100–200 ms, reduced motion) until motion tokens exist.
