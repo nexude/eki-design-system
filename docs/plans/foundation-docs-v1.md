@@ -115,3 +115,11 @@ Eki publishes Components after step 7, or after each step if preferred.
   - **Layout spacing:** the 10 Responsive `Layout/*` tokens × Desktop / Tablet / Mobile, with what uses them (only Gap S and PaddingHorizontal M today; the rest say "not used yet") and the CSS name.
   - **Radius:** `Component/Radius` (0 everywhere, the theming hook), the Radius primitives, and the Brand radii (prepared for Timeless, not bound).
   - **Rules:** the control height model, Padding-Y as density, the Size mode on the component, container padding today, and no raw numbers.
+- **2026-11-09 · Step 4 done (Elevation)**, new frame `Elevation (v1)` (`17639:15553`) to the right of Size and spacing (v1); the old Shadow frame is deleted in step 7:
+  - **Header:** Links off.
+  - **Levels:** Light and Dark panels, stacked, each set to its Color mode.
+    - Raised cards with a 1 px `Border/Subtle`, using the live Foundations Shadow S / M / L styles.
+    - Real `Menu` (M) and `Dialog` (L) instances for context.
+  - **How each level is built:** ambient and key values read from the published effect styles, what uses each level, and the CSS for each (`--shadow-s/m/l`).
+  - **Shadow colours:** `Shadow/Ambient` and `Shadow/Key` per mode (aliases and opacities read from the variables), with CSS names.
+  - **Rules:** shadows only for floating layers; overlays pair the shadow with Raised + `Border/Subtle`; one level per layer; modal layers add the scrim; Shadow S is reserved for the hover lift and isn't adopted yet.
