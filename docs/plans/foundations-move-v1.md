@@ -11,7 +11,7 @@
 
 | Item | In EDS Components today | Uses in components | Uses in docs | Notes |
 |---|---|---|---|---|
-| `Responsive` collection | 26 variables, modes Desktop / Tablet / Mobile | via text styles + 112 direct | 21 direct | 12 unused (see M2) |
+| `Responsive` collection | 26 variables, modes Desktop / Tablet / Mobile | via text styles + 78 direct | 34 direct | 12 unused (see M2) |
 | `Brand` collection | 7 variables, modes Instrument / Timeless | via text styles + 63 direct | 126 direct | 2 unused radii |
 | Text styles | 58 | 2,718 | 1,732 | 18 unused anywhere (see M3) |
 | Effect styles (Shadow S / M / L) | 3 | 53 | 59 | already bound to Foundations colours |
