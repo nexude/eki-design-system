@@ -117,7 +117,7 @@ Variables live in four layers:
    - `Radius/0, 4, 8, 16, Full`
    - The color palette `Color/*`: 79 variables in the ramps `NeutralTeal`, `BrandTeal`, `BrandRose`, `Monochrome`, `StatusRed`, `StatusYellow` and `StatusGreen` (code syntax e.g. `var(--color-brand-teal-50)`).
    - Color primitives are hidden from publishing and have no scopes: they exist only as alias targets for the semantic `Color` collection. Never bind components directly to primitives.
-2. **Responsive** (in the EDS file; modes Desktop / Tablet / Mobile):
+2. **Responsive** (in Foundations since 2026-11-09; modes Desktop / Tablet / Mobile):
    - `Layout/*`: layout-level spacing that changes with the viewport (aliases Foundations `Space/*`)
    - `Text/Size/*` for typography, and `Radius/*`
    - Used by breakpoint-driven components (Header, Footer, Hero, Stepper and so on), and by all text styles.
@@ -147,7 +147,13 @@ Variables live in four layers:
    - Bind all component and docs colors to this collection. Switch Light/Dark by setting an explicit mode on the `Color` collection.
    - The old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Anything still bound to them gets rebound to this collection. The old → new name map is in the audit doc.
 
-`Responsive` and `Brand` (fonts; modes Neon / Timeless) are still in the EDS file. They're candidates to move to Foundations later.
+**Breakpoints** (2026-11-09): Phone ≥ 0 (design at 360), Tablet ≥ 600, Laptop ≥ 1024, Wide ≥ 2400. Grid styles in Foundations with the same names; Responsive modes Mobile / Tablet / Desktop / Desktop. The `Legacy/*` grids (320–1248) are for Hero only.
+
+**Typography and effects live in Foundations** (moved 2026-11-09):
+- `Responsive` and `Brand` are Foundations collections. `Brand` holds the fonts (modes Instrument / Timeless).
+- All 58 text styles, Shadow S / M / L and the 5 layout grids are Foundations styles. EDS Components has no local styles or variables left.
+- Code syntax: `--text-size-*`, `--layout-*`, `--font-*`, `--brand-radius-*`.
+- Shadows are two layers bound to `Shadow/Ambient` + `Shadow/Key` (per-mode Light / Dark).
 
 ## Vocabulary (use these names everywhere)
 - **Status / tone:** Info, Success, Warning, Danger (plus Neutral and Brand as non-status tones). Never Error, Failure, Alert or Critical.
@@ -203,6 +209,7 @@ Variables live in four layers:
 - **SelectionGroup `Type=Tag`** (2026-11-08, Conventions §6i): Size M / S, Horizontal; a wrapping `Items` slot (`Space/8`) of Tag Selectable (on / off toggles), `.Choice` (a joined pick-one group of `.Choice/Segment`s) and a Tertiary IconButton (add). `Danger` is a boolean. Every segment shows its end divider, the first its start border; turn the divider off on the segment before the selected one. A single toggle is a Tag, never a one-segment `.Choice`. Code: toggles `aria-pressed`, each `.Choice` a named radiogroup. **SegmentedControl no longer exists.**
 - **`.Select/Tags`:** Removable Tags (S in M fields, M in L) + Tertiary Neutral "Show all (n)" / "Show less" / "Clear all"; Disabled has no actions.
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
+- **The focus ring is two-tone** (2026-11-09): 2 px `Border/Focus` + a 2 px `Border/FocusHalo` band toward the component (`Focus/Width`, `Focus/Offset`). Use the private `.Focus` instance (`Type` Outset for standalone controls, Card, Calendar day, Pagination page / dot; Inset for ListItem, Menu item, Tab, Accordion header) at the item's bounds, with Stretch constraints and visibility linked to `Focus`. Never draw a ring rectangle by hand.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.
 - **Links:** `Text/Brand` with a 1 px underline at rest, always (no-underline links fail WCAG 1.4.1). Hover and pressed use the same state layer as controls (tinted `Graphic/Brand`). The text colour never changes. In code it's a background on the link, not a pseudo-element, so it follows line wraps.
 - **Being retired:** `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay`, `Surface/ActiveOverlay`. Don't use them in new work. Existing components keep them until they're migrated.

@@ -35,7 +35,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | Property | Values | Code | Notes |
 |---|---|---|---|
 | `Size` | S / M / L (XL only where needed) | `size="sm" \| "md" \| "lg" \| "xl"` | Each variant sets an explicit mode on the Foundations **Size** collection. |
-| `Breakpoint` | XL / L / M / S / XS | layout via CSS media queries | Only for breakpoint-driven components. Each variant sets an explicit **Responsive** mode. Never "Size" with px labels, "Device" or "Desktop/Mobile". |
+| `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop. Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
 | `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton). Text inputs: Enabled / Hover / **Editing** / Disabled | CSS `:hover`, `:active`, `disabled`; `isLoading`; Editing = the input has focus | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. Editing = the user is typing (mouse or keyboard). No Read-only state: show a fixed value as text. |
@@ -118,6 +118,16 @@ This page is the contract between Figma and code. A component that follows it ca
 - **Toggle:** a switch that applies a setting immediately (in a form that's submitted later, use Checkbox). Label above the track (`Label/S` / `Label/XS`); track M 80 × 40 / S 48 × 24 (`Component/Height`, raw width), sharp, 1 px border; the thumb fills half the track with `x` (off, left) or `check` (on, right). Off: `Surface/Raised` + `Border/Input`; on: `Border/Contrast` + a `Surface/Inverse` thumb; hover `Border/Strong` / `Surface/Strong`. No description, required or error. Code: `role="switch"` + `aria-checked`.
 - **Segments (`.Choice`, inside SelectionGroup `Type=Tag`):** a joined pick-one group of 2+ segments (a scale or a mode of the same content; Tabs switch content panels, a Tag Selectable is a single on / off toggle). Segments follow the border model above. Every segment shows its end divider, the first also its start border; the segment **before** the selected one hides its divider (Figma: `Show divider` off; code: `:has(+ [aria-checked="true"])`). A disabled segment keeps `Border/Input` so the outline holds. **Figma** draws the focus ring around the whole group and leaves a hovered segment's start edge grey; **code** puts the hover border and the focus ring around the individual segment. Code: `role="radiogroup"` with its own name, roving tabindex, arrow keys move focus and selection. SegmentedControl is retired (2026-11-08).
 - Focus is never an overlay.
+- **The focus ring is two-tone** (2026-11-09, `docs/plans/focus-ring-v1.md`): a 2 px `Border/Focus` ring (`Focus/Width`) plus a 2 px `Border/FocusHalo` band (`Focus/Offset`; white Light, NeutralTeal/05 Dark) between the ring and the component.
+  - Rose faces the surroundings; the halo faces the component's own fill. So the ring keeps ≥ 3:1 on any fill: Brand, status, Inverse, photos. On a normal page the halo blends in and looks like a gap.
+  - **Outset (default):** standalone controls, including Card, `.Calendar/Day` and `.Pagination/Page` / `Dot`. Halo in the gap, ring outside it.
+  - **Inset:** items that span their container edge to edge, or sit in a clipping / scrolling container: ListItem, `.Menu/Item`, `.Tab`, `.Accordion/Item`. Ring at the edge, halo inside it.
+  - **Figma:** the private `.Focus` component (`Type` Outset / Inset), placed absolutely at the item's exact bounds with Stretch constraints. Its visibility is linked to the component's `Focus` boolean. Round controls (RadioButton) override both bands' radius to full.
+  - **Code:**
+    - outset: `outline: var(--focus-width) solid var(--color-border-focus); outline-offset: var(--focus-offset); box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo)`;
+    - inset: two inset box-shadows (ring, then ring + offset in the halo colour);
+    - the focused cell in a touching grid (Calendar, Pagination) gets `z-index` so its ring isn't covered.
+  - Later-scope components (Header parts, SideNavigation, `.Step`, `.NavigationLink`) still have the old single ring until their reworks.
 - Text, graphic and border colours don't change on hover. The overlay is the signal.
 - Inputs, selectable tags and segments are the exception: they change border colour.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
