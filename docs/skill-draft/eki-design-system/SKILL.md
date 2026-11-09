@@ -117,7 +117,7 @@ Variables live in four layers:
    - `Radius/0, 4, 8, 16, Full`
    - The color palette `Color/*`: 79 variables in the ramps `NeutralTeal`, `BrandTeal`, `BrandRose`, `Monochrome`, `StatusRed`, `StatusYellow` and `StatusGreen` (code syntax e.g. `var(--color-brand-teal-50)`).
    - Color primitives are hidden from publishing and have no scopes: they exist only as alias targets for the semantic `Color` collection. Never bind components directly to primitives.
-2. **Responsive** (in the EDS file; modes Desktop / Tablet / Mobile):
+2. **Responsive** (in Foundations since 2026-11-09; modes Desktop / Tablet / Mobile):
    - `Layout/*`: layout-level spacing that changes with the viewport (aliases Foundations `Space/*`)
    - `Text/Size/*` for typography, and `Radius/*`
    - Used by breakpoint-driven components (Header, Footer, Hero, Stepper and so on), and by all text styles.
@@ -147,7 +147,11 @@ Variables live in four layers:
    - Bind all component and docs colors to this collection. Switch Light/Dark by setting an explicit mode on the `Color` collection.
    - The old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Anything still bound to them gets rebound to this collection. The old → new name map is in the audit doc.
 
-`Responsive` and `Brand` (fonts; modes Neon / Timeless) are still in the EDS file. They're candidates to move to Foundations later.
+**Typography and effects live in Foundations** (moved 2026-11-09):
+- `Responsive` and `Brand` are Foundations collections. `Brand` holds the fonts (modes Instrument / Timeless).
+- All 58 text styles, Shadow S / M / L and the 5 layout grids are Foundations styles. EDS Components has no local styles or variables left.
+- Code syntax: `--text-size-*`, `--layout-*`, `--font-*`, `--brand-radius-*`.
+- Shadows are two layers bound to `Shadow/Ambient` + `Shadow/Key` (per-mode Light / Dark).
 
 ## Vocabulary (use these names everywhere)
 - **Status / tone:** Info, Success, Warning, Danger (plus Neutral and Brand as non-status tones). Never Error, Failure, Alert or Critical.

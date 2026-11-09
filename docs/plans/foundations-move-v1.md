@@ -1,6 +1,6 @@
 # Foundations move v1: type, fonts and styles → EDS Foundations
 
-**Status:** step 2 done (EDS Components uses the Foundations set); waiting for Eki to publish Components, then step 3 (consumer files) and step 4 (delete the local set) · **Scope:** the `Responsive` and `Brand` collections and all text, effect and grid styles, which today live in EDS Components (`iJg1kse3qPPqQuzszoG7Qf`), move to EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) · **Date:** 2026-11-09 · **Decided:** F11 in `foundations-v1.md` (Eki: "they should be moved to foundations for sure")
+**Status:** done through step 4 (2026-11-09); Eki publishes EDS Components; docs updated · **Scope:** the `Responsive` and `Brand` collections and all text, effect and grid styles, which today live in EDS Components (`iJg1kse3qPPqQuzszoG7Qf`), move to EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) · **Date:** 2026-11-09 · **Decided:** F11 in `foundations-v1.md` (Eki: "they should be moved to foundations for sure")
 
 ## Why
 - **Foundations should be the single token source.** Today a file that wants the type scale, fonts or shadows has to enable the whole component library.
@@ -145,3 +145,17 @@
   - **Not touched yet:** text inside library instances that still shows the old styles (UI-Specs 1,774). These follow the library once Eki accepts the EDS Components / Foundations updates in each file. Switching them by hand would create overrides that stop following the library.
 
     **After the updates are accepted:** re-scan and switch only what's left (real overrides).
+- **2026-11-09 · Step 3 finished:** Eki accepted the library updates in both files. A sweep then switched the remaining overrides:
+  - **UI-Specs:** 1,774 → 329 left after the update; switched 324 text + 5 mixed + 29 range bindings.
+  - **Playground:** 827 text (Scratch 585, plus the spike pages' local components).
+- **2026-11-09 · Step 4 done (destructive, Eki said proceed):**
+  - **Pre-check, all pages loaded:**
+    - EDS Components: 0 visible references.
+    - UI-Specs (25,349 layers): 0.
+    - Playground (28,206 layers): 0.
+    - Hidden-only layer-level references: Components 20, UI-Specs 7. They detach invisibly.
+  - **Deleted from EDS Components:** 58 text, 3 effect and 5 grid styles, and the `Responsive` (26) and `Brand` (7) collections. The file now has **0 local styles and 0 local variables**.
+  - **Check:** Button labels still use `Label/S Medium` from Foundations, at the same width.
+  - **Undo** only through version history.
+- **Docs:** the skill's Tokens section now says type and effects live in Foundations. The Conventions text ("Responsive mode", text styles only) still holds as written.
+- **Open (small):** the EDS Overview and Stepper docs texts that changed from a stale Rajdhani render to IBM Plex (see step 2), if Rajdhani was intended.

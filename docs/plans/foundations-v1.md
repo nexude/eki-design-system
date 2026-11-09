@@ -481,3 +481,4 @@ Font family and size come from Brand / Responsive variables (sizes are the Deskt
 
     The descriptions carry the CSS. The 53 component uses (Menu, Notification, Calendar, Select → M; Dialog, CommandPalette, Drawer → L) update automatically.
   - Shadow S has no component use yet. It's meant for hover lift (clickable Card) and sticky bars.
+- **2026-11-09 · F11 done:** type, fonts and all styles moved to Foundations (see `foundations-move-v1.md`).
