@@ -436,3 +436,35 @@ Font family and size come from Brand / Responsive variables (sizes are the Deskt
   - **Container tokens:** try again later; the containers keep `Space/*` for now.
   - **Tablet type sizes:** today they're the same as Mobile.
   - **Hover model:** for `Surface/SelectedHover` and checked / selected hovers.
+- **2026-11-09 · Border/Disabled merge (done):**
+  - EDS Components: every `Border/DisabledSubtle` binding rebound to `DisabledStrong`. Button 24 + IconButton 24 + Tag 6 + FileInput 2 + docs; 0 left.
+  - Foundations:
+    - `Border/DisabledStrong` → **`Border/Disabled`** (`--color-border-disabled`, Monochrome/060 / 040).
+    - `Border/DisabledSubtle` **deleted**.
+    - `Surface/SelectedHover` code syntax → `--color-surface-selected-hover`.
+  - **Visible change:** disabled Secondary buttons, tags and FileInput now have a clear grey outline.
+- **2026-11-09 · Size collection re-map:**
+  - **Incident in the first test, on the Tag page only.** Both copies share a key, so set-then-clear wiped the mode: the Tag S variants rendered M.
+    - Restored from the last published library version (read through the Playground): 32 variants + 2 Remove buttons + 1 Notification instance.
+    - The page is back to 84 Size settings, and the heights check out.
+  - **The working method is clear-then-set** (clear the old copy, then set the same mode on the current one).
+    - 1,629 settings re-mapped in 4 page batches + a second pass, with 0 errors.
+    - Originals are saved in shared plugin data (`eds.audit` / `sizeRemap_*`).
+    - Button (180 variants), IconButton and Tag heights all match their Size.
+  - **70 settings still report the old copy ID even after re-setting**, in:
+    - `.Menu/Heading` (M / L / S, inside Menu and CommandPalette);
+    - the Select instances in Pagination;
+    - the deprecated NumberInput on EDS Overview.
+
+    They have the same key and the same mode, so they render correctly. They probably stick because those components still bind variables from the old import. Leave them; recheck after the next Components publish.
+- **2026-11-09 · Shadow spike** (Playground page "Shadow spike", Light and Dark on `Surface/Background`):
+  - **Rows:**
+    - current S / M / L;
+    - proposed with a 1 px `Border/Subtle`;
+    - proposed shadow-only;
+    - in context: hover card S, menu M, dialog L.
+  - **The proposal is two layers per level:**
+    - Ambient: Light NeutralTeal/05 @ 6 %, Dark black @ 32 %.
+    - Key: Light NeutralTeal/05 @ 10 %, Dark black @ 48 %.
+    - S = 0 0 1 / 0 1 3 · M = 0 1 2 / 0 4 12 −2 · L = 0 2 4 / 0 16 40 −8.
+  - The spike uses raw colours. The build would make `Shadow/Ambient` and `Shadow/Key` per-mode variables and edit the styles in place (style IDs kept).
