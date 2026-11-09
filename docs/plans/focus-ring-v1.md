@@ -1,6 +1,6 @@
 # Focus ring v1: plan
 
-**Status:** decisions in (as recommended); spike done, waiting for Eki's review · **Scope:** the keyboard focus indicator on every interactive EDS component (841 ring layers in 37 component sets) · **Date:** 2026-11-09 · **From:** Foundations F3 / F13
+**Status:** built (2026-11-09); waiting for Eki to publish EDS Components · **Scope:** the keyboard focus indicator on every interactive EDS component (841 ring layers in 37 component sets) · **Date:** 2026-11-09 · **From:** Foundations F3 / F13
 
 ## Correction first
 Foundations F3 said "the focus ring disappears on Brand buttons (1.12:1)". **That was wrong for Button.**
@@ -142,3 +142,16 @@ Inset (rows, cells, tabs): page/container | ROSE | halo | [item fill + content]
   - `Focus/Width` 2: Size, every mode; scope stroke width; `--focus-width`.
   - `Focus/Offset` 2: Size, every mode; scopes stroke width and gap; `--focus-offset`.
   - All three have descriptions. Waiting for Eki to publish.
+- **2026-11-09 · Step 3 done** (EDS Components):
+  - **`.Focus`** (`17620:16407`, Foundation page), Type Outset / Inset: `Halo` + `Ring` rectangles bound to `Border/FocusHalo` / `Border/Focus` and `Focus/Offset` / `Focus/Width`; Stretch constraints; a description with the CSS.
+  - **Swapped 756 v1 rings** (Button test, then three batches; every original recorded in `eds.focus` / `test_Button`, `b1`–`b3`, 0 errors). Each instance:
+    - sits at the item's exact bounds;
+    - is absolute in auto-layout parents;
+    - keeps its link to the component's `Focus` (or `Focus input`) boolean.
+
+    RadioButton's round ring: both bands' radius overridden to full.
+  - **Moved to outset:** Card (60; clipping turned off on its variants), `.Calendar/Day` 36, `.Pagination/Page` 12, `.Pagination/Dot` 4. Pagination's page input (4) changed from a no-gap ring to outset like the other inputs.
+  - **Inset:** ListItem 60, `.Menu/Item` 24, `.Tab` 12, `.Accordion/Item` 24.
+  - **Check:**
+    - A temporary board with every v1 component focused, in Light and Dark: correct everywhere, including the selected Calendar day and the current page on Inverse fills.
+    - 0 old rings left in v1 components. 89 legacy rings remain in Later-scope components, as decided.

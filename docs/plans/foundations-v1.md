@@ -482,3 +482,4 @@ Font family and size come from Brand / Responsive variables (sizes are the Deskt
     The descriptions carry the CSS. The 53 component uses (Menu, Notification, Calendar, Select → M; Dialog, CommandPalette, Drawer → L) update automatically.
   - Shadow S has no component use yet. It's meant for hover lift (clickable Card) and sticky bars.
 - **2026-11-09 · F11 done:** type, fonts and all styles moved to Foundations (see `foundations-move-v1.md`).
+- **2026-11-09 · F3 / F13 (focus part) done:** the two-tone focus ring, `Border/FocusHalo`, `Focus/Width`, `Focus/Offset` and the `.Focus` component (see `focus-ring-v1.md`). F3's original finding (an inset ring on Brand buttons) was wrong; the real failures were coloured surfaces and inset rings on Inverse fills.
