@@ -1,6 +1,6 @@
 # Foundations move v1: type, fonts and styles → EDS Foundations
 
-**Status:** step 1 done (Foundations has the full mirror); waiting for Eki to publish Foundations, then step 2 · **Scope:** the `Responsive` and `Brand` collections and all text, effect and grid styles, which today live in EDS Components (`iJg1kse3qPPqQuzszoG7Qf`), move to EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) · **Date:** 2026-11-09 · **Decided:** F11 in `foundations-v1.md` (Eki: "they should be moved to foundations for sure")
+**Status:** step 2 done (EDS Components uses the Foundations set); waiting for Eki to publish Components, then step 3 (consumer files) and step 4 (delete the local set) · **Scope:** the `Responsive` and `Brand` collections and all text, effect and grid styles, which today live in EDS Components (`iJg1kse3qPPqQuzszoG7Qf`), move to EDS Foundations (`gkmwNoERrsL3z1OEGu7mY6`) · **Date:** 2026-11-09 · **Decided:** F11 in `foundations-v1.md` (Eki: "they should be moved to foundations for sure")
 
 ## Why
 - **Foundations should be the single token source.** Today a file that wants the type scale, fonts or shadows has to enable the whole component library.
@@ -119,3 +119,21 @@
   - **Shadow S / M / L:** bound to the local `Shadow/Ambient` and `Shadow/Key`.
   - **5 grid styles.**
   - **Verified:** a field-by-field dump of all 66 styles in both files is identical (font, weight, size, line height, letter spacing, case, decoration, paragraph spacing, description, bound variables; shadow layers; grids).
+- **2026-11-09 · Step 2 done** (EDS Components switched to the Foundations set; Foundations published by Eki):
+  - **Setup:** imported the 66 library styles and 33 library variables, and mapped local → library by name. Modes map by name: Desktop / Tablet / Mobile, Instrument / Timeless. The map is stored in `eds.move` / `map`.
+  - **Pass A** (the components' own layers and docs layers, 4 page batches, 0 errors):
+    - 4,263 text layers and 7 mixed-style texts;
+    - 53 effect and 47 grid styles;
+    - 85 direct variable bindings;
+    - 27 Responsive / Brand mode settings (set the library mode, then clear the local one; the keys differ, so there's no shared-key trap).
+  - **Pass B** (overrides inside instances, 0 errors): 910 text, 6 mixed, 8 grid.
+  - **Range pass:** 206 font / size bindings on unstyled text ranges (Stepper labels, the old type specimens), which text reports as lists.
+  - **Every original is recorded** in shared plugin data (`eds.move` / `A_*`, `B_*`, `C_*`).
+  - **Check:** 0 layers on local styles, local modes or visible local bindings. Button labels report `Label/S Medium` from Foundations, at the same width.
+  - **Exception: 20 mixed texts** keep a layer-level reference to a local `Font/*` / `Text/Size/*` that no range shows. They're in:
+    - EDS Overview (Time period, Location, Theme, the Header / Footer XS Mobile labels);
+    - the Stepper docs;
+    - three Table description cells.
+
+    Their visible ranges are now on Foundations variables. The hidden reference detaches when the local collections are deleted (step 4), with no visible change.
+  - **Visible change in 7 of those docs texts:** ranges that rendered in **Rajdhani** (the Timeless font) now render in **IBM Plex**. The Rajdhani was a stale render: their bound `Font/*` has resolved to IBM Plex in Instrument mode all along. Re-applying even the *original* local binding shows IBM Plex, so it was not restorable as a binding. If Rajdhani was intended there, it has to be a raw font.
