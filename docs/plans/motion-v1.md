@@ -140,3 +140,10 @@ If (a) fails (the styles don't publish), A falls back to the styles living in th
   - Each token has a description that names its unit (ms / px) and its use, because no other Figma surface shows the unit.
   - `Scale/Enter` is stored as 0.98000002 (Figma's 32-bit float); it exports as 0.98.
   - **Eki publishes.**
+- **2026-11-10 · Eki published Foundations (Motion collection).**
+- **2026-11-10 · Step 3a: publish test.**
+  - One custom animation style was created in EDS Components: `Motion/Menu enter`, key `7b5368136971942806f20629a95ef672ef68ca55`. It has two entries:
+    - a fade in, 200 ms, Enter easing;
+    - a Y move from −4 to 0 px, 200 ms, Enter easing.
+  - The description names the tokens.
+  - Waiting for Eki to publish. Then the Playground checks whether the style appears and applies (`importStyleByKeyAsync` plus a check in the UI).
