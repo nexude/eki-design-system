@@ -67,19 +67,25 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 4. Interaction states
 
+**The hover rule (2026-11-10, `docs/plans/hover-model-v1.md`):** hover moves the part that changes **towards the content colour**. There are two targets and nothing else:
+- **Tint:** anything with a fill or an area gets a state layer in its content colour (the `Graphic/*` counterpart of its label or mark). This includes checked and selected controls.
+- **Border:** outlined entry controls at rest (text fields, Select, unchecked boxes, unselected tags and segments) change `Border/Input` → `Border/Strong`.
+
+In practice that darkens in light mode and lightens in dark mode, except on filled controls, where it moves towards the label.
+
 | Element | Hover | Pressed | Focus |
 |---|---|---|---|
 | **Controls** (buttons, IconButton, Link tags, menu items, tabs, accordion headers, pagination) | state layer × `Opacity/Hover` (8) | state layer × `Opacity/Pressed` (12) | `Border/Focus` ring, keyboard only |
-| **Checkbox, RadioButton, Toggle** | unchecked / off: border `Border/Input` → `Border/Strong`; checked / on: the filled part (box, dot, thumb) → `Surface/Strong` (radio and toggle also get a `Surface/Raised` fill + `Border/Strong`). **No state layer.** | n/a | `Border/Focus` ring around the box / circle / track, keyboard only |
+| **Checkbox, RadioButton, Toggle** | unchecked / off: border `Border/Input` → `Border/Strong`. Checked / on: the rest look plus a state layer × `Opacity/Hover`: on the checkbox box (`Graphic/Inverse`), the whole radio circle (`Graphic/Primary`), the toggle track (`Graphic/Primary`). No fill or border swap. | n/a | `Border/Focus` ring around the box / circle / track, keyboard only |
 | **Selectable tags, segments** | border `Border/Input` → `Border/Strong`, same weight | n/a (a click toggles Selected) | `Border/Focus` ring, keyboard only |
 | **Text fields, Select** | border `Border/Input` → `Border/Strong`, same weight | n/a | **Editing** (`State=Editing`): no fill + `Border/Contrast` on `Component/Stroke-Selected`, inside the field, mouse and keyboard. **Plus** the `Border/Focus` ring on keyboard focus only (see below). |
 | **Links** | 1 px underline at rest, plus a state layer tinted `Graphic/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
 | **Disabled** | none | none | not focusable |
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
-| **Selected** (tags, segments) | no fill (takes the surface beneath) + `Border/Contrast` on `Component/Stroke-Selected`; hover adds a `Surface/Raised` fill | n/a | same as the control |
+| **Selected** (tags, segments) | no fill (takes the surface beneath) + `Border/Contrast` on `Component/Stroke-Selected`; hover adds a state layer (`Graphic/Primary`), the border stays | n/a | same as the control |
 | **Selected** (menu items, single select) | a trailing `check`, no fill; hover / pressed = the state layer | same | inset ring |
 | **Selected** (ListItem, navigation lists) | a 2 px `Surface/Inverse` leading bar + Bold label; hover / pressed = the state layer | same | inset ring |
-| **Selected** (tabs: decided in their rework) | `Surface/Selected` + state layer on top | same | same as the control |
+| **Selected** (tabs) | Bold `Text/Primary` label + a `Graphic/Primary` indicator (§6e); hover / pressed = the state layer | same | same as the control |
 
 ### State layer recipe
 - **Figma:**
@@ -90,6 +96,7 @@ This page is the contract between Figma and code. A component that follows it ca
   - Hidden in Enabled.
 - **Code:**
   - `::before { inset: 0; background: var(--state-layer-color); opacity: var(--opacity-hover) }`. Each tone sets `--state-layer-color` to its `Graphic/*` token (the icon colour). `currentColor` only works where the `Text` and `Graphic` values are identical, which isn't true for Brand, Success and Danger in light mode.
+  - **Touch:** hover styles go inside `@media (hover: hover)`, so a tap never leaves a stuck hover. Pressed (`:active`) applies to every pointer. Border-model controls have no pressed state: on touch, the focus or the toggle is the feedback.
   - Inline links use `background-color: color-mix(in srgb, var(--state-layer-color) var(--opacity-hover), transparent)` with `box-decoration-break: clone`, so the tint follows line wraps.
 - **Why the label's colour role:** it always contrasts with the fill, so the change is visible on every tone and on inverse fills. In practice it darkens in light mode and lightens in dark mode.
 
@@ -114,8 +121,8 @@ This page is the contract between Figma and code. A component that follows it ca
   Rest and hover weights are `Component/Stroke`, selected / active is `Component/Stroke-Selected`.
 - **Keyboard-only ring on text inputs (code):** `:focus-visible` also matches a text input on mouse click, so it can't be used there. Track input modality instead: a `keydown` listener sets `data-modality="keyboard"` on `<html>`, a `pointerdown` listener sets `"pointer"`, and the ring shows on `[data-modality="keyboard"] .field:focus-within`. Select triggers are buttons, so plain `:focus-visible` works for them. The `Border/Contrast` active border is the focus indicator for everyone either way (WCAG 2.4.7).
 - **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags and segments: their outline reads as a selected tag. The add button in a SelectionGroup is a Tertiary IconButton.
-- **Checkbox and RadioButton:** a fixed 24 px box / circle at both sizes; the row is 40 px at M (`Component/Padding-Y` above and below) and 24 px at S. A box without a visible label (tables, menu items, cookie toggles) uses S; a labelled one uses M, or S in dense contexts. Rest: `Surface/Raised` + 1 px `Border/Input`. Checked checkbox: `Surface/Inverse` + `Graphic/Inverse` check / minus. Selected radio: no fill, 2 px `Border/Contrast` (`Component/Stroke-Selected`) + a 12 px `Surface/Inverse` dot. Hover on a checked / selected control uses `Surface/Strong`, not a state layer. Disabled: `Border/DisabledStrong` outline, checked `Surface/DisabledStrong` + `Graphic/Disabled`, `Text/Disabled` label. Neither has an error message: errors live on the group (SelectionGroup, also around a single consent checkbox, `fieldset` / `legend` in code) or in the form. `Required` exists on a standalone Checkbox only; radios and grouped checkboxes take it from the group label.
-- **Toggle:** a switch that applies a setting immediately (in a form that's submitted later, use Checkbox). Label above the track (`Label/S` / `Label/XS`); track M 80 × 40 / S 48 × 24 (`Component/Height`, raw width), sharp, 1 px border; the thumb fills half the track with `x` (off, left) or `check` (on, right). Off: `Surface/Raised` + `Border/Input`; on: `Border/Contrast` + a `Surface/Inverse` thumb; hover `Border/Strong` / `Surface/Strong`. No description, required or error. Code: `role="switch"` + `aria-checked`.
+- **Checkbox and RadioButton:** a fixed 24 px box / circle at both sizes; the row is 40 px at M (`Component/Padding-Y` above and below) and 24 px at S. A box without a visible label (tables, menu items, cookie toggles) uses S; a labelled one uses M, or S in dense contexts. Rest: `Surface/Raised` + 1 px `Border/Input`. Checked checkbox: `Surface/Inverse` + `Graphic/Inverse` check / minus. Selected radio: no fill, 2 px `Border/Contrast` (`Component/Stroke-Selected`) + a 12 px `Surface/Inverse` dot. Hover on a checked / selected control keeps the rest look and adds a state layer (box: `Graphic/Inverse`; radio circle: `Graphic/Primary`). Disabled: `Border/DisabledStrong` outline, checked `Surface/DisabledStrong` + `Graphic/Disabled`, `Text/Disabled` label. Neither has an error message: errors live on the group (SelectionGroup, also around a single consent checkbox, `fieldset` / `legend` in code) or in the form. `Required` exists on a standalone Checkbox only; radios and grouped checkboxes take it from the group label.
+- **Toggle:** a switch that applies a setting immediately (in a form that's submitted later, use Checkbox). Label above the track (`Label/S` / `Label/XS`); track M 80 × 40 / S 48 × 24 (`Component/Height`, raw width), sharp, 1 px border; the thumb fills half the track with `x` (off, left) or `check` (on, right). Off: `Surface/Raised` + `Border/Input`; on: `Border/Contrast` + a `Surface/Inverse` thumb; hover off: `Border/Strong`; hover on: a `Graphic/Primary` state layer on the track. No description, required or error. Code: `role="switch"` + `aria-checked`.
 - **Segments (`.Choice`, inside SelectionGroup `Type=Tag`):** a joined pick-one group of 2+ segments (a scale or a mode of the same content; Tabs switch content panels, a Tag Selectable is a single on / off toggle). Segments follow the border model above. Every segment shows its end divider, the first also its start border; the segment **before** the selected one hides its divider (Figma: `Show divider` off; code: `:has(+ [aria-checked="true"])`). A disabled segment keeps `Border/Input` so the outline holds. **Figma** draws the focus ring around the whole group and leaves a hovered segment's start edge grey; **code** puts the hover border and the focus ring around the individual segment. Code: `role="radiogroup"` with its own name, roving tabindex, arrow keys move focus and selection. SegmentedControl is retired (2026-11-08).
 - Focus is never an overlay.
 - **The focus ring is two-tone** (2026-11-09, `docs/plans/focus-ring-v1.md`): a 2 px `Border/Focus` ring (`Focus/Width`) plus a 2 px `Border/FocusHalo` band (`Focus/Offset`; white Light, NeutralTeal/05 Dark) between the ring and the component.
@@ -128,8 +135,10 @@ This page is the contract between Figma and code. A component that follows it ca
     - inset: two inset box-shadows (ring, then ring + offset in the halo colour);
     - the focused cell in a touching grid (Calendar, Pagination) gets `z-index` so its ring isn't covered.
   - Later-scope components (Header parts, SideNavigation, `.Step`, `.NavigationLink`) still have the old single ring until their reworks.
-- Text, graphic and border colours don't change on hover. The overlay is the signal.
-- Inputs, selectable tags and segments are the exception: they change border colour.
+- Text and graphic colours don't change on hover. The tint is the signal.
+- Outlined entry controls at rest are the exception: they change border colour (the second target of the hover rule).
+- **Danger fields keep `Border/Danger` on hover** (no change): the neutral hover border would hide the error. Success fields use the neutral border and follow the border model.
+- `Surface/SelectedHover` is retired (2026-11-10). Nothing replaces it: checked and selected hovers are state layers.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
 
 ### Motion (2026-11-10, `docs/plans/motion-v1.md`)

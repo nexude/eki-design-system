@@ -500,7 +500,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **Focus:** two-tone ring with the `.Focus` component (756 rings).
     - **Breakpoints:** 4 (Phone / Tablet / Laptop / Wide).
     - **Docs:** the Foundation page rebuilt live.
-    - **Open / backlog:** Container tokens, Tablet type sizes, hover model, Size XL, and Hero onto the new grids.
+    - **Open / backlog:** Container tokens, Tablet type sizes, Size XL, and Hero onto the new grids. (Hover model: done, item 21.)
 20. - [x] **Motion v1** (2026-11-10): `docs/plans/motion-v1.md`.
     - **Tokens:** the Foundations `Motion` collection, modes Default / Reduced (11 tokens, code syntax, no scopes).
     - **Figma:**
@@ -509,6 +509,13 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
       - Main components carry no motion (MO8).
     - **Docs:** a Motion section on the Foundation page (generated token table, patterns, live examples, reduced motion, rules); the Interaction placeholder replaced; Conventions §4 Motion; the skill.
     - **Backlog:** Drawer Placement=Start styles; Reduced styles in Figma if prototypes ever need them; delete the Playground spike pages.
+21. - [x] **Hover model v1** (2026-11-10): `docs/plans/hover-model-v1.md`.
+    - **Rule:** hover moves towards the content colour; two targets (tint, border). Four mechanisms became two.
+    - **Figma:** 15 Hover variants migrated to the state layer (Checkbox 7, RadioButton 2, Toggle 2, Tag 2, `.Choice/Segment` 2). This supersedes the `Surface/Strong` checked hover noted under Checkbox and Toggle above (the token was `Surface/SelectedHover`). Pressed variants stay. Danger fields keep their border on hover.
+    - **Token:** `Surface/SelectedHover` retired; Eki deletes it.
+    - **Code:** hover behind `@media (hover: hover)`; pressed on every pointer.
+    - **Docs:** Conventions §4, the Figma Conventions and Foundation pages, the skill.
+    - **Not done:** Header parts and SideNavigation keep their old hovers until their reworks.
 
 ---
 

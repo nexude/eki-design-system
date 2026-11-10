@@ -1,6 +1,6 @@
 # Hover model v1
 
-**Status:** Steps 1–3 done. The 15 variants are migrated in EDS Components (not yet published). Waiting for "proceed" on step 6 (docs) and step 7 (swatches, token, publish).
+**Status:** Done on my side (steps 1–3, 6). Left for Eki: delete `Surface/SelectedHover` in Foundations, publish Foundations and Components.
 **Handover:** `docs/plans/code-prd-handover.md` §4 B.
 **Try the options by hand:** https://claude.ai/artifact/8tV5AngBFm8CkSojcw6zYY (the same controls under four models, Light and Dark, real Foundations colours).
 
@@ -154,6 +154,20 @@ Each of the 15 Hover variants now has its Enabled sibling's fills and strokes, p
 
 **Not done:** a named version before the change. `saveVersionHistoryAsync` isn't supported in this environment, so the only undo is Figma's automatic version history.
 
+## 5f. Step 6: docs (2026-11-10)
+
+| Where | Change |
+|---|---|
+| `docs/conventions.md` §4 | The hover rule added at the top; Checkbox / RadioButton / Toggle, selected tags and Tabs rows rewritten; touch rule (`@media (hover: hover)`); Danger fields; `Surface/SelectedHover` retired; `Surface/Strong` removed |
+| Skill draft | The hover rule; Checkbox / RadioButton, Toggle and border-model paragraphs |
+| Audit | Item 21 added; hover model removed from the backlog |
+| Figma, Conventions page | 3 cells and 1 row label in the §4 table (`17408:19065`, `17283:16539`, `17371:17095` and its row label) |
+| Figma, Foundation page | The border-model paragraph (`17640:15872`); the **`Surface/SelectedHover` row removed** from the token reference (row `17627:16138`, with its 2 swatches; the Surface group went from 21 to 20 rows) |
+
+**Found, not changed (for Eki to decide):**
+- The Foundation page still has a **`Surface/HoverOverlay` row** in the token reference, though the token is gone. The other two deleted tokens may have rows too.
+- The Foundation page's state-layer code note says `background: currentColor`. Conventions says `var(--state-layer-color)`, because `currentColor` is wrong for Brand, Success and Danger in light mode.
+
 ## 6. Out of scope
 
 - Glow / neon effects and gradient fills (kept possible, not designed).
@@ -171,7 +185,7 @@ Each of the 15 Hover variants now has its Enabled sibling's fills and strokes, p
 | 3 ✅ | Migrate the 15 variants in §5c | Overwrites fills and strokes on those variants |
 | 4 | – (dropped: Danger fields stay as they are, if H6 is accepted) | – |
 | 5 | – (dropped: Pressed variants stay) | – |
-| 6 | Docs: Conventions §4, the Foundation / docs pages, skill, audit | No |
+| 6 ✅ | Docs: Conventions §4, the Foundation / docs pages, skill, audit | No |
 | 7 | The 2 Foundation-page swatches for `Surface/SelectedHover` are removed, then you delete the token and publish | Yours |
 
 ## 8. Log
@@ -180,3 +194,4 @@ Each of the 15 Hover variants now has its Enabled sibling's fills and strokes, p
 - **2026-11-10:** Eki chose option D and keeps the Pressed variants. Step 1 done (read-only): findings in §5c.
 - **2026-11-10:** H6 accepted. Step 2 done: spike page built in the Playground, results in §5d.
 - **2026-11-10:** Eki picked D2 and accepted the checkbox subtlety. Step 3 done and verified (§5e).
+- **2026-11-10:** Step 6 done: repo docs and the Figma docs pages updated (§5f).
