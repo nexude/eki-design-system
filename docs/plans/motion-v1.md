@@ -1,0 +1,98 @@
+# Motion v1: plan
+
+**Status:** plan; decisions needed · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
+
+## Current state (read 2026-11-10)
+- **Tokens:** none.
+  - Conventions mentions motion twice: the Loading `loader-2` "spins (motion token)", and "reduced motion slows or stops it".
+  - Interaction docs say: "keep transitions ≈ 100–200 ms and respect reduced motion until motion tokens exist".
+  - The loading plan names `--duration-loader`.
+- **Figma motion in EDS Components:** 0 keyframed layers, 0 animation styles, 0 custom animation styles.
+- **Prototype transitions:**
+  - 1,570 in total. 1,538 are **instant** (`CHANGE_TO`, i.e. state previews).
+  - 32 are **Smart Animate, ease-out, 300 ms**, all in legacy HDS docs prototypes (Header, language selector, mobile menu, side navigation). There are none in v1 components.
+- **What Figma can do now** (checked with the motion API, enabled for this account):
+  - Keyframes per layer.
+  - Built-in animation definitions (Opacity, Position, Scale, Rotation, Size, Path, TextStagger), each with `duration`, `delay` and `easing` (cubic-bezier, spring or hold).
+  - **Custom animation styles:** reusable named styles made of those definitions. This is the only Figma object that can hold "an easing + a duration" as a reusable thing.
+  - Variables can hold numbers (ms) and strings (a `cubic-bezier()`), but nothing in Figma consumes them for motion. They're code-facing.
+- **Reference (Astryx, noted in the audit):** 9 durations in fast / medium / slow bands (min / base / max) and 4 easings (standard, entrance, move, exit).
+
+## Proposal
+
+### Tokens: a new Foundations collection `Motion`, modes **Default / Reduced**
+The Reduced mode is the point: code switches to it under `prefers-reduced-motion: reduce`, so reduced motion is a token concern, not a rule each component has to remember.
+
+| Token | Default | Reduced | Use | CSS |
+|---|---|---|---|---|
+| `Duration/Fast` | 100 ms | 100 ms | state changes: the state layer fading in, border colour, checkbox check, toggle colour | `--duration-fast` |
+| `Duration/Medium` | 200 ms | 200 ms | small things that appear or move: menus, Select, popovers, Tooltip, the toggle thumb, the tab indicator, accordion expand | `--duration-medium` |
+| `Duration/Slow` | 300 ms | 300 ms | larger surfaces: Dialog, Toast, CommandPalette, the scrim | `--duration-slow` |
+| `Duration/Slower` | 400 ms | 400 ms | full-height panels: Drawer, bottom sheet | `--duration-slower` |
+| `Duration/Loader` | 1000 ms | 3000 ms | one `loader-2` rotation (linear, infinite) | `--duration-loader` |
+| `Distance/Nudge` | 4 px | **0** | how far menus, popovers, toasts and tooltips travel as they fade in | `--motion-distance-nudge` |
+| `Scale/Enter` | 0.98 | **1** | dialogs and CommandPalette scale up from this as they fade in | `--motion-scale-enter` |
+| `Easing/Standard` | `cubic-bezier(0.2, 0, 0, 1)` | same | things that change or move while visible (state, toggle thumb, tab indicator, expand / collapse) | `--easing-standard` |
+| `Easing/Enter` | `cubic-bezier(0, 0, 0.2, 1)` | same | things appearing: fast start, gentle stop | `--easing-enter` |
+| `Easing/Exit` | `cubic-bezier(0.4, 0, 1, 1)` | same | things leaving: gentle start, fast end | `--easing-exit` |
+| `Easing/Linear` | `linear` | same | the loader, progress | `--easing-linear` |
+
+- **Durations, distance and scale:** numbers. **Easings:** strings.
+- **Scopes:** none. These are code-facing: no Figma field takes them, so they'd only clutter pickers.
+- **Reduced keeps the fades** (opacity isn't the problem in WCAG 2.3.3) and **removes the movement** (distance 0, scale 1). The loader slows to a third of its speed.
+
+### Patterns (the rules the tokens serve)
+
+| Component | Enter | Exit | Notes |
+|---|---|---|---|
+| State layer, borders (hover, pressed) | Fast · Standard | Fast · Standard | Opacity / colour only |
+| Focus ring | **none** | **none** | Never animated: it must appear the instant focus moves |
+| Checkbox check, Radio dot | Fast · Standard | Fast · Standard | |
+| Toggle thumb | Medium · Standard | Medium · Standard | Moves across the track |
+| Tabs indicator | Medium · Standard | – | Slides to the new tab |
+| Accordion / Card expand | Medium · Standard | Medium · Standard | Height + content fade |
+| Menu, Select menu, popover, Calendar popover | Medium · Enter: fade + Nudge (from the trigger side) | Fast · Exit: fade | |
+| Tooltip | Fast · Enter: fade + Nudge | Fast · Exit | After the browser's own delay |
+| Toast | Slow · Enter: fade + Nudge from the edge it sits on | Medium · Exit | |
+| Dialog, CommandPalette | Slow · Enter: fade + `Scale/Enter` | Medium · Exit: fade | The scrim fades with it |
+| Drawer, bottom sheet | Slower · Enter: slide in from its edge | Slow · Exit: slide out | Full slide; under Reduced it becomes a fade |
+| Loader | `Duration/Loader` · Linear, infinite | – | `aria-hidden`; the label carries the meaning |
+
+**Rule of thumb:** exits use one step shorter than enters. Nothing that responds to the user takes longer than `Slower`. Layout shifts (content reflow) are never animated.
+
+## Decisions needed
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| MO1 | How many durations? | **4 + Loader** (Fast 100, Medium 200, Slow 300, Slower 400; Loader 1000), not Astryx's 9. | Each EDS pattern maps cleanly to one of four steps; nine bands invite in-between picks. Add steps when a real pattern needs one. |
+| MO2 | Easings | **4 cubic-beziers:** Standard, Enter, Exit, Linear. **No springs.** | Plain CSS (`transition-timing-function`) with no JS; springs need a library or `linear()` approximations. EDS is sharp and calm, so a spring's overshoot doesn't fit. |
+| MO3 | Where the tokens live | **A new Foundations collection `Motion`** with modes Default / Reduced, rather than adding them to Primitives or Size. | The Reduced mode makes reduced motion one switch in code. Neither existing collection has a matching mode axis. |
+| MO4 | What Reduced does | **Keep durations and fades; zero the movement** (`Distance/Nudge` 0, `Scale/Enter` 1, Drawer slide → fade); slow the loader to 3000 ms. | Opacity is fine for vestibular sensitivity; movement isn't. Removing all motion makes overlays pop in harshly, which is also disorienting. |
+| MO5 | Motion inside Figma components | **Spike first.** If the spike shows that a custom animation style (a) can be published or at least used by the components in the library, and (b) survives in instances and prototypes, then create the patterns as custom styles (`Motion/Menu enter`, `Motion/Dialog enter`, `Motion/Loader`…) and apply them to Menu, Dialog, Drawer, Toast, Tooltip and the loading `loader-2`. If not, motion stays documented only. | It's new Figma API; the audit already flagged the "does it survive publishing" risk for the loader. |
+| MO6 | Prototype transitions | **Leave the 1,538 instant state previews alone.** They preview states, not motion. The 32 legacy Smart Animate ones go with their components' reworks. | Retiming them adds nothing a viewer would notice; overlays get real motion via MO5. |
+| MO7 | Docs | A **Motion** section on the Foundation page: the token table (generated), the pattern table, and Default / Reduced. Plus Conventions §4 and the skill. | Same live approach as the other sections. |
+
+## Out of scope
+- **Page transitions** and route changes (app-level).
+- **Skeleton loaders** (EDS has none).
+- **Scroll-linked effects.**
+- **Text animation** (Figma's TextStagger): no EDS use.
+
+## Steps (each needs a "proceed")
+1. **Spike** (Playground):
+   - Build the four easings and the durations as custom animation styles on sample overlays: Menu enter / exit, Dialog enter, Drawer slide, Toast, and the loader spin.
+   - Check (a) whether a custom style can be published or used across files, (b) whether motion applied inside a main component plays in instances and prototypes, and (c) Default vs Reduced side by side.
+   - Export short videos to compare. That needs `ffmpeg` here to sample frames; otherwise I reason from the keyframes and you preview in Figma.
+2. **Foundations:** create the `Motion` collection (modes Default / Reduced) with the 11 tokens, code syntax and descriptions. **Eki publishes.**
+3. **Components** (if MO5 passes): the custom animation styles plus motion applied to Menu, Dialog, Drawer, Toast, Tooltip and the Loading icons. **Eki publishes.**
+4. **Docs:**
+   - A Motion section on the Foundation page.
+   - Conventions §4 (motion patterns) and the loading bullet (`--duration-loader`).
+   - The Interaction rules (replace the placeholder).
+   - The skill and the audit.
+
+## Log
+- **2026-11-10 · Inspection.**
+  - Motion API enabled: 7 built-in definitions, custom animation styles available, 0 in use.
+  - Prototype transitions read: 1,538 instant, 32 Smart Animate 300 ms ease-out, all in legacy docs prototypes.
+  - Repo references to motion collected (loading plan, Conventions §4, Interaction placeholder, the audit's Astryx note).
