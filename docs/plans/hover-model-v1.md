@@ -1,6 +1,6 @@
 # Hover model v1
 
-**Status:** Option D decided. Steps 1 and 2 done. Waiting for Eki's picks from the spike, then "proceed" on step 3 (the 15 variants in EDS Components). The libraries are untouched.
+**Status:** Steps 1–3 done. The 15 variants are migrated in EDS Components (not yet published). Waiting for "proceed" on step 6 (docs) and step 7 (swatches, token, publish).
 **Handover:** `docs/plans/code-prd-handover.md` §4 B.
 **Try the options by hand:** https://claude.ai/artifact/8tV5AngBFm8CkSojcw6zYY (the same controls under four models, Light and Dark, real Foundations colours).
 
@@ -136,6 +136,24 @@ Page **Hover model spike** in the Design System Playground (page `1028:6593`, fr
 
 Also decided 2026-11-10: **H6 yes** (Danger fields keep their border on hover, documented).
 
+## 5e. Step 3: migration (2026-11-10)
+
+Picks: **D2** (track tint) for Toggle; the subtle checked hover is **accepted**.
+
+Each of the 15 Hover variants now has its Enabled sibling's fills and strokes, plus a `State layer` (first child, absolute, stretch, `Opacity/Hover`):
+
+| Set | Variants | State layer in | Colour |
+|---|---|---|---|
+| Checkbox | 7 | `Box` | `Graphic/Inverse` |
+| RadioButton | 2 | `Circle` (ellipse) | `Graphic/Primary` |
+| Toggle | 2 | `Track` | `Graphic/Primary` |
+| Tag | 2 | the variant | `Graphic/Primary` |
+| `.Choice/Segment` | 2 | the variant | `Graphic/Primary` |
+
+**Verified by read-back:** 15 of 15 variants differ from Enabled only by the state layer; every layer matches its parent's size and is bound to the right colour and to `Opacity/Hover`; variant counts unchanged (Checkbox 33, RadioButton 12, Toggle 12, Tag 32, Segment 12); `Surface/SelectedHover` uses left in these sets: **0**. The only remaining uses are the 2 swatches on the Foundation docs page.
+
+**Not done:** a named version before the change. `saveVersionHistoryAsync` isn't supported in this environment, so the only undo is Figma's automatic version history.
+
 ## 6. Out of scope
 
 - Glow / neon effects and gradient fills (kept possible, not designed).
@@ -150,7 +168,7 @@ Also decided 2026-11-10: **H6 yes** (Danger fields keep their border on hover, d
 | 0 | You try the prototype and decide H1–H11 | – |
 | 1 ✅ | Inspect: the 16 no-change input variants, `.Calendar/Day`, `.Pagination/Page`, uses of `Surface/SelectedHover`, instances with `State=Pressed` (Components, UI Specs) | No |
 | 2 ✅ | Spike in the Playground: Checkbox checked hover and a selected Tag with the state layer, screenshots Light and Dark | No (Playground only) |
-| 3 | Migrate the 15 variants in §5c | Overwrites fills and strokes on those variants |
+| 3 ✅ | Migrate the 15 variants in §5c | Overwrites fills and strokes on those variants |
 | 4 | – (dropped: Danger fields stay as they are, if H6 is accepted) | – |
 | 5 | – (dropped: Pressed variants stay) | – |
 | 6 | Docs: Conventions §4, the Foundation / docs pages, skill, audit | No |
@@ -161,3 +179,4 @@ Also decided 2026-11-10: **H6 yes** (Danger fields keep their border on hover, d
 - **2026-11-10:** Interview. Scanned 40 pages of EDS Components (read-only). Contrast computed for both direction rules. Prototype published. Plan drafted.
 - **2026-11-10:** Eki chose option D and keeps the Pressed variants. Step 1 done (read-only): findings in §5c.
 - **2026-11-10:** H6 accepted. Step 2 done: spike page built in the Playground, results in §5d.
+- **2026-11-10:** Eki picked D2 and accepted the checkbox subtlety. Step 3 done and verified (§5e).
