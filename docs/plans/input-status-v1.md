@@ -1,0 +1,93 @@
+# Input status v1
+
+**Status:** Plan drafted from a read-only inspection, waiting for Eki's decisions. Nothing changed in Figma.
+**Handover:** `docs/plans/code-prd-handover.md` §4 C. **Related:** `hover-model-v1.md` (Danger fields keep their border on hover).
+
+---
+
+## 1. Current state (EDS Components, inspected 2026-11-10)
+
+**168 variants** across 8 inputs carry a `Status` axis (None / Danger / Success):
+
+| Input | Variants | None | Danger | Success |
+|---|---|---|---|---|
+| TextField, TextArea, DateInput, NumberInput, PasswordInput, PhoneInput, Select | 20 each (140) | 8 | 6 | 6 |
+| FileInput | 28 | 12 | 8 | 8 |
+
+SearchInput (8 variants) has no `Status`. SelectionGroup uses a `Danger` boolean that shows its `Message` layer (the recorded exception in Conventions §2).
+
+**What each status changes, compared with None:**
+
+| Status | The field | The message |
+|---|---|---|
+| **Danger** | Border `Border/Input` → **`Border/Danger`**, on the input and on each attached button (calendar, steppers, clear, country code, visibility) | A `Message` layer appears: Notification Inline, `Status=Danger` |
+| **Success** | **Nothing.** The field is identical to None | The same `Message` layer with `Status=Success` |
+
+There is no status icon inside the field. In None variants the `Message` layer doesn't exist at all.
+
+**Usage of the non-None statuses:**
+
+| File | Input instances | Danger | Success |
+|---|---|---|---|
+| UI Specs | 14 (Select 10, TextField 4) | 0 | 0 |
+| EDS Components (docs and specimens) | 140 | 9 | 9 |
+
+So nothing real uses Danger or Success yet. The migration risk sits in 18 docs instances.
+
+## 2. What this means for Eki's idea
+
+The idea: a `Status` boolean (default Danger) shows the message, and the type is switched on the nested Notification.
+
+- It works as-is for **Success**: the field doesn't change, so a message is all there is.
+- It doesn't cover **Danger**: a boolean can show a layer, but it can't change the field's border colour. The red border would be lost.
+- Success on a field is unused, and the nested-switch route means two clicks to get the common case right if the default were anything but Danger.
+
+## 3. Options
+
+| | A. Keep | B. Boolean, message only | C. `Invalid` as a variant | D. `Invalid` as a boolean with a border layer |
+|---|---|---|---|---|
+| How | `Status` None / Danger / Success | `Status` boolean shows the message; type on the nested Notification | `Invalid` False / True variant (border + Danger message); Success removed | `Invalid` boolean shows the Danger message **and** a `Border/Danger` layer drawn over the field's border; Success removed |
+| Danger border at rest | Yes | **No** | Yes | Yes |
+| Variants | 168 | 68 (−100) | 118 (−50) | 68 (−100) |
+| Success on a field | Variant | Nested switch | Not a field state: use the Description, or a Notification Inline below | Same as C |
+| Weak point | The upkeep you want to cut | Loses the strongest error signal; an invalid field looks valid at a glance in a long form | Only half the saving | Needs a spike: the red layer sits on top of the Editing border, and split fields (date, number, phone) have several borders |
+
+**On dropping the red border (B):** WCAG doesn't require it, since the message and its icon identify the error. But it's what lets you find the three broken fields in a long form without reading every message, and Carbon, HDS and Material all keep it. I'd keep it.
+
+**A consequence of D to decide:** today a Danger field being edited shows the neutral `Border/Contrast` (the red disappears while typing). With an overlay the red stays visible on the outer edge during editing. That's arguably more correct, since the error isn't fixed until validation passes, but it changes a recorded rule.
+
+## 4. Decisions
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| S1 | Which option | **D if the spike holds, otherwise C** | D gives the full saving and keeps the border. C is the safe fallback with the same property name and the same code API |
+| S2 | Success on inputs | **Remove it** | Unused, and it changes nothing on the field. A success note is a Description or a Notification Inline, not a field state. This amends Conventions §2 (`Status` None / Success / Danger) |
+| S3 | Property name in Figma | **`Invalid`** (boolean), plus a **`Message`** text property for the error text | Says what it is, maps to `aria-invalid`, and avoids a second meaning for `Status` (Tag and Notification keep theirs) |
+| S4 | SelectionGroup | Rename its `Danger` boolean to **`Invalid`** | Same concept, same name; removes the exception from Conventions §2 |
+| S5 | Red border while editing (D only) | **Keep it visible** | The field is still invalid while you type. If you prefer today's behaviour, that's a point for C |
+| S6 | Code API | **`error?: string`** on every input and on SelectionGroup. A value means: Danger border, the message shown as Notification Inline, `aria-invalid="true"`, and `aria-describedby` pointing at the message | One prop, and a field can't be invalid without saying why. Alternative: `isInvalid` + `errorMessage` (React Aria style, closer to Conventions §1's boolean mapping, but allows an error with no text). Replaces `status={{ type, message }}` |
+| S7 | Disabled + invalid | Not drawn; `error` is ignored on a disabled input | Matches today: Danger has no Disabled variant |
+| S8 | FileInput | Same treatment; `.FileItem`'s own `Status` (Uploaded / Uploading / Error) stays | That's a per-file state, not field validation |
+
+## 5. Out of scope
+
+- Info and Warning on inputs (no need has come up).
+- Tag and Notification `Status`.
+- Validation timing and form-level error summaries (a code concern, later).
+- Any code.
+
+## 6. Steps (each needs a "proceed")
+
+| Step | What | Destructive? |
+|---|---|---|
+| 0 | You decide S1–S8 | – |
+| 1 | Spike D in the Playground: TextField, DateInput (split field) and NumberInput with an `Invalid` border layer; Rest, Hover, Editing; Light and Dark | No (Playground only) |
+| 2 | You pick D or C from the spike | – |
+| 3 | Migrate one input (TextField) in EDS Components, verify, then the other seven | **Yes:** 100 variants deleted (D) or 50 (C); the 18 docs instances set to Danger / Success are listed first and re-pointed |
+| 4 | SelectionGroup: rename `Danger` → `Invalid` | Renames a property; overrides on it are kept |
+| 5 | Docs: Conventions §2 and §6, the Figma docs pages, skill, audit | No |
+| 6 | You publish | Yours |
+
+## 7. Log
+
+- **2026-11-10:** Inspected the 8 inputs, SearchInput, SelectionGroup and instance usage in EDS Components and UI Specs (read-only). Plan drafted.
