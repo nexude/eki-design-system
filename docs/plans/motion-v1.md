@@ -1,6 +1,6 @@
 # Motion v1: plan
 
-**Status:** plan; decisions needed · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
+**Status:** MO1–MO7 accepted · step 1 (spike) done; MO8 needs a decision · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
 
 ## Current state (read 2026-11-10)
 - **Tokens:** none.
@@ -72,6 +72,15 @@ The Reduced mode is the point: code switches to it under `prefers-reduced-motion
 | MO6 | Prototype transitions | **Leave the 1,538 instant state previews alone.** They preview states, not motion. The 32 legacy Smart Animate ones go with their components' reworks. | Retiming them adds nothing a viewer would notice; overlays get real motion via MO5. |
 | MO7 | Docs | A **Motion** section on the Foundation page: the token table (generated), the pattern table, and Default / Reduced. Plus Conventions §4 and the skill. | Same live approach as the other sections. |
 
+### MO8 (new, from the spike): where the overlay motion lives
+
+| Option | What it means | Upside | Downside |
+|---|---|---|---|
+| **A. Styles only** (recommended) | Publish the `Motion/*` styles. Designers apply them to an overlay in a prototype or a video frame when they want motion. Main components carry no motion. The **loader is the exception**: its turn goes inside `loader-2`, because a loader always spins. | Mockups stay still. The designer decides when the menu opens. Exits are possible (they're per frame anyway). | One step for the designer: apply the style. |
+| B. Baked into components | Each enter goes on the main component (Menu, Dialog, Drawer, Toast) at offset 0. | Motion for free in every instance. | Every overlay in every frame fades in at t = 0 whenever you press play or export video, all at once, whether or not it's "opening" in that frame. Exits can't be baked. |
+
+If (a) fails (the styles don't publish), A falls back to the styles living in the docs page only, plus the baked loader.
+
 ## Out of scope
 - **Page transitions** and route changes (app-level).
 - **Skeleton loaders** (EDS has none).
@@ -96,3 +105,30 @@ The Reduced mode is the point: code switches to it under `prefers-reduced-motion
   - Motion API enabled: 7 built-in definitions, custom animation styles available, 0 in use.
   - Prototype transitions read: 1,538 instant, 32 Smart Animate 300 ms ease-out, all in legacy docs prototypes.
   - Repo references to motion collected (loading plan, Conventions §4, Interaction placeholder, the audit's Astryx note).
+- **2026-11-10 · Eki: MO1–MO7 as recommended.**
+- **2026-11-10 · Step 1 spike (Playground, page "Motion spike").**
+  - **What was built:**
+    - 26 local custom animation styles, `Spike/Default/*` and `Spike/Reduced/*`: Menu, Tooltip, Toast, Dialog, Scrim and Drawer (enter + exit each), plus the Loader.
+    - Two 2.2 s frames, Default and Reduced, with real EDS instances (Menu, Notification Toast, Dialog + scrim, Drawer, `loader-2`) and a tooltip stand-in. Enter at 0.2 s, exit at 1.6 s.
+    - A "Component test" frame.
+  - **Verified (keyframes read back with `get_motion_context`):**
+    - Every duration and easing matches the pattern table: Menu 200 / 100 ms, Tooltip 100 / 100, Toast 300 / 200, Dialog 300 / 200, Drawer 400 / 300. Enter is `cubic-bezier(0, 0, 0.2, 1)`, exit `(0.4, 0, 1, 1)`.
+    - The nudge is ±4 px and the Dialog scales from 0.98. The Drawer slides 400 px.
+    - Reduced is opacity only, with the same timings; the Drawer becomes a fade and the loader turns at a third of the speed.
+  - **(b) Instances: pass.**
+    - Motion applied to a layer inside a main component plays in its instances, timed on the instance's host frame.
+    - An instance can also carry its own style on top.
+  - **Static renders:** screenshots show the resting state, not t = 0, so motion doesn't blank out mockups.
+  - **Styles are live references:** editing a style's entry (0.3 → 0.6 s) changed the layer using it. A style carries `key`, `remote` and `consumers` like other styles.
+    - Entries can't be edited in place, only removed and added (`removeAnimationEntry` / `addAnimationEntryAsync`).
+    - Entry durations and easings are plain numbers, with no variable binding. The Motion tokens (code) and the styles (Figma) are kept in step by hand, the same way as the CSS mapping.
+  - **(a) Publishing: not verifiable from the API.** There's no `getPublishStatusAsync` on custom animation styles. It needs a real publish (see step 3).
+  - **Problems found:**
+    - **Loader loop:** there is no repeat setting. The spin loops only because the host frame's timeline loops. A 1 s turn in a 2.2 s frame doesn't loop cleanly; the last 0.2 s jumps. The rule: frames that show a loader get a whole-second timeline.
+    - **Scrim easing:** the spike's scrim was linear (my mistake). The real one uses Enter / Exit like the Dialog.
+    - **Exits can't be baked into a component:** an exit's offset depends on when the overlay closes in that frame. This led to MO8.
+  - **Video check:** `export_video` renders fine, but this environment's network policy blocks downloading the MP4, so no frame sampling. Eki previews by pressing play on the two frames in the Playground.
+  - **Step 3 change if MO8 = A:**
+    1. Start with **one** style (`Motion/Menu enter`) in EDS Components and Eki publishes.
+    2. In the Playground, check whether it appears and applies.
+    3. Only then create the rest and bake the loader turn into `loader-2`.
