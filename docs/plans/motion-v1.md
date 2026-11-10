@@ -1,6 +1,6 @@
 # Motion v1: plan
 
-**Status:** MO1–MO7 accepted · step 1 (spike) done; MO8 needs a decision · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
+**Status:** MO1–MO8 accepted · steps 1–2 done; step 2 awaits Eki's publish · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
 
 ## Current state (read 2026-11-10)
 - **Tokens:** none.
@@ -132,3 +132,11 @@ If (a) fails (the styles don't publish), A falls back to the styles living in th
     1. Start with **one** style (`Motion/Menu enter`) in EDS Components and Eki publishes.
     2. In the Playground, check whether it appears and applies.
     3. Only then create the rest and bake the loader turn into `loader-2`.
+- **2026-11-10 · Eki: MO8 = A** (styles only; the loader turn is baked into `loader-2`).
+- **2026-11-10 · Step 2 done (EDS Foundations).**
+  - New collection `Motion` (`VariableCollectionId:126:2`), modes Default / Reduced, with the 11 tokens and values from the table above.
+  - Code syntax is `var(--…)` as in the table.
+  - **Scopes: none**, so the tokens stay out of every Figma picker.
+  - Each token has a description that names its unit (ms / px) and its use, because no other Figma surface shows the unit.
+  - `Scale/Enter` is stored as 0.98000002 (Figma's 32-bit float); it exports as 0.98.
+  - **Eki publishes.**
