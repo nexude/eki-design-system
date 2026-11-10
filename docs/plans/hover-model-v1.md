@@ -1,6 +1,6 @@
 # Hover model v1
 
-**Status:** Plan drafted, waiting for Eki's decisions. Nothing changed in Figma.
+**Status:** Option D decided. Step 1 (inspection) done. Waiting for "proceed" on step 2 (Playground spike). Nothing changed in Figma.
 **Handover:** `docs/plans/code-prd-handover.md` §4 B.
 **Try the options by hand:** https://claude.ai/artifact/8tV5AngBFm8CkSojcw6zYY (the same controls under four models, Light and Dark, real Foundations colours).
 
@@ -87,6 +87,40 @@ Two candidate rules, measured on the Brand button (label contrast against its fi
 | H10 | Later-scope components (Header parts, SideNavigation) | Leave; they take the model in their own reworks | Out of v1 code scope too |
 | H11 | Docs | Fix `Surface/Strong` → real names, the Tabs row, and add the touch rule, whichever option wins | Wrong today regardless |
 
+## 5b. Eki's decisions (2026-11-10)
+
+| # | Decision |
+|---|---|
+| H1, H2 | **Option D:** one rule (towards the content colour), two targets (tint or border) |
+| H9 | **Pressed variants stay.** No variants are removed |
+| H7 | Touch: pressed only (from the interview) |
+| H3–H5, H8, H10, H11 | As recommended (covered by "let's go with this") |
+| H6 | Changed by step 1, see below: needs a yes |
+
+## 5c. Step 1 findings (2026-11-10, read-only)
+
+| Checked | Result |
+|---|---|
+| The 16 input Hover variants with no change | All are **`Status=Danger`** (8 sets × Size M / L). The field keeps `Border/Danger` at rest and on hover. Success fields use the neutral border and do change on hover |
+| `.Calendar/Day`, `.Pagination/Page` | Fine. The state layer is bound to the right `Graphic/*` colour in all 36 variants; the earlier mismatch was only layer order |
+| `Surface/SelectedHover` in EDS Components | **11 variants** (Checkbox 7, RadioButton 2, Toggle 2) and **2 swatches** on the Foundation docs page. Nothing else (15 008 bound nodes scanned) |
+| `Surface/SelectedHover` in UI Specs | **0** direct uses (5 796 bound nodes scanned) |
+| `State=Pressed` instance count | Not needed: Pressed stays |
+
+**H6, revised recommendation:** leave Danger fields without a hover change, and say so in Conventions. Swapping `Border/Danger` for `Border/Strong` on hover would hide the error colour exactly when the pointer is on the field. This also answers a question for item C (input status): Danger **does** have a per-status look at rest (its border); Success doesn't.
+
+**Variants that change in step 3 (15):**
+
+| Set | Variants | Today on hover | Option D |
+|---|---|---|---|
+| Checkbox | 7: `Checked=True` and `Indeterminate` × (S Short, M Short, M Long), plus `True` × M To-do | Box fill → `Surface/SelectedHover` | Fill stays `Surface/Inverse`; state layer in `Graphic/Inverse` on the box |
+| RadioButton | 2: `Checked=True` × S / M | Dot → `Surface/SelectedHover`; circle gains `Surface/Raised` and `Border/Strong` | Dot and border stay; tint on the circle. **Spike:** a tint on a 12 px dot alone would be invisible, so it goes on the whole circle in `Graphic/Primary` |
+| Toggle | 2: `Checked=True` × S / M | Thumb → `Surface/SelectedHover`; track border → `Border/Strong` (M also gains `Surface/Raised`) | Border stays `Border/Contrast`. **Spike:** tint on the thumb (`Graphic/Inverse`) or on the whole track (`Graphic/Primary`) |
+| Tag | 2: `Selectable`, `Selected=True` × S / M | Fill → `Surface/Raised`; border → `Border/Strong` | No fill swap; border stays `Border/Contrast`; state layer in `Graphic/Primary` |
+| `.Choice/Segment` | 2: `Selected=True` × S / M | Fill → `Surface/Raised` | State layer in `Graphic/Primary` |
+
+Unchecked / unselected hovers (border `Border/Input` → `Border/Strong`) don't change.
+
 ## 6. Out of scope
 
 - Glow / neon effects and gradient fills (kept possible, not designed).
@@ -99,14 +133,15 @@ Two candidate rules, measured on the Brand button (label contrast against its fi
 | Step | What | Destructive? |
 |---|---|---|
 | 0 | You try the prototype and decide H1–H11 | – |
-| 1 | Inspect: the 16 no-change input variants, `.Calendar/Day`, `.Pagination/Page`, uses of `Surface/SelectedHover`, instances with `State=Pressed` (Components, UI Specs) | No |
+| 1 ✅ | Inspect: the 16 no-change input variants, `.Calendar/Day`, `.Pagination/Page`, uses of `Surface/SelectedHover`, instances with `State=Pressed` (Components, UI Specs) | No |
 | 2 | Spike in the Playground: Checkbox checked hover and a selected Tag with the state layer, screenshots Light and Dark | No (Playground only) |
-| 3 | Migrate the 15 variants (list shown first) | Overwrites fills and strokes on those variants |
-| 4 | Fix the no-change input variants (H6) | Overwrites strokes |
-| 5 | Remove Pressed variants if H9 is yes (list and instance count shown first) | **Yes: variants deleted, overrides lost** |
+| 3 | Migrate the 15 variants in §5c | Overwrites fills and strokes on those variants |
+| 4 | – (dropped: Danger fields stay as they are, if H6 is accepted) | – |
+| 5 | – (dropped: Pressed variants stay) | – |
 | 6 | Docs: Conventions §4, the Foundation / docs pages, skill, audit | No |
-| 7 | You delete `Surface/SelectedHover` and publish | Yours |
+| 7 | The 2 Foundation-page swatches for `Surface/SelectedHover` are removed, then you delete the token and publish | Yours |
 
 ## 8. Log
 
 - **2026-11-10:** Interview. Scanned 40 pages of EDS Components (read-only). Contrast computed for both direction rules. Prototype published. Plan drafted.
+- **2026-11-10:** Eki chose option D and keeps the Pressed variants. Step 1 done (read-only): findings in §5c.
