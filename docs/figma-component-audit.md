@@ -280,7 +280,7 @@ Current Size collection (verified): `Component/Height` 24 / 40 / 56 / 80 · `Pad
 - [x] **Code syntax** added to `Component/*`, `Icon/*` and the `Space/*` / `Radius/*` primitives (done 2026-10-31), e.g. `var(--component-height)`, `var(--icon-stroke)`, `var(--space-16)`, `var(--radius-full)`.
 - [x] ~~Add `Container/Radius`.~~ **Scrapped (2026-11-01, Eki):** adds complexity without a current need. Containers keep `Component/Radius` (0).
 - [x] ~~Move `Radius/Minimal|Rounded|Full` into Foundations.~~ **Scrapped (2026-11-01, Eki).** They're used nowhere in EDS Components (all 1,070 radius bindings use `Component/Radius`), so they stay untouched in the Responsive collection for now.
-- [ ] Add motion tokens (duration fast / medium / slow, one standard easing). Code-first. In Figma just document them.
+- [x] **Motion tokens** (done 2026-11-10, `docs/plans/motion-v1.md`): the Foundations `Motion` collection (Default / Reduced), 4 durations + Loader, Nudge, Scale/Enter, 4 easings. Plus the `Motion/*` styles in Components and `Motion/Loader` in `loader-2`.
 
 **Migration status of v1 controls** (bound `height` → `Component/Height`):
 
@@ -406,7 +406,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
      - no new component to maintain
      - it reuses the icon size, stroke and colour rules
      - it's one Tabler path, so a colour override survives an icon swap
-   - **Figma:** the icon is static, and each loading variant notes "spins". Figma's motion features might be able to animate it inside the component; check whether that survives library publishing before relying on it.
+   - **Figma:** `Motion/Loader` is built into `loader-2` in EDS Icons (2026-11-10), so every loader spins on play. It survives publishing and nesting (checked by Eki).
    - **Code:**
      - `animation: spin var(--duration-loader) linear infinite` on the icon. Add the duration to the motion tokens (Phase 1.2).
      - Honour `prefers-reduced-motion`: slow the rotation down a lot, or stop it, and keep the text cue.
@@ -500,7 +500,15 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **Focus:** two-tone ring with the `.Focus` component (756 rings).
     - **Breakpoints:** 4 (Phone / Tablet / Laptop / Wide).
     - **Docs:** the Foundation page rebuilt live.
-    - **Open / backlog:** Container tokens, Tablet type sizes, hover model, motion tokens, Size XL, and Hero onto the new grids.
+    - **Open / backlog:** Container tokens, Tablet type sizes, hover model, Size XL, and Hero onto the new grids.
+20. - [x] **Motion v1** (2026-11-10): `docs/plans/motion-v1.md`.
+    - **Tokens:** the Foundations `Motion` collection, modes Default / Reduced (11 tokens, code syntax, no scopes).
+    - **Figma:**
+      - 12 `Motion/*` custom animation styles in Components (Menu, Tooltip, Toast, Dialog, Scrim and Drawer, each enter and exit);
+      - `Motion/Loader` built into `loader-2` (Icons).
+      - Main components carry no motion (MO8).
+    - **Docs:** a Motion section on the Foundation page (generated token table, patterns, live examples, reduced motion, rules); the Interaction placeholder replaced; Conventions §4 Motion; the skill.
+    - **Backlog:** Drawer Placement=Start styles; Reduced styles in Figma if prototypes ever need them; delete the Playground spike pages.
 
 ---
 

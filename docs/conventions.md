@@ -103,7 +103,7 @@ This page is the contract between Figma and code. A component that follows it ca
 - **Loading:**
   - The disabled look, plus `loader-2` in the start icon (IconButton: in place of the icon) and a context label ("Saving…").
   - In code, never the HTML `disabled` attribute: use `aria-disabled` + `aria-busy` and ignore activation while busy.
-  - The loader spins (motion token) and is `aria-hidden`. Reduced motion slows or stops it.
+  - The loader spins and is `aria-hidden`: `animation: spin var(--duration-loader) var(--easing-linear) infinite` (1 s per turn; 3 s under reduced motion). In Figma, `Motion/Loader` is built into `loader-2` (EDS Icons), so it spins on play.
 - **Border model** (selectable tags, segments, inputs):
 
   | Size | Rest | Hover | Selected / active | Keyboard focus |
@@ -131,6 +131,35 @@ This page is the contract between Figma and code. A component that follows it ca
 - Text, graphic and border colours don't change on hover. The overlay is the signal.
 - Inputs, selectable tags and segments are the exception: they change border colour.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
+
+### Motion (2026-11-10, `docs/plans/motion-v1.md`)
+- **Tokens:** the Foundations `Motion` collection, modes **Default / Reduced**. Code switches to Reduced under `prefers-reduced-motion: reduce`.
+  - Durations: `Duration/Fast` 100 · `Medium` 200 · `Slow` 300 · `Slower` 400 · `Loader` 1000 (Reduced 3000) ms.
+  - `Distance/Nudge` 4 px (Reduced 0) and `Scale/Enter` 0.98 (Reduced 1).
+  - Easings: `Easing/Standard` `cubic-bezier(0.2, 0, 0, 1)`, `Enter` `(0, 0, 0.2, 1)`, `Exit` `(0.4, 0, 1, 1)`, `Linear`. No springs.
+  - No scopes: they're code-facing.
+- **Patterns:**
+
+  | What | Enter | Exit |
+  |---|---|---|
+  | State layer, borders, checks | Fast · Standard | Fast · Standard |
+  | Toggle thumb, tab indicator, accordion / card expand | Medium · Standard | Medium · Standard |
+  | Menu, Select menu, popover | Medium · Enter, fade + Nudge from the trigger side | Fast · Exit, fade |
+  | Tooltip | Fast · Enter, fade + Nudge | Fast · Exit |
+  | Toast | Slow · Enter, fade + Nudge from its edge | Medium · Exit |
+  | Dialog, CommandPalette (+ scrim) | Slow · Enter, fade + `Scale/Enter` | Medium · Exit, fade |
+  | Drawer, bottom sheet | Slower · Enter, slide from its edge (Reduced: fade) | Slow · Exit |
+  | Loader | `Duration/Loader` · Linear, infinite | – |
+
+- **Rules:**
+  - Exits are one step shorter than enters, and nothing that responds to the user takes longer than `Slower`.
+  - **Never animate the focus ring** or layout shifts.
+  - Reduced keeps the fades and removes the movement.
+- **Figma:**
+  - The `Motion/*` custom animation styles (EDS Components) hold the overlay patterns. Apply them in prototype or video frames when an overlay opens or closes.
+  - Main components carry no motion, except `loader-2`.
+  - Frames that show a loader get a whole-second timeline.
+  - The styles hold Default values only and aren't bound to the variables: when a token changes, update the style by hand.
 
 ---
 

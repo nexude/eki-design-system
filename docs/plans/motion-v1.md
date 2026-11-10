@@ -1,6 +1,6 @@
 # Motion v1: plan
 
-**Status:** MO1–MO8 accepted · steps 1–2 done · step 3 built, awaiting Eki's publish + playback check · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
+**Status:** MO1–MO8 accepted · steps 1–2 done · steps 1–4 done (2026-11-10); Eki publishes EDS Components · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
 
 ## Current state (read 2026-11-10)
 - **Tokens:** none.
@@ -178,3 +178,20 @@ If (a) fails (the styles don't publish), A falls back to the styles living in th
   - **Not built:**
     - Drawer Placement=Start styles (mirror of End): add when a Start drawer is needed.
     - Reduced styles in Figma.
+- **2026-11-10 · Eki published Components and Icons. The loader spins fine on play.**
+- **2026-11-10 · Step 4 done (docs).**
+  - **Foundation page** (EDS Components): a new **Motion** section (`17657:15557`) after Grids and breakpoints, built from the Elevation template.
+    - **Motion tokens:** generated from the published Motion collection: Token, Default, Reduced, CSS, Use (from the descriptions).
+    - **Patterns:** the 12-row pattern table with a Figma-style column.
+    - **Examples (live):** Menu, Toast and Dialog + scrim with the `Motion/*` styles applied (enter at 0.2 s, exit at 1.2 s), plus a `loader-2`. The frame has a 2 s timeline; press play.
+    - **Reduced motion, In Figma, Rules:** bullets.
+  - **Interaction › Rules:** the motion placeholder is replaced by "state changes use Duration/Fast with Easing/Standard; the focus ring is never animated; see Motion".
+  - **Conventions:**
+    - a new §4 subsection, Motion (tokens, patterns, rules, Figma);
+    - the Loading bullet now names `--duration-loader` / `--easing-linear` and `Motion/Loader`.
+  - **Skill:** a fifth token layer (Motion) and an Interaction bullet on motion.
+  - **Audit:** the Phase 1.2 motion item is checked, the loading-icon note updated, item 20 added, and motion removed from item 19's backlog.
+  - **Backlog:**
+    - Drawer Placement=Start styles.
+    - Reduced styles in Figma if prototypes need them.
+    - Delete the Playground spike pages ("Motion spike", alongside the Shadow and Focus ring spikes) and the `Spike/*` local styles there.

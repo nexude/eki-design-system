@@ -146,6 +146,7 @@ Variables live in four layers:
    - Every color has code syntax in the form `var(--color-<group>-<name>)`.
    - Bind all component and docs colors to this collection. Switch Light/Dark by setting an explicit mode on the `Color` collection.
    - The old EDS-local `Modes` and `Primitives` collections were deleted on 2026-10-25. Anything still bound to them gets rebound to this collection. The old → new name map is in the audit doc.
+5. **Motion** (in Foundations since 2026-11-10; modes Default / Reduced): `Duration/*`, `Distance/Nudge`, `Scale/Enter`, `Easing/*`. Code-facing: no scopes, nothing in Figma binds to them. See Interaction › Motion below.
 
 **Breakpoints** (2026-11-09): Phone ≥ 0 (design at 360), Tablet ≥ 600, Laptop ≥ 1024, Wide ≥ 2400. Grid styles in Foundations with the same names; Responsive modes Mobile / Tablet / Desktop / Desktop. The `Legacy/*` grids (320–1248) are for Hero only.
 
@@ -210,6 +211,10 @@ Variables live in four layers:
 - **`.Select/Tags`:** Removable Tags (S in M fields, M in L) + Tertiary Neutral "Show all (n)" / "Show less" / "Clear all"; Disabled has no actions.
 - **Keyboard focus on everything else** is the `Border/Focus` ring, shown only for keyboard focus (`:focus-visible`), never on mouse click, and never an overlay.
 - **The focus ring is two-tone** (2026-11-09): 2 px `Border/Focus` + a 2 px `Border/FocusHalo` band toward the component (`Focus/Width`, `Focus/Offset`). Use the private `.Focus` instance (`Type` Outset for standalone controls, Card, Calendar day, Pagination page / dot; Inset for ListItem, Menu item, Tab, Accordion header) at the item's bounds, with Stretch constraints and visibility linked to `Focus`. Never draw a ring rectangle by hand.
+- **Motion** (2026-11-10, Conventions §4 Motion):
+  - **Tokens:** the Foundations `Motion` collection (Default / Reduced; code switches under `prefers-reduced-motion`): `Duration/Fast` 100 · `Medium` 200 · `Slow` 300 · `Slower` 400 · `Loader` 1000 ms, `Distance/Nudge` 4 px, `Scale/Enter` 0.98, `Easing/Standard` · `Enter` · `Exit` · `Linear` (cubic-beziers, no springs).
+  - **Patterns:** state changes Fast · Standard; overlays enter with Enter (fade, plus a Nudge or scale) and exit one step shorter with Exit.
+  - **In Figma:** apply the `Motion/*` custom animation styles (EDS Components) to overlays in prototype or video frames. Don't put motion inside main components; `loader-2` already spins (`Motion/Loader`, EDS Icons). Never animate the focus ring.
 - **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`. No state layer.
 - **Links:** `Text/Brand` with a 1 px underline at rest, always (no-underline links fail WCAG 1.4.1). Hover and pressed use the same state layer as controls (tinted `Graphic/Brand`). The text colour never changes. In code it's a background on the link, not a pseudo-element, so it follows line wraps.
 - **Being retired:** `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay`, `Surface/ActiveOverlay`. Don't use them in new work. Existing components keep them until they're migrated.
