@@ -140,6 +140,19 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 
 ---
 
+## 7b. Eki's decisions so far (2026-11-10)
+
+| # | Decision |
+|---|---|
+| D1b | **Not known yet** what the portfolio and next apps are built in. The recommendation stands (Svelte components on a framework-free CSS layer); the CSS layer is the hedge. Rust came up: it's used for back ends, tooling and desktop shells (Tauri), while the UI in those apps is still HTML and CSS, so it doesn't change this choice |
+| D4d | **Accepted:** size inherits from context unless the prop is set |
+| D4e | **Accepted:** Second Brain moves from 640 to 600 |
+| D7 | **Accepted:** v1 ships Instrument fonts only |
+| D9 | **Open:** Eki asked what "public" means. See the explanation in the session; three choices (public with a licence, public without one, private via GitHub Packages) |
+| D13c | **Yes:** Second Brain adopts EDS's look; its `DESIGN.md` gets rewritten |
+
+Everything else in §7 is still undecided.
+
 ## 8. Open questions
 
 1. **D1b:** what are the portfolio and the next apps built in?
@@ -175,4 +188,5 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 
 ## 11. Log
 
+- **2026-11-10:** Eki decided D4d, D4e, D7, D13c; D1b unknown; D9 open (§7b).
 - **2026-11-10:** Inspected Second Brain and Figma (plan, variables, styles, Brand fonts, icon count). Draft written. Hover interview held; notes in `hover-model-v1.md`.
