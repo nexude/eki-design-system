@@ -1,6 +1,6 @@
 # Hover model v1
 
-**Status:** Option D decided. Step 1 (inspection) done. Waiting for "proceed" on step 2 (Playground spike). Nothing changed in Figma.
+**Status:** Option D decided. Steps 1 and 2 done. Waiting for Eki's picks from the spike, then "proceed" on step 3 (the 15 variants in EDS Components). The libraries are untouched.
 **Handover:** `docs/plans/code-prd-handover.md` §4 B.
 **Try the options by hand:** https://claude.ai/artifact/8tV5AngBFm8CkSojcw6zYY (the same controls under four models, Light and Dark, real Foundations colours).
 
@@ -121,6 +121,21 @@ Two candidate rules, measured on the Brand button (label contrast against its fi
 
 Unchecked / unselected hovers (border `Border/Input` → `Border/Strong`) don't change.
 
+## 5d. Step 2: Playground spike (2026-11-10)
+
+Page **Hover model spike** in the Design System Playground (page `1028:6593`, frame `1028:6594`): Rest, today's hover and option D side by side for Checkbox (checked, indeterminate), RadioButton (selected), Toggle (on) and Tag (selected), in Light and Dark. The option D cells are detached copies; the library instances beside them are untouched.
+
+| Control | Result |
+|---|---|
+| Checkbox checked / indeterminate | Works, but **subtler than today**: black → #141414 in Light, white → #ebebeb in Dark. Same strength as an inverse (Neutral primary) button |
+| RadioButton selected | Tint on the whole circle (`Graphic/Primary`): visible, subtle |
+| Toggle on | **D1** thumb tint: subtle, like the checkbox. **D2** track tint: clearly visible in both themes |
+| Tag selected | Clear in both themes |
+
+**Open picks:** D1 or D2 for Toggle (recommendation: D2). Whether the subtle checked hover is acceptable (recommendation: yes; if it isn't, the fix is the `Opacity/Hover` value for everything, not a separate mechanism).
+
+Also decided 2026-11-10: **H6 yes** (Danger fields keep their border on hover, documented).
+
 ## 6. Out of scope
 
 - Glow / neon effects and gradient fills (kept possible, not designed).
@@ -134,7 +149,7 @@ Unchecked / unselected hovers (border `Border/Input` → `Border/Strong`) don't 
 |---|---|---|
 | 0 | You try the prototype and decide H1–H11 | – |
 | 1 ✅ | Inspect: the 16 no-change input variants, `.Calendar/Day`, `.Pagination/Page`, uses of `Surface/SelectedHover`, instances with `State=Pressed` (Components, UI Specs) | No |
-| 2 | Spike in the Playground: Checkbox checked hover and a selected Tag with the state layer, screenshots Light and Dark | No (Playground only) |
+| 2 ✅ | Spike in the Playground: Checkbox checked hover and a selected Tag with the state layer, screenshots Light and Dark | No (Playground only) |
 | 3 | Migrate the 15 variants in §5c | Overwrites fills and strokes on those variants |
 | 4 | – (dropped: Danger fields stay as they are, if H6 is accepted) | – |
 | 5 | – (dropped: Pressed variants stay) | – |
@@ -145,3 +160,4 @@ Unchecked / unselected hovers (border `Border/Input` → `Border/Strong`) don't 
 
 - **2026-11-10:** Interview. Scanned 40 pages of EDS Components (read-only). Contrast computed for both direction rules. Prototype published. Plan drafted.
 - **2026-11-10:** Eki chose option D and keeps the Pressed variants. Step 1 done (read-only): findings in §5c.
+- **2026-11-10:** H6 accepted. Step 2 done: spike page built in the Playground, results in §5d.

@@ -148,7 +148,7 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | D4d | **Accepted:** size inherits from context unless the prop is set |
 | D4e | **Accepted:** Second Brain moves from 640 to 600 |
 | D7 | **Accepted:** v1 ships Instrument fonts only |
-| D9 | **Public npm.** Licence still to choose (open licence such as MIT, or none = visible but all rights reserved) |
+| D9 | **Public npm, no licence** (visible, all rights reserved; `"license": "UNLICENSED"` in `package.json`) |
 | D13c | **Yes:** Second Brain adopts EDS's look; its `DESIGN.md` gets rewritten |
 
 Everything else in §7 is still undecided.
