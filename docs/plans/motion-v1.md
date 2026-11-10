@@ -1,6 +1,6 @@
 # Motion v1: plan
 
-**Status:** MO1–MO8 accepted · steps 1–2 done; step 2 awaits Eki's publish · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
+**Status:** MO1–MO8 accepted · steps 1–2 done · step 3 built, awaiting Eki's publish + playback check · **Scope:** motion tokens (duration, easing, distance) in EDS Foundations, the motion patterns per component, and how they show in Figma · **Date:** 2026-11-10 · **From:** Foundations F13 (`foundations-v1.md`), audit Phase 1.2
 
 ## Current state (read 2026-11-10)
 - **Tokens:** none.
@@ -147,3 +147,34 @@ If (a) fails (the styles don't publish), A falls back to the styles living in th
     - a Y move from −4 to 0 px, 200 ms, Enter easing.
   - The description names the tokens.
   - Waiting for Eki to publish. Then the Playground checks whether the style appears and applies (`importStyleByKeyAsync` plus a check in the UI).
+- **2026-11-10 · Eki published Components. The style was listed in the publish dialog.**
+- **2026-11-10 · Step 3a passes (publish test).**
+  - In the Playground, `importStyleByKeyAsync` returns `Motion/Menu enter` as a remote library style. It applies to a Menu instance.
+  - Keyframes read back exactly: fade plus a −4 → 0 px move, 200 ms, `cubic-bezier(0, 0, 0.2, 1)`.
+  - Test frame "Publish test" on the Playground's Motion spike page.
+- **2026-11-10 · Step 3b.**
+  - **EDS Components:** 12 `Motion/*` custom animation styles. Default values only; Reduced is handled in code by the token modes, and each description says what Reduced does.
+
+    | Style | Entries |
+    |---|---|
+    | Menu enter / exit | fade + nudge −4 px, 200 ms Enter / fade 100 ms Exit |
+    | Tooltip enter / exit | fade + nudge +4 px, 100 ms Enter / fade 100 ms Exit |
+    | Toast enter / exit | fade + nudge +4 px, 300 ms Enter / fade 200 ms Exit |
+    | Dialog enter / exit | fade + scale 98 %, 300 ms Enter / fade 200 ms Exit |
+    | Scrim enter / exit | fade 300 ms Enter / fade 200 ms Exit (the spike's linear scrim is fixed) |
+    | Drawer enter / exit | slide in / out at the right edge, 400 px, 400 ms Enter / 300 ms Exit (Placement=End only) |
+
+    Each description names the tokens it uses.
+  - **`Motion/Loader` lives in EDS Icons, not Components.**
+    - EDS Components already uses EDS Icons, so a Components style on the icon would make the two libraries depend on each other.
+    - The copy made first in Components was unpublished and unused, and was removed.
+    - In Icons it's applied to `loader-2`'s `Vector` (18×18 at 3,3, centred, so no wobble), at offset 0.
+  - **Loader loop:**
+    - A style has no repeat, so the first build (one 1 s turn) spun once and then stopped for the rest of the 2 s default timeline.
+    - Rebuilt as one linear entry of 10 turns over 10 s (1 s per turn). The host timeline stays 2 s; adding the style doesn't stretch it.
+    - Expected: playback cuts the spin at the end of the frame's timeline, so whole-second timelines loop cleanly.
+    - `get_motion_context` shows the 10 turns squeezed into the loop, so its CSS export misrepresents the loader. Code uses `--duration-loader` anyway.
+    - **Eki to confirm playback.**
+  - **Not built:**
+    - Drawer Placement=Start styles (mirror of End): add when a Start drawer is needed.
+    - Reduced styles in Figma.
