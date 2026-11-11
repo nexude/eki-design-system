@@ -123,22 +123,22 @@ Variables live in four layers:
    - Used by breakpoint-driven components (Header, Footer, Hero, Stepper and so on), and by all text styles.
    - Text sizes shrink or stay equal from Desktop to Mobile (e.g. BodyXS 14 / 12 / 12, BodyXXS 12 / 10 / 10).
    - **Don't change Responsive values without Eki's say-so.**
-3. **Size** (in Foundations; modes M / S / L / XL, with M first because the first mode is the default), shared by all components:
+3. **Size** (in Foundations; modes M / S / L, with M first (XL removed 2026-11-11) because the first mode is the default), shared by all components:
 
-   | Variable | S | M | L | XL |
-   |---|---|---|---|---|
-   | `Component/Height` | 24 | 40 | 56 | 80 |
-   | `Component/Padding-X` | 4 | 8 | 16 | 24 |
-   | `Component/Padding-Y` (density, see below) | 4 | 8 | 12 | 16 |
-   | `Component/Gap` | 4 | 8 | 12 | 16 |
-   | `Component/Radius` | 0 | 0 | 0 | 0 |
-   | `Icon/Size` | 16 | 24 | 32 | 32 |
-   | `Icon/Stroke` | 1 | 1 | 2 | 2 |
-   | `Container/Padding-X` | 16 | 24 | 32 | 48 |
-   | `Container/Padding-Y` | 16 | 24 | 32 | 48 |
-   | `Container/Gap` | 8 | 16 | 24 | 32 |
+   | Variable | S | M | L |
+   |---|---|---|---|
+   | `Component/Height` | 24 | 40 | 56 |
+   | `Component/Padding-X` | 4 | 8 | 16 |
+   | `Component/Padding-Y` (density, see below) | 4 | 8 | 12 |
+   | `Component/Gap` | 4 | 8 | 12 |
+   | `Component/Radius` | 0 | 0 | 0 |
+   | `Icon/Size` | 16 | 24 | 32 |
+   | `Icon/Stroke` | 1 | 1 | 2 |
+   | `Container/Padding-X` | 16 | 24 | 32 |
+   | `Container/Padding-Y` | 16 | 24 | 32 |
+   | `Container/Gap` | 8 | 16 | 24 |
 
-   `Component/Stroke` (border width of inputs and outlined controls such as Secondary buttons, S 1 · M 1 · L 2 · XL 2) has the same values as `Icon/Stroke`, but it's a separate variable, not an alias, so the two can diverge. `Component/Stroke-Selected` (S 2 · M 2 · L 4 · XL 4) is double `Component/Stroke`: the border of selected tags and segments and of an active input, always with `Border/Contrast`. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …).
+   `Component/Stroke` (border width of inputs and outlined controls such as Secondary buttons, S 1 · M 1 · L 2) has the same values as `Icon/Stroke`, but it's a separate variable, not an alias, so the two can diverge. `Component/Stroke-Selected` (S 2 · M 2 · L 4) is double `Component/Stroke`: the border of selected tags and segments and of an active input, always with `Border/Contrast`. Every Size token and the `Space/*` / `Radius/*` primitives have code syntax (`var(--component-height)`, `var(--space-16)` …).
 4. **Color** (in Foundations; modes Light / Dark): 66 semantic colors that alias `Color/*` primitives.
    - Groups: `Surface/*`, `Text/*`, `Graphic/*` (icon and illustration color), `Border/*`, `Persistent/*` (mode-independent, including shadow colors), `Graph/Diverging/*`.
    - Light-mode `Surface/Brand` and `Surface/Success` are step /30 (darkened 2026-10-31 so state layers keep ≥ 4.5:1). `Surface/BrandHover` / `BrandActive` moved to /20 and /10 and are being retired.
@@ -164,8 +164,8 @@ Variables live in four layers:
 - **Button / IconButton:** `Variant` = Primary / Secondary / Tertiary, × `Color` = Brand / Neutral / Success / Danger. IconButton has a hidden `Label` text property that holds its accessible name (`aria-label` in code). Always fill it in when you place one.
 - **State:** Enabled / Hover / Pressed / Disabled. Never "Default" or "Active" for these.
 - **Focus** is a boolean property, never a State value. One ring style, bound to `Border/Focus`.
-- **Input validation:** `Invalid` False / True (variant: red border + Danger message) and a `Success` boolean (success message only). Code: `error?: string`, `success?: string`. SelectionGroup: an `Invalid` boolean.
-- **Breakpoint-driven components:** a `Breakpoint` property = XL / L / M / S / XS. Never "Size" with px labels, "Device" or "Desktop/Mobile".
+- **Input validation:** `Invalid` False / True (variant: red border + Danger message) and a `Success` boolean (success message only). Code: `isInvalid` + `errorMessage`, `successMessage`. SelectionGroup: an `Invalid` boolean.
+- **Breakpoint-driven components:** a `Breakpoint` property = Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px). Never "Size" with px labels, "Device" or "Desktop/Mobile".
 - **Icons in components:** `Start icon` / `End icon`, never left/right.
 - **Property naming:** sentence case. Booleans are `Show <thing>`. Descriptive text is `Description` (not AssistiveText or its variants). Input text is `Value`.
 - **Boolean variant values:** `True` / `False`.
@@ -176,7 +176,7 @@ Variables live in four layers:
 ## Interaction states
 - **The hover rule:** hover moves the changing part towards the content colour, with two targets only: a **tint** (state layer) on anything with a fill or an area, checked and selected controls included, and a **border** change on outlined entry controls at rest. In code, hover styles sit inside `@media (hover: hover)`; pressed applies to every pointer.
 - **Controls (buttons, IconButton, Link tags, menu items, tabs, accordion headers and so on): hover and pressed are a state layer**, not a different colour. It's a layer over the control whose fill is the **`Graphic/*` counterpart of the control's label colour** (the same variable as its icon; `Graphic/*` has a wider scope than `Text/*`) and whose layer opacity is bound to `Opacity/Hover` / `Opacity/Pressed`. It works on every tone and on inverse fills, and stacks on top of Selected. `Opacity/Hover` (8) and `Opacity/Pressed` (12) live in the Foundations Color collection (number variables, scope Opacity; layer opacity takes percent values).
-- **Border model: text fields, Select, selectable tags and segments.** No state layer. Rest `Border/Input` → hover `Border/Strong` (both on `Component/Stroke`) → selected / active (editing) = **no fill** + `Border/Contrast` on `Component/Stroke-Selected` (2 px at S / M, 4 px at L / XL). Drawn inside, for mouse and keyboard. Selected tags and segments keep their border on hover and add a `Graphic/Primary` state layer. Danger and Success fields also take the neutral active border; the status message and icon carry the meaning. Danger fields keep `Border/Danger` on hover (no change). **Keyboard focus adds the `Border/Focus` ring** on top (inputs too, keyboard only: code tracks input modality, because `:focus-visible` matches text inputs on mouse click). Tag, `.Choice/Segment` and TextField have it; Select and the other inputs get it in their reworks.
+- **Border model: text fields, Select, selectable tags and segments.** No state layer. Rest `Border/Input` → hover `Border/Strong` (both on `Component/Stroke`) → selected / active (editing) = **no fill** + `Border/Contrast` on `Component/Stroke-Selected` (2 px at S / M, 4 px at L). Drawn inside, for mouse and keyboard. Selected tags and segments keep their border on hover and add a `Graphic/Primary` state layer. Danger and Success fields also take the neutral active border; the status message and icon carry the meaning. Danger fields keep `Border/Danger` on hover (no change). **Keyboard focus adds the `Border/Focus` ring** on top (inputs too, keyboard only: code tracks input modality, because `:focus-visible` matches text inputs on mouse click). Tag, `.Choice/Segment` and TextField have it; Select and the other inputs get it in their reworks.
 - **Tag:** `Variant` Informative (static, `Surface/Raised`, `Text/Secondary`) / Link (`Border/Brand` outline + `Graphic/Brand` state layer) / Selectable (the border model above), `Selected`, `Status` None / Success / Warning / Danger (Informative only: `Surface/{Status}Subtle`, `Text/{Status}`, a fixed, always-visible status icon). Square, uppercase. There is no separate status tag (`Status tag` is deprecated). `Variant=Removable` = the Informative look + a separate Tertiary IconButton `x` ("Remove <label>"). Don't put Neutral Secondary buttons next to tags or segments: their outline reads as a selected tag.
 - **Checkbox and RadioButton:** a fixed 24 px box / circle; rows 40 px (M) / 24 px (S). A box without a visible label (tables, menu items, cookie toggles) is S. Checkbox `Format`: Short (uppercase, hugs, S / M) / Long (sentence-case `Body/S`, wraps, 320 px, M only); RadioButton has no Format (options are always short). Selection is neutral: checked checkbox `Surface/Inverse` + white check, selected radio 2 px `Border/Contrast` ring + `Surface/Inverse` dot. **Hover:** unchecked = `Border/Strong`; checked / selected = the rest look plus a state layer (checkbox box `Graphic/Inverse`, radio circle and toggle track `Graphic/Primary`). `Surface/SelectedHover` is retired. No error message on either (errors live on SelectionGroup or the form); `Required` only on a standalone Checkbox. Flat anatomy: the root is the row (indicator + Text). `Checked` (not `Selected`) is the property; Checkbox also has `Format=To-do`, a markdown-style task item (wrapping `Body/S` label, struck through in `Text/Secondary` when checked; M only) for notes and task lists, not forms. Gap: `Component/Gap` at M, the `Space/8` primitive at S.
 - **Toggle:** a switch that applies immediately (submitted forms use Checkbox). Label above only; sharp track M 80 × 40 / S 48 × 24 with a half-width thumb showing `x` / `check`; off Raised + `Border/Input`, on `Border/Contrast` + `Surface/Inverse` thumb; hover off `Border/Strong`, hover on a `Graphic/Primary` state layer on the track. No description, required or error. `role="switch"` in code.
@@ -222,13 +222,13 @@ Variables live in four layers:
 - Input state naming: the typing state is `State=Editing`, not `Active` (in CSS, "active" means pressed); `Focus` is the separate keyboard-ring boolean.
 
 ## Component sizing pattern
-- Components keep a `Size` variant property with values S / M / L (XL only when needed). XS is not available.
+- Components keep a `Size` variant property with values S / M / L. XL and XS are not available.
 - Each size variant sets an explicit mode on the Foundations Size collection. Height, padding, gap, radius, icon size and stroke inside are bound to Size tokens, so a variant differs only by its mode (plus its text style).
-- **Control height model:** single-line controls (buttons, tags, tabs, menu items, input fields) bind their height to `Component/Height` (S 24 · M 40 · L 56 · XL 80). The label text scales with the viewport (Responsive text sizes), so the height stays fixed across breakpoints and the width hugs the text.
+- **Control height model:** single-line controls (buttons, tags, tabs, menu items, input fields) bind their height to `Component/Height` (S 24 · M 40 · L 56). The label text scales with the viewport (Responsive text sizes), so the height stays fixed across breakpoints and the width hugs the text.
   - Recipe (as on the Button M variants): an auto-layout root with hug width × fixed height and centred content. `height` = `Component/Height`, padding-X = `Component/Padding-X`, padding-Y = 0, icons on `Icon/Size`, and an explicit Size mode.
   - The old rule (a content area with min/max-height bound to `Icon/Size` plus `Padding-Y`) is being replaced. Don't copy it. Migrate it when you touch the component.
 - **`Component/Padding-Y` is density:** use it only for variable-height elements (TextArea, multi-line list rows, wrapping tag areas). Single-line controls don't use it.
-- **Input and outlined-control borders** (text fields, Select, Secondary buttons…) use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L and XL.** Bind them to `Component/Stroke`.
+- **Input and outlined-control borders** (text fields, Select, Secondary buttons…) use the same widths as `Icon/Stroke`: **1 px at S and M, 2 px at L.** Bind them to `Component/Stroke`.
 - Pick the token group by component type:
   - Controls (buttons, tags, menu items, tabs, inputs) use `Component/*`.
   - Containers (Linkbox, Highlight, cards, dialogs) use `Container/*`.
@@ -245,14 +245,14 @@ Variables live in four layers:
 - **Inline links** in body text are not components. Select the range and apply `Text/Brand` + underline (1 px thickness); the body style stays. Inline hover / pressed tints only the text row; the Link component tints its full 24 / 40 px bounds.
 - **Breakpoint-driven components:**
   - The property is called `Breakpoint`, not `Size`.
-  - Each variant sets an explicit Responsive mode (XL/L → Desktop, M → Tablet, S/XS → Mobile) and binds layout spacing to `Layout/*`. This also switches the responsive text sizes.
+  - Each variant sets an explicit Responsive mode (Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop) and binds layout spacing to `Layout/*`. This also switches the responsive text sizes.
   - Reference: Stepper.
 - **Snapping rule for off-scale values:** nearest step, ties round down. Negative gaps, 1 px border compensation and large layout insets stay raw.
 - Icons inside a component use the `Graphic/*` counterpart of the label's `Text/*` variable (`Text/Inverse` → `Graphic/Inverse`, `Text/Brand` → `Graphic/Brand`), never a fixed icon colour. `Text/*` variables are scoped to text only.
 - **Ghost bindings:** the old EDS-local `Modes` collection was deleted, but its variables still resolve through existing bindings, and only ever to their Light value. A layer that looks right in Light and wrong in Dark is usually bound to one of them; check that the variable is `remote` (from Foundations) before trusting it.
 - Visual size isn't the hit area. S controls (24 px) are below touch-target size; code extends the hit area. Document it rather than enlarging the visual.
 
-Reference implementations: **Highlight** and **Linkbox** (containers, S/M/L) and **Stepper** (Breakpoint, XL…XS). For controls, use the recipe above and check the audit doc for which ones are migrated.
+Reference implementations: **Highlight** and **Linkbox** (containers, S/M/L) and **Stepper** (Breakpoint; still on the old XL…XS values until its rework). For controls, use the recipe above and check the audit doc for which ones are migrated.
 
 Icon-only buttons are always IconButton, never a Button size.
 
@@ -288,7 +288,7 @@ First decide whether it belongs in EDS at all.
 - Sizes come from variables, not variants. Every icon is a single component (drawn at 24 px) with width and height bound to `Icon/Size` and every stroke bound to `Icon/Stroke`, so it takes the Size mode of whatever contains it:
   - `S` = 16 px, 1 px stroke
   - `M` = 24 px, 1 px stroke (the collection's default mode, so a loose icon is M)
-  - `L` / `XL` = 32 px, 2 px stroke
+  - `L` = 32 px, 2 px stroke
   Filled icons have no stroke; they only scale. Stroke color stays bound to the icon color variable. Proportion lock is off on icon components, so both dimensions can be bound.
 - Choosing a size for a loose icon (in a project, or in a component without the Size pattern): set the instance's Size mode in the layer panel. Don't resize it by hand, because the stroke won't follow.
 - Inside a component that sets its own Size mode: an icon whose size matches the component's `Icon/Size` follows the component (no explicit mode on the icon, size bound). A deliberately fixed-size icon gets an explicit mode matching its size (16 → S, 32 → L), e.g. Menu item's 16 px check mark and caret, Linkbox's 32 px arrow.

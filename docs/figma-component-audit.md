@@ -500,7 +500,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **Focus:** two-tone ring with the `.Focus` component (756 rings).
     - **Breakpoints:** 4 (Phone / Tablet / Laptop / Wide).
     - **Docs:** the Foundation page rebuilt live.
-    - **Open / backlog:** Container tokens, Tablet type sizes, Size XL, and Hero onto the new grids. (Hover model: done, item 21.)
+    - **Open / backlog:** Container tokens, Tablet type sizes, and Hero onto the new grids. (Size XL: removed 2026-11-11, item 23.) (Hover model: done, item 21.)
 20. - [x] **Motion v1** (2026-11-10): `docs/plans/motion-v1.md`.
     - **Tokens:** the Foundations `Motion` collection, modes Default / Reduced (11 tokens, code syntax, no scopes).
     - **Figma:**
@@ -519,8 +519,9 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
 22. - [x] **Input status v1** (2026-11-11): `docs/plans/input-status-v1.md`.
     - **Figma:** 8 inputs moved from `Status` None / Danger / Success to an `Invalid` variant (False / True) plus a `Success` boolean: 168 → 118 variants (50 Success variants deleted after their message layers were copied into the matching None variants). Default variant set to M / Enabled / not Invalid. SelectionGroup's `Danger` boolean renamed `Invalid`.
     - **Instances:** 9 Success specimens re-pointed (`Success` on, text kept); 9 Danger specimens became `Invalid=True` through the rename; no orphaned instances. UI Specs uses none of the removed variants.
-    - **Code:** `error?: string`, `success?: string` (to confirm with Eki).
+    - **Code:** `isInvalid` + `errorMessage`, `successMessage` (Eki, 2026-11-11).
     - **Docs:** Conventions §2 and §6, the skill, the Figma Conventions page.
+23. - [x] **Size XL removed** (2026-11-11): `docs/plans/size-xl-removal-v1.md`. The XL mode deleted from the Foundations `Size` collection (now M / S / L); its only users were 2 `stack-2` icons in `.Documentation subheading` (moved to L, same size). XL columns removed from the Size tables on the Foundation and Conventions pages and in the repo docs. Component-specific XL values (Step-by-step, `.Header.ActionBar`, Koro shapes, Placeholder image, Stepper's old breakpoint names) stay until their reworks.
 
 ---
 

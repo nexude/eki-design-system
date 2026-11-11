@@ -34,7 +34,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 | Property | Values | Code | Notes |
 |---|---|---|---|
-| `Size` | S / M / L (XL only where needed) | `size="sm" \| "md" \| "lg" \| "xl"` | Each variant sets an explicit mode on the Foundations **Size** collection. |
+| `Size` | S / M / L | `size="sm" \| "md" \| "lg"` | Each variant sets an explicit mode on the Foundations **Size** collection. XL was removed 2026-11-11 (`docs/plans/size-xl-removal-v1.md`). |
 | `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop. Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
@@ -43,9 +43,9 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
 | `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Toggle) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
 | `Format` | Short / Long / To-do (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). **To-do** = a markdown-style task item for notes and task lists (not forms): `Body/S` label that wraps, struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`), M only. RadioButton has no `Format`. One format per group. |
-| `Invalid` (inputs) | False / True (variant) | `error?: string` | 2026-11-11, `docs/plans/input-status-v1.md`. Separate from `State` (an invalid field can be hovered or edited). True = `Border/Danger` on the input and its buttons, plus the Danger message (Notification **Inline**, title and dismiss off). No Disabled variant. Code: a non-empty `error` sets `aria-invalid` and `aria-describedby`. While editing, the field shows the neutral active border. |
-| `Success` (inputs) | boolean | `success?: string` | Shows the Success message (Notification Inline). The field itself doesn't change. Works on `Invalid=False` variants that aren't Disabled; on the others it does nothing (Figma can't hide a property per variant). Code: ignored when `error` is set or the input is disabled. |
-| `Invalid` (SelectionGroup) | boolean | `error?: string` | Shows the error message on the group; the options don't change, so it's a boolean, not a variant. Renamed from `Danger` 2026-11-11. |
+| `Invalid` (inputs) | False / True (variant) | `isInvalid` + `errorMessage` | 2026-11-11, `docs/plans/input-status-v1.md`. Separate from `State` (an invalid field can be hovered or edited). True = `Border/Danger` on the input and its buttons, plus the Danger message (Notification **Inline**, title and dismiss off). No Disabled variant. Code: `isInvalid` sets `aria-invalid`; `errorMessage` is linked with `aria-describedby`. While editing, the field shows the neutral active border. |
+| `Success` (inputs) | boolean | `successMessage` | Shows the Success message (Notification Inline). The field itself doesn't change. Works on `Invalid=False` variants that aren't Disabled; on the others it does nothing (Figma can't hide a property per variant). Code: `successMessage` is linked with `aria-describedby` and ignored when `isInvalid` is set or the input is disabled. |
+| `Invalid` (SelectionGroup) | boolean | `isInvalid` + `errorMessage` | Shows the error message on the group; the options don't change, so it's a boolean, not a variant. Renamed from `Danger` 2026-11-11. |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
 **Never variants:**
@@ -117,7 +117,7 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
   | Size | Rest | Hover | Selected / active | Keyboard focus |
   |---|---|---|---|---|
   | S / M | 1 px `Border/Input` | 1 px `Border/Strong` | 2 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
-  | L / XL | 2 px | 2 px `Border/Strong` | 4 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
+  | L | 2 px | 2 px `Border/Strong` | 4 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
 
   Rest and hover weights are `Component/Stroke`, selected / active is `Component/Stroke-Selected`.
 - **Keyboard-only ring on text inputs (code):** `:focus-visible` also matches a text input on mouse click, so it can't be used there. Track input modality instead: a `keydown` listener sets `data-modality="keyboard"` on `<html>`, a `pointerdown` listener sets `"pointer"`, and the ring shows on `[data-modality="keyboard"] .field:focus-within`. Select triggers are buttons, so plain `:focus-visible` works for them. The `Border/Contrast` active border is the focus indicator for everyone either way (WCAG 2.4.7).
@@ -175,19 +175,19 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
 
 ## 5. Sizing
 
-| Token (Size collection) | S | M | L | XL | Use |
-|---|---|---|---|---|---|
-| `Component/Height` | 24 | 40 | 56 | 80 | Height of single-line controls |
-| `Component/Padding-X` | 4 | 8 | 16 | 24 | Horizontal padding of controls |
-| `Component/Padding-Y` | 4 | 8 | 12 | 16 | **Density:** vertical padding of variable-height elements only (TextArea, multi-line rows) |
-| `Component/Gap` | 4 | 8 | 12 | 16 | Gap inside controls |
-| `Component/Radius` | 0 | 0 | 0 | 0 | Control corners |
-| `Component/Stroke` | 1 | 1 | 2 | 2 | Border width of inputs and outlined controls (e.g. Secondary buttons). Same values as `Icon/Stroke`, set independently. |
-| `Component/Stroke-Selected` | 2 | 2 | 4 | 4 | Border width of selected tags and segments, and of an active input. Double `Component/Stroke`, paired with `Border/Contrast`. |
-| `Icon/Size` | 16 | 24 | 32 | 32 | Icon frame |
-| `Icon/Stroke` | 1 | 1 | 2 | 2 | Icon stroke |
-| `Container/Padding-X` / `-Y` | 16 | 24 | 32 | 48 | Cards, dialogs, callouts |
-| `Container/Gap` | 8 | 16 | 24 | 32 | Gap inside containers |
+| Token (Size collection) | S | M | L | Use |
+|---|---|---|---|---|
+| `Component/Height` | 24 | 40 | 56 | Height of single-line controls |
+| `Component/Padding-X` | 4 | 8 | 16 | Horizontal padding of controls |
+| `Component/Padding-Y` | 4 | 8 | 12 | **Density:** vertical padding of variable-height elements only (TextArea, multi-line rows) |
+| `Component/Gap` | 4 | 8 | 12 | Gap inside controls |
+| `Component/Radius` | 0 | 0 | 0 | Control corners |
+| `Component/Stroke` | 1 | 1 | 2 | Border width of inputs and outlined controls (e.g. Secondary buttons). Same values as `Icon/Stroke`, set independently. |
+| `Component/Stroke-Selected` | 2 | 2 | 4 | Border width of selected tags and segments, and of an active input. Double `Component/Stroke`, paired with `Border/Contrast`. |
+| `Icon/Size` | 16 | 24 | 32 | Icon frame |
+| `Icon/Stroke` | 1 | 1 | 2 | Icon stroke |
+| `Container/Padding-X` / `-Y` | 16 | 24 | 32 | Cards, dialogs, callouts |
+| `Container/Gap` | 8 | 16 | 24 | Gap inside containers |
 
 **Controls:**
 - Height = `Component/Height`, with content centred vertically and no vertical padding.

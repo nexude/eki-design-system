@@ -1,6 +1,6 @@
 # Size XL removal v1
 
-**Status:** Eki decided to remove Size XL (2026-11-11). Inspected; waiting for "proceed" on step 1. Nothing changed yet.
+**Status:** Done on my side (steps 1–4, 2026-11-11). Left for Eki: publish Foundations and Components.
 **Handover:** `docs/plans/code-prd-handover.md` §4 E ("ask before removing the XL mode; check first which components use it").
 
 ---
@@ -31,3 +31,6 @@
 ## 3. Log
 
 - **2026-11-11:** Eki: remove XL. Inspection above. A first scan reported 2 nodes because the imported Size collection shows up under two ID spellings (one with a `/12:1` suffix); counting by collection name and mode name gave the real 254.
+- **2026-11-11:** Eki said "proceed". Step 1: the 2 `stack-2` icons (`960:19689`, `960:20485`) moved to L, still 32 × 32; 0 XL nodes left in Components. Step 3: XL mode deleted (Size is now M / S / L, default M, 11 variables). Step 4: XL column removed from the Size tables on the Foundation page (`17637:15904`) and the Conventions page (`17283:16556`); the Foundation section description, the Conventions Size row (`S / M / L`, `size = sm | md | lg`) and the border-model note updated; Conventions §2 / §5 and the skill updated.
+- Fixed in passing: the Figma Conventions page's Breakpoint row still said `XL / L / M / S / XS`; now Phone / Tablet / Laptop / Wide, as in the repo. The skill's Breakpoint lines likewise.
+- **Found, not changed:** both Size tables (Conventions page and `docs/conventions.md` §5, and the skill's table) list `Container/Padding-X / -Y` and `Container/Gap`, which aren't in the Size collection (it has 11 variables, none of them Container). Leftovers from the deleted container-token attempt.

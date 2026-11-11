@@ -46,7 +46,7 @@ The file mixes libraries. The most used library instances are `.Table.Cell` (160
 From `docs/plans/code-prd-v1.md` (§7, §7b):
 - **Second Brain adopts the EDS look** (D13c). Its `DESIGN.md` gets rewritten to match. Notably **selection is neutral** in EDS (`Border/Contrast` / `Surface/Inverse`), where the app uses teal ("The Signal Rule"). BrandTeal stays for interactive things.
 - **Breakpoints:** Phone 0 / Tablet 600 / Laptop 1024 / Wide 2400. The app's mobile cut moves from 640 to 600 (D4e).
-- **No Size XL** anywhere (being removed: `docs/plans/size-xl-removal-v1.md`). Sizes are S / M / L.
+- **No Size XL** (removed 2026-11-11). Sizes are S / M / L.
 - **Instrument brand only** (IBM Plex Sans, Sans Condensed, Mono; Doto for hero). The app already uses Plex.
 - **v1 code components** (D12, the redesign should lean on these): Icon, Button, IconButton, Checkbox, RadioButton, TextField, Tag, Menu (with Select), Notification (inline and toast), Dialog, Tooltip. ListItem as a stretch. Toggle exists in Figma but the app doesn't use one.
 - **App-specific pieces stay in the app,** not in EDS: the editor, SortableList, SectionCard / widgets, Year in pixels, the sidebar view grid. Design them from EDS tokens.
@@ -54,7 +54,7 @@ From `docs/plans/code-prd-v1.md` (§7, §7b):
 From the Figma work done 2026-11-10 / 11 (Conventions §2, §4, §6):
 - **Hover:** one rule. Hover moves towards the content colour: a state layer (`Opacity/Hover` 8 %, `Opacity/Pressed` 12 %) on anything with a fill or area, checked and selected controls included; a border change (`Border/Input` → `Border/Strong`) on outlined entry controls at rest. Touch: no hover, pressed only. The app's 5 % white overlay and teal colour swaps go away.
 - **Focus:** the two-tone ring (`Border/Focus` rose + `Border/FocusHalo`), keyboard only. The app already uses the rose.
-- **Inputs:** `Invalid` (False / True: red border + Danger message) and a `Success` boolean (message only). Code prop names are still open with Eki (`error` vs `isInvalid` + `errorMessage`).
+- **Inputs:** `Invalid` (False / True: red border + Danger message) and a `Success` boolean (message only). Code props: `isInvalid` + `errorMessage`, `successMessage`.
 - **Motion:** the `Motion` collection and patterns in Conventions §4.
 
 ## 4. Second Brain today (inspected 2026-11-10)
@@ -81,9 +81,7 @@ Container and Layout tokens were meant to be derived from Second Brain's real la
 
 ## 6. Open items elsewhere (not this session's job)
 
-- Eki publishes EDS Components and Foundations (hover model, input status) and deletes `Surface/SelectedHover`.
-- Size XL removal: `docs/plans/size-xl-removal-v1.md`, waiting for "proceed".
-- Code prop names for input validation.
+- Eki publishes the Size XL removal (Foundations and Components).
 - The rest of the code PRD decisions (`docs/plans/code-prd-v1.md` §7).
 
 ## 7. Figma pitfalls learned in this round (add to §5 of the code PRD handover)
