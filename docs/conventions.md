@@ -43,8 +43,9 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
 | `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Toggle) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
 | `Format` | Short / Long / To-do (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). **To-do** = a markdown-style task item for notes and task lists (not forms): `Body/S` label that wraps, struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`), M only. RadioButton has no `Format`. One format per group. |
-| `Status` (inputs) | None / Success / Danger (Info / Warning only if a need comes up) | `status={{ type, message }}` | Separate from `State` (an invalid field can be hovered or edited). Danger sets `aria-invalid`. The message is the Notification **Inline** (title and dismiss off). |
-| `Danger` (SelectionGroup) | boolean | `status={{ type: 'danger', message }}` | **Exception (Eki, 2026-11-08):** groups have no Success state and the options don't change, so a boolean shows the message without doubling the variants. Possible future pattern for every input: a `Status` boolean (default Danger) that shows the message, with the type switched on the nested message, as long as the field itself doesn't need a per-status look. |
+| `Invalid` (inputs) | False / True (variant) | `error?: string` | 2026-11-11, `docs/plans/input-status-v1.md`. Separate from `State` (an invalid field can be hovered or edited). True = `Border/Danger` on the input and its buttons, plus the Danger message (Notification **Inline**, title and dismiss off). No Disabled variant. Code: a non-empty `error` sets `aria-invalid` and `aria-describedby`. While editing, the field shows the neutral active border. |
+| `Success` (inputs) | boolean | `success?: string` | Shows the Success message (Notification Inline). The field itself doesn't change. Works on `Invalid=False` variants that aren't Disabled; on the others it does nothing (Figma can't hide a property per variant). Code: ignored when `error` is set or the input is disabled. |
+| `Invalid` (SelectionGroup) | boolean | `error?: string` | Shows the error message on the group; the options don't change, so it's a boolean, not a variant. Renamed from `Danger` 2026-11-11. |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
 **Never variants:**
@@ -137,7 +138,7 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
   - Later-scope components (Header parts, SideNavigation, `.Step`, `.NavigationLink`) still have the old single ring until their reworks.
 - Text and graphic colours don't change on hover. The tint is the signal.
 - Outlined entry controls at rest are the exception: they change border colour (the second target of the hover rule).
-- **Danger fields keep `Border/Danger` on hover** (no change): the neutral hover border would hide the error. Success fields use the neutral border and follow the border model.
+- **Invalid fields keep `Border/Danger` on hover** (no change): the neutral hover border would hide the error. A field with a success message uses the neutral border and follows the border model.
 - `Surface/SelectedHover` is retired (2026-11-10). Nothing replaces it: checked and selected hovers are state layers.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
 
@@ -212,7 +213,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 | `Label` › `RequiredIndicator` (`*`) | same as the label | same | `Text/Primary` | `Required` (default false) |
 | `Field` | height `Component/Height`, padding `Space/12` | height `Component/Height`, padding `Component/Padding-X` | states per section 4 | `State`, `Focus` |
 | `Field` › `Placeholder` / `Value` | `UI/M Regular` | `UI/L Regular` | `Text/Secondary` / `Text/Primary` | `Placeholder`, `Show placeholder`, `Value`, `Show value` |
-| `Message` | Notification **Inline** (Danger / Success), `Show title` and `Show dismiss` off, exposed | same | from Notification | `Status` (shown when ≠ None); edit the text on the exposed layer |
+| `Message` | Notification **Inline** (Danger / Success), `Show title` and `Show dismiss` off, exposed | same | from Notification | `Invalid` (Danger message) or `Success` (Success message); edit the text on the exposed layer |
 | `Description` | `UI/S Regular` | `UI/M Regular` | `Text/Secondary` | `Description`, `Show description` |
 
 - Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms). `Show description` is **off by default** (Eki, 2026-11-07).
@@ -224,17 +225,17 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
   | Input | Variants | Its own parts |
   |---|---|---|
-  | TextField | 20 | none: the reference |
-  | TextArea | 20 | field 120 / 160 px, `Padding-Y`, wraps; `Footer` row with `Description` + optional `Counter` |
-  | SearchInput | 8 (no `Status`) | search icon at the end of the `Input`, separate `Clear` button (`Show clear`); label off by default |
-  | PasswordInput | 20 | separate show / hide button, exposed (swap its icon to `eye-off`); value dots by default |
-  | NumberInput | 20 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
-  | DateInput | 20 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
-  | PhoneInput | 20 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
-  | Select | 20 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags` (`.Select/Tags`, §6i), the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
-  | SelectionGroup | 6 (`Type` Checkbox / Radio × `Direction`, M; `Type` Tag Horizontal × `Size` M / S); `Danger` is a boolean | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field; Tag: an `Items` slot (§6i) |
+  | TextField | 14 | none: the reference |
+  | TextArea | 14 | field 120 / 160 px, `Padding-Y`, wraps; `Footer` row with `Description` + optional `Counter` |
+  | SearchInput | 8 (no `Invalid` / `Success`) | search icon at the end of the `Input`, separate `Clear` button (`Show clear`); label off by default |
+  | PasswordInput | 14 | separate show / hide button, exposed (swap its icon to `eye-off`); value dots by default |
+  | NumberInput | 14 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
+  | DateInput | 14 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
+  | PhoneInput | 14 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
+  | Select | 14 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags` (`.Select/Tags`, §6i), the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
+  | SelectionGroup | 6 (`Type` Checkbox / Radio × `Direction`, M; `Type` Tag Horizontal × `Size` M / S); `Invalid` is a boolean | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field; Tag: an `Items` slot (§6i) |
 
-  | FileInput | 28 (sparse: `Type` Button: Enabled / Disabled; Dropzone: Enabled / Hover / Drag over / Disabled) | Button (Secondary Brand, Choose file) + `Selection` text, or a dashed Dropzone (Drag files here or browse); `Files` list of exposed `.FileItem` rows (Uploading / Uploaded / Error) |
+  | FileInput | 20 (sparse: `Type` Button: Enabled / Disabled; Dropzone: Enabled / Hover / Drag over / Disabled) | Button (Secondary Brand, Choose file) + `Selection` text, or a dashed Dropzone (Drag files here or browse); `Files` list of exposed `.FileItem` rows (Uploading / Uploaded / Error) |
 
   Time: TextField with `hh:mm` (no TimeInput).
 
@@ -365,7 +366,7 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 - **SelectionGroup `Type=Tag`** (Size M / S, Horizontal only):
   - The field anatomy (Label + required, Message, Description) around a wrapping **`Items` slot** (`Space/8` both ways).
   - The slot mixes **Tag (Selectable)** for single on / off toggles, **`.Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
-  - `Danger` is a boolean that shows the error message.
+  - `Invalid` is a boolean that shows the error message (renamed from `Danger`, 2026-11-11).
 - **`.Choice`:** 2+ `.Choice/Segment`, exactly one selected (see §4 Segments). A single toggle is a Tag, never a one-segment `.Choice`.
 - **Code:** toggles are buttons with `aria-pressed`; each `.Choice` is a named `radiogroup`; the add button needs a label ("Add topic").
 - **`.Select/Tags`** (Size M / L follows the field):

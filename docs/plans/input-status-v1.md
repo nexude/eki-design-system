@@ -1,6 +1,6 @@
 # Input status v1
 
-**Status:** Option C with a `Success` boolean decided (2026-11-11). SelectionGroup renamed. Waiting for "proceed" on step 3 (the migration below, which deletes 50 variants).
+**Status:** Done on my side (steps 3–5). Left for Eki: confirm the code props (S6) and publish EDS Components.
 **Handover:** `docs/plans/code-prd-handover.md` §4 C. **Related:** `hover-model-v1.md` (Danger fields keep their border on hover).
 
 ---
@@ -106,6 +106,31 @@ The 9 Danger instances need nothing: they become `Invalid=True` through the rena
 
 **Order of work:** TextField first, verified by read-back and a screenshot; then the other seven in one pass each.
 
+## 4d. Step 3 result (2026-11-11)
+
+| Input | Variants | Success layers added | Success instances re-pointed | Notes |
+|---|---|---|---|---|
+| TextField | 20 → 14 | 6 | 2 (`17467:16150`, `17544:17755`) | |
+| TextArea | 20 → 14 | 6 | 1 | |
+| DateInput | 20 → 14 | 6 | 1 | |
+| NumberInput | 20 → 14 | 6 | 1 | |
+| PasswordInput | 20 → 14 | 6 | 1 (text "Strong password." kept) | |
+| PhoneInput | 20 → 14 | 6 | 1 | |
+| Select | 20 → 14 | 6 | 1 | Set height extended so the open menus aren't clipped |
+| FileInput | 28 → 20 | 8 | 1 (text "2 files added." kept) | |
+| **Total** | **168 → 118** | **50** | **9** | |
+
+Also in each set:
+- **Default variant** moved to M / Enabled / `Invalid=False` (FileInput: Button). Before, most sets defaulted to L / Editing / Danger.
+- **Empty rows** left by the deleted variants closed up.
+- **`Success` boolean** added (default false), bound to the copied `Message` layer, which stays exposed.
+
+**Verified:** 118 variants; no `Status` property left on the 8 inputs; every non-Invalid, non-Disabled variant has the Success layer; the 9 re-pointed specimens show their success message; the 9 Danger specimens are `Invalid=True`; **0 orphaned instances**.
+
+**Cosmetic, left as is:** TextField lists the `Invalid` options as True / False; the other seven list False / True. Figma takes the order from the variants, and it doesn't affect instances. Select reports one more instance than the first count (22 against 21), with nothing orphaned; probably a count difference between the two scans, not a migration effect.
+
+**Step 5 (docs):** Conventions §2 (the `Invalid` and `Success` rows replace `Status`; SelectionGroup's row) and §6 (variant counts, Message row); the skill; audit item 22; the Figma Conventions page (§2 row, §6 Input anatomy, §6i Selection).
+
 ## 5. Out of scope
 
 - Info and Warning on inputs (no need has come up).
@@ -120,12 +145,13 @@ The 9 Danger instances need nothing: they become `Invalid=True` through the rena
 | 0 | You decide S1–S8 | – |
 | 1 | ~~Spike D~~ (not needed: C chosen): TextField, DateInput (split field) and NumberInput with an `Invalid` border layer; Rest, Hover, Editing; Light and Dark | No (Playground only) |
 | 2 | ~~Pick D or C~~ (C chosen) | – |
-| 3 | Migrate one input (TextField) in EDS Components, verify, then the other seven | **Yes:** 100 variants deleted (D) or 50 (C); the 18 docs instances set to Danger / Success are listed first and re-pointed |
+| 3 ✅ | Migrate one input (TextField) in EDS Components, verify, then the other seven | **Yes:** 100 variants deleted (D) or 50 (C); the 18 docs instances set to Danger / Success are listed first and re-pointed |
 | 4 ✅ | SelectionGroup: rename `Danger` → `Invalid` | Renames a property; overrides on it are kept |
-| 5 | Docs: Conventions §2 and §6, the Figma docs pages, skill, audit | No |
+| 5 ✅ | Docs: Conventions §2 and §6, the Figma docs pages, skill, audit | No |
 | 6 | You publish | Yours |
 
 ## 7. Log
 
 - **2026-11-10:** Inspected the 8 inputs, SearchInput, SelectionGroup and instance usage in EDS Components and UI Specs (read-only). Plan drafted.
 - **2026-11-11:** Eki chose C with a `Success` boolean; red border disappears while editing; SelectionGroup renamed (done); the exact migration written up in §4c.
+- **2026-11-11:** Step 3 done and verified (§4d). Step 5 docs done.

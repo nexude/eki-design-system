@@ -491,7 +491,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **`.Multiselect.Tags` → `.Select/Tags`** (converted in place, keys kept): `Size` M / L × `Expanded` × `State`; Tertiary Neutral "Show all (n)" / "Show less" / "Clear all".
     - **SelectionGroup** gains `Type=Tag` (Size M / S; Items slot of Tag Selectable, `.Choice` and an add IconButton). Eki restructured the set to 6 variants: `Size` axis, `Status` → a `Danger` boolean.
     - **SegmentedControl → `.Choice`** (Segments slot, Size S / M; `Width` dropped by Eki), `.Segment` → `.Choice/Segment`; both on the SelectionGroup page. The SegmentedControl page (docs only, no live instances) is deleted.
-    - **Backlog: status as a boolean** (Eki, 2026-11-08). SelectionGroup's `Danger` boolean is a deliberate exception to §2. Later, consider a `Status` boolean (default Danger, type switched on the nested Notification Inline) for every input, which would halve the variants. Check first that no field needs a per-status look, such as a Danger border at rest.
+    - ~~Backlog: status as a boolean~~ **Done 2026-11-11 as item 22** (Eki, 2026-11-08). SelectionGroup's `Danger` boolean is a deliberate exception to §2. Later, consider a `Status` boolean (default Danger, type switched on the nested Notification Inline) for every input, which would halve the variants. Check first that no field needs a per-status look, such as a Danger border at rest.
     - Docs: SelectionGroup Specifications (Tag + Subcomponents rows) and Usage (+ In Figma); Tag state table (Removable row); Select page `.Select/Tags` header; stale SegmentedControl mentions fixed on 7 pages; Conventions §6i.
 19. - [x] **Foundations pass** (2026-11-09): `docs/plans/foundations-v1.md`, `foundations-move-v1.md`, `focus-ring-v1.md`, `foundation-docs-v1.md`.
     - **Tokens:** disabled tokens, `Border/Disabled` merge, shadows rebuilt (`Shadow/Ambient` / `Key`), focus tokens.
@@ -516,6 +516,11 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **Code:** hover behind `@media (hover: hover)`; pressed on every pointer.
     - **Docs:** Conventions §4, the Figma Conventions and Foundation pages, the skill.
     - **Not done:** Header parts and SideNavigation keep their old hovers until their reworks.
+22. - [x] **Input status v1** (2026-11-11): `docs/plans/input-status-v1.md`.
+    - **Figma:** 8 inputs moved from `Status` None / Danger / Success to an `Invalid` variant (False / True) plus a `Success` boolean: 168 → 118 variants (50 Success variants deleted after their message layers were copied into the matching None variants). Default variant set to M / Enabled / not Invalid. SelectionGroup's `Danger` boolean renamed `Invalid`.
+    - **Instances:** 9 Success specimens re-pointed (`Success` on, text kept); 9 Danger specimens became `Invalid=True` through the rename; no orphaned instances. UI Specs uses none of the removed variants.
+    - **Code:** `error?: string`, `success?: string` (to confirm with Eki).
+    - **Docs:** Conventions §2 and §6, the skill, the Figma Conventions page.
 
 ---
 
