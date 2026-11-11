@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** step 3 done 2026-11-11. Waiting for R17–R18 (§3c) and "proceed" on step 4.
+**Status:** step 4 done 2026-11-11. Waiting for "proceed" on step 5.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -127,7 +127,10 @@ Proposed. Each one gets confirmed or changed in §3 and logged in §6 as built.
 | Page padding X | 32 | 24 | 24 (today about 16) | `Layout/PaddingHorizontal L` (R11) |
 | Card gap (column and row) | 24 | 16 | 16 | `Layout/Gap L` |
 | Dashboard columns | 2 | 1 | 1 | ≥ 1024 → 2; wide → R8 |
-| Card padding | 24 | 24 | 24 | `Container/Padding-X/Y` M |
+| Card padding | 16 (header 12 / 16) | 16 | 16 | Card M's own `Space/16` / `Space/12` (there are no `Container/*` tokens any more, F8) |
+| Content top / bottom padding | 16 / 32 | 16 / 32 | 16 / 32 | `Layout/PaddingVertical S` / `L` |
+| Date line → cards gap | 24 | 16 | 16 | `Layout/Gap L` |
+| Gap inside a widget body | 12 | 12 | 12 | `Space/12`, matching Card's Content gap |
 | Bottom bar | – | – | 56 high, inset 16 from the edges + safe area | `Component/Height` L, `Space/16` |
 | Writing column | – | – | – | Wave 2 |
 
@@ -253,6 +256,15 @@ No new Foundations tokens come from this plan (handover §5).
 |---|---|---|---|
 | R17 | Accordion Flush M in the sidebar: headers are **48 px** (12 + 22 + 12) and titles are sentence case Bold; the Body slot insets content 16 px left / right + 16 px bottom. So section headers break the 40 px rhythm, aren't uppercase legends, and the rows sit 8 px right of the header icon | **Keep Accordion for now** and log it for the Accordion: a dense `Size = S` (40 px header, no body inset) would fit nav panels. If you want the old look back now, the alternative is a local `SidebarSection` header (40 px, `Label/S Medium` uppercase, chevron) | Using the EDS component keeps behaviour and a11y in one place; the mismatch is visible in the preview so you can judge it |
 | R18 | I simplified the phone header: no 128 → 56 collapse. It's always 56 px (view title + More); `Scrolled` adds the raised fill and rule. The big page heading moves into the content (the date line, R12) | **Accept** | One header height, nothing jumps while scrolling, and the heading belongs to the page, not the chrome. Flagging it because §2.2 said "large title expanded" |
+
+- **2026-11-11:** Eki: R17 and R18 as recommended.
+- **2026-11-11, step 4 done.** `Dashboard · Laptop` (579:8441), Dark / Instrument / Desktop:
+  - Sidebar | Main (TopBar without the panel toggle, the dashboard has no filters) | Content: date line (`Heading/M`) + two independent columns.
+  - Column 1: **Today** (excerpt `Body/S Regular` + Tag Informative S), **Inbox** (3 PageRows, value = date), **Pinned** (8 PageRows, value = type). Column 2: **Tasks** (Button Primary Brand M "Add task" + 4 Checkbox To-do; the linked task has a separate arrow IconButton Tertiary Neutral M, R10), **Due** (Notification Inline Success, no title, no dismiss), **Recent** (5 PageRows, value = relative date).
+  - Matched to the app (`src/routes/+page.svelte`): Tasks has no → (no `href`), and **⋮ is hidden on every widget, because no widget passes menu items yet** (#121; the old Figma frames showed it anyway). Due copy is "Nothing due in the next 7 days." (the old frame said 30 and had a placeholder title).
+  - Body stacks: the Card's Body slot has no gap of its own, so multi-part bodies (Today, Tasks) sit in a `Stack` on `Space/12`.
+  - **Audit:** 33 top-level instances (EDS: Card 6, Checkbox 4, Tag, Button, IconButton, Notification; local: PageRow 16, Sidebar, TopBar), 0 detached, 0 unbound paints, 0 unstyled text in own layers, fonts IBM Plex Sans only (Condensed comes through the components).
+- **F8 (new flag):** the Size collection no longer has `Container/*` (it has `Component/*`, `Icon/*`, `Component/Stroke-Selected`, `Focus/Offset`, `Focus/Width`); Card binds its padding straight to `Space/*` primitives. The synced skill still documents `Container/Padding-X/Y` and `Container/Gap`. Add to F1.
 
 ### Figma pitfalls learned in step 3 (add to the handover §5 list)
 
