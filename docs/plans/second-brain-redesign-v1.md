@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** step 2 done 2026-11-11. Waiting for R15–R16 (§3b) and "proceed" on step 3.
+**Status:** step 3 done 2026-11-11. Waiting for R17–R18 (§3c) and "proceed" on step 4.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -235,3 +235,30 @@ No new Foundations tokens come from this plan (handover §5).
   - **D, Muted vs Outline:** Muted matches today's raised card. `swapComponent` between them keeps the slot content.
   - **ListItem labels are always uppercase** (R16).
   - Text styles live in EDS Foundations now, not in EDS Components.
+- **2026-11-11:** Eki: R15 and R16 as recommended (Card Panel Muted; a local `PageRow` replaces `TabRow`).
+- **2026-11-11, step 3 done.** In `Local pieces` (579:8451), all from EDS tokens, EDS Icons and EDS components:
+  - **`ViewCell`** (581:8688): 7 variants, `State` Enabled / Hover / Pressed / Disabled × `Selected`; props Icon (swap), Label (hidden accessible name), Focus. 40 × 40 on `Component/Height`, Size M, `Border/Subtle` right + bottom rules.
+  - **`ViewGrid`** (581:8689): 12 ViewCells, Dashboard Selected, Training and Content Disabled.
+  - **`PageRow`** (582:9001): 18 variants, `Trailing` None / Value / Close × `Selected` × `State`; props Label, Value, Show emoji, Emoji (swap), Focus. The emoji glyph is a text override on the nested Emoji.
+  - **`Sidebar`** (583:9099): ViewGrid + Accordion Flush M (Tabs open with 6 Close rows + New tab, Recents, Favorites, Topics open with counts). 240 × 1024.
+  - **`TopBar`** (585:9104): 80 high on `Space/80`, IconButton Secondary Neutral M ×6, title `Label/XL Medium`; props Title, Show panel toggle.
+  - **`MobileHeader`** (585:9226): `Scrolled` False / True, 56 high on `Space/56`; prop Title.
+  - **`MobileBottomBar`** (585:9227): 343 × 56, `Surface/Raised`, Shadow L, 4 × IconButton Tertiary Neutral M.
+  - **`Preview · Dark`** (585:9281): instances of all of the above in Dark / Instrument (the components themselves carry no Color mode, so they read Light on the canvas).
+  - **Audit:** 0 unbound paints, 0 unstyled text, 0 offset absolute layers across all 7 pieces (after the fixes below). Every icon is an EDS Icons instance.
+
+### 3c. New questions from step 3
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| R17 | Accordion Flush M in the sidebar: headers are **48 px** (12 + 22 + 12) and titles are sentence case Bold; the Body slot insets content 16 px left / right + 16 px bottom. So section headers break the 40 px rhythm, aren't uppercase legends, and the rows sit 8 px right of the header icon | **Keep Accordion for now** and log it for the Accordion: a dense `Size = S` (40 px header, no body inset) would fit nav panels. If you want the old look back now, the alternative is a local `SidebarSection` header (40 px, `Label/S Medium` uppercase, chevron) | Using the EDS component keeps behaviour and a11y in one place; the mismatch is visible in the preview so you can judge it |
+| R18 | I simplified the phone header: no 128 → 56 collapse. It's always 56 px (view title + More); `Scrolled` adds the raised fill and rule. The big page heading moves into the content (the date line, R12) | **Accept** | One header height, nothing jumps while scrolling, and the heading belongs to the page, not the chrome. Flagging it because §2.2 said "large title expanded" |
+
+### Figma pitfalls learned in step 3 (add to the handover §5 list)
+
+- **Setting an INSTANCE_SWAP property to the value it already has wiped the instance's other children** (a ViewGrid cell lost its state layer, label and focus). Skip swaps to the current value.
+- **After an icon swap, paths beyond the default icon's path count keep the icon's own colour** (`Graphic/Primary`), even when the parent recoloured the default icon. Rebind every path of the swapped icon, then loop until a pass fixes 0. 13 paths needed it in the ViewGrid.
+- **Absolute rectangles added to a component before its auto-layout height settles keep a stale transform:** `x` / `y` read 0 but they render offset by the height change. Setting `x = 0` is a no-op; set `relativeTransform = [[1,0,0],[0,1,0]]`, then resize to the parent.
+- **`figma.createAutoLayout()` frames get a white fill by default.** Clear `fills` on wrapper frames.
+- **`setProperties` on a nested instance's TEXT property didn't apply** (the Emoji glyph inside PageRow). Writing `characters` on the nested text layer works.
+- Instances are named after the component set ("PageRow"), not the variant; find them by main component.
