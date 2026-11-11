@@ -166,7 +166,7 @@ Each of the 15 Hover variants now has its Enabled sibling's fills and strokes, p
 
 **Found, not changed (for Eki to decide):**
 - The Foundation page still has a **`Surface/HoverOverlay` row** in the token reference, though the token is gone. The other two deleted tokens may have rows too.
-- The Foundation page's state-layer code note says `background: currentColor`. Conventions says `var(--state-layer-color)`, because `currentColor` is wrong for Brand, Success and Danger in light mode.
+- ~~The Foundation page's state-layer code note said `currentColor`~~: **fixed 2026-11-11** to `var(--state-layer-color)`, with the touch rule.
 
 ## 6. Out of scope
 

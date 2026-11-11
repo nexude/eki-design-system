@@ -1,6 +1,6 @@
 # Input status v1
 
-**Status:** Plan drafted from a read-only inspection, waiting for Eki's decisions. Nothing changed in Figma.
+**Status:** Option C with a `Success` boolean decided (2026-11-11). SelectionGroup renamed. Waiting for "proceed" on step 3 (the migration below, which deletes 50 variants).
 **Handover:** `docs/plans/code-prd-handover.md` §4 C. **Related:** `hover-model-v1.md` (Danger fields keep their border on hover).
 
 ---
@@ -69,6 +69,43 @@ The idea: a `Status` boolean (default Danger) shows the message, and the type is
 | S7 | Disabled + invalid | Not drawn; `error` is ignored on a disabled input | Matches today: Danger has no Disabled variant |
 | S8 | FileInput | Same treatment; `.FileItem`'s own `Status` (Uploaded / Uploading / Error) stays | That's a per-file state, not field validation |
 
+## 4b. Eki's decisions (2026-11-11)
+
+| # | Decision |
+|---|---|
+| S1 | **Option C**, with a change: Success stays, as a **`Success` boolean** that shows the success message. It works on `Invalid=False` variants that aren't Disabled; on Invalid and Disabled variants it does nothing |
+| S2 | Superseded by S1: Success is a boolean, not a variant value |
+| S3 | `Invalid` (variant, False / True) |
+| S4 | **Done 2026-11-11:** SelectionGroup's `Danger` boolean renamed to `Invalid` (`Invalid#17576:120`, 6 layers bound, overrides kept) |
+| S5 | **Red border disappears while editing** (as today): an Invalid field being edited shows the neutral `Border/Contrast` |
+| S6 | Code API, updated for S1: **`error?: string`** (red border, Danger message, `aria-invalid`, `aria-describedby`) and **`success?: string`** (Success message, `aria-describedby`; ignored when `error` is set or the input is disabled). To confirm |
+| S7, S8 | As recommended |
+
+Also done 2026-11-11 (from the hover plan): the Foundation page's state-layer code note now says `var(--state-layer-color)`, not `currentColor`, and includes the touch rule (`17640:15864`).
+
+## 4c. Step 3: the exact migration (needs "proceed")
+
+**Per input, in this order:**
+1. **Copy the Success message into each matching None variant.** The `Message` layer (Notification Inline Success, exposed, with its sample text) is cloned from the Success variant with the same Size / State (/ Type) into the None variant, at the same position, and its visibility is bound to a new **`Success`** boolean (default false).
+2. **Re-point the Success instances** (list below) to the matching None variant with `Success` on, keeping any text override.
+3. **Delete the Success variants.**
+4. **Rename** the variant property `Status` → **`Invalid`**, values `None` → `False`, `Danger` → `True`. Instances keep their variant, so the 14 UI Specs instances (all None) become `Invalid=False` with no override lost.
+
+| Input | Variants now | Success variants deleted | Success layers added | After |
+|---|---|---|---|---|
+| TextField, TextArea, DateInput, NumberInput, PasswordInput, PhoneInput, Select | 20 each | 6 each (Size M / L × Enabled / Hover / Editing; Select: Enabled / Hover / Open) | 6 each | 14 each |
+| FileInput | 28 | 8 (Button Enabled × M / L; Dropzone Enabled / Hover / Drag over × M / L) | 8 | 20 |
+| **Total** | **168** | **50** | **50** | **118** |
+
+**Instances re-pointed (9, all docs specimens in EDS Components, "Specifications" frames):**
+DateInput `17466:17014` · FileInput `17484:17614` · TextField on the Notification page `17544:17755` · NumberInput `17466:16294` · PasswordInput `17465:16692` · PhoneInput `17466:17566` · Select `17467:17835` · TextArea `17464:16162` · TextField `17467:16150`.
+
+The 9 Danger instances need nothing: they become `Invalid=True` through the rename.
+
+**What can't be undone except through Figma's version history:** the 50 deleted variants. Nothing outside EDS Components uses them (UI Specs: 0 Success instances).
+
+**Order of work:** TextField first, verified by read-back and a screenshot; then the other seven in one pass each.
+
 ## 5. Out of scope
 
 - Info and Warning on inputs (no need has come up).
@@ -81,13 +118,14 @@ The idea: a `Status` boolean (default Danger) shows the message, and the type is
 | Step | What | Destructive? |
 |---|---|---|
 | 0 | You decide S1–S8 | – |
-| 1 | Spike D in the Playground: TextField, DateInput (split field) and NumberInput with an `Invalid` border layer; Rest, Hover, Editing; Light and Dark | No (Playground only) |
-| 2 | You pick D or C from the spike | – |
+| 1 | ~~Spike D~~ (not needed: C chosen): TextField, DateInput (split field) and NumberInput with an `Invalid` border layer; Rest, Hover, Editing; Light and Dark | No (Playground only) |
+| 2 | ~~Pick D or C~~ (C chosen) | – |
 | 3 | Migrate one input (TextField) in EDS Components, verify, then the other seven | **Yes:** 100 variants deleted (D) or 50 (C); the 18 docs instances set to Danger / Success are listed first and re-pointed |
-| 4 | SelectionGroup: rename `Danger` → `Invalid` | Renames a property; overrides on it are kept |
+| 4 ✅ | SelectionGroup: rename `Danger` → `Invalid` | Renames a property; overrides on it are kept |
 | 5 | Docs: Conventions §2 and §6, the Figma docs pages, skill, audit | No |
 | 6 | You publish | Yours |
 
 ## 7. Log
 
 - **2026-11-10:** Inspected the 8 inputs, SearchInput, SelectionGroup and instance usage in EDS Components and UI Specs (read-only). Plan drafted.
+- **2026-11-11:** Eki chose C with a `Success` boolean; red border disappears while editing; SelectionGroup renamed (done); the exact migration written up in §4c.
