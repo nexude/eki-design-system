@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** decisions recorded 2026-11-11 (§3). Waiting for "proceed" on step 2.
+**Status:** step 2 done 2026-11-11. Waiting for R15–R16 (§3b) and "proceed" on step 3.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -166,6 +166,13 @@ No new Foundations tokens come from this plan (handover §5).
 | P2 | **Don't use ListItem for tab rows**; a local `TabRow` instead. The EDS fix comes later. No annotation |
 | P3 | Still a check in step 2; only a proposal if needed |
 
+### 3b. New questions from step 2 (2026-11-11)
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| R15 | Card `Type = Panel` has only `Surface` Outline / Muted (no Raised, in M and L). Which one for widgets? | **Muted** | Muted is a filled step above the background, i.e. today's Section card look; Outline is a 1 px box on the page colour. Swapping between them keeps the Body slot content, so it's cheap to change later |
+| R16 | ListItem labels are always uppercase (`Label/S Medium`). Most rows in wave 1 are **page titles** (Inbox, Pinned, Recent, sidebar Recents / Favorites / Topics, open tabs), which are content, not legends | **One local `PageRow`** for every page row: emoji + label in `UI/S Medium` (sentence case) + optional value in `UI/XS Regular` `Text/Secondary`, no chevron. `Trailing` = None / Value / Close (the close is an IconButton S), `Selected` = 2 px bar + bold, state layer. It replaces `TabRow`. ListItem stays for real legends (settings rows, later) | Uppercase page titles break the Legend Rule ("never for content titles"), and 11 uppercase rows in Pinned shout. The same local row also covers P2 (close ×) and P3 (no chevron), so there's one local component instead of three workarounds. The EDS follow-up becomes one ListItem change: a sentence-case label option, Value without chevron, and a trailing action |
+
 ---
 
 ## 4. Proposals for EDS (from wave 1)
@@ -221,3 +228,10 @@ No new Foundations tokens come from this plan (handover §5).
 
 - **2026-11-11:** Read both handovers. Interviewed Eki (§0). Inspected the app (shell, dashboard, `DESIGN.md`), UI Specs (pages, instance sources, dead library keys, local components) and EDS (component sets and status lines, Card / ListItem / Accordion / IconButton / Drawer / SelectionGroup properties, Foundations collections, Responsive values, text styles). Plan written.
 - **2026-11-11:** Eki decided: all as recommended, except R3 (+ a table styling study), R4 (375 px), R6 (80 px, on the scale as `Space/80`), P1 (icon-only Tag later, no IconButton change), P2 (no ListItem for tab rows; local `TabRow`). Step 3's `TabRow` changed accordingly; table study added as step 8.
+- **2026-11-11, step 2 done.** On Claude redesign: sections `W1 · Laptop` (579:8442), `W1 · Tablet` (579:8444), `W1 · Phone` (579:8447, 375 + 320 check), `W1 · Light check` (579:8450), `Local pieces` (579:8451, empty), `Step 2 · Checks` (579:8453), `Notes` (579:8455). 7 empty frames, each with explicit Color (Dark / Light), Brand (Instrument) and Responsive (Desktop / Tablet / Mobile) modes and a `Surface/Background` fill. Checks:
+  - **A, Emoji in ListItem's icon slot: works.** The local Emoji (Size M) swaps in through the `Icon` property and renders at 24 px in a 40 px row.
+  - **B, `Trailing = Value`: the chevron always shows.** There's no property to hide it (P3 confirmed).
+  - **C, Card Panel Body slot: works.** The default "Body text" was removed and 3 ListItems added; they fill the width. **But Panel has no Raised surface** (R15).
+  - **D, Muted vs Outline:** Muted matches today's raised card. `swapComponent` between them keeps the slot content.
+  - **ListItem labels are always uppercase** (R16).
+  - Text styles live in EDS Foundations now, not in EDS Components.
