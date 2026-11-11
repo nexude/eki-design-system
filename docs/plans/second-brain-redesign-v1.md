@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** draft, waiting for Eki's decisions (§3).
+**Status:** decisions recorded 2026-11-11 (§3). Waiting for "proceed" on step 2.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -81,7 +81,7 @@ Build the wave-1 screens fresh on the Claude redesign page, from EDS instances p
 **Page layout (sections):**
 1. `W1 · Laptop`: 1440 × 1024 frames.
 2. `W1 · Tablet`: 768 × 1024.
-3. `W1 · Phone`: about 410 × 914 (your Pixel 9 Pro, R4).
+3. `W1 · Phone`: 375 × 812 (R4), plus a 320 px check.
 4. `W1 · Light check`: copies of key frames with the Color mode set to Light.
 5. `Local pieces`: the app-specific components (below).
 6. `Notes`: layout values and open questions, next to the frames.
@@ -92,11 +92,11 @@ Every frame sets explicit modes: Color = Dark, Brand = Instrument, and Responsiv
 
 | Part | Build from | Notes |
 |---|---|---|
-| **View grid** (6 × 2) | Local `ViewCell` on the IconButton M recipe (40 × 40, `Component/*`, state layer). Selected = `Surface/Inverse` + `Graphic/Inverse` | IconButton has no Selected / current state. **Proposal P1.** Placeholders (Training, Content) are a decision: R7 |
+| **View grid** (6 × 2) | Local `ViewCell` on the IconButton M recipe (40 × 40, `Component/*`, state layer). Selected = `Surface/Inverse` + `Graphic/Inverse` | IconButton has no Selected / current state. Long-term fix: an icon-only Tag (Eki, P1). Placeholders (Training, Content) stay Disabled (R7) |
 | **Sidebar sections** | Accordion Flush M, `.Accordion/Item` with a start icon; body = ListItem M rows | Topics counts use `Trailing = Value`. The current tab uses ListItem `Selected` (bar + bold), which replaces the teal / raised row |
-| **Open tabs** | ListItem M + a close IconButton S | ListItem can't take a trailing action. **Proposal P2.** Interim: a local row that wraps a ListItem and an IconButton |
+| **Open tabs** | Local `TabRow` from tokens (40 px, emoji + label in `UI/S Medium`, a close IconButton S Tertiary Neutral, state layer, Selected = 2 px bar + bold like ListItem). **No ListItem inside** (Eki, P2) | ListItem can't take a trailing action; fixed in EDS later |
 | **Page emoji** | Local `Emoji` component swapped into ListItem's icon slot | Emoji is page content, not an icon. The swap is a project-file override; EDS doesn't change. R9 |
-| **Top bar** | IconButton Secondary Neutral M (tools), view title in `Label/XL Medium` uppercase | The joined ← → / title strip is a decision: R6 |
+| **Top bar** | 80 px. IconButton Secondary Neutral M (← →, tools) with `Layout/Gap S`, view title in `Label/XL Medium` uppercase as plain text | No joined strip (R6) |
 | **Search** | CommandPalette over the dashboard | Built on EDS |
 | **Mobile header** | Local, from tokens: 56 px collapsed, large title expanded | |
 | **Mobile bottom bar** | Local: 56 px raised bar, 4 × IconButton Tertiary Neutral M, `Shadow L` | 56 = `Component/Height` L, so the bar sits on the scale |
@@ -122,8 +122,8 @@ Proposed. Each one gets confirmed or changed in §3 and logged in §6 as built.
 
 | Value | Laptop | Tablet | Phone | Token / source |
 |---|---|---|---|---|
-| Sidebar width | 240 | 240 or hidden (R5) | drawer 320 or full width | 6 × 40 grid |
-| Top bar height | **72** (today 80) | 72 | 56 (mobile header, collapsed) | 16 + 40 + 16 = `Layout/PaddingVertical S` around a 40 px control (R6) |
+| Sidebar width | 240 | hidden, opens as a Drawer (R5) | Drawer, full width up to 320 | 6 × 40 grid |
+| Top bar height | 80 | 80 | 56 (mobile header, collapsed) | `Space/80` as the fixed height, 40 px controls centred (R6). The 20 px above and below isn't bound to a token; it falls out of the fixed height |
 | Page padding X | 32 | 24 | 24 (today about 16) | `Layout/PaddingHorizontal L` (R11) |
 | Card gap (column and row) | 24 | 16 | 16 | `Layout/Gap L` |
 | Dashboard columns | 2 | 1 | 1 | ≥ 1024 → 2; wide → R8 |
@@ -154,7 +154,17 @@ No new Foundations tokens come from this plan (handover §5).
 | R13 | Selection | Neutral everywhere (ListItem Selected, inverse view cell). Teal only for things you can act on | Already decided (D13c). Listed so it's checked in review |
 | R14 | Proposals to EDS (§4) | Write them as annotations only after you say "proceed" on each. The redesign uses the interim local versions until then | Library edits need their own approval |
 
-**Decisions:** _(to fill in)_
+**Decisions (Eki, 2026-11-11):**
+
+| # | Decision |
+|---|---|
+| R1, R2, R5, R7–R14 | As recommended |
+| R3 | Build fresh. **Also suggest a new table styling** (new step 8, §7) |
+| R4 | **Keep 375 px** phone frames (375 × 812). The 320 px check stays |
+| R6 | **80 px top bar; treat 80 as on the scale** (it is: `Space/80`). Separate IconButtons, no joined strip (as recommended) |
+| P1 | Not an IconButton change. **An icon-only Tag gets added to EDS later**; until then a local `ViewCell`. No annotation |
+| P2 | **Don't use ListItem for tab rows**; a local `TabRow` instead. The EDS fix comes later. No annotation |
+| P3 | Still a check in step 2; only a proposal if needed |
 
 ---
 
@@ -166,7 +176,7 @@ No new Foundations tokens come from this plan (handover §5).
 | P2 | A trailing action in a row (close a tab, remove an item) | ListItem `Trailing` has no action; Menu items aren't for permanent lists | **Extend ListItem:** `Trailing = Action` (an IconButton S Tertiary Neutral). Code: two sibling targets, not a button inside a button | Local row: ListItem + IconButton |
 | P3 | (Maybe) a `Show chevron` toggle for `Trailing = Value` | Only if ListItem's Value trailing always shows a chevron: to check in step 2 | Extend, if needed | Override |
 
-Annotation drafts get written when you pick which ones to send.
+**Outcome (2026-11-11):** P1 → Eki adds an icon-only Tag later. P2 → fixed in EDS later; the app uses a local `TabRow` meanwhile. Neither gets an annotation now.
 
 ---
 
@@ -201,11 +211,13 @@ Annotation drafts get written when you pick which ones to send.
 5. **Dashboard · Laptop, states.** Empty widgets, loading, error + retry, sidebar collapsed, CommandPalette open, a ⋮ Menu open.
 6. **Tablet + Phone.** Dashboard at each; Phone also with the nav Drawer open, the header collapsed after scrolling, and a 320 px check.
 7. **Light check + verify.** Light copies of the Laptop and Phone dashboards. Counts: instances per library, detached instances (target 0), unbound fills, strokes and text (target 0), text styles on every text layer. Screenshots of each frame.
-8. **Review + log.** Your review; layout values confirmed in §2.4 and the log; annotations for the approved proposals (each a library edit with its own "proceed").
-9. **Wave 2 plan** (journal + editor), as a new section or `second-brain-redesign-v2.md`.
+8. **Table styling study** (R3). A proposal frame in UI Specs: today's Library table restyled on EDS tokens (header row, cell types: title + emoji, tag, date, number; row hover state layer, selected row, sort, dense S / default M). The EDS Table is HDS-era and `.Table.Cell` is dead, so this is input for a later Table rebuild in the library, which gets its own plan. Nothing in the library changes here.
+9. **Review + log.** Your review; layout values confirmed in §2.4 and the log.
+10. **Wave 2 plan** (journal + editor), as a new section or `second-brain-redesign-v2.md`.
 
 ---
 
 ## 8. Log
 
 - **2026-11-11:** Read both handovers. Interviewed Eki (§0). Inspected the app (shell, dashboard, `DESIGN.md`), UI Specs (pages, instance sources, dead library keys, local components) and EDS (component sets and status lines, Card / ListItem / Accordion / IconButton / Drawer / SelectionGroup properties, Foundations collections, Responsive values, text styles). Plan written.
+- **2026-11-11:** Eki decided: all as recommended, except R3 (+ a table styling study), R4 (375 px), R6 (80 px, on the scale as `Space/80`), P1 (icon-only Tag later, no IconButton change), P2 (no ListItem for tab rows; local `TabRow`). Step 3's `TabRow` changed accordingly; table study added as step 8.
