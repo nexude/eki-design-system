@@ -1,0 +1,211 @@
+# Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
+
+**Status:** draft, waiting for Eki's decisions (§3).
+**Started:** 2026-11-11.
+**Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
+**Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
+
+---
+
+## 0. Interview answers (2026-11-11)
+
+| # | Open question (handover §1) | Answer |
+|---|---|---|
+| I1 | Where | Figma first, on the Claude redesign page. No code until the code PRD is signed off |
+| I2 | How far | **Re-skin plus a layout rethink.** Features and flows stay. Layout, hierarchy and the shell can change. Any change to the information architecture or a flow gets flagged, not slipped in |
+| I3 | First wave | **App shell + dashboard** |
+| I4 | What to keep | **All four:** dark-first, condensed uppercase legends, the 40 px rhythm, "The Instrument Panel" as north star |
+| I5 | Light mode | **Design in Dark, check in Light.** Everything is bound to EDS Color tokens; key screens get a Light spot check. Light ships later as app issue #60 |
+
+Waves after this one (to confirm later, see R1): W2 journal + page editor, W3 collections (library, projects, topics, media, notes, quotes, shopping, locations, visuals), W4 settings + utilities (inbox, trash, vault, dialogs, toasts). Mobile is part of every wave, not a wave of its own.
+
+---
+
+## 1. Current state
+
+### 1.1 The app (`nexude/second-brain`, inspected 2026-11-11)
+
+- **Shell:** `src/lib/components/shell/`, 9 components, about 1.9k lines including the dashboard widgets.
+  - **Sidebar:** 240 px. A 6 × 2 grid of 40 px view cells: Dashboard, Journal, Projects, Shopping, Media, Locations, Visuals, Training (placeholder), Content (placeholder), Topics, Library, Settings. Under it, collapsible 40 px-row sections: Tabs (open tabs, each with a close ×, plus "New tab"), Recents, Favorites, Topics (with counts).
+  - **Top bar:** 80 px. Sidebar toggle; ← → and the view title joined into one bordered strip; then search (Ctrl K), new page and the context-panel toggle as 40 px bordered tool buttons.
+  - **Mobile (≤ 640 px today):** MobileHeader (128 px, collapses to 56 px on scroll), a floating 56 px bottom bar (Dashboard, Search, New page, Menu), the sidebar as a slide-in drawer.
+  - **Search:** SearchModal (EDS CommandPalette replaces it).
+- **Dashboard** (`src/routes/+page.svelte` + `WidgetGrid` + `SectionCard`): 6 widgets, **Today, Due, Inbox, Tasks, Pinned, Recent**. They sit in two independent columns from 1024 px and one column below, with 24 px gaps. Each widget can have a title, a → link, actions (outline / filled button), a ⋮ menu, collapse, an inline notification, and loading / error states with retry. Order is set in Settings → Interface.
+- **Look:** `DESIGN.md`, "The Instrument Panel". Teal = actionable *and* selected (the Signal Rule), a 5 % white hover overlay, a 6 px radius on list rows, pills on table tags. The sidebar's active view cell is already an inverse cell, which matches EDS's neutral selection.
+
+### 1.2 UI Specs (inspected 2026-11-11)
+
+- **Ready for Development › Desktop:** Journal (empty / filled), Entertainment, New tab ×2, Search, Dashboard, Journal, Shopping, Library + context panel, 3 menus. **Mobile:** Journal, Journal scrolled, Search, Side panel open. Mobile frames are 375 px wide.
+- **Instances on that page:** Pixel 416, `.Table.Cell` 160, Emoji 143, Nav button 131, Tag 101, Button 100, List item 98, `.Productivity tab` 69, Checkbox 46, Property 39, `.Menu item` 32, Accordion 31, Section card 14, `.Card header` 14, Selection tile 13 …
+- **Library check: 7 of the referenced remote sets no longer resolve in EDS Components.** `importComponent(Set)ByKeyAsync` fails for: Section card, `.Card header`, `.Menu item`, `.Table.Cell`, the old Accordion, Selection tile, `.Productivity tab`. They're from before the rebuilds (Card / Accordion / Menu were rebuilt from scratch with new keys). Button, Tag, Checkbox, Select and Table column still resolve.
+- **Local components** (Components page): Nav button, Navigation, Mobile bottom navigation, Desktop nav, Library panel, Tabs panel, TopNav, Page panel, List item, Property, Block, Search modal, Mobile header, Emoji, Search module, Callout block, Heading block, Hover actions, Drag indicator, Audio block, Pixel, `.Productivity tab`, Grid, Emoji selector.
+- Libraries enabled in UI Specs: EDS Components, EDS Foundations, EDS Icons. Nothing else.
+
+### 1.3 EDS as of 2026-11-11 (read live)
+
+**Usable for the redesign** (rebuilt and published per the audit, Phase 4):
+
+| Component | Status line | Relevant to wave 1 |
+|---|---|---|
+| Button, IconButton | none (see F2) | Tools, actions, bottom bar |
+| Card (`Type` Content / Panel, `Surface` Raised / Outline / Muted, `Interaction`, `Size` M / L, Body slot, menu, arrow, footer) | none | **Card Panel = today's Section card** (uppercase title, →, ⋮, rule, body) |
+| ListItem (`Trailing` None / Chevron / Value / Toggle / Checkbox / Radio / Tag, `Selected` = 2 px bar + bold) | Beta | Sidebar rows, widget rows |
+| Accordion + `.Accordion/Item` (Flush / Contained, start icon, tag) | none | Sidebar sections |
+| Checkbox | Beta | Tasks widget |
+| Notification (Inline / Banner / Toast × status) | none | Due widget, update toast |
+| Tag | none | Type labels, Today's category |
+| CommandPalette (Results / Empty / Loading) | none | Search (⌘K) |
+| Drawer (`Placement` Start / End / Bottom) | none | Mobile navigation |
+| Menu + `.Menu/*` | Beta | ⋮ widget menus |
+| Dialog, Tabs, SearchInput, Select, TextField … | mixed | Later waves |
+
+**Not usable as they are:** SideNavigation (HDS era: a `Theme = Light` variant, `Default / Mobile` sizes, `Menu item text` / `Show left-icon` names), Header and Footer (website header with language selector and login), Breadcrumb, Tooltip (rebuild still open, item 15), Table (`.Table.Cell` is orphaned in UI Specs).
+
+**Foundations:** Color (Light / Dark, 55 variables), Size (M / S / L, XL already gone), Responsive (Desktop / Tablet / Mobile), Brand (**Instrument** / Timeless), Motion (Default / Reduced), Primitives. Responsive layout values:
+
+| Variable | Desktop | Tablet | Mobile |
+|---|---|---|---|
+| `Layout/Gap` S / M / L | 8 / 16 / 24 | 4 / 8 / 16 | 4 / 8 / 16 |
+| `Layout/PaddingHorizontal` S / M / L | 16 / 24 / 32 | 8 / 16 / 24 | 8 / 16 / 24 |
+| `Layout/PaddingVertical` XS / S / M / L | 8 / 16 / 24 / 32 | same | same |
+| `Text/Size/BodyS` | 16 | 14 | 14 |
+
+---
+
+## 2. Proposal
+
+### 2.1 Shape of the work
+
+Build the wave-1 screens fresh on the Claude redesign page, from EDS instances plus a few local pieces made only from EDS tokens. **Don't touch** Ready for Development, Work in Progress, Components or Archive until the redesign is signed off. Their dead-library instances (F4) are a separate cleanup.
+
+**Page layout (sections):**
+1. `W1 · Laptop`: 1440 × 1024 frames.
+2. `W1 · Tablet`: 768 × 1024.
+3. `W1 · Phone`: about 410 × 914 (your Pixel 9 Pro, R4).
+4. `W1 · Light check`: copies of key frames with the Color mode set to Light.
+5. `Local pieces`: the app-specific components (below).
+6. `Notes`: layout values and open questions, next to the frames.
+
+Every frame sets explicit modes: Color = Dark, Brand = Instrument, and Responsive = Desktop / Tablet / Mobile to match its breakpoint (Laptop and Wide → Desktop, Tablet → Tablet, Phone → Mobile).
+
+### 2.2 The shell
+
+| Part | Build from | Notes |
+|---|---|---|
+| **View grid** (6 × 2) | Local `ViewCell` on the IconButton M recipe (40 × 40, `Component/*`, state layer). Selected = `Surface/Inverse` + `Graphic/Inverse` | IconButton has no Selected / current state. **Proposal P1.** Placeholders (Training, Content) are a decision: R7 |
+| **Sidebar sections** | Accordion Flush M, `.Accordion/Item` with a start icon; body = ListItem M rows | Topics counts use `Trailing = Value`. The current tab uses ListItem `Selected` (bar + bold), which replaces the teal / raised row |
+| **Open tabs** | ListItem M + a close IconButton S | ListItem can't take a trailing action. **Proposal P2.** Interim: a local row that wraps a ListItem and an IconButton |
+| **Page emoji** | Local `Emoji` component swapped into ListItem's icon slot | Emoji is page content, not an icon. The swap is a project-file override; EDS doesn't change. R9 |
+| **Top bar** | IconButton Secondary Neutral M (tools), view title in `Label/XL Medium` uppercase | The joined ← → / title strip is a decision: R6 |
+| **Search** | CommandPalette over the dashboard | Built on EDS |
+| **Mobile header** | Local, from tokens: 56 px collapsed, large title expanded | |
+| **Mobile bottom bar** | Local: 56 px raised bar, 4 × IconButton Tertiary Neutral M, `Shadow L` | 56 = `Component/Height` L, so the bar sits on the scale |
+| **Mobile nav** | Drawer `Placement = Start`, holding the same sidebar content | Replaces the custom slide-in |
+
+### 2.3 The dashboard
+
+| Widget | Build from |
+|---|---|
+| Frame for every widget | Card `Type = Panel`, `Surface = Raised`, Size M, Body slot; `Show arrow` for →, `Show menu` for ⋮ |
+| Today | Body text (`Body/S Regular`) + Tag |
+| Due | Notification Inline (Success when nothing is due). The current Figma frame shows the placeholder "Notification title"; real copy is needed |
+| Inbox, Pinned, Recent | ListItem M rows: emoji + label, `Trailing = Value` for the date or type ("NOTE", "4 APR") |
+| Tasks | Button Primary Brand M "Add task" + Checkbox rows. Done tasks: strikethrough (`Body/S Regular Strikethrough`). Linked tasks: R10 |
+| Loading / error | Card body with an animated `loader-2` / Notification Inline Danger + a "Retry" Button Secondary Neutral |
+| Collapsed card | Card header only (Shopping uses it, not the dashboard; drawn once for reference) |
+
+**Layout:** two independent columns from 1024 px, one below (unchanged), gaps `Layout/Gap L`. A third column on wide screens is a decision: R8.
+
+### 2.4 Layout values to record (input for handover item D)
+
+Proposed. Each one gets confirmed or changed in §3 and logged in §6 as built.
+
+| Value | Laptop | Tablet | Phone | Token / source |
+|---|---|---|---|---|
+| Sidebar width | 240 | 240 or hidden (R5) | drawer 320 or full width | 6 × 40 grid |
+| Top bar height | **72** (today 80) | 72 | 56 (mobile header, collapsed) | 16 + 40 + 16 = `Layout/PaddingVertical S` around a 40 px control (R6) |
+| Page padding X | 32 | 24 | 24 (today about 16) | `Layout/PaddingHorizontal L` (R11) |
+| Card gap (column and row) | 24 | 16 | 16 | `Layout/Gap L` |
+| Dashboard columns | 2 | 1 | 1 | ≥ 1024 → 2; wide → R8 |
+| Card padding | 24 | 24 | 24 | `Container/Padding-X/Y` M |
+| Bottom bar | – | – | 56 high, inset 16 from the edges + safe area | `Component/Height` L, `Space/16` |
+| Writing column | – | – | – | Wave 2 |
+
+No new Foundations tokens come from this plan (handover §5).
+
+---
+
+## 3. Decisions
+
+| # | Question | Recommendation | Why |
+|---|---|---|---|
+| R1 | Wave order after W1 | W2 journal + editor → W3 collections → W4 settings + utilities; mobile inside each wave | Journal is the daily job and the hardest layout (editor, properties, Year in pixels). Collections share list and table patterns, so they batch well |
+| R2 | Which components count as usable when Figma has no `Status:` line | Anything rebuilt and published in audit Phase 4 (§1.3 table). Never the HDS-era ones | The status lines are missing on most rebuilt sets (F2), so Figma can't tell us |
+| R3 | Old pages in UI Specs | Leave them as they are. Build fresh on Claude redesign | The dead instances (F4) would make swapping in place slower than building fresh, and the old frames stay as a reference |
+| R4 | Phone frame width | **About 410 × 914** (Pixel 9 Pro class; please confirm the exact viewport), plus a 320 px check of the dashboard | Design for the phone you use. The current 375 px is an iPhone default |
+| R5 | Tablet (600–1023): sidebar | **Hidden by default, the top bar's toggle opens it as a Drawer** | With the new 600 cut a 768 window would otherwise keep a 240 px sidebar and leave about 500 px for content. Tradeoff: one more tap to navigate on tablets |
+| R6 | Top bar: joined ← → / title "instrument strip" vs separate IconButtons; height 80 → 72 | **Separate IconButton Secondary Neutral M with `Layout/Gap S`, title as plain text; 72 px** | Everything EDS-native, no −1 px overlap pattern to maintain. 72 is on the scale, 80 isn't (20 px padding). Cost: a bit less of today's "strip" character. If you'd rather keep the strip, it becomes a local `ToolStrip` |
+| R7 | View grid placeholders (Training, Content) | **Keep them as Disabled cells in W1**, decide when those views get built | Taking them out changes the grid (10 cells don't fill 6 × 2). Dead controls in the main nav are a smell, though, so revisit before code |
+| R8 | Dashboard on wide screens | **A third column from 1680 px**, still independent columns; no max width | Two columns at 2400 px makes 1000 px wide cards with short list rows. Tradeoff: the reading order (Settings → Interface) gets a third lane; `readingOrder()` needs to generalise to n columns |
+| R9 | Page emoji in EDS rows | **A local Emoji component swapped into ListItem's icon slot**; no EDS change | Emoji is app content and unlikely to recur in the portfolio. Propose it to EDS only if a second project needs it |
+| R10 | Tasks that link to a page ("Lamp and Light order" today) | **Checkbox label as plain text + an arrow IconButton S at the end of the row**, not an underlined link inside the label | A link inside a checkbox label is two targets in one: clicking it either toggles or navigates. Today's design does that |
+| R11 | Phone page padding 24 vs today's 16 | **24 (`Layout/PaddingHorizontal L`)** | One token for every breakpoint. At 410 px that leaves 362 px for content, which is plenty. If it feels loose, `Layout/PaddingHorizontal M` gives 24 / 16 / 16, but then the laptop gets 24 |
+| R12 | Dashboard heading | **Add a short date line above the cards** ("Wednesday, 11 November", `Heading/M`), view title stays in the top bar | A small rethink: the dashboard is the morning view and today's date anchors it. Easy to drop if you don't want it |
+| R13 | Selection | Neutral everywhere (ListItem Selected, inverse view cell). Teal only for things you can act on | Already decided (D13c). Listed so it's checked in review |
+| R14 | Proposals to EDS (§4) | Write them as annotations only after you say "proceed" on each. The redesign uses the interim local versions until then | Library edits need their own approval |
+
+**Decisions:** _(to fill in)_
+
+---
+
+## 4. Proposals for EDS (from wave 1)
+
+| # | Need | Overlap | Recommendation | Interim |
+|---|---|---|---|---|
+| P1 | A selected / current state for icon-only controls: the view grid, and later editor toolbar toggles (bold, italic) and view switchers | IconButton (no Selected); `.Choice/Segment` (has Selected, but it's a pick-one radio group, wrong semantics for navigation); Tag Selectable (has a label) | **Extend IconButton:** a `Selected` boolean (Neutral: `Surface/Inverse` + `Graphic/Inverse`, state layer on top). Code: `aria-pressed` for toggles, `aria-current` for nav | Local `ViewCell` |
+| P2 | A trailing action in a row (close a tab, remove an item) | ListItem `Trailing` has no action; Menu items aren't for permanent lists | **Extend ListItem:** `Trailing = Action` (an IconButton S Tertiary Neutral). Code: two sibling targets, not a button inside a button | Local row: ListItem + IconButton |
+| P3 | (Maybe) a `Show chevron` toggle for `Trailing = Value` | Only if ListItem's Value trailing always shows a chevron: to check in step 2 | Extend, if needed | Override |
+
+Annotation drafts get written when you pick which ones to send.
+
+---
+
+## 5. Flags (found while inspecting, not fixed)
+
+- **F1 The synced EDS skill is stale.** It says Responsive and Brand live in the EDS file with Neon / Timeless modes and Size has XL; live: both are in Foundations, Brand is Instrument / Timeless, Size is M / S / L. It also says 66 Color variables; live has 55. Check `docs/skill-draft/eki-design-system/SKILL.md` on `nifty-pasteur` and re-sync.
+- **F2 Missing `Status:` lines.** Button, IconButton, Tag, Card, Accordion, Dialog, Notification, Tabs, CommandPalette, Drawer, Link, Pagination and Calendar have no `Status:` first line (audit items 1–2 already list it as open). ListItem, Menu, Checkbox, RadioButton, Toggle and the inputs have one.
+- **F3 HDS-era components still in the library:** SideNavigation (has a `Theme = Light` variant), Header (language selector, login), Footer, Breadcrumb, Tooltip, Table. Not used in the redesign.
+- **F4 Seven dead library references in UI Specs** (§1.2). Those instances can't be updated from the library any more; swap or rebuild them when the old pages are cleaned up.
+- **F5 `Text/Size/BodyS` is 14 px on Tablet and Mobile.** The editor's body text and any input value below 16 px would break the "input value ≥ 16 px" rule (iOS zoom). Wave 2 problem; noted now.
+- **F6 Responsive has 3 modes; the code PRD has 4 breakpoints.** Tablet's Layout and Text values equal Mobile's. Wide uses Desktop. Not a problem, but the Figma frames have to say which mode they use.
+- **F7 `DESIGN.md` in the app** gets rewritten after the redesign (D13c). Not part of wave 1.
+
+---
+
+## 6. Out of scope
+
+- Any code (the code PRD isn't signed off), and the app's `DESIGN.md` rewrite.
+- Library edits: EDS Components, Foundations, Icons. P1–P3 stay proposals.
+- New Foundations tokens (layout tokens are handover item D, later).
+- Waves 2–4: journal, editor, Year in pixels, collections, settings, dialogs.
+- Cleaning up the old UI Specs pages and their dead instances (F4).
+
+---
+
+## 7. Steps (each waits for "proceed")
+
+1. **Decisions.** You decide R1–R14 (and which of P1–P3 to annotate); I record them here.
+2. **Skeleton + checks.** On Claude redesign: the sections, empty frames with explicit Color / Brand / Responsive modes, and a test row of the risky bits (an Emoji swap in ListItem, a Card Panel with a filled Body slot, ListItem `Trailing = Value` chevron behaviour). Report what works.
+3. **Local pieces.** `ViewCell`, `ViewGrid`, `Sidebar`, `TopBar`, `TabRow` (P2 interim), `MobileHeader`, `MobileBottomBar`. Tokens only, every icon from EDS Icons.
+4. **Dashboard · Laptop, filled.** All 6 widgets with realistic content.
+5. **Dashboard · Laptop, states.** Empty widgets, loading, error + retry, sidebar collapsed, CommandPalette open, a ⋮ Menu open.
+6. **Tablet + Phone.** Dashboard at each; Phone also with the nav Drawer open, the header collapsed after scrolling, and a 320 px check.
+7. **Light check + verify.** Light copies of the Laptop and Phone dashboards. Counts: instances per library, detached instances (target 0), unbound fills, strokes and text (target 0), text styles on every text layer. Screenshots of each frame.
+8. **Review + log.** Your review; layout values confirmed in §2.4 and the log; annotations for the approved proposals (each a library edit with its own "proceed").
+9. **Wave 2 plan** (journal + editor), as a new section or `second-brain-redesign-v2.md`.
+
+---
+
+## 8. Log
+
+- **2026-11-11:** Read both handovers. Interviewed Eki (§0). Inspected the app (shell, dashboard, `DESIGN.md`), UI Specs (pages, instance sources, dead library keys, local components) and EDS (component sets and status lines, Card / ListItem / Accordion / IconButton / Drawer / SelectionGroup properties, Foundations collections, Responsive values, text styles). Plan written.
