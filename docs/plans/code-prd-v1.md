@@ -151,6 +151,9 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | D9 | **Public npm, no licence** (visible, all rights reserved; `"license": "UNLICENSED"` in `package.json`) |
 | D13c | **Yes:** Second Brain adopts EDS's look; its `DESIGN.md` gets rewritten |
 
+| E (handover) | **Size XL removed** from Figma too (2026-11-11): `docs/plans/size-xl-removal-v1.md` |
+| D (handover) | **Layout tokens parked** until Second Brain is redesigned on EDS: `docs/plans/second-brain-redesign-handover.md` |
+
 Everything else in §7 is still undecided.
 
 ## 8. Open questions

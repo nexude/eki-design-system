@@ -78,7 +78,7 @@ The idea: a `Status` boolean (default Danger) shows the message, and the type is
 | S3 | `Invalid` (variant, False / True) |
 | S4 | **Done 2026-11-11:** SelectionGroup's `Danger` boolean renamed to `Invalid` (`Invalid#17576:120`, 6 layers bound, overrides kept) |
 | S5 | **Red border disappears while editing** (as today): an Invalid field being edited shows the neutral `Border/Contrast` |
-| S6 | Code API, updated for S1: **`error?: string`** (red border, Danger message, `aria-invalid`, `aria-describedby`) and **`success?: string`** (Success message, `aria-describedby`; ignored when `error` is set or the input is disabled). To confirm |
+| S6 | **Reopened (Eki, 2026-11-11):** naming vs the Figma property. Previous proposal: **`error?: string`** (red border, Danger message, `aria-invalid`, `aria-describedby`) and **`success?: string`** (Success message, `aria-describedby`; ignored when `error` is set or the input is disabled). To confirm |
 | S7, S8 | As recommended |
 
 Also done 2026-11-11 (from the hover plan): the Foundation page's state-layer code note now says `var(--state-layer-color)`, not `currentColor`, and includes the touch rule (`17640:15864`).
@@ -155,3 +155,4 @@ Also in each set:
 - **2026-11-10:** Inspected the 8 inputs, SearchInput, SelectionGroup and instance usage in EDS Components and UI Specs (read-only). Plan drafted.
 - **2026-11-11:** Eki chose C with a `Success` boolean; red border disappears while editing; SelectionGroup renamed (done); the exact migration written up in §4c.
 - **2026-11-11:** Step 3 done and verified (§4d). Step 5 docs done.
+- **2026-11-11:** Eki questioned the code prop names: why `error` and not `invalid` like the Figma property? Options in the session reply; S6 reopened.

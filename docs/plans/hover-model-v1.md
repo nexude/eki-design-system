@@ -165,7 +165,7 @@ Each of the 15 Hover variants now has its Enabled sibling's fills and strokes, p
 | Figma, Foundation page | The border-model paragraph (`17640:15872`); the **`Surface/SelectedHover` row removed** from the token reference (row `17627:16138`, with its 2 swatches; the Surface group went from 21 to 20 rows) |
 
 **Found, not changed (for Eki to decide):**
-- The Foundation page still has a **`Surface/HoverOverlay` row** in the token reference, though the token is gone. The other two deleted tokens may have rows too.
+- ~~The Foundation page still had a `Surface/HoverOverlay` row~~: **removed by Eki** (2026-11-11).
 - ~~The Foundation page's state-layer code note said `currentColor`~~: **fixed 2026-11-11** to `var(--state-layer-color)`, with the touch rule.
 
 ## 6. Out of scope
