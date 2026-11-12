@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** step 4 done 2026-11-11. Waiting for "proceed" on step 5.
+**Status:** step 5 done 2026-11-12. Waiting for R19 (log) and "proceed" on step 6.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -265,6 +265,18 @@ No new Foundations tokens come from this plan (handover §5).
   - Body stacks: the Card's Body slot has no gap of its own, so multi-part bodies (Today, Tasks) sit in a `Stack` on `Space/12`.
   - **Audit:** 33 top-level instances (EDS: Card 6, Checkbox 4, Tag, Button, IconButton, Notification; local: PageRow 16, Sidebar, TopBar), 0 detached, 0 unbound paints, 0 unstyled text in own layers, fonts IBM Plex Sans only (Condensed comes through the components).
 - **F8 (new flag):** the Size collection no longer has `Container/*` (it has `Component/*`, `Icon/*`, `Component/Stroke-Selected`, `Focus/Offset`, `Focus/Width`); Card binds its padding straight to `Space/*` primitives. The synced skill still documents `Container/Padding-X/Y` and `Container/Gap`. Add to F1.
+
+- **2026-11-12, step 5 done.** Four clones of the filled dashboard in `W1 · Laptop`, copy taken from the app's code:
+  - **`Dashboard · Laptop · Empty`** (596:10345): first run. Today "Nothing written yet today.", Inbox "Nothing to sort.", Pinned "Nothing pinned. Use a page's bookmark to keep it here.", Recent "Nothing edited yet.", Tasks "Add task" + "No tasks. Add one.", Due unchanged. Empty lines are `Body/S Regular` `Text/Secondary`.
+  - **`Dashboard · Laptop · Loading and error`** (596:11054): Tasks and Pinned show `loader-2` (explicit Size S, `Graphic/Secondary`) + "Loading…"; Recent shows Notification Inline Danger "Couldn't load this." with its built-in Action button as "Retry" (no separate button).
+  - **`Dashboard · Laptop · Sidebar collapsed`** (596:11830): no sidebar; the toggle shows `layout-sidebar-left-expand`, label "Show sidebar". Content runs the full 1440, so the columns get wider (about 670 each).
+  - **`Dashboard · Laptop · Search open`** (596:12244): `Surface/ModalOverlay` scrim, CommandPalette M (Results) at `Space/120` from the top, query "lamp", groups Pages / Commands.
+- **R19 (new, small):** CommandPalette results are `.Menu/Item`s, which are **uppercase** like ListItem, so page titles in search results shout ("LAMP AND LIGHT ORDER"). They also carry generic icons rather than the page emoji. **Recommendation:** leave it in W1 (it's EDS-native), and put `.Menu/Item` in the same EDS follow-up as ListItem: a sentence-case label option and an emoji / leading-content slot. The shortcut hints are the component's defaults (⌘N, ⌘I); the app's real shortcuts get set in wave 4 (search and utilities).
+
+### Figma pitfalls learned in step 5
+
+- **Manually rebinding icon paths inside a doubly nested instance** (TopBar instance → IconButton → Icon) rendered the paint's black fallback colour, although the binding read back as the right variable and collection. `resetOverrides()` on the IconButton, then a plain `setProperties` swap (no manual rebind), fixed it. Rebind manually only when the swapped icon has more paths than the default, and verify with a close-up screenshot.
+- **A long `findAll` over a frame that holds big instances (Sidebar, Cards) times out the 60 s call.** Walk known paths and slots instead.
 
 ### Figma pitfalls learned in step 3 (add to the handover §5 list)
 
