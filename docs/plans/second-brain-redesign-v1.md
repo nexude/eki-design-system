@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** step 6 done 2026-11-12. Waiting for R20 and "proceed" on step 7 (Light check + verify).
+**Status:** wave 1 done, Light check done (step 7), **wave 2 drawn 2026-11-12** (§5b): Journal day and front, Library, Projects board and page, Settings, Trash, Shopping, phone journal. Waiting for Eki's review of §5b.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -203,6 +203,59 @@ No new Foundations tokens come from this plan (handover §5).
 
 ---
 
+## 5b. Wave 2: every view, with layout freedom (2026-11-12)
+
+**Brief from Eki (2026-11-12):** all views, not only the dashboard; real UI improvements; basic EDS components and foundations, but more freedom with layouts and where features sit; do more in one go, don't stop for minor details. So the per-step "proceed" now covers the whole wave, and minor calls below are mine, logged for review (W-decisions).
+
+### What got built (UI Specs, Claude redesign page)
+
+| Frame | Node | The improvement |
+|---|---|---|
+| Journal · Day · Laptop | 604:15106 | **Prose first.** The writing column (720) holds only the day: a day stepper (‹ Tue 10 Nov · Thu 12 Nov ›, the next day disabled), emoji + date, the period links as Link tags (Entry, Week, Month, Year) with "Edited …", the recording, the body. **All check-ins move into a 360 px Day panel** on the right: Mood and Energy as **one-tap segmented scales** (was: two 56 px select fields, open + pick), Day (Work / Free + Travel, Sick), Habits (toggle tags + Drinks as a segmented scale), Topic, Tags, and "Linked from" (backlinks, which the app doesn't surface on the page today). The panel toggles from the top bar. Body text is `Body/M` (18 / 16 / 16), which also fixes F5 (16 px on phones) |
+| Journal · Front · Laptop | 605:17329 | Toolbar (All / Pinned, search, **Write today** primary). **Year in pixels as the hero card**, months as rows and days as columns so it fits a wide screen, Mood / Energy as Tabs, a year stepper, a numbered legend. Below it **Entries** on the new table cells: date · first line · mood tag; an empty day shows its date in `Text/Warning` with a **Write** action |
+| Library · Laptop | 606:16592 | **New table styling** (step 8 merged in): no vertical rules, a 1 px rule per row, uppercase legends in the header, sort arrow, emoji + sentence-case titles, Type as a tag, Topic, Updated; hover = the state layer. Full-width search + Pinned toggle + page count above. Filters panel (320): Type radios with counts, "Show all 12 types", Topic checkboxes with counts, Tags, the Properties hint, Clear all |
+| Projects · Board · Laptop | 607:17310 | Board / Table and All / Pinned as segmented controls, search, **New project** primary. Columns stretch to the width (min 288) on `Surface/Raised`, uppercase name + count tag + fold; **cards are EDS Card (Content, Outline, Clickable)**: emoji + title, topic, a due tag (**Warning** when late or due today); Add project at the foot; Done folded to a 48 px strip |
+| Project · Page · Laptop | 608:18392 | Back to Board, pin, more. Title + created / edited. **Status (Select) and Due (DateInput) are real labelled fields side by side**, then Topic and Tags; body with a materials checklist; **Linked from** at the end |
+| Settings · Habits · Laptop | 609:19186 | **Master-detail**: the settings list (ListItem with icon, description, chevron; the open one Selected) stays on the left, the section opens on the right, no page change. Habits: drag handle, name + kind, usage ("Used on 212 days"), an Active toggle, actions; retired habits dimmed |
+| Trash · Laptop | 610:18948 | The retention rule as an Info banner; the table with Restore and **Delete forever** (Danger) per row |
+| Shopping · Laptop | 610:19863 | Lists as cards with the Card's own **Add item** action in the header; purchase-linked items get an open arrow |
+| Journal · Day · Phone | 611:20318 | The day panel becomes a **Check-in card** above the recording and the body; the period links wrap |
+| Light copies | 611:20976, 611:21026, 611:21115, 611:21297 | Dashboard laptop + phone, Journal day, Library in Light (step 7). Everything flips through tokens; nothing is hard-coded |
+
+**New local pieces** (`W2 · Local pieces`, 601:14849): `AudioPlayer` (601:14850), `.TableCell` (601:15021; Kind Header / Page / Text / Meta, the proposal for the EDS Table), `YearInPixels` (601:15022). `ViewGrid` (600:14964) is now a variant set, `View` = Dashboard / Journal / Projects / Library / Settings / Shopping, so a screen picks its open view with one property.
+
+**Audit (2026-11-12):** every W2 frame: 0 text without a style, 0 unbound solid paints in own layers; W1 frames: 0 black-placeholder paints left (§ pitfalls).
+
+### W-decisions (made without asking, per the brief; review them)
+
+| # | Decision | Why |
+|---|---|---|
+| W1 | Journal properties in a right-hand **Day panel** on laptop, a **Check-in card** on the phone | Today the properties push the writing below the fold every day. The panel keeps them one glance away |
+| W2 | Mood, Energy, Drinks and Work / Free as **segmented scales** (`.Choice`), not selects | One tap instead of two, and the whole scale is visible. Cost: long custom option lists (more than ~6) would need a select again; the app's lists are 5 |
+| W3 | A **day stepper** on journal pages | Moving to yesterday is the most common journal jump; today it means going back to the table |
+| W4 | **Backlinks ("Linked from")** shown on pages | The data exists (wikilinks + backlinks, #8) but you only see it via search |
+| W5 | Year in pixels: **months as rows, days as columns**; numbers out of the pixels into a numbered legend + tooltip; empty days outlined | Fits laptop width without tiny pixels, calmer. Tradeoff: the score is no longer printed in each pixel (colour + legend + tooltip carry it); if colour-blind reading matters more, put the numbers back at 24 px |
+| W6 | Board columns stretch to fill, Done folded | Uses the width; the active work is what you look at |
+| W7 | Settings as **master-detail** | Settings are visited in bursts; jumping between sections without the back-and-forth |
+| W8 | Body text `Body/M` in the writing column | 18 px on laptop reads better for long prose and is 16 px on phones (F5) |
+| W9 | Page actions (pin, more) **next to the page**, not in the global top bar | They act on the page; the top bar stays global |
+
+### New flags
+
+- **F9:** `.Choice/Segment`'s description points to a **SegmentedControl** component that doesn't exist in EDS Components. `.Choice` is private, so `importComponentSetByKeyAsync` refuses it; I took it out of a SelectionGroup (Type = Tag) instance. Publishing `.Choice` as **SegmentedControl** would make this a normal component (used 9 times in W2).
+- **F10:** In Dark, `Graph/Diverging` puts the **lightest** colours at the extremes (Below3, Above3), so "1 Rough" is pale pink and "2 Low" is deep red. It's deliberate for contrast on a dark background, but the order reads odd in a legend; worth a look on the Foundations docs page.
+- **F11:** ListItem and `.Menu/Item` uppercase labels and Accordion's 48 px header (R16, R17, R19) are now the three EDS changes this redesign leans on most.
+
+### Not drawn yet (wave 3)
+
+Inbox and the type tables (Notes, Topics, Media, Quotes, Locations, Visuals) are the Library table with a fixed type; Weeks / Months / Years pages (the calendar ladder); the other Settings pages (Mood & energy, Statuses, Tags, Interface, Vault); the editor's block menus, Move to…, recording states; phone versions of Library, Projects and Settings.
+
+### Figma pitfalls learned in wave 2
+
+- **`setBoundVariableForPaint` with a black base colour can render black** for overrides inside instances, although the binding and `resolveForConsumer` are right. Always pass the variable's resolved value as the base colour (`variable.resolveForConsumer(node).value`, or the alias chain's value). 159 icon paints in the ViewGrid variants needed this.
+- **Private (`.`) component sets can't be imported by key.** Clone one out of a public component's instance (create, find, clone, remove the temporary instance).
+- A 1× screenshot of a 40 px cell can make a white icon look black; check at 4× before "fixing" it.
+
 ## 6. Out of scope
 
 - Any code (the code PRD isn't signed off), and the app's `DESIGN.md` rewrite.
@@ -296,3 +349,4 @@ No new Foundations tokens come from this plan (handover §5).
 - **`figma.createAutoLayout()` frames get a white fill by default.** Clear `fills` on wrapper frames.
 - **`setProperties` on a nested instance's TEXT property didn't apply** (the Emoji glyph inside PageRow). Writing `characters` on the nested text layer works.
 - Instances are named after the component set ("PageRow"), not the variant; find them by main component.
+- **2026-11-12, wave 2.** Eki widened the scope (all views, layout freedom, fewer stops). Built the frames in §5b, the Light check (step 7) and the audits. R19 and R20 not answered; left as recommended.
