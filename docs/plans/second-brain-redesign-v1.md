@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** waves 1–3 drawn (2026-11-12). Wave 3 (§5c) covers the remaining views. Waiting for Eki's review of §5b and §5c.
+**Status:** every Second Brain view is drawn (waves 1–4, 2026-11-12; §5b–§5d). Waiting for Eki's review; next would be DESIGN.md (D13c) and the code work once the code PRD is signed off.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -294,6 +294,32 @@ Same brief as wave 2 (all views, layout freedom, minor calls logged rather than 
 
 Project statuses and Tags settings (same pattern as Mood & energy), the month and year pages (same pattern as the week), Move to…, the callout / table / heading-fold blocks in the editor, the delete confirm Dialog, the update toast, and phone versions of the settings pages and the page views (they follow the phone journal: the panel becomes a card).
 
+## 5d. Wave 4: the remaining states and screens (2026-11-12)
+
+| Frame | Node | What it shows |
+|---|---|---|
+| Settings · Project statuses | 623:29578 | Statuses in board order, each with a **one-tap category** (Not started / Active / Closed: due-date colour, folded columns), usage, retire |
+| Settings · Tags | 623:30756 | A page-type select, then the type's tags with usage; **inline rename** in place, saying how many pages it changes ("Renames it on 12 notes.") |
+| Month · Page | 624:30524 | A **calendar**: week links (W44–W49) down the side, a mood bar per day, unwritten days in amber, today ringed, future dimmed; month review |
+| Year · Page | 624:31216 | Year in pixels as the page's body, the 12 months as links, year review |
+| Note · Page | 625:31873 | Editor blocks: **callout = Notification Inline** (Info here; success / warning / danger map to its statuses), **foldable headings** (open with ⌄, folded with › and "3 blocks hidden"), a **table block** on `.TableCell` |
+| Note · Move block to | 627:32443 | Dialog S: search ("week 46") over PageRows, the best match highlighted; picking one moves the block (no footer) |
+| Note · Delete confirm | 627:32691 | Dialog Alert, Tone Danger: names the page, says it goes to Trash for 100 days and where to restore it; Delete / Cancel (replaces the native `confirm()`) |
+| Note · Update toast | 627:32828 | Notification Toast Info bottom right: "A new version is ready", Reload |
+| Settings · Phone | 627:34315 | The settings list on its own (master-detail splits into two screens on a phone) |
+| Settings · Habits · Phone | 627:34840 | Back to Settings, the description, a full-width Add habit, rows with usage moved into the second line |
+| Project · Page · Phone | 627:35447 | The project page in one column; Status and Due stay side by side |
+
+**Audit:** all clean (0 unstyled text, 0 unbound solid paints in own layers).
+
+**W16:** Delete confirms in the app (6 native `confirm()` and 1 `prompt()` per the handover) become EDS Dialogs: Alert + Danger for deletes, Standard for inputs such as Move to.
+
+### What's left before code
+
+- Rewrite Second Brain's `DESIGN.md` for the EDS look (D13c), from these frames.
+- The EDS issues #24–#34 (ListItem, Menu/Item, icon-only Tag, SegmentedControl, Accordion S, Table, Card) replace most local pieces once they land.
+- A clean-up pass on the Claude redesign page: retire `Step 2 · Checks` (579:8453), name and order the sections for handoff, add short notes beside the frames.
+
 ## 6. Out of scope
 
 - Any code (the code PRD isn't signed off), and the app's `DESIGN.md` rewrite.
@@ -390,3 +416,4 @@ Project statuses and Tags settings (same pattern as Mood & energy), the month an
 - **2026-11-12, wave 2.** Eki widened the scope (all views, layout freedom, fewer stops). Built the frames in §5b, the Light check (step 7) and the audits. R19 and R20 not answered; left as recommended.
 - **2026-11-12, EDS issues.** Eki confirmed the issue list. Created in `nexude/eki-design-system`: #24 ListItem (sentence case, Value without chevron, trailing action), #25 Menu/Item (sentence case, emoji slot), #26 icon-only selectable Tag, #27 publish SegmentedControl, #28 Accordion Size S, #29 Table rebuild on `.TableCell`, #30 Card Body gap and Panel surfaces, #31 HDS-era components, #32 docs drift (Figma as the source of truth), #33 icon colour after swap (verify), #34 Figma pitfalls into the handover. Eki's decisions: **F2 dropped** (status is the label on each component's doc-frame header in Figma; the drift of having it in two places is part of #32); **F10 intended** (Graph/Diverging extremes are the lightest in Dark), no issue; **Body/M is the default body text** (F5 closed; matches W8), no issue.
 - **2026-11-12, wave 3.** Built the frames in §5c; audits clean.
+- **2026-11-12, wave 4.** Built the frames in §5d; audits clean. Every view in `docs/features.md` now has a redesigned frame.
