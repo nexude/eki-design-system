@@ -48,7 +48,7 @@ From `docs/plans/code-prd-v1.md` (§7, §7b):
 - **Breakpoints:** Phone 0 / Tablet 600 / Laptop 1024 / Wide 2400. The app's mobile cut moves from 640 to 600 (D4e).
 - **No Size XL** (removed 2026-11-11). Sizes are S / M / L.
 - **Instrument brand only** (IBM Plex Sans, Sans Condensed, Mono; Doto for hero). The app already uses Plex.
-- **v1 code components** (D12, the redesign should lean on these): Icon, Button, IconButton, Checkbox, RadioButton, TextField, Tag, Menu (with Select), Notification (inline and toast), Dialog, Tooltip. ListItem as a stretch. Toggle exists in Figma but the app doesn't use one.
+- **v1 code components** (D12, the redesign should lean on these): Icon, Button, IconButton, Checkbox, RadioButton, TextField, Tag, Menu (with Select), Notification (inline and toast), Dialog, Tooltip. ListItem as a stretch. Switch (formerly Toggle) exists in Figma but the app doesn't use one.
 - **App-specific pieces stay in the app,** not in EDS: the editor, SortableList, SectionCard / widgets, Year in pixels, the sidebar view grid. Design them from EDS tokens.
 
 From the Figma work done 2026-11-10 / 11 (Conventions §2, §4, §6):

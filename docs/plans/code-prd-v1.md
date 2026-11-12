@@ -35,7 +35,7 @@ EDS exists only in Figma and in text (`conventions.md`). Second Brain, the first
 | Token names | Old UI Specs names (`--surface-primary`), not EDS code syntax (`--color-surface-*`). Dark only |
 | Components | 91 `.svelte` files, ~15k lines. Shared: Menu (+ SelectMenu, OverflowMenu, ContextMenu), Checkbox, Radio, TextField, PropertyField, DateField (native date input), 4 chip components, SectionCard, SortableList, SearchModal, 2 toasts |
 | Not components | Buttons: `.btn` class (22 uses) and 84 raw `<button>` elements |
-| Missing | Toggle (not used anywhere), Dialog (6 native `confirm()`, 1 `prompt()`), Tooltip (50 `title=` attributes) |
+| Missing | Switch (formerly Toggle; not used anywhere), Dialog (6 native `confirm()`, 1 `prompt()`), Tooltip (50 `title=` attributes) |
 | Plain-DOM UI | The editor's node views and menus are plain DOM (17 `iconElement()` calls, shared `.menu` classes). They can't use Svelte components |
 | Icons | 72 Tabler paths copied by hand into `src/lib/icons.ts` |
 | Layout | Sidebar 240, header 80, writing column 720 + 64 gutters, card columns from 1024 with 24 gaps |
@@ -58,7 +58,7 @@ EDS exists only in Figma and in text (`conventions.md`). Second Brain, the first
 | # | Handover says | Reality | Effect |
 |---|---|---|---|
 | X1 | "React or web components"; React Aria / Base UI / Radix | The app is Svelte 5. All three libraries are React-only | D1 and D2 are reframed below |
-| X2 | Likely list includes Toggle | Second Brain has no toggle | Toggle left out of v1 (D12) |
+| X2 | Likely list includes Toggle (now Switch) | Second Brain has no switch | Switch left out of v1 (D12) |
 | X3 | Breakpoints 600 / 1024 / 2400 | The app's mobile cut is 640 | D4e |
 | X4 | Migration "component by component" | It's also a visual change: the app uses teal for selection, EDS uses neutral; hover differs | D13 |
 | X5 | Components only | The editor needs EDS styling in plain DOM | Drives the CSS-first recommendation in D1 |
@@ -88,7 +88,7 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 
 **Out**
 - Size XL, the Timeless brand's fonts, native apps, a Tauri / Electron shell.
-- Components Second Brain doesn't use: Toggle, Tabs, Accordion, Pagination, Calendar, DateInput, FileInput, Stepper, Header, Footer, Hero, SideNavigation, Drawer, CommandPalette.
+- Components Second Brain doesn't use: Switch, Tabs, Accordion, Pagination, Calendar, DateInput, FileInput, Stepper, Header, Footer, Hero, SideNavigation, Drawer, CommandPalette.
 - The app-specific components stay in the app: SortableList, SectionCard, YearInPixels, the editor.
 - Storybook, Figma Code Connect, Figma Sites, a public docs site.
 - Automatic Figma sync in CI.
@@ -132,7 +132,7 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | D10 | Code docs | **The package's own SvelteKit app as the demo site**: one route per component showing its states. No Storybook | A Svelte library project is already a SvelteKit app (`src/lib` = library, `src/routes` = playground), so this costs nothing extra and doubles as the visual-test target. Split: Figma = how it looks, `conventions.md` = the rules, demos = how it behaves. Demos link to the other two and repeat neither |
 | D11 | Agent workflow | Per component: Figma spec + Conventions → `docs/plans/code-<component>-v1.md` (props table mapped from §1–2, decision table) → proceed → build with demo + tests → PR → you review the demo → release → a Second Brain PR that swaps the usages (counted) → skill and audit updated | Same inspect / plan / proceed loop as the Figma work |
 | D11b | Tests per component | Vitest DOM tests for behaviour, axe for accessibility, Playwright screenshots of the demo in Light and Dark | Screenshots catch token regressions that unit tests can't |
-| D12 | v1 components | **Icon, Button, IconButton, Checkbox, RadioButton, TextField, Tag, Menu (with Select), Notification (inline + toast), Dialog, Tooltip.** Not Toggle. ListItem as a stretch | Derived from use: `.btn` 22 + 84 raw buttons; Menu family 23 uses; chips 4 components; Checkbox 5; Radio 3; 6 `confirm()` + 1 `prompt()` → Dialog; 50 `title=` → Tooltip; 2 toasts. Toggle has no use in the app |
+| D12 | v1 components | **Icon, Button, IconButton, Checkbox, RadioButton, TextField, Tag, Menu (with Select), Notification (inline + toast), Dialog, Tooltip.** Not Switch. ListItem as a stretch | Derived from use: `.btn` 22 + 84 raw buttons; Menu family 23 uses; chips 4 components; Checkbox 5; Radio 3; 6 `confirm()` + 1 `prompt()` → Dialog; 50 `title=` → Tooltip; 2 toasts. Toggle has no use in the app |
 | D12b | Build order | Tokens → Icon → Button, IconButton → Checkbox, RadioButton → TextField → Tag → Menu, Select → Notification → Dialog → Tooltip | Simple and most-used first; each overlay builds on the one before |
 | D13a | Migration stage 1 | **Token alias layer:** Second Brain imports the EDS token CSS and redefines its 90 variables as aliases of EDS ones. A mapping table (old → new, with value differences) comes first | Nothing in the 91 components changes, and light mode starts working. Value differences show up here and get reviewed once |
 | D13b | Migration stage 2 | One component per PR, staging first; the alias for a token is deleted when nothing uses it; the token test is tightened to allow only EDS variables | Each PR is small and reversible |
