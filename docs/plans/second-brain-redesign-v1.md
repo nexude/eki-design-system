@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** wave 1 done, Light check done (step 7), **wave 2 drawn 2026-11-12** (§5b): Journal day and front, Library, Projects board and page, Settings, Trash, Shopping, phone journal. Waiting for Eki's review of §5b.
+**Status:** waves 1–3 drawn (2026-11-12). Wave 3 (§5c) covers the remaining views. Waiting for Eki's review of §5b and §5c.
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -256,6 +256,44 @@ Inbox and the type tables (Notes, Topics, Media, Quotes, Locations, Visuals) are
 - **Private (`.`) component sets can't be imported by key.** Clone one out of a public component's instance (create, find, clone, remove the temporary instance).
 - A 1× screenshot of a 40 px cell can make a white icon look black; check at 4× before "fixing" it.
 
+## 5c. Wave 3: the rest of the views (2026-11-12)
+
+Same brief as wave 2 (all views, layout freedom, minor calls logged rather than asked). Section `W3 · Laptop` (616:23490) and `W2 · Phone` (611:20317).
+
+| Frame | Node | The improvement |
+|---|---|---|
+| Inbox · Laptop | 616:23491 | **Triage in place.** A one-line rule ("give a page both and it leaves") and a count. Each row says what's **missing** (Warning tags "No type" / "No topic") and fixes it right there: **Set type** (a select button) and **Add topic**. Today you open each page to sort it |
+| Media · Table · Laptop | 616:24345 | The type-table template (Notes, Topics, Quotes, Locations and Visuals follow it). Toolbar: All / Pinned, search, **Topic and Tags as selects** (the old wrapping tiles took half the screen), a page count. The type's own **property columns** (Year, Latest, Times, Liked; numbers right-aligned) |
+| Topic · Page · Laptop | 617:24513 | **The topic lists its pages** ("In this topic", filterable by type with counts). Today a topic page has no member list and you go through the Library filter (features §Topics). Wider 880 column |
+| Week · Page · Laptop | 617:25440 | **A day strip**: seven `DayTile`s (mood bar, first line; empty days in amber; today ringed; future dimmed), Month / Year links, ‹ week › navigation, then the week review. Months and years follow the same pattern (weeks in a month, months in a year) |
+| Media · Page · Laptop | 618:25524 | Typed properties as **real fields in a row**: Year (NumberInput), Latest (DateInput), Times (NumberInput), Liked (Checkbox). Then topic, tags, notes, Linked from |
+| New tab · Laptop | 618:26528 | **A launcher, not a blank page**: a large search, **Write today / New page / New project**, recent searches next to recently edited pages |
+| Settings · Mood & energy | 620:26727 | Mood / Energy switch; each option has a **one-tap 1–5 score**, usage count, drag handle and actions; retired options dimmed; **"On pages, not in the list"** with Add and Merge into… |
+| Settings · Interface | 620:28255 | The dashboard as two columns of widgets with **reading-order numbers** (what a phone shows) and a show toggle; a hidden widget shows "–" and dims; Reset to default. Shopping lists: name, column, **tag select**, delete |
+| Settings · Vault | 620:29897 | **Backup status first** (Success notification: when, how much, where), then Export (download .zip) and Import (FileInput dropzone with a preview before writing) |
+| Journal · Day · New block menu | 621:28217 | The editing state: Mood / Energy not picked yet, the recording block in **Start** ("Tap to record"), the gutter's + and ⋮⋮ beside the line being typed, and the **New block** menu (EDS Menu) grouped into Write / Blocks / Media |
+| Library · Phone | 622:29086 | Search + a **Filters** button (opens the filters as a Drawer), then the pages as PageRows with their type |
+| Projects · Board · Phone | 622:29657 | Board / Table and All / Pinned; columns at **85 % width** that snap, so the next one peeks in |
+
+**New local pieces:** `AudioPlayer` is now a set, `State` = Start / Recording / Saved (615:23838); `DayTile` (617:24512); `ViewGrid` got `View` = Media / Locations / Visuals / Topics / None.
+
+**Audit:** every W3 frame and piece is clean (0 unstyled text, 0 unbound solid paints in own layers).
+
+### W-decisions in wave 3
+
+| # | Decision | Why |
+|---|---|---|
+| W10 | Inbox fixes rows in place (Set type, Add topic) | The Inbox exists to be emptied; opening every page to sort it is the slow part |
+| W11 | Type tables put Topic / Tags filters in selects, not tiles | The table is the content; the tiles pushed it down |
+| W12 | Topic pages list their member pages | It's the first thing you want on a topic page; today it's a detour through the Library |
+| W13 | Week pages lead with a day strip | A week is its days; the strip is also the fastest way to spot an unwritten day |
+| W14 | New tab is a launcher | A new tab is almost always "go somewhere or start something" |
+| W15 | Vault leads with backup status | "Am I safe?" is the question people come here with |
+
+### Still not drawn
+
+Project statuses and Tags settings (same pattern as Mood & energy), the month and year pages (same pattern as the week), Move to…, the callout / table / heading-fold blocks in the editor, the delete confirm Dialog, the update toast, and phone versions of the settings pages and the page views (they follow the phone journal: the panel becomes a card).
+
 ## 6. Out of scope
 
 - Any code (the code PRD isn't signed off), and the app's `DESIGN.md` rewrite.
@@ -351,3 +389,4 @@ Inbox and the type tables (Notes, Topics, Media, Quotes, Locations, Visuals) are
 - Instances are named after the component set ("PageRow"), not the variant; find them by main component.
 - **2026-11-12, wave 2.** Eki widened the scope (all views, layout freedom, fewer stops). Built the frames in §5b, the Light check (step 7) and the audits. R19 and R20 not answered; left as recommended.
 - **2026-11-12, EDS issues.** Eki confirmed the issue list. Created in `nexude/eki-design-system`: #24 ListItem (sentence case, Value without chevron, trailing action), #25 Menu/Item (sentence case, emoji slot), #26 icon-only selectable Tag, #27 publish SegmentedControl, #28 Accordion Size S, #29 Table rebuild on `.TableCell`, #30 Card Body gap and Panel surfaces, #31 HDS-era components, #32 docs drift (Figma as the source of truth), #33 icon colour after swap (verify), #34 Figma pitfalls into the handover. Eki's decisions: **F2 dropped** (status is the label on each component's doc-frame header in Figma; the drift of having it in two places is part of #32); **F10 intended** (Graph/Diverging extremes are the lightest in Dark), no issue; **Body/M is the default body text** (F5 closed; matches W8), no issue.
+- **2026-11-12, wave 3.** Built the frames in §5c; audits clean.
