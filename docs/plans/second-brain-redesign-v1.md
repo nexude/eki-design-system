@@ -1,6 +1,6 @@
 # Second Brain redesign on EDS: v1 plan (wave 1: shell + dashboard)
 
-**Status:** step 5 done 2026-11-12. Waiting for R19 (log) and "proceed" on step 6.
+**Status:** step 6 done 2026-11-12. Waiting for R20 and "proceed" on step 7 (Light check + verify).
 **Started:** 2026-11-11.
 **Inputs:** `docs/plans/second-brain-redesign-handover.md` and `docs/plans/code-prd-handover.md` §1 and §5. Both are on branch `claude/nifty-pasteur-q2taok` (11 commits ahead of main, not merged yet). This plan is on `claude/gallant-lamport-dhc7o5`, which branches from main.
 **Where the work happens:** UI Specs (`AvZzdjGKcv8ebU8GrkziNk`), page **Claude redesign** (`571:9749`, empty today). UI Specs is a project file, not a library. Even so, every build step waits for "proceed" (your request).
@@ -122,7 +122,7 @@ Proposed. Each one gets confirmed or changed in §3 and logged in §6 as built.
 
 | Value | Laptop | Tablet | Phone | Token / source |
 |---|---|---|---|---|
-| Sidebar width | 240 | hidden, opens as a Drawer (R5) | Drawer, full width up to 320 | 6 × 40 grid |
+| Sidebar width | 240 | hidden, opens as a Drawer (R5) | Drawer **288** = the 240 sidebar + the Drawer body's 2 × 24 inset (leaves 87 px of scrim at 375) | 6 × 40 grid |
 | Top bar height | 80 | 80 | 56 (mobile header, collapsed) | `Space/80` as the fixed height, 40 px controls centred (R6). The 20 px above and below isn't bound to a token; it falls out of the fixed height |
 | Page padding X | 32 | 24 | 24 (today about 16) | `Layout/PaddingHorizontal L` (R11) |
 | Card gap (column and row) | 24 | 16 | 16 | `Layout/Gap L` |
@@ -131,7 +131,8 @@ Proposed. Each one gets confirmed or changed in §3 and logged in §6 as built.
 | Content top / bottom padding | 16 / 32 | 16 / 32 | 16 / 32 | `Layout/PaddingVertical S` / `L` |
 | Date line → cards gap | 24 | 16 | 16 | `Layout/Gap L` |
 | Gap inside a widget body | 12 | 12 | 12 | `Space/12`, matching Card's Content gap |
-| Bottom bar | – | – | 56 high, inset 16 from the edges + safe area | `Component/Height` L, `Space/16` |
+| Bottom bar | – | – | 56 high, inset 16 from the edges + safe area | `Space/56`, `Space/16` |
+| Scroll end padding (clears the bottom bar) | – | – | 96 = 16 + 56 + 24 | `Space/96` |
 | Writing column | – | – | – | Wave 2 |
 
 No new Foundations tokens come from this plan (handover §5).
@@ -272,6 +273,15 @@ No new Foundations tokens come from this plan (handover §5).
   - **`Dashboard · Laptop · Sidebar collapsed`** (596:11830): no sidebar; the toggle shows `layout-sidebar-left-expand`, label "Show sidebar". Content runs the full 1440, so the columns get wider (about 670 each).
   - **`Dashboard · Laptop · Search open`** (596:12244): `Surface/ModalOverlay` scrim, CommandPalette M (Results) at `Space/120` from the top, query "lamp", groups Pages / Commands.
 - **R19 (new, small):** CommandPalette results are `.Menu/Item`s, which are **uppercase** like ListItem, so page titles in search results shout ("LAMP AND LIGHT ORDER"). They also carry generic icons rather than the page emoji. **Recommendation:** leave it in W1 (it's EDS-native), and put `.Menu/Item` in the same EDS follow-up as ListItem: a sentence-case label option and an emoji / leading-content slot. The shortcut hints are the component's defaults (⌘N, ⌘I); the app's real shortcuts get set in wave 4 (search and utilities).
+
+- **2026-11-12, step 6 done.**
+  - **`Dashboard · Tablet`** (579:8443, 768, Tablet mode): no sidebar (R5); TopBar with the toggle as "Show sidebar"; date line; the six widgets in one column in the app's reading order (Today, Tasks, Inbox, Due, Pinned, Recent). Padding 24, gaps 16 come from the Tablet mode.
+  - **`Dashboard · Phone`** (579:8445, 375 × 812, Mobile mode): MobileHeader (56) over a Scroll column (padding 24 / 16 top / `Space/96` bottom, gap 16) and the floating MobileBottomBar (343 × 56, 16 from the edges).
+  - **`Dashboard · Phone 320 check`** (598:13265): the same at 320. No horizontal overflow; the date heading wraps to two lines, everything else holds. (The empty 320 frame from step 2 was removed and replaced by this one.)
+  - **`Dashboard · Phone · Scrolled`** (598:13311): content scrolled 600 px, MobileHeader `Scrolled = True`.
+  - **`Dashboard · Phone · Navigation open`** (598:13405): `Surface/ModalOverlay` scrim + Drawer Start resized to 288 × 812, title "Second Brain", no footer, the Sidebar instance in the Body slot (its own fill and right border cleared).
+  - Not drawn: the tablet's open navigation; it's the same Drawer over the tablet layout.
+- **R20 (new, small):** inside the Drawer, page rows are now inset twice: Drawer body 24 + Accordion body 16 + PageRow 8 = the emoji sits 48 px from the screen edge, which wastes 13 % of a 375 screen. The dense Accordion `Size = S` from R17 (no body inset) would fix both places. **Recommendation:** accept for W1, fix through the Accordion follow-up.
 
 ### Figma pitfalls learned in step 5
 
