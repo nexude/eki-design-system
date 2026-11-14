@@ -525,7 +525,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
 24. - [x] **Switch** (Eki, 2026-11-12): Toggle renamed Switch (page and doc frame) so it isn't confused with toggleable tags and navigation items, and the on state restyled so it doesn't read as a checked checkbox: the thumb (Raised, `check` in `Graphic/Primary`) moves to the end and the half it left is filled `Surface/Inverse`. Docs updated: the component description, the Switch usage notes (which also still described the old `Surface/Strong` hover), the Conventions, Foundation and Overview pages, Conventions §2 / §3 / §4 / §6b, the skill.
     - **Fixed after review:** Eki renamed the component set to `Switch` (`400:6060`) and showed the M on-hover state layer. ListItem's `Trailing` value renamed `Toggle` → `Switch` (8 variants; its 4 instances follow), with the ListItem docs and Conventions §6b.
 25. - [x] **Accordion item simplified** (Eki, 2026-11-14): `.Accordion/Item` 28 → 16 variants. `Open` moved from the variant matrix to a boolean that shows the Body slot; the header lost its description; the title is `Body/M` / `L` SemiBold. Docs updated: the item description, the Accordion usage notes, Conventions §6g (Figma and repo), the skill.
-    - **Open question:** the chevron stays `chevron-down` on open items (a boolean can't swap it). Code turns it; Figma mockups show a down chevron on open items.
+    - **Chevron (Eki, 2026-11-14): left as it is.** It stays `chevron-down` on open items in Figma (a boolean can't swap it); code turns it 180° when open.
 
 ---
 
