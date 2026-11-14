@@ -201,7 +201,7 @@ Variables live in four layers:
 - **Card and Accordion (2026-11-08, Conventions §6g):**
     - **`Card` Content:** `Surface` Raised / Outline / Muted × `Interaction` Static / Clickable (Hover / Pressed) / Selectable (Selected, Radio indicator) × `Layout` Vertical / Horizontal × `Size`. Header: icon, title UI Bold, description, Tag, menu or arrow. Body slot; footer Buttons; media.
     - **`Card` Panel:** for dashboards. Uppercase `Label/L` Bold title + arrow + Action + menu, a divider, Body.
-    - **`Accordion`:** Flush / Contained with an Items slot of `.Accordion/Item` (Open, State, Focus, Body slot).
+    - **`Accordion`:** Flush / Contained with an Items slot of `.Accordion/Item`: 16 variants (Style × Size × State), an `Open` boolean that shows the Body slot, `Focus`, start icon › title `Body/M` / `L` SemiBold (no description) › Tag › chevron (always `chevron-down` in Figma; code turns it when open).
     - Text card / Image card / Section card / LinkBox / the old Accordion no longer exist.
 - **Overlays (2026-11-08, Conventions §6h):** Raised + Border/Subtle + Shadow L on a `Surface/ModalOverlay` scrim; header bar (title UI/M Bold, close S), body slot, footer bar (Brand primary at the end).
     - **`Dialog`:** `Type` Standard / Alert (no close; Tone Danger) × `Width` S / M / L × `Overflow`.
