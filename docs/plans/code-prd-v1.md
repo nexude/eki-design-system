@@ -1,6 +1,6 @@
 # Code PRD v1: the EDS code library
 
-**Status:** Draft, waiting for Eki's decisions. **No code until this is signed off.**
+**Status:** **Signed off by Eki, 2026-11-14.** Decisions in §7 (as revised) and §7b. Next: step 2 (icon check), then step 3 (spike), each with a "proceed".
 **Written:** 2026-11-10 · **Handover:** `docs/plans/code-prd-handover.md`
 **Runs alongside:** `hover-model-v1.md` (B) and `input-status-v1.md` (C), which change the API described here.
 
@@ -132,10 +132,11 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | D10 | Code docs | **The package's own SvelteKit app as the demo site**: one route per component showing its states. No Storybook | A Svelte library project is already a SvelteKit app (`src/lib` = library, `src/routes` = playground), so this costs nothing extra and doubles as the visual-test target. Split: Figma = how it looks, `conventions.md` = the rules, demos = how it behaves. Demos link to the other two and repeat neither |
 | D11 | Agent workflow | Per component: Figma spec + Conventions → `docs/plans/code-<component>-v1.md` (props table mapped from §1–2, decision table) → proceed → build with demo + tests → PR → you review the demo → release → a Second Brain PR that swaps the usages (counted) → skill and audit updated | Same inspect / plan / proceed loop as the Figma work |
 | D11b | Tests per component | Vitest DOM tests for behaviour, axe for accessibility, Playwright screenshots of the demo in Light and Dark | Screenshots catch token regressions that unit tests can't |
-| D12 | v1 components | **Icon, Button, IconButton, Checkbox, RadioButton, TextField, Tag, Menu (with Select), Notification (inline + toast), Dialog, Tooltip.** Not Switch. ListItem as a stretch | Derived from use: `.btn` 22 + 84 raw buttons; Menu family 23 uses; chips 4 components; Checkbox 5; Radio 3; 6 `confirm()` + 1 `prompt()` → Dialog; 50 `title=` → Tooltip; 2 toasts. Toggle has no use in the app |
-| D12b | Build order | Tokens → Icon → Button, IconButton → Checkbox, RadioButton → TextField → Tag → Menu, Select → Notification → Dialog → Tooltip | Simple and most-used first; each overlay builds on the one before |
+| D12 | v1 components (**revised 2026-11-14** after the Second Brain redesign, `second-brain-redesign-v1.md`) | **Core:** Icon, Button, IconButton, Tag, ListItem, Card, Menu (+ Select), Checkbox, Notification (inline + toast), Dialog. **Next:** Accordion, Drawer, SegmentedControl, TextField, Tooltip, CommandPalette. **Later:** Table (after its library rebuild). Not Switch | The redesigned screens lean on ListItem, Card, Accordion, Drawer and segmented scales; the first list came from the current app's markup |
+| D12b | Build order | Tokens → Icon → Button, IconButton → Tag → ListItem → Card → Checkbox → Menu, Select → Notification → Dialog, then the Next group as views need them | Simple and most-used first; each view in D13 needs its components first |
 | D13a | Migration stage 1 | **Token alias layer:** Second Brain imports the EDS token CSS and redefines its 90 variables as aliases of EDS ones. A mapping table (old → new, with value differences) comes first | Nothing in the 91 components changes, and light mode starts working. Value differences show up here and get reviewed once |
-| D13b | Migration stage 2 | One component per PR, staging first; the alias for a token is deleted when nothing uses it; the token test is tightened to allow only EDS variables | Each PR is small and reversible |
+| D13b | Migration stage 2 (**option B, decided 2026-11-14**) | **View by view:** once the core components exist, rebuild one view at a time to its redesigned layout (dashboard first, then the redesign's wave order), staging first; aliases are deleted when nothing uses them; the token test ends up allowing only EDS variables | Swapping components into today's layouts and then re-laying out every view would do each screen twice. Cost: bigger PRs than single-component swaps |
+| D14 | EDS issues #24–#34 (from the redesign) | **A gate per component:** a component's open issue (e.g. ListItem #24) is fixed in Figma before that component is coded; the rest don't wait | They change component APIs, like the hover and input-status work did |
 | D13c | The visual differences (X4) | **Second Brain adopts EDS** (neutral selection, the reworked hover) and its `DESIGN.md` is rewritten to match | One source of truth is the point of the exercise. The cost: the app's "Signal Rule" (teal = selected) goes away. If you'd rather keep teal selection in the app, that's a tone or theme decision to make in EDS first, not an app override |
 
 ---
@@ -154,7 +155,12 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | E (handover) | **Size XL removed** from Figma too (2026-11-11): `docs/plans/size-xl-removal-v1.md` |
 | D (handover) | **Layout tokens parked** until Second Brain is redesigned on EDS: `docs/plans/second-brain-redesign-handover.md` |
 
-Everything else in §7 is still undecided.
+| D12, D12b | **Revised list and order accepted** (2026-11-14) |
+| D13a, D13b | **Option B: view by view** after the token alias layer (2026-11-14) |
+| D14 | **A gate per component** for EDS issues #24–#34 (as recommended) |
+| Rest of §7 | **As recommended** (2026-11-14): D1, D2, D2b, D3, D3b, D4a–c, D5a–c, D6, D8, D9b, D9c, D10, D11, D11b. D9b's name `@nexude/eds` still needs an npm availability check before step 4 |
+
+**Signed off 2026-11-14.**
 
 ## 8. Open questions
 
@@ -180,16 +186,18 @@ Everything else in §7 is still undecided.
 
 | Step | What | Output |
 |---|---|---|
-| 0 | You decide D1–D13 and answer §8 | Decisions recorded here |
-| 1 | Figma fixes B, C, D, E, each with its own plan | Published libraries |
+| 0 ✅ | You decide D1–D14 | Recorded in §7b (2026-11-14) |
+| 1 ✅ | Figma fixes B, C, E done and published; D parked until after the redesign | – |
 | 2 | Icon check: find the Tabler version, compare geometry on a sample, list changed icons | A table in this plan |
 | 3 | Spike: token export script + build, and one overlay (Menu) on Bits UI, in a throwaway branch | A go / no-go on D2, D2b, D3b |
 | 4 | Package scaffold, token export, CSS build, demo app, test setup | First release with tokens only |
 | 5 | Second Brain stage 1: mapping table, then the alias layer | App on EDS tokens, light mode available |
-| 6 | Components in D12b order, one plan and one PR each, each followed by its Second Brain swap | v1 complete |
+| 6 | Components in D12b order, one plan and one PR each (D14 gate per component); then Second Brain view by view (D13b), dashboard first | v1 complete |
 | 7 | Docs: Conventions (code sections), skill, audit | – |
 
 ## 11. Log
+
+- **2026-11-14:** Eki decided D12 (revised list), D13 option B (view by view), the rest as recommended; D14 added (EDS issues as a per-component gate). **PRD signed off.**
 
 - **2026-11-10:** Eki decided D4d, D4e, D7, D13c; D1b unknown; D9 open (§7b).
 - **2026-11-10:** Inspected Second Brain and Figma (plan, variables, styles, Brand fonts, icon count). Draft written. Hover interview held; notes in `hover-model-v1.md`.
