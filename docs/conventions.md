@@ -34,17 +34,18 @@ This page is the contract between Figma and code. A component that follows it ca
 
 | Property | Values | Code | Notes |
 |---|---|---|---|
-| `Size` | S / M / L (XL only where needed) | `size="sm" \| "md" \| "lg" \| "xl"` | Each variant sets an explicit mode on the Foundations **Size** collection. |
+| `Size` | S / M / L | `size="sm" \| "md" \| "lg"` | Each variant sets an explicit mode on the Foundations **Size** collection. XL was removed 2026-11-11 (`docs/plans/size-xl-removal-v1.md`). |
 | `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop. Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
 | `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton). Text inputs: Enabled / Hover / **Editing** / Disabled | CSS `:hover`, `:active`, `disabled`; `isLoading`; Editing = the input has focus | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. Editing = the user is typing (mouse or keyboard). No Read-only state: show a fixed value as text. |
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
-| `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Toggle) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
+| `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Switch) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
 | `Format` | Short / Long / To-do (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, M only, fixed width (320 default). **To-do** = a markdown-style task item for notes and task lists (not forms): `Body/S` label that wraps, struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`), M only. RadioButton has no `Format`. One format per group. |
-| `Status` (inputs) | None / Success / Danger (Info / Warning only if a need comes up) | `status={{ type, message }}` | Separate from `State` (an invalid field can be hovered or edited). Danger sets `aria-invalid`. The message is the Notification **Inline** (title and dismiss off). |
-| `Danger` (SelectionGroup) | boolean | `status={{ type: 'danger', message }}` | **Exception (Eki, 2026-11-08):** groups have no Success state and the options don't change, so a boolean shows the message without doubling the variants. Possible future pattern for every input: a `Status` boolean (default Danger) that shows the message, with the type switched on the nested message, as long as the field itself doesn't need a per-status look. |
+| `Invalid` (inputs) | False / True (variant) | `isInvalid` + `errorMessage` | 2026-11-11, `docs/plans/input-status-v1.md`. Separate from `State` (an invalid field can be hovered or edited). True = `Border/Danger` on the input and its buttons, plus the Danger message (Notification **Inline**, title and dismiss off). No Disabled variant. Code: `isInvalid` sets `aria-invalid`; `errorMessage` is linked with `aria-describedby`. While editing, the field shows the neutral active border. |
+| `Success` (inputs) | boolean | `successMessage` | Shows the Success message (Notification Inline). The field itself doesn't change. Works on `Invalid=False` variants that aren't Disabled; on the others it does nothing (Figma can't hide a property per variant). Code: `successMessage` is linked with `aria-describedby` and ignored when `isInvalid` is set or the input is disabled. |
+| `Invalid` (SelectionGroup) | boolean | `isInvalid` + `errorMessage` | Shows the error message on the group; the options don't change, so it's a boolean, not a variant. Renamed from `Danger` 2026-11-11. |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
 
 **Never variants:**
@@ -55,7 +56,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 3. Colour
 
-- **BrandTeal is for interactive things:** clickable or current (buttons, links). **Selection is neutral:** selected tags, segments, checkboxes, radios and toggles use `Border/Contrast` / `Surface/Inverse`, not brand. Status, info, decoration and structure use NeutralTeal or status tokens.
+- **BrandTeal is for interactive things:** clickable or current (buttons, links). **Selection is neutral:** selected tags, segments, checkboxes, radios and switches use `Border/Contrast` / `Surface/Inverse`, not brand. Status, info, decoration and structure use NeutralTeal or status tokens.
 - **Status vocabulary:** Info, Success, Warning, Danger. Neutral and Brand are tones, not statuses.
 - **Info has no tokens of its own:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text).
 - **Status is never colour alone.** Info, Success, Warning and Danger always come with an icon. In Figma the status icon layer is unlinked from the icon properties, so it can't be hidden or swapped.
@@ -67,19 +68,25 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 4. Interaction states
 
+**The hover rule (2026-11-10, `docs/plans/hover-model-v1.md`):** hover moves the part that changes **towards the content colour**. There are two targets and nothing else:
+- **Tint:** anything with a fill or an area gets a state layer in its content colour (the `Graphic/*` counterpart of its label or mark). This includes checked and selected controls.
+- **Border:** outlined entry controls at rest (text fields, Select, unchecked boxes, unselected tags and segments) change `Border/Input` → `Border/Strong`.
+
+In practice that darkens in light mode and lightens in dark mode, except on filled controls, where it moves towards the label.
+
 | Element | Hover | Pressed | Focus |
 |---|---|---|---|
 | **Controls** (buttons, IconButton, Link tags, menu items, tabs, accordion headers, pagination) | state layer × `Opacity/Hover` (8) | state layer × `Opacity/Pressed` (12) | `Border/Focus` ring, keyboard only |
-| **Checkbox, RadioButton, Toggle** | unchecked / off: border `Border/Input` → `Border/Strong`; checked / on: the filled part (box, dot, thumb) → `Surface/Strong` (radio and toggle also get a `Surface/Raised` fill + `Border/Strong`). **No state layer.** | n/a | `Border/Focus` ring around the box / circle / track, keyboard only |
+| **Checkbox, RadioButton, Switch** | unchecked / off: border `Border/Input` → `Border/Strong`. Checked / on: the rest look plus a state layer × `Opacity/Hover`: on the checkbox box (`Graphic/Inverse`), the whole radio circle (`Graphic/Primary`), the switch track (`Graphic/Primary`). No fill or border swap. | n/a | `Border/Focus` ring around the box / circle / track, keyboard only |
 | **Selectable tags, segments** | border `Border/Input` → `Border/Strong`, same weight | n/a (a click toggles Selected) | `Border/Focus` ring, keyboard only |
 | **Text fields, Select** | border `Border/Input` → `Border/Strong`, same weight | n/a | **Editing** (`State=Editing`): no fill + `Border/Contrast` on `Component/Stroke-Selected`, inside the field, mouse and keyboard. **Plus** the `Border/Focus` ring on keyboard focus only (see below). |
 | **Links** | 1 px underline at rest, plus a state layer tinted `Graphic/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
 | **Disabled** | none | none | not focusable |
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
-| **Selected** (tags, segments) | no fill (takes the surface beneath) + `Border/Contrast` on `Component/Stroke-Selected`; hover adds a `Surface/Raised` fill | n/a | same as the control |
+| **Selected** (tags, segments) | no fill (takes the surface beneath) + `Border/Contrast` on `Component/Stroke-Selected`; hover adds a state layer (`Graphic/Primary`), the border stays | n/a | same as the control |
 | **Selected** (menu items, single select) | a trailing `check`, no fill; hover / pressed = the state layer | same | inset ring |
 | **Selected** (ListItem, navigation lists) | a 2 px `Surface/Inverse` leading bar + Bold label; hover / pressed = the state layer | same | inset ring |
-| **Selected** (tabs: decided in their rework) | `Surface/Selected` + state layer on top | same | same as the control |
+| **Selected** (tabs) | Bold `Text/Primary` label + a `Graphic/Primary` indicator (§6e); hover / pressed = the state layer | same | same as the control |
 
 ### State layer recipe
 - **Figma:**
@@ -90,6 +97,7 @@ This page is the contract between Figma and code. A component that follows it ca
   - Hidden in Enabled.
 - **Code:**
   - `::before { inset: 0; background: var(--state-layer-color); opacity: var(--opacity-hover) }`. Each tone sets `--state-layer-color` to its `Graphic/*` token (the icon colour). `currentColor` only works where the `Text` and `Graphic` values are identical, which isn't true for Brand, Success and Danger in light mode.
+  - **Touch:** hover styles go inside `@media (hover: hover)`, so a tap never leaves a stuck hover. Pressed (`:active`) applies to every pointer. Border-model controls have no pressed state: on touch, the focus or the toggle is the feedback.
   - Inline links use `background-color: color-mix(in srgb, var(--state-layer-color) var(--opacity-hover), transparent)` with `box-decoration-break: clone`, so the tint follows line wraps.
 - **Why the label's colour role:** it always contrasts with the fill, so the change is visible on every tone and on inverse fills. In practice it darkens in light mode and lightens in dark mode.
 
@@ -109,13 +117,17 @@ This page is the contract between Figma and code. A component that follows it ca
   | Size | Rest | Hover | Selected / active | Keyboard focus |
   |---|---|---|---|---|
   | S / M | 1 px `Border/Input` | 1 px `Border/Strong` | 2 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
-  | L / XL | 2 px | 2 px `Border/Strong` | 4 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
+  | L | 2 px | 2 px `Border/Strong` | 4 px `Border/Contrast`, no fill | 2 px `Border/Focus` ring |
 
   Rest and hover weights are `Component/Stroke`, selected / active is `Component/Stroke-Selected`.
 - **Keyboard-only ring on text inputs (code):** `:focus-visible` also matches a text input on mouse click, so it can't be used there. Track input modality instead: a `keydown` listener sets `data-modality="keyboard"` on `<html>`, a `pointerdown` listener sets `"pointer"`, and the ring shows on `[data-modality="keyboard"] .field:focus-within`. Select triggers are buttons, so plain `:focus-visible` works for them. The `Border/Contrast` active border is the focus indicator for everyone either way (WCAG 2.4.7).
 - **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags and segments: their outline reads as a selected tag. The add button in a SelectionGroup is a Tertiary IconButton.
-- **Checkbox and RadioButton:** a fixed 24 px box / circle at both sizes; the row is 40 px at M (`Component/Padding-Y` above and below) and 24 px at S. A box without a visible label (tables, menu items, cookie toggles) uses S; a labelled one uses M, or S in dense contexts. Rest: `Surface/Raised` + 1 px `Border/Input`. Checked checkbox: `Surface/Inverse` + `Graphic/Inverse` check / minus. Selected radio: no fill, 2 px `Border/Contrast` (`Component/Stroke-Selected`) + a 12 px `Surface/Inverse` dot. Hover on a checked / selected control uses `Surface/Strong`, not a state layer. Disabled: `Border/DisabledStrong` outline, checked `Surface/DisabledStrong` + `Graphic/Disabled`, `Text/Disabled` label. Neither has an error message: errors live on the group (SelectionGroup, also around a single consent checkbox, `fieldset` / `legend` in code) or in the form. `Required` exists on a standalone Checkbox only; radios and grouped checkboxes take it from the group label.
-- **Toggle:** a switch that applies a setting immediately (in a form that's submitted later, use Checkbox). Label above the track (`Label/S` / `Label/XS`); track M 80 × 40 / S 48 × 24 (`Component/Height`, raw width), sharp, 1 px border; the thumb fills half the track with `x` (off, left) or `check` (on, right). Off: `Surface/Raised` + `Border/Input`; on: `Border/Contrast` + a `Surface/Inverse` thumb; hover `Border/Strong` / `Surface/Strong`. No description, required or error. Code: `role="switch"` + `aria-checked`.
+- **Checkbox and RadioButton:** a fixed 24 px box / circle at both sizes; the row is 40 px at M (`Component/Padding-Y` above and below) and 24 px at S. A box without a visible label (tables, menu items, cookie toggles) uses S; a labelled one uses M, or S in dense contexts. Rest: `Surface/Raised` + 1 px `Border/Input`. Checked checkbox: `Surface/Inverse` + `Graphic/Inverse` check / minus. Selected radio: no fill, 2 px `Border/Contrast` (`Component/Stroke-Selected`) + a 12 px `Surface/Inverse` dot. Hover on a checked / selected control keeps the rest look and adds a state layer (box: `Graphic/Inverse`; radio circle: `Graphic/Primary`). Disabled: `Border/DisabledStrong` outline, checked `Surface/DisabledStrong` + `Graphic/Disabled`, `Text/Disabled` label. Neither has an error message: errors live on the group (SelectionGroup, also around a single consent checkbox, `fieldset` / `legend` in code) or in the form. `Required` exists on a standalone Checkbox only; radios and grouped checkboxes take it from the group label.
+- **Switch** (renamed from Toggle 2026-11-12, so it isn't confused with toggleable tags and navigation items; ListItem's `Trailing` value too): a setting that applies immediately (in a form that's submitted later, use Checkbox). Label above the track (`Label/S` / `Label/XS`); track M 80 × 40 / S 48 × 24 (`Component/Height`, raw width), sharp, 1 px border; a half-width thumb.
+  - **Off:** thumb at the start with an `x` (`Graphic/Primary`); track and thumb `Surface/Raised`; `Border/Input` border and thumb divider.
+  - **On:** thumb at the end, `Surface/Raised` with no border and a `check` (`Graphic/Primary`); the half it left (`Space`) is filled `Surface/Inverse`; track border `Border/Contrast`. The fill never carries the check, so an on switch doesn't read as a checked checkbox.
+  - **Hover:** off `Border/Strong`; on a `Graphic/Primary` state layer over the track. **Disabled:** `Border/Disabled`, the filled half `Surface/DisabledStrong`, icons `Graphic/Disabled`, `Text/Disabled` label.
+  - No description, required or error. Code: `Switch`, `role="switch"` + `aria-checked`.
 - **Segments (`.Choice`, inside SelectionGroup `Type=Tag`):** a joined pick-one group of 2+ segments (a scale or a mode of the same content; Tabs switch content panels, a Tag Selectable is a single on / off toggle). Segments follow the border model above. Every segment shows its end divider, the first also its start border; the segment **before** the selected one hides its divider (Figma: `Show divider` off; code: `:has(+ [aria-checked="true"])`). A disabled segment keeps `Border/Input` so the outline holds. **Figma** draws the focus ring around the whole group and leaves a hovered segment's start edge grey; **code** puts the hover border and the focus ring around the individual segment. Code: `role="radiogroup"` with its own name, roving tabindex, arrow keys move focus and selection. SegmentedControl is retired (2026-11-08).
 - Focus is never an overlay.
 - **The focus ring is two-tone** (2026-11-09, `docs/plans/focus-ring-v1.md`): a 2 px `Border/Focus` ring (`Focus/Width`) plus a 2 px `Border/FocusHalo` band (`Focus/Offset`; white Light, NeutralTeal/05 Dark) between the ring and the component.
@@ -128,8 +140,10 @@ This page is the contract between Figma and code. A component that follows it ca
     - inset: two inset box-shadows (ring, then ring + offset in the halo colour);
     - the focused cell in a touching grid (Calendar, Pagination) gets `z-index` so its ring isn't covered.
   - Later-scope components (Header parts, SideNavigation, `.Step`, `.NavigationLink`) still have the old single ring until their reworks.
-- Text, graphic and border colours don't change on hover. The overlay is the signal.
-- Inputs, selectable tags and segments are the exception: they change border colour.
+- Text and graphic colours don't change on hover. The tint is the signal.
+- Outlined entry controls at rest are the exception: they change border colour (the second target of the hover rule).
+- **Invalid fields keep `Border/Danger` on hover** (no change): the neutral hover border would hide the error. A field with a success message uses the neutral border and follows the border model.
+- `Surface/SelectedHover` is retired (2026-11-10). Nothing replaces it: checked and selected hovers are state layers.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
 
 ### Motion (2026-11-10, `docs/plans/motion-v1.md`)
@@ -143,7 +157,7 @@ This page is the contract between Figma and code. A component that follows it ca
   | What | Enter | Exit |
   |---|---|---|
   | State layer, borders, checks | Fast · Standard | Fast · Standard |
-  | Toggle thumb, tab indicator, accordion / card expand | Medium · Standard | Medium · Standard |
+  | Switch thumb, tab indicator, accordion / card expand | Medium · Standard | Medium · Standard |
   | Menu, Select menu, popover | Medium · Enter, fade + Nudge from the trigger side | Fast · Exit, fade |
   | Tooltip | Fast · Enter, fade + Nudge | Fast · Exit |
   | Toast | Slow · Enter, fade + Nudge from its edge | Medium · Exit |
@@ -165,19 +179,19 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 5. Sizing
 
-| Token (Size collection) | S | M | L | XL | Use |
-|---|---|---|---|---|---|
-| `Component/Height` | 24 | 40 | 56 | 80 | Height of single-line controls |
-| `Component/Padding-X` | 4 | 8 | 16 | 24 | Horizontal padding of controls |
-| `Component/Padding-Y` | 4 | 8 | 12 | 16 | **Density:** vertical padding of variable-height elements only (TextArea, multi-line rows) |
-| `Component/Gap` | 4 | 8 | 12 | 16 | Gap inside controls |
-| `Component/Radius` | 0 | 0 | 0 | 0 | Control corners |
-| `Component/Stroke` | 1 | 1 | 2 | 2 | Border width of inputs and outlined controls (e.g. Secondary buttons). Same values as `Icon/Stroke`, set independently. |
-| `Component/Stroke-Selected` | 2 | 2 | 4 | 4 | Border width of selected tags and segments, and of an active input. Double `Component/Stroke`, paired with `Border/Contrast`. |
-| `Icon/Size` | 16 | 24 | 32 | 32 | Icon frame |
-| `Icon/Stroke` | 1 | 1 | 2 | 2 | Icon stroke |
-| `Container/Padding-X` / `-Y` | 16 | 24 | 32 | 48 | Cards, dialogs, callouts |
-| `Container/Gap` | 8 | 16 | 24 | 32 | Gap inside containers |
+| Token (Size collection) | S | M | L | Use |
+|---|---|---|---|---|
+| `Component/Height` | 24 | 40 | 56 | Height of single-line controls |
+| `Component/Padding-X` | 4 | 8 | 16 | Horizontal padding of controls |
+| `Component/Padding-Y` | 4 | 8 | 12 | **Density:** vertical padding of variable-height elements only (TextArea, multi-line rows) |
+| `Component/Gap` | 4 | 8 | 12 | Gap inside controls |
+| `Component/Radius` | 0 | 0 | 0 | Control corners |
+| `Component/Stroke` | 1 | 1 | 2 | Border width of inputs and outlined controls (e.g. Secondary buttons). Same values as `Icon/Stroke`, set independently. |
+| `Component/Stroke-Selected` | 2 | 2 | 4 | Border width of selected tags and segments, and of an active input. Double `Component/Stroke`, paired with `Border/Contrast`. |
+| `Icon/Size` | 16 | 24 | 32 | Icon frame |
+| `Icon/Stroke` | 1 | 1 | 2 | Icon stroke |
+| `Container/Padding-X` / `-Y` | 16 | 24 | 32 | Cards, dialogs, callouts |
+| `Container/Gap` | 8 | 16 | 24 | Gap inside containers |
 
 **Controls:**
 - Height = `Component/Height`, with content centred vertically and no vertical padding.
@@ -203,7 +217,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 | `Label` › `RequiredIndicator` (`*`) | same as the label | same | `Text/Primary` | `Required` (default false) |
 | `Field` | height `Component/Height`, padding `Space/12` | height `Component/Height`, padding `Component/Padding-X` | states per section 4 | `State`, `Focus` |
 | `Field` › `Placeholder` / `Value` | `UI/M Regular` | `UI/L Regular` | `Text/Secondary` / `Text/Primary` | `Placeholder`, `Show placeholder`, `Value`, `Show value` |
-| `Message` | Notification **Inline** (Danger / Success), `Show title` and `Show dismiss` off, exposed | same | from Notification | `Status` (shown when ≠ None); edit the text on the exposed layer |
+| `Message` | Notification **Inline** (Danger / Success), `Show title` and `Show dismiss` off, exposed | same | from Notification | `Invalid` (Danger message) or `Success` (Success message); edit the text on the exposed layer |
 | `Description` | `UI/S Regular` | `UI/M Regular` | `Text/Secondary` | `Description`, `Show description` |
 
 - Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms). `Show description` is **off by default** (Eki, 2026-11-07).
@@ -215,17 +229,17 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
   | Input | Variants | Its own parts |
   |---|---|---|
-  | TextField | 20 | none: the reference |
-  | TextArea | 20 | field 120 / 160 px, `Padding-Y`, wraps; `Footer` row with `Description` + optional `Counter` |
-  | SearchInput | 8 (no `Status`) | search icon at the end of the `Input`, separate `Clear` button (`Show clear`); label off by default |
-  | PasswordInput | 20 | separate show / hide button, exposed (swap its icon to `eye-off`); value dots by default |
-  | NumberInput | 20 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
-  | DateInput | 20 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
-  | PhoneInput | 20 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
-  | Select | 20 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags` (`.Select/Tags`, §6i), the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
-  | SelectionGroup | 6 (`Type` Checkbox / Radio × `Direction`, M; `Type` Tag Horizontal × `Size` M / S); `Danger` is a boolean | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field; Tag: an `Items` slot (§6i) |
+  | TextField | 14 | none: the reference |
+  | TextArea | 14 | field 120 / 160 px, `Padding-Y`, wraps; `Footer` row with `Description` + optional `Counter` |
+  | SearchInput | 8 (no `Invalid` / `Success`) | search icon at the end of the `Input`, separate `Clear` button (`Show clear`); label off by default |
+  | PasswordInput | 14 | separate show / hide button, exposed (swap its icon to `eye-off`); value dots by default |
+  | NumberInput | 14 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
+  | DateInput | 14 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
+  | PhoneInput | 14 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
+  | Select | 14 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags` (`.Select/Tags`, §6i), the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
+  | SelectionGroup | 6 (`Type` Checkbox / Radio × `Direction`, M; `Type` Tag Horizontal × `Size` M / S); `Invalid` is a boolean | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field; Tag: an `Items` slot (§6i) |
 
-  | FileInput | 28 (sparse: `Type` Button: Enabled / Disabled; Dropzone: Enabled / Hover / Drag over / Disabled) | Button (Secondary Brand, Choose file) + `Selection` text, or a dashed Dropzone (Drag files here or browse); `Files` list of exposed `.FileItem` rows (Uploading / Uploaded / Error) |
+  | FileInput | 20 (sparse: `Type` Button: Enabled / Disabled; Dropzone: Enabled / Hover / Drag over / Disabled) | Button (Secondary Brand, Choose file) + `Selection` text, or a dashed Dropzone (Drag files here or browse); `Files` list of exposed `.FileItem` rows (Uploading / Uploaded / Error) |
 
   Time: TextField with `hh:mm` (no TimeInput).
 
@@ -241,7 +255,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 | Padding | `Component/Padding-X` on the row and on the label block; root gap 0 | same |
 | Leading icon | `Icon/Size`, `Graphic/Primary` (Danger `Graphic/Danger`) | same (Static: `Graphic/Secondary`) |
 | Label | uppercase `Label/XS` / `S` / `M Medium`, truncates | uppercase `Label/S` / `M Medium` (Bold when Selected) + optional Description `UI/S` / `UI/M` `Text/Secondary` (max two lines; one line next to a Value or Tag) |
-| Trailing | shortcut (`Text/Secondary`), `check` (Selected), `chevron-right` (Submenu) | Chevron, Value (+ chevron), Toggle S / M, Checkbox S, RadioButton S; Static: Value, Tag |
+| Trailing | shortcut (`Text/Secondary`), `check` (Selected), `chevron-right` (Submenu) | Chevron, Value (+ chevron), Switch S / M, Checkbox S, RadioButton S; Static: Value, Tag |
 | States | Enabled / Hover / Pressed (state layer) / Disabled; `Tone` Danger | same + **Static** (informational: no states, no focus, `Text/Secondary` label) |
 | Focus | inset 2 px `Border/Focus` ring | same |
 | Divider | `.Menu/Divider` (1 px `Border/Subtle`, `Space/4` around) | `Show divider`: full-width 1 px `Border/Subtle` |
@@ -318,12 +332,16 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Header:** optional start icon › title `UI/M` / `L` **Bold**, sentence case + description `UI/S` / `M` `Text/Secondary` › trailing parts (an exposed Informative Tag S; an IconButton menu; a Radio indicator, an arrow, or a chevron).
   - **Panel header:** title in **`Label/L` Bold, uppercase** › link arrow › Tag › Action (Primary Brand S) › menu, then a full-width 1 px `Border/Subtle` divider.
 - **Body:** a slot. **Footer:** exposed Buttons at the container's size.
-- **Size:** M / L. Padding `Space/16` / `Space/24`; gaps `Space/12` / `Space/16`; Accordion headers have min height `Component/Height`.
+- **Size:** M / L. Padding `Space/16` / `Space/24`; gaps `Space/12` / `Space/16`. Accordion headers are 40 / 56 px (padding 16 / 24 at the start, gap 12).
 - **Interaction:**
   - **Clickable card:** state layer + `Border/Strong` on hover / pressed; inset `Focus`. The only nested control allowed is the overflow menu.
   - **Selectable card:** an always-visible RadioButton (or Checkbox); Selected adds an inset `Border/Contrast` ring on `Component/Stroke-Selected`.
   - **Accordion header:** the whole header is the toggle.
 - **Accordion styles:** **Flush** = rows with `Border/Subtle` rails. **Contained** = each item a Raised card, `Space/8` apart. Slot items keep their own Style / Size.
+- **`.Accordion/Item`** (simplified by Eki, 2026-11-14): 16 variants, `Style` × `Size` × `State` (Enabled / Hover / Pressed / Disabled).
+  - **`Open`** is a boolean that shows the `Body` slot, not a variant. It has no effect on Disabled (a disabled item stays closed).
+  - **Header:** optional start icon › title `Body/M` / `Body/L` **SemiBold** (no description; the Card header keeps its description) › optional Tag › chevron.
+  - **Chevron:** Figma always shows `chevron-down`, open or not; code turns it 180° when open (Medium · Standard).
 - **Code:**
   - Card titles and accordion headers sit in headings at the right level.
   - A clickable card has one stretched link.
@@ -356,7 +374,7 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 - **SelectionGroup `Type=Tag`** (Size M / S, Horizontal only):
   - The field anatomy (Label + required, Message, Description) around a wrapping **`Items` slot** (`Space/8` both ways).
   - The slot mixes **Tag (Selectable)** for single on / off toggles, **`.Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
-  - `Danger` is a boolean that shows the error message.
+  - `Invalid` is a boolean that shows the error message (renamed from `Danger`, 2026-11-11).
 - **`.Choice`:** 2+ `.Choice/Segment`, exactly one selected (see §4 Segments). A single toggle is a Tag, never a one-segment `.Choice`.
 - **Code:** toggles are buttons with `aria-pressed`; each `.Choice` is a named `radiogroup`; the add button needs a label ("Add topic").
 - **`.Select/Tags`** (Size M / L follows the field):

@@ -443,7 +443,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
    - Description and Required kept; **no error message** (errors live on the group / form, Eki 2026-11-05); flat anatomy (root = Box + Text, no Row). 547 instances in the file: 341 box-only ones set to S (old 24 × 24 footprint), 206 labelled at M; menu option rows now 40 px; orphaned `Checkbox/*/Bussi` instances swapped (SelectionGroup + the spec table).
 8. - [x] **Radio.** Rebuilt with Checkbox: 12 variants (`Size` × `Checked` × `State`; no Long format, no Indeterminate), `State=Focus` → `Focus` boolean, circle radius on `Radius/Full`, selected = 2 px `Border/Contrast` ring + `Graphic/Primary` dot. No Required / error (group-level, C9).
 
-9. - [x] **Toggle.** Rebuilt and published 2026-11-06 following `docs/plans/toggle-v1.md`. Renamed `ToggleButton` → `Toggle`; 12 variants (`Size` × `Checked` × `State`), `Focus` boolean; label above only; sharp track M 80 × 40 / S 48 × 24 with a half-width thumb (x / check); hover via `Surface/Strong`; no description / required / error.
+9. - [x] **Toggle** (now **Switch**, item 24). Rebuilt and published 2026-11-06 following `docs/plans/toggle-v1.md`. Renamed `ToggleButton` → `Toggle`; 12 variants (`Size` × `Checked` × `State`), `Focus` boolean; label above only; sharp track M 80 × 40 / S 48 × 24 with a half-width thumb (x / check); hover via `Surface/Strong`; no description / required / error.
 10. - [x] **Field anatomy.** Done 2026-11-06 following `docs/plans/field-textfield-v1.md`. Nested `.Field/*` parts were prototyped in the Playground and **dropped** (Eki): the anatomy is a standard built into each input (Conventions §6: layer names, styles per size, tokens, property names), checked by a verifier. Status message = the Notification Small inline component. The other inputs adopt it in their reworks.
 11. - [x] **TextField.** Done 2026-11-06 following `docs/plans/field-textfield-v1.md`, published 2026-11-06. Renamed `Text field` → `TextField`, converted in place (keys kept): **20 variants**, `Size` M / L × `State` Enabled / Hover / Editing / Disabled × `Status` None / Danger / Success. **Read-only dropped** (fixed values are text). `Show label` added, `Tags` dropped, `InputText` → `Value`, `AssistiveText` → `Description`, `Required` default false. Border model per S1-c revised, `Focus` = keyboard ring. Verifier and contrast in the plan log.
 11b. - [x] **Inputs v1** (`docs/plans/inputs-v1.md`, published 2026-11-07). Rebuilt from scratch on the TextField anatomy (new keys): **TextArea, SearchInput, PasswordInput, NumberInput, DateInput, PhoneInput, SelectionGroup**; **TimeInput dropped** (TextField + `hh:mm`); **Select converted in place** (keys kept, 20 variants, `State` Open). Old sets and their docs deleted after every instance was swapped. Each input has its own page (component frame, Specifications, Usage); InputField split into TextField / Select / FileInput / Fieldset pages. Shared verifier 0 / 5,122 fails.
@@ -491,7 +491,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **`.Multiselect.Tags` → `.Select/Tags`** (converted in place, keys kept): `Size` M / L × `Expanded` × `State`; Tertiary Neutral "Show all (n)" / "Show less" / "Clear all".
     - **SelectionGroup** gains `Type=Tag` (Size M / S; Items slot of Tag Selectable, `.Choice` and an add IconButton). Eki restructured the set to 6 variants: `Size` axis, `Status` → a `Danger` boolean.
     - **SegmentedControl → `.Choice`** (Segments slot, Size S / M; `Width` dropped by Eki), `.Segment` → `.Choice/Segment`; both on the SelectionGroup page. The SegmentedControl page (docs only, no live instances) is deleted.
-    - **Backlog: status as a boolean** (Eki, 2026-11-08). SelectionGroup's `Danger` boolean is a deliberate exception to §2. Later, consider a `Status` boolean (default Danger, type switched on the nested Notification Inline) for every input, which would halve the variants. Check first that no field needs a per-status look, such as a Danger border at rest.
+    - ~~Backlog: status as a boolean~~ **Done 2026-11-11 as item 22** (Eki, 2026-11-08). SelectionGroup's `Danger` boolean is a deliberate exception to §2. Later, consider a `Status` boolean (default Danger, type switched on the nested Notification Inline) for every input, which would halve the variants. Check first that no field needs a per-status look, such as a Danger border at rest.
     - Docs: SelectionGroup Specifications (Tag + Subcomponents rows) and Usage (+ In Figma); Tag state table (Removable row); Select page `.Select/Tags` header; stale SegmentedControl mentions fixed on 7 pages; Conventions §6i.
 19. - [x] **Foundations pass** (2026-11-09): `docs/plans/foundations-v1.md`, `foundations-move-v1.md`, `focus-ring-v1.md`, `foundation-docs-v1.md`.
     - **Tokens:** disabled tokens, `Border/Disabled` merge, shadows rebuilt (`Shadow/Ambient` / `Key`), focus tokens.
@@ -500,7 +500,7 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
     - **Focus:** two-tone ring with the `.Focus` component (756 rings).
     - **Breakpoints:** 4 (Phone / Tablet / Laptop / Wide).
     - **Docs:** the Foundation page rebuilt live.
-    - **Open / backlog:** Container tokens, Tablet type sizes, hover model, Size XL, and Hero onto the new grids.
+    - **Open / backlog:** Container tokens, Tablet type sizes, and Hero onto the new grids. (Size XL: removed 2026-11-11, item 23.) (Hover model: done, item 21.)
 20. - [x] **Motion v1** (2026-11-10): `docs/plans/motion-v1.md`.
     - **Tokens:** the Foundations `Motion` collection, modes Default / Reduced (11 tokens, code syntax, no scopes).
     - **Figma:**
@@ -509,6 +509,23 @@ For each component: **spec (Phase 0 names) → tokens (Phase 1) → Figma rebuil
       - Main components carry no motion (MO8).
     - **Docs:** a Motion section on the Foundation page (generated token table, patterns, live examples, reduced motion, rules); the Interaction placeholder replaced; Conventions §4 Motion; the skill.
     - **Backlog:** Drawer Placement=Start styles; Reduced styles in Figma if prototypes ever need them; delete the Playground spike pages.
+21. - [x] **Hover model v1** (2026-11-10): `docs/plans/hover-model-v1.md`.
+    - **Rule:** hover moves towards the content colour; two targets (tint, border). Four mechanisms became two.
+    - **Figma:** 15 Hover variants migrated to the state layer (Checkbox 7, RadioButton 2, Toggle (now Switch) 2, Tag 2, `.Choice/Segment` 2). This supersedes the `Surface/Strong` checked hover noted under Checkbox and Toggle above (the token was `Surface/SelectedHover`). Pressed variants stay. Danger fields keep their border on hover.
+    - **Token:** `Surface/SelectedHover` retired; Eki deletes it.
+    - **Code:** hover behind `@media (hover: hover)`; pressed on every pointer.
+    - **Docs:** Conventions §4, the Figma Conventions and Foundation pages, the skill.
+    - **Not done:** Header parts and SideNavigation keep their old hovers until their reworks.
+22. - [x] **Input status v1** (2026-11-11): `docs/plans/input-status-v1.md`.
+    - **Figma:** 8 inputs moved from `Status` None / Danger / Success to an `Invalid` variant (False / True) plus a `Success` boolean: 168 → 118 variants (50 Success variants deleted after their message layers were copied into the matching None variants). Default variant set to M / Enabled / not Invalid. SelectionGroup's `Danger` boolean renamed `Invalid`.
+    - **Instances:** 9 Success specimens re-pointed (`Success` on, text kept); 9 Danger specimens became `Invalid=True` through the rename; no orphaned instances. UI Specs uses none of the removed variants.
+    - **Code:** `isInvalid` + `errorMessage`, `successMessage` (Eki, 2026-11-11).
+    - **Docs:** Conventions §2 and §6, the skill, the Figma Conventions page.
+23. - [x] **Size XL removed** (2026-11-11): `docs/plans/size-xl-removal-v1.md`. The XL mode deleted from the Foundations `Size` collection (now M / S / L); its only users were 2 `stack-2` icons in `.Documentation subheading` (moved to L, same size). XL columns removed from the Size tables on the Foundation and Conventions pages and in the repo docs. Component-specific XL values (Step-by-step, `.Header.ActionBar`, Koro shapes, Placeholder image, Stepper's old breakpoint names) stay until their reworks.
+24. - [x] **Switch** (Eki, 2026-11-12): Toggle renamed Switch (page and doc frame) so it isn't confused with toggleable tags and navigation items, and the on state restyled so it doesn't read as a checked checkbox: the thumb (Raised, `check` in `Graphic/Primary`) moves to the end and the half it left is filled `Surface/Inverse`. Docs updated: the component description, the Switch usage notes (which also still described the old `Surface/Strong` hover), the Conventions, Foundation and Overview pages, Conventions §2 / §3 / §4 / §6b, the skill.
+    - **Fixed after review:** Eki renamed the component set to `Switch` (`400:6060`) and showed the M on-hover state layer. ListItem's `Trailing` value renamed `Toggle` → `Switch` (8 variants; its 4 instances follow), with the ListItem docs and Conventions §6b.
+25. - [x] **Accordion item simplified** (Eki, 2026-11-14): `.Accordion/Item` 28 → 16 variants. `Open` moved from the variant matrix to a boolean that shows the Body slot; the header lost its description; the title is `Body/M` / `L` SemiBold. Docs updated: the item description, the Accordion usage notes, Conventions §6g (Figma and repo), the skill.
+    - **Chevron (Eki, 2026-11-14): left as it is.** It stays `chevron-down` on open items in Figma (a boolean can't swap it); code turns it 180° when open.
 
 ---
 
