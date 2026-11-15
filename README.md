@@ -66,6 +66,22 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 1. `npm run icons:export` exports every icon from EDS Icons through the Figma REST API into `icons/*.svg`, normalised (needs `FIGMA_TOKEN`, a personal access token, set on your machine only, never in CI).
 2. The PR diff shows every added, changed and removed drawing. The JS modules are generated from `icons/` before `dev`, `check`, `test` and `package`.
 
+### Releasing
+
+Releases publish from GitHub Actions ([`publish.yml`](.github/workflows/publish.yml)), not from a laptop. npm trusted publishing means no npm token is stored anywhere, and each release carries provenance pointing at its commit.
+
+1. Bump `version` in `package.json` (and the lockfile: `npm version 0.3.0 --no-git-tag-version`) in the PR that ships the change, and merge it.
+2. Tag the merge commit and push the tag:
+
+   ```bash
+   git tag -a v0.3.0 -m "@nexude/eds 0.3.0" <merge commit>
+   git push origin v0.3.0
+   ```
+
+3. The workflow checks that the tag matches `package.json` and is on `main`, runs lint, check, the tests and Playwright, builds on Linux and publishes. A failed check publishes nothing; fix it, then delete and push the tag again.
+
+One-time setup on npmjs.com: the package's **Settings → Trusted publishing**, GitHub Actions, owner `nexude`, repository `eki-design-system`, workflow `publish.yml`.
+
 ## Licence
 
 All rights reserved (`UNLICENSED`). The icon drawings are derived from [Tabler Icons](https://tabler.io/icons) (MIT): see [ICONS-LICENSE.md](ICONS-LICENSE.md).
