@@ -1,0 +1,152 @@
+{
+  "$description": "EDS Foundations / Size. Default mode: M; modes: M, S, L",
+  "Component": {
+    "Height": {
+      "$type": "dimension",
+      "$value": "{Space.40}",
+      "$extensions": {
+        "eds": {
+          "css": "--component-height",
+          "modes": {
+            "S": "{Space.24}",
+            "L": "{Space.56}"
+          }
+        }
+      }
+    },
+    "Padding-X": {
+      "$type": "dimension",
+      "$value": "{Space.8}",
+      "$extensions": {
+        "eds": {
+          "css": "--component-padding-x",
+          "modes": {
+            "S": "{Space.4}",
+            "L": "{Space.16}"
+          }
+        }
+      }
+    },
+    "Padding-Y": {
+      "$type": "dimension",
+      "$value": "{Space.8}",
+      "$extensions": {
+        "eds": {
+          "css": "--component-padding-y",
+          "modes": {
+            "S": "{Space.4}",
+            "L": "{Space.12}"
+          }
+        }
+      }
+    },
+    "Gap": {
+      "$type": "dimension",
+      "$value": "{Space.8}",
+      "$extensions": {
+        "eds": {
+          "css": "--component-gap",
+          "modes": {
+            "S": "{Space.4}",
+            "L": "{Space.12}"
+          }
+        }
+      }
+    },
+    "Radius": {
+      "$type": "dimension",
+      "$value": "{Radius.0}",
+      "$extensions": {
+        "eds": {
+          "css": "--component-radius",
+          "modes": {
+            "S": "{Radius.0}",
+            "L": "{Radius.0}"
+          }
+        }
+      }
+    },
+    "Stroke": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "eds": {
+          "css": "--component-stroke",
+          "modes": {
+            "S": "1px",
+            "L": "2px"
+          }
+        }
+      }
+    },
+    "Stroke-Selected": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "eds": {
+          "css": "--component-stroke-selected",
+          "modes": {
+            "S": "2px",
+            "L": "4px"
+          }
+        }
+      }
+    }
+  },
+  "Icon": {
+    "Size": {
+      "$type": "dimension",
+      "$value": "{Space.24}",
+      "$extensions": {
+        "eds": {
+          "css": "--icon-size",
+          "modes": {
+            "S": "{Space.16}",
+            "L": "{Space.32}"
+          }
+        }
+      }
+    },
+    "Stroke": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "eds": {
+          "css": "--icon-stroke",
+          "modes": {
+            "S": "1px",
+            "L": "2px"
+          }
+        }
+      }
+    }
+  },
+  "Focus": {
+    "Width": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "eds": {
+          "css": "--focus-width",
+          "modes": {
+            "S": "2px",
+            "L": "2px"
+          }
+        }
+      }
+    },
+    "Offset": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "eds": {
+          "css": "--focus-offset",
+          "modes": {
+            "S": "2px",
+            "L": "2px"
+          }
+        }
+      }
+    }
+  }
+}

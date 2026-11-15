@@ -1,0 +1,91 @@
+{
+  "$description": "EDS Foundations / Brand. Default mode: Instrument; modes: Instrument, Timeless",
+  "Font": {
+    "Hero": {
+      "$type": "fontFamily",
+      "$value": "Doto",
+      "$extensions": {
+        "eds": {
+          "css": "--font-hero",
+          "modes": {
+            "Timeless": "HWT Artz"
+          }
+        }
+      }
+    },
+    "Heading": {
+      "$type": "fontFamily",
+      "$value": "IBM Plex Sans",
+      "$extensions": {
+        "eds": {
+          "css": "--font-heading",
+          "modes": {
+            "Timeless": "PT Serif"
+          }
+        }
+      }
+    },
+    "Body": {
+      "$type": "fontFamily",
+      "$value": "IBM Plex Sans",
+      "$extensions": {
+        "eds": {
+          "css": "--font-body",
+          "modes": {
+            "Timeless": "Rajdhani"
+          }
+        }
+      }
+    },
+    "UI": {
+      "$type": "fontFamily",
+      "$value": "IBM Plex Sans Condensed",
+      "$extensions": {
+        "eds": {
+          "css": "--font-ui",
+          "modes": {
+            "Timeless": "Rajdhani"
+          }
+        }
+      }
+    },
+    "Code": {
+      "$type": "fontFamily",
+      "$value": "IBM Plex Mono",
+      "$extensions": {
+        "eds": {
+          "css": "--font-code",
+          "modes": {
+            "Timeless": "Fira Mono"
+          }
+        }
+      }
+    }
+  },
+  "Radius": {
+    "Minimal": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$extensions": {
+        "eds": {
+          "css": "--brand-radius-minimal",
+          "modes": {
+            "Timeless": "8px"
+          }
+        }
+      }
+    },
+    "Full": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$extensions": {
+        "eds": {
+          "css": "--brand-radius-full",
+          "modes": {
+            "Timeless": "40px"
+          }
+        }
+      }
+    }
+  }
+}

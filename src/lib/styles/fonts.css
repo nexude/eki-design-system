@@ -1,0 +1,22 @@
+/* EDS fonts, Instrument brand only (code PRD D7). Optional: import this when
+   the app doesn't load these fonts itself. Weights are the ones the EDS text
+   styles use; the browser downloads only the subsets a page needs. */
+
+/* Font/UI: UI and Label styles (Light to Bold) */
+@import '@fontsource/ibm-plex-sans-condensed/300.css';
+@import '@fontsource/ibm-plex-sans-condensed/400.css';
+@import '@fontsource/ibm-plex-sans-condensed/500.css';
+@import '@fontsource/ibm-plex-sans-condensed/600.css';
+@import '@fontsource/ibm-plex-sans-condensed/700.css';
+
+/* Font/Body and Font/Heading: Body, Link (Regular, SemiBold), Heading (Bold) */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+
+/* Font/Code */
+@import '@fontsource/ibm-plex-mono/400.css';
+
+/* Font/Hero: no text style yet */
+@import '@fontsource/doto/400.css';
+@import '@fontsource/doto/700.css';
