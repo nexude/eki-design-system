@@ -24,7 +24,8 @@ describe('token build', () => {
   });
 
   it('matches the committed tokens.css (run `npm run tokens:css` after a token change)', () => {
-    expect(readFileSync(OUT, 'utf8')).toBe(css);
+    // Line endings aside: a Windows checkout may turn LF into CRLF
+    expect(readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n')).toBe(css);
   });
 
   it('gives every Figma variable with a code syntax a unique CSS name', () => {
