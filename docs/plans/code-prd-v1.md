@@ -1,6 +1,6 @@
 # Code PRD v1: the EDS code library
 
-**Status:** **Signed off by Eki, 2026-11-14.** Decisions in §7 (as revised) and §7b. Steps 2–5 done: `@nexude/eds@0.1.0` published, and Second Brain is on EDS tokens (second-brain #346, 2026-11-15). Breakpoint moved to 600 px (second-brain #348). Step 6 in progress: Icon built (`code-icon-v1.md` §6), 0.2.0 ready to publish.
+**Status:** **Signed off by Eki, 2026-11-14.** Decisions in §7 (as revised) and §7b. Steps 2–5 done: `@nexude/eds@0.1.0` published, and Second Brain is on EDS tokens (second-brain #346, 2026-11-15). Breakpoint moved to 600 px (second-brain #348). Step 6 in progress: Icon done (0.2.1, Second Brain on EDS icons); Button / IconButton in progress (`code-button-v1.md`, B1–B12 accepted).
 **Written:** 2026-11-10 · **Handover:** `docs/plans/code-prd-handover.md`
 **Runs alongside:** `hover-model-v1.md` (B) and `input-status-v1.md` (C), which change the API described here.
 
@@ -351,6 +351,8 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 ---
 
 ## 11. Log
+
+- **2026-11-15:** Icon done end to end: 0.2.1 published, Second Brain on EDS icons (second-brain #350, `913a822`). Button / IconButton plan written (`code-button-v1.md`, B1–B12); Eki: as recommended, "proceed".
 
 - **2026-11-15:** Releases move to GitHub Actions (`publish.yml`): pushing a `vX.Y.Z` tag on `main` runs every gate, builds on Linux and publishes with npm trusted publishing (no stored token, provenance). Eki turns on the trusted publisher on npmjs.com once. Reason: 0.2.0, built on a Windows checkout, shipped stray carriage returns in its icon modules.
 

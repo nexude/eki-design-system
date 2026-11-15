@@ -1,0 +1,163 @@
+/* EDS Button and IconButton (code Button plan). Used by Button.svelte,
+   IconButton.svelte and plain markup:
+     <button class="eds-button" data-variant="primary" data-tone="brand">
+     <button class="eds-button eds-button--icon" …> for IconButton
+   Colours follow Conventions §3, states §4, sizing §5. */
+
+/* The label's text style steps down with Size (S Label/XS, M Label/S,
+   L Label/M Medium). Declared per size mode, so the nearest data-size wins,
+   with or without a size prop (B2). */
+:root,
+[data-size='m'] {
+  --eds-button-text-size: var(--text-size-body-s);
+}
+[data-size='s'] {
+  --eds-button-text-size: var(--text-size-body-xs);
+}
+[data-size='l'] {
+  --eds-button-text-size: var(--text-size-body-m);
+}
+
+.eds-button {
+  /* Tone: the four colour roles each variant picks from */
+  --eds-button-tone-fill: var(--color-surface-brand);
+  --eds-button-tone-text: var(--color-text-brand);
+  --eds-button-tone-graphic: var(--color-graphic-brand);
+  --eds-button-tone-border: var(--color-border-brand);
+  /* Variant: Primary (filled) by default */
+  --eds-button-fill: var(--eds-button-tone-fill);
+  --eds-button-text: var(--color-text-inverse);
+  --eds-button-graphic: var(--color-graphic-inverse);
+  --eds-button-border: transparent;
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--component-height);
+  padding: 0 var(--component-padding-x);
+  margin: 0;
+  border: 0;
+  border-radius: var(--component-radius);
+  /* The Secondary border as an inside stroke, like Figma's: it takes no room */
+  --eds-button-border-shadow: inset 0 0 0 var(--component-stroke) var(--eds-button-border);
+  box-shadow: var(--eds-button-border-shadow);
+  background: var(--eds-button-fill);
+  color: var(--eds-button-text);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--eds-button-text-size);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eds-button[data-tone='neutral'] {
+  --eds-button-tone-fill: var(--color-surface-inverse);
+  --eds-button-tone-text: var(--color-text-primary);
+  --eds-button-tone-graphic: var(--color-graphic-primary);
+  --eds-button-tone-border: var(--color-border-contrast);
+}
+.eds-button[data-tone='success'] {
+  --eds-button-tone-fill: var(--color-surface-success);
+  --eds-button-tone-text: var(--color-text-success);
+  --eds-button-tone-graphic: var(--color-graphic-success);
+  --eds-button-tone-border: var(--color-border-success);
+}
+.eds-button[data-tone='danger'] {
+  --eds-button-tone-fill: var(--color-surface-danger);
+  --eds-button-tone-text: var(--color-text-danger);
+  --eds-button-tone-graphic: var(--color-graphic-danger);
+  --eds-button-tone-border: var(--color-border-danger);
+}
+
+.eds-button[data-variant='secondary'],
+.eds-button[data-variant='tertiary'] {
+  --eds-button-fill: transparent;
+  --eds-button-text: var(--eds-button-tone-text);
+  --eds-button-graphic: var(--eds-button-tone-graphic);
+}
+.eds-button[data-variant='secondary'] {
+  --eds-button-border: var(--eds-button-tone-border);
+}
+
+/* Label and icons. The label frame has its own Padding-X, so a label is
+   inset by two paddings and an icon by one (Figma Button D4). Icons take
+   the Graphic counterpart of the label colour (§3). */
+.eds-button__label {
+  padding: 0 var(--component-padding-x);
+}
+.eds-button .eds-icon {
+  color: var(--eds-button-graphic);
+}
+
+/* IconButton: a Component/Height square */
+.eds-button--icon {
+  width: var(--component-height);
+  padding: 0;
+}
+
+/* State layer (§4): the label's Graphic colour, under the content */
+.eds-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--eds-button-graphic);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .eds-button:not(:disabled, [aria-disabled='true']):hover::before {
+    opacity: var(--opacity-hover);
+  }
+}
+.eds-button:not(:disabled, [aria-disabled='true']):active::before {
+  opacity: var(--opacity-pressed);
+}
+
+/* Hit area (§5): at least 44 × 44 px, centred, without changing the drawn
+   size. Only S (24 px) and IconButton S need it; larger sizes get 0. */
+.eds-button::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((var(--component-height) - 44px) / 2));
+}
+
+/* Focus (§4): the outset two-tone ring, keyboard only */
+.eds-button:focus-visible {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow:
+    var(--eds-button-border-shadow),
+    0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* Disabled (not focusable) and Loading (focusable, aria-disabled + busy):
+   the disabled look, no state layer */
+.eds-button:disabled,
+.eds-button[aria-disabled='true'] {
+  --eds-button-text: var(--color-text-disabled);
+  --eds-button-graphic: var(--color-graphic-disabled);
+  cursor: not-allowed;
+}
+.eds-button[aria-busy='true'] {
+  cursor: progress;
+}
+.eds-button[data-variant='primary']:disabled,
+.eds-button[data-variant='primary'][aria-disabled='true'] {
+  --eds-button-fill: var(--color-surface-disabled-subtle);
+}
+.eds-button[data-variant='secondary']:disabled,
+.eds-button[data-variant='secondary'][aria-disabled='true'] {
+  --eds-button-border: var(--color-border-disabled);
+}

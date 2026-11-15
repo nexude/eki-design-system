@@ -44,6 +44,10 @@ Outside Svelte, `iconElement(check, { size, label })` from `@nexude/eds/dom` ret
 
 The names are the EDS Icons component names; the demo app lists them all at `/icons`. Licence: [ICONS-LICENSE.md](ICONS-LICENSE.md).
 
+### Buttons
+
+`<Button label variant tone size startIcon endIcon disabled isLoading href>` and `<IconButton label icon …>` from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/button.css`. The props, defaults and states are in [`docs/plans/code-button-v1.md`](docs/plans/code-button-v1.md); the demo shows every variant at `/button`.
+
 ## Working on it
 
 | Command                           | What it does                                 |
