@@ -34,7 +34,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 | Property | Values | Code | Notes |
 |---|---|---|---|
-| `Size` | S / M / L | `size="sm" \| "md" \| "lg"` | Each variant sets an explicit mode on the Foundations **Size** collection. XL was removed 2026-11-11 (`docs/plans/size-xl-removal-v1.md`). |
+| `Size` | S / M / L | `size="s" \| "m" \| "l"`, which sets `data-size` (the attribute in `tokens.css`) | Changed from `sm` / `md` / `lg` on 2026-11-15 (code Icon plan, I1). Each variant sets an explicit mode on the Foundations **Size** collection. XL was removed 2026-11-11 (`docs/plans/size-xl-removal-v1.md`). |
 | `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop. Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |

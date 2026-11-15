@@ -1,6 +1,6 @@
 # Code PRD v1: the EDS code library
 
-**Status:** **Signed off by Eki, 2026-11-14.** Decisions in §7 (as revised) and §7b. Steps 2–5 done: `@nexude/eds@0.1.0` published, and Second Brain is on EDS tokens (second-brain #346, 2026-11-15). Next: the 640 → 600 px breakpoint PR (A9), then step 6 (components, Icon first).
+**Status:** **Signed off by Eki, 2026-11-14.** Decisions in §7 (as revised) and §7b. Steps 2–5 done: `@nexude/eds@0.1.0` published, and Second Brain is on EDS tokens (second-brain #346, 2026-11-15). Breakpoint moved to 600 px (second-brain #348). Step 6 in progress: Icon built (`code-icon-v1.md` §6), 0.2.0 ready to publish.
 **Written:** 2026-11-10 · **Handover:** `docs/plans/code-prd-handover.md`
 **Runs alongside:** `hover-model-v1.md` (B) and `input-status-v1.md` (C), which change the API described here.
 
@@ -351,6 +351,10 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 ---
 
 ## 11. Log
+
+- **2026-11-15, Icon built** (`feat/icon`): 3429 icons exported from Figma, one module each, `Icon` + `iconElement()` + `icon.css`, demo pages, 28 unit tests and 12 Playwright checks in Light and Dark. Conventions §2 sizes are now `s | m | l` (I1). Package 0.2.0, not published.
+
+- **2026-11-15:** Second Brain breakpoint 640 → 600 px merged (#347 → PR #348, `b4bd337`), A9 done. Step 6 started: Icon plan written (`code-icon-v1.md`, I1–I12). Found: Conventions §2 says `size="sm|md|lg"` while `tokens.css` uses `data-size="s|m|l"` (I1). Eki: I1–I12 as recommended, "proceed".
 
 - **2026-11-15, step 5 done.** Second Brain #345 → PR #346, squash `7092ee0`. Space scale renamed (389 uses), 53 aliases, 22 app-local, Dark locked with `data-theme`; check, 926 tests and build green; computed styles show no layout change. Merged on Eki's go without a staging run.
 

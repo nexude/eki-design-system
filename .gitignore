@@ -5,3 +5,8 @@ dist/
 tokens/.figma-export.json
 # Machine-local
 .claude/settings.local.json
+# Generated from icons/*.svg by scripts/icons/build.mjs
+src/lib/icons/
+src/routes/icons/icons.gen.json
+test-results/
+playwright-report/

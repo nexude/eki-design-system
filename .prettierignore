@@ -7,3 +7,9 @@ tokens/
 src/lib/styles/tokens.css
 scripts/figma/
 .claude/
+icons/
+src/lib/icons/
+src/routes/icons/icons.gen.json
+test-results/
+playwright-report/
+e2e/**/*.png

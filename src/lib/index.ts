@@ -1,4 +1,7 @@
-// @nexude/eds. 0.1.0 ships CSS only: '@nexude/eds/tokens.css' and
-// '@nexude/eds/fonts.css'. Svelte components are exported from here as they
-// are built (code PRD D12b).
-export {};
+// @nexude/eds: Svelte components and helpers. Styles: '@nexude/eds/tokens.css'
+// (required), '@nexude/eds/fonts.css' (optional), '@nexude/eds/icon.css' (for
+// iconElement; the Svelte Icon loads it itself). Icons: one module each,
+// '@nexude/eds/icons/<name>'.
+export { default as Icon } from './icon/Icon.svelte';
+export { iconElement } from './icon/dom.js';
+export type { EdsIcon, IconOptions, IconSize } from './icon/types.js';
