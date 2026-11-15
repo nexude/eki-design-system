@@ -1,6 +1,6 @@
 # Code PRD v1: the EDS code library
 
-**Status:** **Signed off by Eki, 2026-11-14.** Decisions in §7 (as revised) and §7b. Step 2 (icon check, §10b) and step 3 (spike, §10c) done. S1–S4 decided. Step 4 built as planned (§10d, result at its end) on `feat/package-scaffold`, uncommitted. Next: you review it, then commit and PR, publish, then step 5.
+**Status:** **Signed off by Eki, 2026-11-14.** Decisions in §7 (as revised) and §7b. Steps 2–5 done: `@nexude/eds@0.1.0` published, and Second Brain is on EDS tokens (second-brain #346, 2026-11-15). Next: the 640 → 600 px breakpoint PR (A9), then step 6 (components, Icon first).
 **Written:** 2026-11-10 · **Handover:** `docs/plans/code-prd-handover.md`
 **Runs alongside:** `hover-model-v1.md` (B) and `input-status-v1.md` (C), which change the API described here.
 
@@ -198,7 +198,7 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | 2 ✅ | Icon check: find the Tabler version, compare geometry on a sample, list changed icons | §10b (2026-11-14); D6 revised, waiting for your decision |
 | 3 ✅ | Spike (§10c, 2026-11-14): token export script + build, and one overlay (Menu) on Bits UI, in a throwaway branch. **Plus an icon export check** (added 2026-11-14, D6): with your personal access token, export a batch of EDS Icons through the REST images endpoint (SVG), measure batch size, rate limits and time for all 3425, normalise the output (stroke → `currentColor`, D6b stroke handling) and render a few at S / M / L next to Figma screenshots | A go / no-go on D2, D2b, D3b and the D6 export route |
 | 4 | Package scaffold, token export, CSS build, demo app, test setup. Plan in §10d | First release with tokens only |
-| 5 | Second Brain stage 1: mapping table, then the alias layer | App on EDS tokens, light mode available |
+| 5 ✅ | Second Brain stage 1: mapping table, then the alias layer. Plan and mapping table: `code-step5-token-aliases-v1.md` (A1–A9) | App on EDS tokens, light mode available |
 | 6 | Components in D12b order, one plan and one PR each (D14 gate per component); then Second Brain view by view (D13b), dashboard first | v1 complete |
 | 7 | Docs: Conventions (code sections), skill, audit | – |
 
@@ -352,6 +352,9 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-15, step 5 done.** Second Brain #345 → PR #346, squash `7092ee0`. Space scale renamed (389 uses), 53 aliases, 22 app-local, Dark locked with `data-theme`; check, 926 tests and build green; computed styles show no layout change. Merged on Eki's go without a staging run.
+
+- **2026-11-15:** `@nexude/eds@0.1.0` published by Eki; tagged `v0.1.0`. Step 5 plan and mapping table written (`code-step5-token-aliases-v1.md`). Found: 9 Second Brain names collide with EDS (the space scale breaks EDS's aliases, so it gets renamed), and aliasing the colours would switch on Light mode. Eki: A1–A9 as recommended, "proceed".
 - **2026-11-15, step 4 built.** Eki said "proceed" on P1–P10. Package scaffold, fresh token export (Space/72 fixed), CSS build, fonts, demo, 11 tests, CI; lint, check and test green; checked in the browser (§10d). Corrected the S-drawing flag: CSS can pick the drawing through inherited custom properties, so no Figma change is needed. Uncommitted, not published.
 - **2026-11-15:** Eki: S1 and S4 as recommended; S2 fixed in Figma; S3: S variants kept and extended to `dots`, `dots-vertical`, `grip-horizontal` and `grip-vertical`. "Proceed" for step 4. Its plan (P1–P10) is in §10d, waiting for a "proceed".
 - **2026-11-14, step 3 done.** Spike on `spike/step3`: tokens, Menu on Bits UI and the icon export all go (§10c). Found `Space/72`'s duplicate code syntax and the hidden `grip-vertical` S variant. New questions S1–S4.
