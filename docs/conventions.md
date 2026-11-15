@@ -56,7 +56,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 3. Colour
 
-- **BrandTeal is for interactive things:** clickable or current (buttons, links). **Selection is neutral:** selected tags, segments, checkboxes, radios and switches use `Border/Contrast` / `Surface/Inverse`, not brand. Status, info, decoration and structure use NeutralTeal or status tokens.
+- **BrandTeal is for interactive things:** clickable or current (buttons, links). **Selection is neutral:** selected tags, checkboxes, radios and switches use `Border/Contrast` / `Surface/Inverse`, not brand. Status, info, decoration and structure use NeutralTeal or status tokens.
 - **Status vocabulary:** Info, Success, Warning, Danger. Neutral and Brand are tones, not statuses.
 - **Info has no tokens of its own:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text).
 - **Status is never colour alone.** Info, Success, Warning and Danger always come with an icon. In Figma the status icon layer is unlinked from the icon properties, so it can't be hidden or swapped.
@@ -70,7 +70,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 **The hover rule (2026-11-10, `docs/plans/hover-model-v1.md`):** hover moves the part that changes **towards the content colour**. There are two targets and nothing else:
 - **Tint:** anything with a fill or an area gets a state layer in its content colour (the `Graphic/*` counterpart of its label or mark). This includes checked and selected controls.
-- **Border:** outlined entry controls at rest (text fields, Select, unchecked boxes, unselected tags and segments) change `Border/Input` → `Border/Strong`.
+- **Border:** outlined entry controls at rest (text fields, Select, unchecked boxes, unselected tags) change `Border/Input` → `Border/Strong`.
 
 In practice that darkens in light mode and lightens in dark mode, except on filled controls, where it moves towards the label.
 
@@ -78,15 +78,26 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
 |---|---|---|---|
 | **Controls** (buttons, IconButton, Link tags, menu items, tabs, accordion headers, pagination) | state layer × `Opacity/Hover` (8) | state layer × `Opacity/Pressed` (12) | `Border/Focus` ring, keyboard only |
 | **Checkbox, RadioButton, Switch** | unchecked / off: border `Border/Input` → `Border/Strong`. Checked / on: the rest look plus a state layer × `Opacity/Hover`: on the checkbox box (`Graphic/Inverse`), the whole radio circle (`Graphic/Primary`), the switch track (`Graphic/Primary`). No fill or border swap. | n/a | `Border/Focus` ring around the box / circle / track, keyboard only |
-| **Selectable tags, segments** | border `Border/Input` → `Border/Strong`, same weight | n/a (a click toggles Selected) | `Border/Focus` ring, keyboard only |
+| **Selectable tags** (Tag, IconTag) | border `Border/Input` → `Border/Strong`, same weight | n/a (a click toggles Selected) | `Border/Focus` ring, keyboard only |
 | **Text fields, Select** | border `Border/Input` → `Border/Strong`, same weight | n/a | **Editing** (`State=Editing`): no fill + `Border/Contrast` on `Component/Stroke-Selected`, inside the field, mouse and keyboard. **Plus** the `Border/Focus` ring on keyboard focus only (see below). |
 | **Links** | 1 px underline at rest, plus a state layer tinted `Graphic/Brand` | same, × `Opacity/Pressed` | `Border/Focus` ring, keyboard only |
 | **Disabled** | none | none | not focusable |
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
-| **Selected** (tags, segments; Eki, 2026-11-14) | `Surface/Inverse` fill, **Bold** `Text/Inverse` label, no border; hover adds a state layer (`Graphic/Inverse`); disabled `Surface/DisabledSubtle` + `Text/Disabled` | n/a | same as the control |
+| **Selected** (tags; Eki, 2026-11-14) | `Surface/Inverse` fill, **Bold** `Text/Inverse` label, no border; hover adds a state layer (`Graphic/Inverse`); disabled `Surface/DisabledSubtle` + `Text/Disabled` | n/a | same as the control |
 | **Selected** (menu items, single select) | a trailing `check`, no fill; hover / pressed = the state layer | same | inset ring |
 | **Selected** (ListItem, navigation lists) | a 2 px `Surface/Inverse` leading bar + Bold label; hover / pressed = the state layer | same | inset ring |
 | **Selected** (tabs) | Bold `Text/Primary` label + a `Graphic/Primary` indicator (§6e); hover / pressed = the state layer | same | same as the control |
+
+### Bold selected labels keep their width (Eki, 2026-11-15)
+A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must not change the control's width: selecting it would push its neighbours (in a `.Choice`, a tab strip, a wrapping tag row).
+- **Code:** the label reserves its Bold width. It holds the text in a span and a hidden Bold copy, stacked, so it takes the wider of the two:
+  ```css
+  .label { display: inline-flex; flex-direction: column; }
+  .label::after { content: attr(data-label); font-weight: 700; height: 0; overflow: hidden; visibility: hidden; }
+  ```
+  `data-label` repeats the label text; `visibility: hidden` keeps the copy out of the accessibility tree. The unselected control is as wide as its selected state.
+- **Figma** can't reserve it: Selected variants are a few px wider, so a Figma row shifts slightly on selection. Accepted; code is the reference.
+- IconTag has no visible label and is a fixed square, so the rule doesn't apply.
 
 ### State layer recipe
 - **Figma:**
@@ -112,7 +123,7 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
   - The disabled look, plus `loader-2` in the start icon (IconButton: in place of the icon) and a context label ("Saving…").
   - In code, never the HTML `disabled` attribute: use `aria-disabled` + `aria-busy` and ignore activation while busy.
   - The loader spins and is `aria-hidden`: `animation: spin var(--duration-loader) var(--easing-linear) infinite` (1 s per turn; 3 s under reduced motion). In Figma, `Motion/Loader` is built into `loader-2` (EDS Icons), so it spins on play.
-- **Border model** (inputs, and unselected tags and segments; selected tags and segments are filled, see the table above):
+- **Border model** (inputs, and unselected tags; selected tags are filled, see the table above):
 
   | Size | Rest | Hover | Active (editing) | Keyboard focus |
   |---|---|---|---|---|
@@ -121,14 +132,14 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
 
   Rest and hover weights are `Component/Stroke`, active is `Component/Stroke-Selected`.
 - **Keyboard-only ring on text inputs (code):** `:focus-visible` also matches a text input on mouse click, so it can't be used there. Track input modality instead: a `keydown` listener sets `data-modality="keyboard"` on `<html>`, a `pointerdown` listener sets `"pointer"`, and the ring shows on `[data-modality="keyboard"] .field:focus-within`. Select triggers are buttons, so plain `:focus-visible` works for them. The `Border/Contrast` active border is the focus indicator for everyone either way (WCAG 2.4.7).
-- **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags and segments: their outline reads as an unselected tag. The add button in a SelectionGroup is a Tertiary IconButton.
+- **Tags vs buttons:** the Link tag looks like a Secondary Brand button (accepted). Avoid Neutral Secondary buttons next to tags: their outline reads as an unselected tag. The add button in a SelectionGroup is a Tertiary IconButton.
 - **Checkbox and RadioButton:** a fixed 24 px box / circle at both sizes; the row is 40 px at M (`Component/Padding-Y` above and below) and 24 px at S. A box without a visible label (tables, menu items, cookie toggles) uses S; a labelled one uses M, or S in dense contexts. Rest: `Surface/Raised` + 1 px `Border/Input`. Checked checkbox: `Surface/Inverse` + `Graphic/Inverse` check / minus. Selected radio: no fill, 2 px `Border/Contrast` (`Component/Stroke-Selected`) + a 12 px `Surface/Inverse` dot. Hover on a checked / selected control keeps the rest look and adds a state layer (box: `Graphic/Inverse`; radio circle: `Graphic/Primary`). Disabled: `Border/DisabledStrong` outline, checked `Surface/DisabledStrong` + `Graphic/Disabled`, `Text/Disabled` label. Neither has an error message: errors live on the group (SelectionGroup, also around a single consent checkbox, `fieldset` / `legend` in code) or in the form. `Required` exists on a standalone Checkbox only; radios and grouped checkboxes take it from the group label.
 - **Switch** (renamed from Toggle 2026-11-12, so it isn't confused with toggleable tags and navigation items; ListItem's `Trailing` value too): a setting that applies immediately (in a form that's submitted later, use Checkbox). Label above the track (`Label/S` / `Label/XS`); track M 80 × 40 / S 48 × 24 (`Component/Height`, raw width), sharp, 1 px border; a half-width thumb.
   - **Off:** thumb at the start with an `x` (`Graphic/Primary`); track and thumb `Surface/Raised`; `Border/Input` border and thumb divider.
   - **On:** thumb at the end, `Surface/Raised` with no border and a `check` (`Graphic/Primary`); the half it left (`Space`) is filled `Surface/Inverse`; track border `Border/Contrast`. The fill never carries the check, so an on switch doesn't read as a checked checkbox.
   - **Hover:** off `Border/Strong`; on a `Graphic/Primary` state layer over the track. **Disabled:** `Border/Disabled`, the filled half `Surface/DisabledStrong`, icons `Graphic/Disabled`, `Text/Disabled` label.
   - No description, required or error. Code: `Switch`, `role="switch"` + `aria-checked`.
-- **Segments (`.Choice`, inside SelectionGroup `Type=Tag`):** a joined pick-one group of 2+ segments (a scale or a mode of the same content; Tabs switch content panels, a Tag Selectable is a single on / off toggle). Unselected segments follow the border model above; the selected one is filled (`Surface/Inverse`, **Bold** `Text/Inverse` label, no border). Every segment shows its end divider, the first also its start border; the segment **before** the selected one hides its divider (Figma: `Show divider` off; code: `:has(+ [aria-checked="true"])`). A disabled segment keeps `Border/Input` so the outline holds. **Figma** draws the focus ring around the whole group and leaves a hovered segment's start edge grey; **code** puts the hover (border when unselected, state layer when selected) and the focus ring around the individual segment. Code: `role="radiogroup"` with its own name, roving tabindex, arrow keys move focus and selection. SegmentedControl is retired (2026-11-08).
+- **Joined groups (`.Choice`, inside SelectionGroup `Type=Tag`; 2026-11-15):** a pick-one group of 2+ **Tag or IconTag** items, `Variant=Selectable` (a scale or a mode of the same content; Tabs switch content panels, a single Tag or IconTag is an on / off toggle). Items keep their own look: unselected follow the border model above, the selected one is filled. **Every item but the first turns `Show start border` off**, so neighbouring borders don't double. **Figma** leaves a hovered middle item's start edge in its neighbour's grey; **code** overlaps items by the border width and raises the hovered or focused item, so hover and the focus ring go around the individual item. Code: `role="radiogroup"` with its own name, items `role="radio"` + `aria-checked`, roving tabindex, arrow keys move focus and selection. `.Choice/Segment` is deprecated (2026-11-15); SegmentedControl is retired (2026-11-08).
 - Focus is never an overlay.
 - **The focus ring is two-tone** (2026-11-09, `docs/plans/focus-ring-v1.md`): a 2 px `Border/Focus` ring (`Focus/Width`) plus a 2 px `Border/FocusHalo` band (`Focus/Offset`; white Light, NeutralTeal/05 Dark) between the ring and the component.
   - Rose faces the surroundings; the halo faces the component's own fill. So the ring keeps ≥ 3:1 on any fill: Brand, status, Inverse, photos. On a normal page the halo blends in and looks like a gap.
@@ -368,12 +379,12 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
 ## 6i. Selection (SelectionGroup Tag, .Select/Tags)
 
-SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (2026-11-08). SegmentedControl is retired: its segments live on as `.Choice` inside SelectionGroup.
+SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (2026-11-08). SegmentedControl is retired: its joined groups live on as `.Choice` inside SelectionGroup, built from Tag and IconTag (2026-11-15).
 - **SelectionGroup `Type=Tag`** (Size M / S, Horizontal only):
   - The field anatomy (Label + required, Message, Description) around a wrapping **`Items` slot** (`Space/8` both ways).
-  - The slot mixes **Tag (Selectable)** for single on / off toggles, **`.Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
+  - The slot mixes **Tag or IconTag (Selectable)** for single on / off toggles, **`.Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
   - `Invalid` is a boolean that shows the error message (renamed from `Danger`, 2026-11-11).
-- **`.Choice`:** 2+ `.Choice/Segment`, exactly one selected (see §4 Segments). A single toggle is a Tag, never a one-segment `.Choice`.
+- **`.Choice`:** 2+ Tag or IconTag items (`Variant=Selectable`) in its `Items` slot, exactly one selected (see §4 Joined groups). A single toggle is a Tag or IconTag, never a one-item `.Choice`. View modes (List / Grid / Map) are a `.Choice` of IconTags; their hidden `Label` is the accessible name.
 - **Code:** toggles are buttons with `aria-pressed`; each `.Choice` is a named `radiogroup`; the add button needs a label ("Add topic").
 - **`.Select/Tags`** (Size M / L follows the field):
   - Removable Tags S (M fields) / M (L fields) in a wrapping list.
@@ -422,7 +433,7 @@ The first line of every component description is `Status: <status>`.
 
 ### Migration notes (remove when done)
 - `Component/Stroke` is bound on Button (Secondary), Tag and every input on the section 6 anatomy.
-- `Component/Stroke-Selected` is bound on RadioButton and every input on the section 6 anatomy (selected Tag and `.Choice/Segment` are filled since 2026-11-14).
+- `Component/Stroke-Selected` is bound on RadioButton and every input on the section 6 anatomy (selected Tag and IconTag are filled since 2026-11-14).
 - `Year browser` is now Pagination `Type=Compact`.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
 - Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
