@@ -4,10 +4,8 @@ Code for the Eki Design System (EDS): the `@nexude/eds` package, its demo app, a
 
 ## Using the package
 
-0.1.0 ships CSS only:
-
 ```js
-import '@nexude/eds/tokens.css'; // every EDS variable, the mode selectors, shadows, .eds-text-* classes
+import '@nexude/eds/tokens.css'; // required: every EDS variable, the mode selectors, shadows, .eds-text-* classes
 import '@nexude/eds/fonts.css'; // optional: the Instrument fonts (IBM Plex, Doto)
 ```
 
@@ -21,15 +19,41 @@ Modes are attributes on any element, most often `<html>`:
 
 Reduced motion follows `prefers-reduced-motion`. The responsive text sizes switch at 600 and 1024 px.
 
+### Icons
+
+Every EDS icon is its own module, so an app bundles only the ones it imports:
+
+```svelte
+<script>
+  import { Icon } from '@nexude/eds';
+  import check from '@nexude/eds/icons/check';
+</script>
+
+<Icon icon={check} />
+<!-- decorative, size from its context -->
+<Icon icon={check} size="s" label="Done" />
+<!-- 16 px, announced as "Done" -->
+```
+
+Outside Svelte, `iconElement(check, { size, label })` returns the same `<svg>`; load `@nexude/eds/icon.css` once for its styles.
+
+- **Size** follows `Icon/Size` (16 / 24 / 32) and the line `Icon/Stroke` (1 / 1 / 2 px), from the `size` prop or the nearest `data-size`.
+- **Colour** is `currentColor`: set `color` to a `Graphic/*` token.
+- **Drawn twice:** `dots`, `dots-vertical`, `grip-horizontal` and `grip-vertical` switch to their S drawing at S.
+- **Spinning:** `loader-2` spins by itself.
+
+The names are the EDS Icons component names; the demo app lists them all at `/icons`. Licence: [ICONS-LICENSE.md](ICONS-LICENSE.md).
+
 ## Working on it
 
-| Command                           | What it does                                  |
-| --------------------------------- | --------------------------------------------- |
-| `npm run dev`                     | Demo app on http://localhost:5191 (`/tokens`) |
-| `npm test`                        | Vitest                                        |
-| `npm run check`                   | `svelte-check`                                |
-| `npm run lint` / `npm run format` | Prettier and ESLint                           |
-| `npm run package`                 | Builds `dist/` and runs `publint`             |
+| Command                           | What it does                                 |
+| --------------------------------- | -------------------------------------------- |
+| `npm run dev`                     | Demo app on http://localhost:5191            |
+| `npm test`                        | Vitest                                       |
+| `npm run e2e`                     | Playwright: the demo pages in Light and Dark |
+| `npm run check`                   | `svelte-check`                               |
+| `npm run lint` / `npm run format` | Prettier and ESLint                          |
+| `npm run package`                 | Builds `dist/` and runs `publint`            |
 
 ### Updating tokens from Figma
 
@@ -37,6 +61,11 @@ Reduced motion follows `prefers-reduced-motion`. The responsive text sizes switc
 2. `npm run tokens` writes `tokens/*.json` (W3C design tokens, the truth for code) and `src/lib/styles/tokens.css`.
 3. The PR diff shows the change. The build stops on duplicate CSS names or broken aliases, and a test fails if the committed CSS is stale.
 
+### Updating icons from Figma
+
+1. `npm run icons:export` exports every icon from EDS Icons through the Figma REST API into `icons/*.svg`, normalised (needs `FIGMA_TOKEN`, a personal access token, set on your machine only, never in CI).
+2. The PR diff shows every added, changed and removed drawing. The JS modules are generated from `icons/` before `dev`, `check`, `test` and `package`.
+
 ## Licence
 
-All rights reserved (`UNLICENSED`). The icons will be derived from [Tabler Icons](https://tabler.io/icons) (MIT).
+All rights reserved (`UNLICENSED`). The icon drawings are derived from [Tabler Icons](https://tabler.io/icons) (MIT): see [ICONS-LICENSE.md](ICONS-LICENSE.md).

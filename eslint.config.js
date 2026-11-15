@@ -43,6 +43,8 @@ export default ts.config(
       'node_modules/',
       'docs/',
       'tokens/',
+      'icons/',
+      'src/lib/icons/',
       // Plugin API code: a function body with a top-level return
       'scripts/figma/'
     ]

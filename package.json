@@ -1,6 +1,6 @@
 {
   "name": "@nexude/eds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Eki Design System: tokens and Svelte components",
   "license": "UNLICENSED",
   "type": "module",
@@ -9,28 +9,47 @@
     "url": "git+https://github.com/nexude/eki-design-system.git"
   },
   "scripts": {
+    "predev": "npm run icons:build",
     "dev": "vite dev",
     "build": "npm run package",
+    "prepackage": "npm run icons:build",
     "package": "svelte-kit sync && svelte-package && publint",
     "prepublishOnly": "npm run package",
     "tokens": "node scripts/tokens/to-tokens.mjs && node scripts/tokens/build-css.mjs",
     "tokens:css": "node scripts/tokens/build-css.mjs",
+    "icons:export": "node scripts/icons/export.mjs",
+    "icons:build": "node scripts/icons/build.mjs",
+    "precheck": "npm run icons:build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
+    "pretest": "npm run icons:build",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "pree2e": "npm run icons:build",
+    "e2e": "playwright test"
   },
   "files": [
     "dist",
-    "!dist/**/*.test.*"
+    "!dist/**/*.test.*",
+    "ICONS-LICENSE.md"
   ],
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
     "./tokens.css": "./dist/styles/tokens.css",
     "./fonts.css": "./dist/styles/fonts.css",
+    "./icon.css": "./dist/styles/icon.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -47,6 +66,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.65.1",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/package": "^2.5.8",
     "@sveltejs/vite-plugin-svelte": "^5.1.1",
@@ -70,5 +90,7 @@
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts"
 }

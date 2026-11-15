@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+<path d="M17 10H10.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M11 9C10.56 9.843 10 10.5 9 11" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M13 10V16.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M9 15C9.71 18.675 15 16.366 17.5 15.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M17 14.5L18 16.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M10 13H15" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M3 10C7.5 11 5.902 14.85 3 18" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7 9C8.43 7.348 9.06 6.124 9.5 5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8.5 7.00001C12.833 6.33301 15.5 6.00001 16.5 6.00001C18 6.00001 20 5.50001 20.5 7.50001C20.833 8.83301 21 10.333 21 12V16C21 18 20 19 16 19" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M4 6C4 6.26522 4.10536 6.51957 4.29289 6.70711C4.48043 6.89464 4.73478 7 5 7C5.26522 7 5.51957 6.89464 5.70711 6.70711C5.89464 6.51957 6 6.26522 6 6C6 5.73478 5.89464 5.48043 5.70711 5.29289C5.51957 5.10536 5.26522 5 5 5C4.73478 5 4.48043 5.10536 4.29289 5.29289C4.10536 5.48043 4 5.73478 4 6Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>

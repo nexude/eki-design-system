@@ -1,0 +1,45 @@
+/* EDS Icon (code Icon plan). Used by the Svelte Icon and iconElement().
+   Size from Icon/Size; the stroke from Icon/Stroke in screen pixels, so S
+   and M draw 1 px lines and L 2 px (D6b, I6). Colour: currentColor (I5). */
+.eds-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  vertical-align: middle;
+  overflow: visible;
+}
+.eds-icon [stroke] {
+  stroke-width: var(--icon-stroke);
+  vector-effect: non-scaling-stroke;
+}
+
+/* The S / M sets (I7): both drawings are in the markup and the nearest
+   data-size picks one. Custom properties inherit from the nearest ancestor
+   that sets them, which is exactly how the Size modes resolve. */
+:root,
+[data-size='m'],
+[data-size='l'] {
+  --eds-icon-m: inline;
+  --eds-icon-s: none;
+}
+[data-size='s'] {
+  --eds-icon-m: none;
+  --eds-icon-s: inline;
+}
+.eds-icon__m {
+  display: var(--eds-icon-m, inline);
+}
+.eds-icon__s {
+  display: var(--eds-icon-s, none);
+}
+
+/* loader-2 (I8): Motion/Loader, 1 s a turn, 3 s under reduced motion (token) */
+.eds-icon--spin {
+  animation: eds-icon-spin var(--duration-loader) var(--easing-linear) infinite;
+}
+@keyframes eds-icon-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+<path d="M12 21V17" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 13V9" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 5V3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M10 21H14" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M8 5V9H19L21 7L19 5H8Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14 13V17H6L4 15L6 13H14Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>

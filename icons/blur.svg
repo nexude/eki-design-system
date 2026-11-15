@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+<path d="M12 21C12.7832 21.0006 13.5631 20.8991 14.32 20.698C16.0834 20.2289 17.6625 19.235 18.848 17.8479C20.0335 16.4608 20.7695 14.7462 20.9582 12.9313C21.1469 11.1164 20.7795 9.28704 19.9048 7.68573C19.03 6.08442 17.6891 4.78683 16.06 3.965C14.8469 3.35283 13.5108 3.02332 12.1521 3.00119C10.7934 2.97907 9.44734 3.26489 8.21488 3.83723C6.98241 4.40957 5.89554 5.25357 5.03581 6.3059C4.17608 7.35824 3.56581 8.59159 3.25077 9.91345C2.93573 11.2353 2.9241 12.6113 3.21676 13.9383C3.50942 15.2653 4.09877 16.5088 4.94059 17.5755C5.78242 18.6422 6.85487 19.5045 8.07748 20.0975C9.3001 20.6906 10.6412 20.9992 12 21Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 3V20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 12H21" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 9H20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 6H18" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 18H18" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 15H20" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>

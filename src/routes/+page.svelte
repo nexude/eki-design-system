@@ -6,6 +6,8 @@
   </p>
   <ul class="eds-text-ui-m-medium">
     <li><a href="/tokens">Tokens</a>: every variable, mode, text style and shadow</li>
+    <li><a href="/icons">Icons</a>: every icon, searchable</li>
+    <li><a href="/icons/demo">Icon</a>: the component's cases</li>
   </ul>
 </main>
 
