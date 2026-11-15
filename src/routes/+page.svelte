@@ -1,0 +1,20 @@
+<main>
+  <h1 class="eds-text-heading-l">Eki Design System</h1>
+  <p class="eds-text-body-m-regular">
+    The demo app of <code>@nexude/eds</code> (code PRD D10). How things look lives in Figma, the
+    rules in <code>docs/conventions.md</code>; these pages show how the code behaves.
+  </p>
+  <ul class="eds-text-ui-m-medium">
+    <li><a href="/tokens">Tokens</a>: every variable, mode, text style and shadow</li>
+  </ul>
+</main>
+
+<style>
+  main {
+    max-width: 720px;
+    padding: var(--layout-padding-vertical-l) var(--layout-padding-horizontal-l);
+  }
+  a {
+    color: var(--color-text-brand);
+  }
+</style>

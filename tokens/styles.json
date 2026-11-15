@@ -1,0 +1,770 @@
+{
+  "$description": "EDS Foundations text and effect styles",
+  "Text": {
+    "UI": {
+      "XL Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XL Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XL SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "L Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "L Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "L SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "M Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "M Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "M Medium Underline": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      },
+      "M SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Medium Underline": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      },
+      "S SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XS Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XS Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XS SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XXS Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyXXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XXS Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyXXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XXS SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyXXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Heading": {
+      "XL": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Heading}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.HeadingXL}",
+          "lineHeight": "100%",
+          "letterSpacing": "-1px",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "L": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Heading}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.HeadingL}",
+          "lineHeight": "100%",
+          "letterSpacing": "-1px",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "M": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Heading}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.HeadingM}",
+          "lineHeight": "100%",
+          "letterSpacing": "-0.4px",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "S": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Heading}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.HeadingS}",
+          "lineHeight": "100%",
+          "letterSpacing": "-0.2px",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XS": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Heading}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.HeadingXS}",
+          "lineHeight": "100%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      }
+    },
+    "Body": {
+      "XL Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "XL SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "L Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "L SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "M Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "M SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "S SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Regular Strikethrough": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "STRIKETHROUGH"
+        }
+      }
+    },
+    "Link": {
+      "L Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      },
+      "L SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      },
+      "M Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      },
+      "M SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      },
+      "S Regular": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "Regular",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      },
+      "S SemiBold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.Body}",
+          "fontWeight": "SemiBold",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "150%",
+          "letterSpacing": "0",
+          "textCase": "ORIGINAL",
+          "textDecoration": "UNDERLINE"
+        }
+      }
+    },
+    "Label": {
+      "XL Light": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Light",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XL Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XL Bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.BodyXL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "L Light": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Light",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "L Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "L Bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.BodyL}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "M Light": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Light",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "M Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "M Bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.BodyM}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Light": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Light",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "S Bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.BodyS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XS Light": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Light",
+          "fontSize": "{Text.Size.BodyXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XS Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XS Bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.BodyXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XXS Light": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Light",
+          "fontSize": "{Text.Size.BodyXXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XXS Medium": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Medium",
+          "fontSize": "{Text.Size.BodyXXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      },
+      "XXS Bold": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{Font.UI}",
+          "fontWeight": "Bold",
+          "fontSize": "{Text.Size.BodyXXS}",
+          "lineHeight": "120%",
+          "letterSpacing": "0",
+          "textCase": "UPPER",
+          "textDecoration": "NONE"
+        }
+      }
+    }
+  },
+  "Shadow": {
+    "S": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "0px",
+          "blur": "1px",
+          "spread": "0px",
+          "color": "{Shadow.Ambient}"
+        },
+        {
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px",
+          "color": "{Shadow.Key}"
+        }
+      ]
+    },
+    "M": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px",
+          "color": "{Shadow.Ambient}"
+        },
+        {
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "12px",
+          "spread": "-2px",
+          "color": "{Shadow.Key}"
+        }
+      ]
+    },
+    "L": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "4px",
+          "spread": "0px",
+          "color": "{Shadow.Ambient}"
+        },
+        {
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "40px",
+          "spread": "-8px",
+          "color": "{Shadow.Key}"
+        }
+      ]
+    }
+  }
+}

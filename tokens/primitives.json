@@ -1,0 +1,923 @@
+{
+  "$description": "EDS Foundations / Primitives. Default mode: Value; modes: Value",
+  "Space": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-0"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-2"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-4"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-8"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-12"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-16"
+        }
+      }
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-24"
+        }
+      }
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-32"
+        }
+      }
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-40"
+        }
+      }
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-48"
+        }
+      }
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-56"
+        }
+      }
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-64"
+        }
+      }
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": "72px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-72"
+        }
+      }
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-80"
+        }
+      }
+    },
+    "96": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-96"
+        }
+      }
+    },
+    "120": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$extensions": {
+        "eds": {
+          "css": "--space-120"
+        }
+      }
+    }
+  },
+  "Radius": {
+    "0": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$extensions": {
+        "eds": {
+          "css": "--radius-0"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "eds": {
+          "css": "--radius-4"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "eds": {
+          "css": "--radius-8"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "eds": {
+          "css": "--radius-16"
+        }
+      }
+    },
+    "Full": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$extensions": {
+        "eds": {
+          "css": "--radius-full"
+        }
+      }
+    }
+  },
+  "Color": {
+    "NeutralTeal": {
+      "10": {
+        "$type": "color",
+        "$value": "#091e1c",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-10"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#132e2a",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-20"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#254541",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-30"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#41615d",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-40"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#62827d",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-50"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#87a39f",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-60"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#abc2be",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-70"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#cfdcd9",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-80"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#e7eeec",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-90"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#f6f9f9",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-95"
+          }
+        }
+      },
+      "05": {
+        "$type": "color",
+        "$value": "#081413",
+        "$extensions": {
+          "eds": {
+            "css": "--color-neutral-teal-05"
+          }
+        }
+      }
+    },
+    "BrandTeal": {
+      "10": {
+        "$type": "color",
+        "$value": "#003c37",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-10"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#00524a",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-20"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#00685f",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-30"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#007e73",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-40"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#009c8f",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-50"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#10bdaf",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-60"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#55d6c7",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-70"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#93e9dd",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-80"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#c9f4ed",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-90"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#e9f9f7",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-95"
+          }
+        }
+      },
+      "05": {
+        "$type": "color",
+        "$value": "#002824",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-teal-05"
+          }
+        }
+      }
+    },
+    "Monochrome": {
+      "100": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-100"
+          }
+        }
+      },
+      "000": {
+        "$type": "color",
+        "$value": "#000000",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-000"
+          }
+        }
+      },
+      "005": {
+        "$type": "color",
+        "$value": "#121212",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-005"
+          }
+        }
+      },
+      "010": {
+        "$type": "color",
+        "$value": "#1a1a1a",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-010"
+          }
+        }
+      },
+      "020": {
+        "$type": "color",
+        "$value": "#282828",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-020"
+          }
+        }
+      },
+      "030": {
+        "$type": "color",
+        "$value": "#3e3e3e",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-030"
+          }
+        }
+      },
+      "040": {
+        "$type": "color",
+        "$value": "#5a5a5a",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-040"
+          }
+        }
+      },
+      "050": {
+        "$type": "color",
+        "$value": "#7a7a7a",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-050"
+          }
+        }
+      },
+      "060": {
+        "$type": "color",
+        "$value": "#9c9c9c",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-060"
+          }
+        }
+      },
+      "070": {
+        "$type": "color",
+        "$value": "#bcbcbc",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-070"
+          }
+        }
+      },
+      "080": {
+        "$type": "color",
+        "$value": "#d8d8d8",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-080"
+          }
+        }
+      },
+      "090": {
+        "$type": "color",
+        "$value": "#ececec",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-090"
+          }
+        }
+      },
+      "095": {
+        "$type": "color",
+        "$value": "#f8f8f8",
+        "$extensions": {
+          "eds": {
+            "css": "--color-monochrome-095"
+          }
+        }
+      }
+    },
+    "BrandRose": {
+      "10": {
+        "$type": "color",
+        "$value": "#630026",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-10"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#830035",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-20"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#a40044",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-30"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#c60054",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-40"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#f40069",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-50"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#ff6b8f",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-60"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#fd9eb0",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-70"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#fdc5ce",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-80"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#fee1e5",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-90"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#fef2f3",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-95"
+          }
+        }
+      },
+      "05": {
+        "$type": "color",
+        "$value": "#450018",
+        "$extensions": {
+          "eds": {
+            "css": "--color-brand-rose-05"
+          }
+        }
+      }
+    },
+    "StatusYellow": {
+      "10": {
+        "$type": "color",
+        "$value": "#4d2900",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-10"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#673800",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-20"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#814800",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-30"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#9c5900",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-40"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#c16f00",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-50"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#e68c1e",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-60"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#ffa642",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-70"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#ffc582",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-80"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#ffe0b9",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-90"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#fff1df",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-95"
+          }
+        }
+      },
+      "05": {
+        "$type": "color",
+        "$value": "#331b01",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-yellow-05"
+          }
+        }
+      }
+    },
+    "StatusGreen": {
+      "10": {
+        "$type": "color",
+        "$value": "#033d26",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-10"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#005334",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-20"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#006943",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-30"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#008053",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-40"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#109f69",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-50"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#2fc183",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-60"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#63d89f",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-70"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#9aebbf",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-80"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#cbf6dd",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-90"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#e8fbef",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-95"
+          }
+        }
+      },
+      "05": {
+        "$type": "color",
+        "$value": "#062919",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-green-05"
+          }
+        }
+      }
+    },
+    "StatusRed": {
+      "10": {
+        "$type": "color",
+        "$value": "#620b07",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-10"
+          }
+        }
+      },
+      "20": {
+        "$type": "color",
+        "$value": "#81130d",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-20"
+          }
+        }
+      },
+      "30": {
+        "$type": "color",
+        "$value": "#a21c14",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-30"
+          }
+        }
+      },
+      "40": {
+        "$type": "color",
+        "$value": "#c02d22",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-40"
+          }
+        }
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#e24a3c",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-50"
+          }
+        }
+      },
+      "60": {
+        "$type": "color",
+        "$value": "#fb7666",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-60"
+          }
+        }
+      },
+      "70": {
+        "$type": "color",
+        "$value": "#ff9f91",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-70"
+          }
+        }
+      },
+      "80": {
+        "$type": "color",
+        "$value": "#ffc4ba",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-80"
+          }
+        }
+      },
+      "90": {
+        "$type": "color",
+        "$value": "#ffe0da",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-90"
+          }
+        }
+      },
+      "95": {
+        "$type": "color",
+        "$value": "#fff1ef",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-95"
+          }
+        }
+      },
+      "05": {
+        "$type": "color",
+        "$value": "#430705",
+        "$extensions": {
+          "eds": {
+            "css": "--color-status-red-05"
+          }
+        }
+      }
+    }
+  }
+}

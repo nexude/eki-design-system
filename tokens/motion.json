@@ -1,0 +1,143 @@
+{
+  "$description": "EDS Foundations / Motion. Default mode: Default; modes: Default, Reduced",
+  "Duration": {
+    "Fast": {
+      "$type": "duration",
+      "$value": "100ms",
+      "$extensions": {
+        "eds": {
+          "css": "--duration-fast",
+          "modes": {
+            "Reduced": "100ms"
+          }
+        }
+      }
+    },
+    "Medium": {
+      "$type": "duration",
+      "$value": "200ms",
+      "$extensions": {
+        "eds": {
+          "css": "--duration-medium",
+          "modes": {
+            "Reduced": "200ms"
+          }
+        }
+      }
+    },
+    "Slow": {
+      "$type": "duration",
+      "$value": "300ms",
+      "$extensions": {
+        "eds": {
+          "css": "--duration-slow",
+          "modes": {
+            "Reduced": "300ms"
+          }
+        }
+      }
+    },
+    "Slower": {
+      "$type": "duration",
+      "$value": "400ms",
+      "$extensions": {
+        "eds": {
+          "css": "--duration-slower",
+          "modes": {
+            "Reduced": "400ms"
+          }
+        }
+      }
+    },
+    "Loader": {
+      "$type": "duration",
+      "$value": "1000ms",
+      "$extensions": {
+        "eds": {
+          "css": "--duration-loader",
+          "modes": {
+            "Reduced": "3000ms"
+          }
+        }
+      }
+    }
+  },
+  "Distance": {
+    "Nudge": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "eds": {
+          "css": "--motion-distance-nudge",
+          "modes": {
+            "Reduced": "0px"
+          }
+        }
+      }
+    }
+  },
+  "Scale": {
+    "Enter": {
+      "$type": "number",
+      "$value": 0.98,
+      "$extensions": {
+        "eds": {
+          "css": "--motion-scale-enter",
+          "modes": {
+            "Reduced": 1
+          }
+        }
+      }
+    }
+  },
+  "Easing": {
+    "Standard": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.2, 0, 0, 1)",
+      "$extensions": {
+        "eds": {
+          "css": "--easing-standard",
+          "modes": {
+            "Reduced": "cubic-bezier(0.2, 0, 0, 1)"
+          }
+        }
+      }
+    },
+    "Enter": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0, 0, 0.2, 1)",
+      "$extensions": {
+        "eds": {
+          "css": "--easing-enter",
+          "modes": {
+            "Reduced": "cubic-bezier(0, 0, 0.2, 1)"
+          }
+        }
+      }
+    },
+    "Exit": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.4, 0, 1, 1)",
+      "$extensions": {
+        "eds": {
+          "css": "--easing-exit",
+          "modes": {
+            "Reduced": "cubic-bezier(0.4, 0, 1, 1)"
+          }
+        }
+      }
+    },
+    "Linear": {
+      "$type": "cubicBezier",
+      "$value": "linear",
+      "$extensions": {
+        "eds": {
+          "css": "--easing-linear",
+          "modes": {
+            "Reduced": "linear"
+          }
+        }
+      }
+    }
+  }
+}
