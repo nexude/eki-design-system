@@ -48,6 +48,10 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 `<Button label variant tone size startIcon endIcon disabled isLoading href>` and `<IconButton label icon …>` from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/button.css`. The props, defaults and states are in [`docs/plans/code-button-v1.md`](docs/plans/code-button-v1.md); the demo shows every variant at `/button`.
 
+### Tags
+
+`<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly>` (a joined pick-one group) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default). The props, semantics and decisions are in [`docs/plans/code-tag-v1.md`](docs/plans/code-tag-v1.md); the demo shows every variant at `/tag`.
+
 ## Working on it
 
 | Command                           | What it does                                 |

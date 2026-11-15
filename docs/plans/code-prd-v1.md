@@ -352,6 +352,8 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-15:** Tag step: plan `code-tag-v1.md` (T1–T15, Eki: as recommended). `Tag`, `IconTag` and `Choice` built on `feat/tag` with `tag.css`, demo `/tag`, 19 unit tests and 10 Playwright checks × Light / Dark; version 0.4.0, not yet released. Before that, the Figma side: IconTag, tags joined in `.Choice`, `.Choice/Segment` deprecated (`icontag-choice-v1.md`, PR #45, published by Eki).
+- **2026-11-15:** `@nexude/eds@0.3.0` published by the first tag-triggered workflow run (`v0.3.0`, run 43725914059): every gate on Linux, npm trusted publishing. npm records no provenance because the repo is private.
 - **2026-11-15:** Icon done end to end: 0.2.1 published, Second Brain on EDS icons (second-brain #350, `913a822`). Button / IconButton plan written (`code-button-v1.md`, B1–B12); Eki: as recommended, "proceed".
 
 - **2026-11-15:** Releases move to GitHub Actions (`publish.yml`): pushing a `vX.Y.Z` tag on `main` runs every gate, builds on Linux and publishes with npm trusted publishing (no stored token, provenance). Eki turns on the trusted publisher on npmjs.com once. Reason: 0.2.0, built on a Windows checkout, shipped stray carriage returns in its icon modules.
