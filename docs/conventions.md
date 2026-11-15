@@ -89,7 +89,7 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
 | **Selected** (tabs) | Bold `Text/Primary` label + a `Graphic/Primary` indicator (§6e); hover / pressed = the state layer | same | same as the control |
 
 ### Bold selected labels keep their width (Eki, 2026-11-15)
-A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must not change the control's width: selecting it would push its neighbours (in a `.Choice`, a tab strip, a wrapping tag row).
+A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must not change the control's width: selecting it would push its neighbours (in a `Choice`, a tab strip, a wrapping tag row).
 - **Code:** the label reserves its Bold width. It holds the text in a span and a hidden Bold copy, stacked, so it takes the wider of the two:
   ```css
   .label { display: inline-flex; flex-direction: column; }
@@ -139,7 +139,7 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
   - **On:** thumb at the end, `Surface/Raised` with no border and a `check` (`Graphic/Primary`); the half it left (`Space`) is filled `Surface/Inverse`; track border `Border/Contrast`. The fill never carries the check, so an on switch doesn't read as a checked checkbox.
   - **Hover:** off `Border/Strong`; on a `Graphic/Primary` state layer over the track. **Disabled:** `Border/Disabled`, the filled half `Surface/DisabledStrong`, icons `Graphic/Disabled`, `Text/Disabled` label.
   - No description, required or error. Code: `Switch`, `role="switch"` + `aria-checked`.
-- **Joined groups (`.Choice`, inside SelectionGroup `Type=Tag`; 2026-11-15):** a pick-one group of 2+ **Tag or IconTag** items, `Variant=Selectable` (a scale or a mode of the same content; Tabs switch content panels, a single Tag or IconTag is an on / off toggle). Items keep their own look: unselected follow the border model above, the selected one is filled. **Every item but the first turns `Show start border` off**, so neighbouring borders don't double. **Figma** leaves a hovered middle item's start edge in its neighbour's grey; **code** overlaps items by the border width and raises the hovered or focused item, so hover and the focus ring go around the individual item. Code: `role="radiogroup"` with its own name, items `role="radio"` + `aria-checked`, roving tabindex, arrow keys move focus and selection. `.Choice/Segment` is deprecated (2026-11-15); SegmentedControl is retired (2026-11-08).
+- **Joined groups (`Choice`, on its own or inside SelectionGroup `Type=Tag`; 2026-11-15):** a pick-one group of 2+ **Tag or IconTag** items, `Variant=Selectable` (a scale or a mode of the same content; Tabs switch content panels, a single Tag or IconTag is an on / off toggle). Items keep their own look: unselected follow the border model above, the selected one is filled. **Every item but the first turns `Show start border` off**, so neighbouring borders don't double. **Figma** leaves a hovered middle item's start edge in its neighbour's grey; **code** overlaps items by the border width and raises the hovered or focused item, so hover and the focus ring go around the individual item. Code: `role="radiogroup"` with its own name, items `role="radio"` + `aria-checked`, roving tabindex, arrow keys move focus and selection. `.Choice/Segment` is deprecated (2026-11-15); SegmentedControl is retired (2026-11-08).
 - Focus is never an overlay.
 - **The focus ring is two-tone** (2026-11-09, `docs/plans/focus-ring-v1.md`): a 2 px `Border/Focus` ring (`Focus/Width`) plus a 2 px `Border/FocusHalo` band (`Focus/Offset`; white Light, NeutralTeal/05 Dark) between the ring and the component.
   - Rose faces the surroundings; the halo faces the component's own fill. So the ring keeps ≥ 3:1 on any fill: Brand, status, Inverse, photos. On a normal page the halo blends in and looks like a gap.
@@ -311,7 +311,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - In Figma, Fill = equal widths with one-line, truncated labels.
   - In code, Fill shares the leftover space (`flex: 1 1 auto`).
   - **A tab's minimum width is its selected (bold) width**, so selection never shifts the layout (a hidden bold copy of the label reserves it).
-- **Tabs vs `.Choice`:** Tabs switch views or sections. A `.Choice` group (SelectionGroup Tag) switches a mode or filter of the same content.
+- **Tabs vs `Choice`:** Tabs switch views or sections. A `Choice` group (SelectionGroup Tag) switches a mode or filter of the same content.
 
 ## 6f. Notification
 
@@ -379,13 +379,13 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
 ## 6i. Selection (SelectionGroup Tag, .Select/Tags)
 
-SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (2026-11-08). SegmentedControl is retired: its joined groups live on as `.Choice` inside SelectionGroup, built from Tag and IconTag (2026-11-15).
+SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (2026-11-08). SegmentedControl is retired: its joined groups live on as `Choice` (public, built from Tag and IconTag, 2026-11-15), on its own or inside SelectionGroup.
 - **SelectionGroup `Type=Tag`** (Size M / S, Horizontal only):
   - The field anatomy (Label + required, Message, Description) around a wrapping **`Items` slot** (`Space/8` both ways).
-  - The slot mixes **Tag or IconTag (Selectable)** for single on / off toggles, **`.Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
+  - The slot mixes **Tag or IconTag (Selectable)** for single on / off toggles, **`Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
   - `Invalid` is a boolean that shows the error message (renamed from `Danger`, 2026-11-11).
-- **`.Choice`:** 2+ Tag or IconTag items (`Variant=Selectable`) in its `Items` slot, exactly one selected (see §4 Joined groups). A single toggle is a Tag or IconTag, never a one-item `.Choice`. View modes (List / Grid / Map) are a `.Choice` of IconTags; their hidden `Label` is the accessible name.
-- **Code:** toggles are buttons with `aria-pressed`; each `.Choice` is a named `radiogroup`; the add button needs a label ("Add topic").
+- **`Choice`** (public since 2026-11-15, Tag page; `Type` Tag / IconTag = code `iconOnly`, `Size` S / M): 2+ Tag or IconTag items (`Variant=Selectable`) in its `Items` slot, exactly one selected (see §4 Joined groups). A single toggle is a Tag or IconTag, never a one-item `Choice`. View modes (List / Grid / Map) are a `Choice` of IconTags; their hidden `Label` is the accessible name.
+- **Code** (`Tag`, `IconTag`, `Choice` in `@nexude/eds`): toggles are buttons with `aria-pressed`; a Selectable tag with `href` is the current-page link (`aria-current`); `Choice` is a named `radiogroup` whose items are radios (one Tab stop, arrows move focus and selection, skipping disabled). Inside a `Choice`, the 44 px hit area at S grows only vertically, so neighbours don't overlap: prefer M groups on touch. The add button needs a label ("Add topic").
 - **`.Select/Tags`** (Size M / L follows the field):
   - Removable Tags S (M fields) / M (L fields) in a wrapping list.
   - Collapsed shows the first rows + "Show all (n)" (`chevron-down`); Expanded shows every pick + "Show less" (`chevron-up`); "Clear all".

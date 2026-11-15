@@ -1,0 +1,209 @@
+/* EDS Tag, IconTag and Choice (code Tag plan). Used by Tag.svelte,
+   IconTag.svelte, Choice.svelte and plain markup:
+     <span class="eds-tag" data-variant="informative" data-size="s">
+     <button class="eds-tag" data-variant="selectable" aria-pressed="true" data-selected>
+     <span class="eds-choice" role="radiogroup"> for a joined pick-one group
+   Colours follow Conventions §3, states §4, sizing §5. A tag always sets its
+   own data-size (T2): Tag has only S and M. */
+
+.eds-tag {
+  /* Informative by default */
+  --eds-tag-fill: var(--color-surface-raised);
+  --eds-tag-border: transparent;
+  --eds-tag-text: var(--color-text-secondary);
+  --eds-tag-graphic: var(--color-graphic-secondary);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--component-height);
+  padding: 0 var(--component-padding-x);
+  margin: 0;
+  border: 0;
+  border-radius: var(--component-radius);
+  /* The border as an inside stroke, like Figma's: it takes no room */
+  --eds-tag-border-shadow: inset 0 0 0 var(--component-stroke) var(--eds-tag-border);
+  box-shadow: var(--eds-tag-border-shadow);
+  background: var(--eds-tag-fill);
+  color: var(--eds-tag-text);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--eds-tag-text-size);
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Label/XXS at S, Label/S at M */
+.eds-tag[data-size='s'] {
+  --eds-tag-text-size: var(--text-size-body-xxs);
+}
+.eds-tag[data-size='m'] {
+  --eds-tag-text-size: var(--text-size-body-s);
+}
+
+/* Status (Informative only) */
+.eds-tag[data-status='success'] {
+  --eds-tag-fill: var(--color-surface-success-subtle);
+  --eds-tag-text: var(--color-text-success);
+  --eds-tag-graphic: var(--color-graphic-success);
+}
+.eds-tag[data-status='warning'] {
+  --eds-tag-fill: var(--color-surface-warning-subtle);
+  --eds-tag-text: var(--color-text-warning);
+  --eds-tag-graphic: var(--color-graphic-warning);
+}
+.eds-tag[data-status='danger'] {
+  --eds-tag-fill: var(--color-surface-danger-subtle);
+  --eds-tag-text: var(--color-text-danger);
+  --eds-tag-graphic: var(--color-graphic-danger);
+}
+
+/* Link: a Border/Brand outline, no fill */
+.eds-tag[data-variant='link'] {
+  --eds-tag-fill: transparent;
+  --eds-tag-border: var(--color-border-brand);
+  --eds-tag-text: var(--color-text-brand);
+  --eds-tag-graphic: var(--color-graphic-brand);
+}
+/* Selectable: the border model when unselected, filled when selected */
+.eds-tag[data-variant='selectable'] {
+  --eds-tag-border: var(--color-border-input);
+  --eds-tag-text: var(--color-text-primary);
+  --eds-tag-graphic: var(--color-graphic-primary);
+}
+.eds-tag[data-variant='selectable'][data-selected] {
+  --eds-tag-fill: var(--color-surface-inverse);
+  --eds-tag-border: transparent;
+  --eds-tag-text: var(--color-text-inverse);
+  --eds-tag-graphic: var(--color-graphic-inverse);
+  font-weight: 700;
+}
+.eds-tag[data-variant='link'],
+.eds-tag[data-variant='selectable'] {
+  cursor: pointer;
+}
+
+/* Label and icons. The label has its own Padding-X (as Button), so text is
+   inset by two paddings and an icon by one. Icons take the Graphic
+   counterpart of the label colour (§3). */
+.eds-tag__label {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0 var(--component-padding-x);
+}
+.eds-tag .eds-icon {
+  color: var(--eds-tag-graphic);
+}
+/* Bold selected labels keep their width (Conventions §4, T5): a hidden Bold
+   copy reserves the selected width, so selecting never shifts the row */
+.eds-tag[data-variant='selectable'] .eds-tag__label::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+
+/* IconTag: a Component/Height square */
+.eds-tag--icon {
+  width: var(--component-height);
+  padding: 0;
+}
+/* Removable: the remove IconButton sits flush at the end */
+.eds-tag--removable {
+  padding-inline-end: 0;
+}
+
+/* Hover: unselected Selectable changes its border (no state layer);
+   Link and Selected tint with a state layer (§4) */
+.eds-tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--eds-tag-graphic);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .eds-tag[data-variant='selectable']:not([data-selected], [data-disabled]):hover {
+    --eds-tag-border: var(--color-border-strong);
+  }
+  .eds-tag[data-variant='link']:not([data-disabled]):hover::before,
+  .eds-tag[data-variant='selectable'][data-selected]:not([data-disabled]):hover::before {
+    opacity: var(--opacity-hover);
+  }
+}
+/* Pressed: Link only; a Selectable tag toggles on click instead (T6) */
+.eds-tag[data-variant='link']:not([data-disabled]):active::before {
+  opacity: var(--opacity-pressed);
+}
+
+/* Hit area (§5): at least 44 × 44 px on interactive tags, centred, without
+   changing the drawn size. Only S needs it; M gets 0. */
+.eds-tag[data-variant='link']::after,
+.eds-tag[data-variant='selectable']::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((var(--component-height) - 44px) / 2));
+}
+
+/* Focus (§4): the outset two-tone ring, keyboard only */
+.eds-tag:focus-visible {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow:
+    var(--eds-tag-border-shadow),
+    0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* Disabled */
+.eds-tag[data-disabled] {
+  --eds-tag-text: var(--color-text-disabled);
+  --eds-tag-graphic: var(--color-graphic-disabled);
+  cursor: not-allowed;
+}
+.eds-tag[data-variant='link'][data-disabled],
+.eds-tag[data-variant='selectable'][data-disabled] {
+  --eds-tag-fill: transparent;
+  --eds-tag-border: var(--color-border-disabled);
+}
+.eds-tag[data-variant='selectable'][data-selected][data-disabled],
+.eds-tag[data-variant='removable'][data-disabled] {
+  --eds-tag-fill: var(--color-surface-disabled-subtle);
+  --eds-tag-border: transparent;
+}
+
+/* Choice: a joined pick-one group (T7). Items keep their full border and
+   overlap by one stroke, so borders never double. The selected item sits
+   above its neighbours, a hovered or focused one above everything, so its
+   whole border and ring show. */
+.eds-choice {
+  display: inline-flex;
+  vertical-align: middle;
+}
+.eds-choice > .eds-tag + .eds-tag {
+  margin-inline-start: calc(-1 * var(--component-stroke));
+}
+.eds-choice > .eds-tag[data-selected] {
+  z-index: 1;
+}
+.eds-choice > .eds-tag:hover,
+.eds-choice > .eds-tag:focus-visible {
+  z-index: 2;
+}
+/* In a group the hit area grows only vertically (T8): growing sideways
+   would overlap the neighbours */
+.eds-choice > .eds-tag::after {
+  inset: min(0px, calc((var(--component-height) - 44px) / 2)) 0;
+}

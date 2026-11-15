@@ -9,6 +9,7 @@
     <li><a href="/icons">Icons</a>: every icon, searchable</li>
     <li><a href="/icons/demo">Icon</a>: the component's cases</li>
     <li><a href="/button">Button and IconButton</a>: every variant, tone and state</li>
+    <li><a href="/tag">Tag, IconTag and Choice</a>: every variant, status, size and state</li>
   </ul>
 </main>
 
