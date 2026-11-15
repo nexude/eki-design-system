@@ -39,6 +39,13 @@ describe('icon export', () => {
     expect(sets.sort()).toEqual(['dots', 'dots-vertical', 'grip-horizontal', 'grip-vertical']);
   });
 
+  it('modules hold markup only: no line breaks or text between elements', () => {
+    // On a Windows checkout the SVGs have CRLF; a stray \r inside an icon is a
+    // text node that ends up in its parent's textContent
+    const bad = [...icons.values()].filter((i) => /[\r\n]|>\s+</.test(i.svg + (i.s ?? '')));
+    expect(bad.map((i) => i.name)).toEqual([]);
+  });
+
   it('spins loader-2 only', () => {
     expect([...icons.values()].filter((i) => i.spin).map((i) => i.name)).toEqual(['loader-2']);
   });

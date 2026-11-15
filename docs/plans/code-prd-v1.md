@@ -352,6 +352,8 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-15:** `@nexude/eds@0.2.0` published (Eki), tagged `v0.2.0`. Second Brain icon swap started (#349). Found that 0.2.0's `iconElement` can't be imported without Svelte; 0.2.1 adds `@nexude/eds/dom` (branch `fix/dom-entry`).
+
 - **2026-11-15, Icon built** (`feat/icon`): 3429 icons exported from Figma, one module each, `Icon` + `iconElement()` + `icon.css`, demo pages, 28 unit tests and 12 Playwright checks in Light and Dark. Conventions §2 sizes are now `s | m | l` (I1). Package 0.2.0, not published.
 
 - **2026-11-15:** Second Brain breakpoint 640 → 600 px merged (#347 → PR #348, `b4bd337`), A9 done. Step 6 started: Icon plan written (`code-icon-v1.md`, I1–I12). Found: Conventions §2 says `size="sm|md|lg"` while `tokens.css` uses `data-size="s|m|l"` (I1). Eki: I1–I12 as recommended, "proceed".
