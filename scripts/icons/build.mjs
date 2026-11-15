@@ -23,7 +23,9 @@ export function parse(svg) {
     viewBox: tag.match(/viewBox="([^"]+)"/)[1],
     body: svg
       .slice(svg.indexOf(tag) + tag.length, svg.lastIndexOf('</svg>'))
-      .replace(/\n/g, '')
+      // A Windows checkout has CRLF: drop every line break, or the \r
+      // becomes a text node inside the icon (and in textContent)
+      .replace(/\r?\n\s*/g, '')
       .trim()
   };
 }

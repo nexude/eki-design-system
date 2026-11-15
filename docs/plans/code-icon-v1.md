@@ -85,3 +85,5 @@ Built on `feat/icon` as planned. Package version 0.2.0; not published yet.
 **Next:** publish 0.2.0 (you), then the Second Brain icon PR (I12).
 
 **Fix, 0.2.1 (2026-11-15):** 0.2.0 exported `iconElement` only from the root entry, which also loads `Icon.svelte`, so code that can't load `.svelte` files (Second Brain's DOM tests, plain Node) couldn't import it. 0.2.1 adds `@nexude/eds/dom` (`iconElement` and the types, no Svelte). A test checks that its import graph never reaches a `.svelte` file. Found while starting the Second Brain icon swap (I12).
+
+**Also fixed in 0.2.1:** the icon build stripped `\n` but not `\r`. On a Windows checkout the SVGs have CRLF line endings, so every module in 0.2.0 carries stray `\r` text nodes between its paths. They draw nothing, but they show up in `textContent`, which broke Second Brain's callout menu tests. The build now drops every line break, and an export test checks that modules hold markup only.
