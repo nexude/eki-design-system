@@ -1,13 +1,19 @@
 <script lang="ts">
   // Demo-only: a page frame with the D4 switches (theme, size, brand) on a
   // stage element, so a component page can show every mode. Not exported.
-  import type { Snippet } from 'svelte';
+  import { onMount, type Snippet } from 'svelte';
 
   let { title, intro, children }: { title: string; intro?: Snippet; children: Snippet } = $props();
 
   let theme = $state<'system' | 'light' | 'dark'>('system');
   let size = $state<'' | 's' | 'm' | 'l'>('');
   let brand = $state<'instrument' | 'timeless'>('instrument');
+
+  // Playwright waits for this: server-rendered buttons look ready before
+  // their click handlers are attached
+  onMount(() => {
+    document.documentElement.dataset.hydrated = 'true';
+  });
 </script>
 
 <svelte:head><title>{title} · EDS</title></svelte:head>

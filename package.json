@@ -1,6 +1,6 @@
 {
   "name": "@nexude/eds",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Eki Design System: tokens and Svelte components",
   "license": "UNLICENSED",
   "type": "module",
@@ -54,6 +54,7 @@
     "./tokens.css": "./dist/styles/tokens.css",
     "./fonts.css": "./dist/styles/fonts.css",
     "./icon.css": "./dist/styles/icon.css",
+    "./button.css": "./dist/styles/button.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

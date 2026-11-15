@@ -8,6 +8,7 @@
     <li><a href="/tokens">Tokens</a>: every variable, mode, text style and shadow</li>
     <li><a href="/icons">Icons</a>: every icon, searchable</li>
     <li><a href="/icons/demo">Icon</a>: the component's cases</li>
+    <li><a href="/button">Button and IconButton</a>: every variant, tone and state</li>
   </ul>
 </main>
 
