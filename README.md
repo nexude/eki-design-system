@@ -35,7 +35,7 @@ Every EDS icon is its own module, so an app bundles only the ones it imports:
 <!-- 16 px, announced as "Done" -->
 ```
 
-Outside Svelte, `iconElement(check, { size, label })` returns the same `<svg>`; load `@nexude/eds/icon.css` once for its styles.
+Outside Svelte, `iconElement(check, { size, label })` from `@nexude/eds/dom` returns the same `<svg>`; load `@nexude/eds/icon.css` once for its styles. `@nexude/eds/dom` never loads a `.svelte` file, so plain-DOM code, Node and test runners without the Svelte plugin can import it.
 
 - **Size** follows `Icon/Size` (16 / 24 / 32) and the line `Icon/Stroke` (1 / 1 / 2 px), from the `size` prop or the nearest `data-size`.
 - **Colour** is `currentColor`: set `color` to a `Graphic/*` token.
