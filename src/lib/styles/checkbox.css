@@ -1,0 +1,224 @@
+/* EDS Checkbox and RadioButton (code ListItem plan §7). Used by
+   Checkbox.svelte, RadioButton.svelte, ListItem.svelte and plain markup:
+     <label class="eds-checkbox" data-size="m">
+       <span class="eds-checkbox__box">
+         <input class="eds-checkbox__input" type="checkbox" />
+         <span class="eds-checkbox__layer"></span>
+         <span class="eds-checkbox__check"><svg class="eds-icon" data-size="m">…</svg></span>
+         <span class="eds-checkbox__minus"><svg class="eds-icon" data-size="m">…</svg></span>
+       </span>
+       <span class="eds-checkbox__text"><span class="eds-checkbox__label">Label</span></span>
+     </label>
+   A radio is the same with `eds-radio` on the label, `type="radio"` and a
+   `<span class="eds-checkbox__dot">` instead of the icons.
+   Colours and states: Conventions §4. The box is a fixed 24 px at both sizes;
+   the row is Component/Height (C2, C3). */
+
+.eds-checkbox {
+  --eds-checkbox-text-size: var(--text-size-body-s);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  /* M: Component/Padding-Y around the box (40 px row); S: none (24 px row) */
+  padding-block: max(0px, calc((var(--component-height) - var(--space-24)) / 2));
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--eds-checkbox-text-size);
+  line-height: 1.2;
+  text-transform: uppercase;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Label/S at M, Label/XS at S */
+.eds-checkbox[data-size='s'] {
+  --eds-checkbox-text-size: var(--text-size-body-xs);
+}
+/* Long and To-do: Body/S, sentence case, wraps (M only) */
+.eds-checkbox[data-format='long'],
+.eds-checkbox[data-format='todo'] {
+  display: flex;
+  max-width: 100%;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+/* The box: the input itself, drawn (appearance: none), under its marks */
+.eds-checkbox__box {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: var(--space-24);
+  height: var(--space-24);
+}
+.eds-checkbox__box > * {
+  grid-area: 1 / 1;
+}
+.eds-checkbox__input {
+  --eds-checkbox-fill: var(--color-surface-raised);
+  --eds-checkbox-border: var(--color-border-input);
+  --eds-checkbox-border-width: var(--component-stroke);
+  --eds-checkbox-border-shadow: inset 0 0 0 var(--eds-checkbox-border-width)
+    var(--eds-checkbox-border);
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--component-radius);
+  background: var(--eds-checkbox-fill);
+  box-shadow: var(--eds-checkbox-border-shadow);
+  cursor: inherit;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+.eds-checkbox__input:checked,
+.eds-checkbox__input:indeterminate {
+  --eds-checkbox-fill: var(--color-surface-inverse);
+  --eds-checkbox-border: transparent;
+}
+/* The marks: M icons (24 px) at both sizes, as Figma's S box */
+.eds-checkbox__check,
+.eds-checkbox__minus {
+  display: grid;
+  place-self: center;
+  color: var(--color-graphic-inverse);
+  pointer-events: none;
+  visibility: hidden;
+}
+.eds-checkbox__input:checked:not(:indeterminate) ~ .eds-checkbox__check,
+.eds-checkbox__input:indeterminate ~ .eds-checkbox__minus {
+  visibility: visible;
+}
+
+/* Radio: a circle; selected = a 2 px Border/Contrast ring and a 12 px dot */
+.eds-radio .eds-checkbox__input,
+.eds-checkbox__input[type='radio'] {
+  border-radius: var(--radius-full);
+}
+.eds-checkbox__input[type='radio']:checked {
+  --eds-checkbox-fill: transparent;
+  --eds-checkbox-border: var(--color-border-contrast);
+  --eds-checkbox-border-width: var(--component-stroke-selected);
+}
+.eds-checkbox__dot {
+  place-self: center;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-inverse);
+  pointer-events: none;
+  visibility: hidden;
+}
+.eds-checkbox__input:checked ~ .eds-checkbox__dot {
+  visibility: visible;
+}
+
+/* State layer (§4): on a checked box (Graphic/Inverse) or radio (Graphic/Primary) */
+.eds-checkbox__layer {
+  border-radius: inherit;
+  background: var(--color-graphic-inverse);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+.eds-checkbox__input[type='radio'] ~ .eds-checkbox__layer {
+  border-radius: var(--radius-full);
+  background: var(--color-graphic-primary);
+}
+
+/* Hover (the whole label): unchecked changes its border, checked adds the
+   state layer. No pressed state (border model). */
+@media (hover: hover) {
+  .eds-checkbox:hover .eds-checkbox__input:not(:checked, :indeterminate, :disabled) {
+    --eds-checkbox-border: var(--color-border-strong);
+  }
+  .eds-checkbox:hover
+    .eds-checkbox__input:is(:checked, :indeterminate):not(:disabled)
+    ~ .eds-checkbox__layer {
+    opacity: var(--opacity-hover);
+  }
+}
+
+/* Focus (§4): the outset two-tone ring around the box, keyboard only */
+.eds-checkbox__input:focus-visible {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow:
+    var(--eds-checkbox-border-shadow),
+    0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* Label and description */
+.eds-checkbox__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--space-24);
+}
+.eds-checkbox__description {
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  text-transform: none;
+}
+/* Show label off: hidden, still the accessible name */
+.eds-checkbox__text[data-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* To-do: a checked item is struck through in Text/Secondary */
+.eds-checkbox[data-format='todo']:has(.eds-checkbox__input:checked) .eds-checkbox__label {
+  color: var(--color-text-secondary);
+  text-decoration: line-through;
+}
+
+/* Hit area (§5): S rows (24 px) grow to 44 px tall, without changing the
+   drawn size; M rows get 0. Under the content, so the input and the text
+   take the pointer where they are */
+.eds-checkbox::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: min(0px, calc((var(--component-height) - 44px) / 2)) 0;
+}
+
+/* Disabled */
+.eds-checkbox:has(.eds-checkbox__input:disabled) {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.eds-checkbox:has(.eds-checkbox__input:disabled) .eds-checkbox__description {
+  color: var(--color-text-disabled);
+}
+.eds-checkbox__input:disabled {
+  --eds-checkbox-fill: transparent;
+  --eds-checkbox-border: var(--color-border-disabled);
+}
+.eds-checkbox__input:disabled:is(:checked, :indeterminate):not([type='radio']) {
+  --eds-checkbox-fill: var(--color-surface-disabled-strong);
+  --eds-checkbox-border: transparent;
+}
+.eds-checkbox__input:disabled ~ .eds-checkbox__check,
+.eds-checkbox__input:disabled ~ .eds-checkbox__minus {
+  color: var(--color-graphic-disabled);
+}
+.eds-checkbox__input:disabled ~ .eds-checkbox__dot {
+  background: var(--color-surface-disabled-strong);
+}
+.eds-checkbox__input[type='radio']:disabled:checked {
+  --eds-checkbox-border: var(--color-border-disabled);
+}

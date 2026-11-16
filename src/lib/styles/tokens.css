@@ -386,7 +386,13 @@
   --component-padding-x: var(--space-4);
   --component-padding-y: var(--space-4);
   --component-gap: var(--space-4);
+  --component-radius: var(--radius-0);
+  --component-stroke: 1px;
+  --component-stroke-selected: 2px;
   --icon-size: var(--space-16);
+  --icon-stroke: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
 }
 [data-size="m"] {
   --component-height: var(--space-40);
@@ -406,10 +412,13 @@
   --component-padding-x: var(--space-16);
   --component-padding-y: var(--space-12);
   --component-gap: var(--space-12);
+  --component-radius: var(--radius-0);
   --component-stroke: 2px;
   --component-stroke-selected: 4px;
   --icon-size: var(--space-32);
   --icon-stroke: 2px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
 }
 
 @media (min-width: 1024px) {

@@ -52,6 +52,10 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 `<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly>` (a joined pick-one group) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default). The props, semantics and decisions are in [`docs/plans/code-tag-v1.md`](docs/plans/code-tag-v1.md); the demo shows every variant at `/tag`.
 
+### Lists and controls
+
+`<ListItem label labelCase icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). The props, semantics and decisions are in [`docs/plans/code-listitem-v1.md`](docs/plans/code-listitem-v1.md); the demos are at `/list-item`, `/checkbox` and `/switch`.
+
 ## Working on it
 
 | Command                           | What it does                                 |

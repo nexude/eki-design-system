@@ -1,0 +1,176 @@
+// ListItem in a real browser (code ListItem plan L1, L5, L8–L12, C11),
+// against /list-item.
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/list-item');
+  await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+});
+
+const token = (page: Page, name: string, prop = 'background-color') =>
+  page.evaluate(
+    ([name, prop]) => {
+      const probe = document.createElement('div');
+      probe.style.setProperty(prop, `var(--${name})`);
+      document.querySelector('.stage')!.append(probe);
+      const value = getComputedStyle(probe).getPropertyValue(prop);
+      probe.remove();
+      return value;
+    },
+    [name, prop]
+  );
+const style = (l: Locator, prop: string, pseudo?: string) =>
+  l.evaluate((e, [prop, pseudo]) => getComputedStyle(e, pseudo || null).getPropertyValue(prop), [
+    prop,
+    pseudo ?? ''
+  ] as const);
+const box = async (l: Locator) => (await l.boundingBox())!;
+const row = (page: Page, size: string, label: string) =>
+  page.locator(`#size-${size} .eds-list-item`).filter({
+    has: page.locator('.eds-list-item__label', { hasText: new RegExp(`^${label}$`, 'i') })
+  });
+
+test('rows are min 40 / 56 px and hug; the action and controls keep them (L2, F3)', async ({
+  page
+}) => {
+  for (const [size, px] of [
+    ['m', 40],
+    ['l', 56]
+  ] as const) {
+    for (const label of ['None', 'Chevron', 'Value', 'Action', 'Switch', 'Checkbox', 'Radio'])
+      expect(Math.round((await box(row(page, size, label))).height), label).toBe(px);
+    expect((await box(row(page, size, 'Description'))).height).toBeGreaterThan(px);
+  }
+  // The action: IconButton S in M rows, M in L rows, 8 px from the end
+  for (const [size, px] of [
+    ['m', 24],
+    ['l', 40]
+  ] as const) {
+    const r = await box(row(page, size, 'Action'));
+    const a = await box(row(page, size, 'Action').locator('.eds-list-item__action'));
+    expect(Math.round(a.height)).toBe(px);
+    expect(Math.round(r.x + r.width - (a.x + a.width))).toBe(8);
+  }
+});
+
+test('padding-x: Component/Padding-X at M, Space/12 at L on the row and the label', async ({
+  page
+}) => {
+  for (const [size, px] of [
+    ['m', '8px'],
+    ['l', '12px']
+  ] as const) {
+    const r = row(page, size, 'Chevron');
+    const target = r.locator('.eds-list-item__target');
+    expect(await style(target, 'padding-inline-start')).toBe(px);
+    expect(await style(target, 'padding-inline-end')).toBe(px);
+    expect(await style(r.locator('.eds-list-item__text'), 'padding-inline-start')).toBe(px);
+  }
+});
+
+test('end padding: wider on L control rows and Static Value rows, as Figma', async ({ page }) => {
+  const end = (size: string, label: string) =>
+    style(row(page, size, label).locator('.eds-list-item__target'), 'padding-inline-end');
+  for (const label of ['Switch', 'Checkbox', 'Radio']) {
+    expect(await end('m', label), label).toBe('8px');
+    expect(await end('l', label), label).toBe('16px');
+  }
+  expect(await end('m', 'Static value')).toBe('12px');
+  expect(await end('l', 'Static value')).toBe('16px');
+  expect(await end('m', 'Static tag')).toBe('8px');
+  expect(await end('l', 'Static tag')).toBe('12px');
+});
+
+test('the label case: uppercase by default, asTyped as typed (L1)', async ({ page }) => {
+  const label = (r: Locator) => r.locator('.eds-list-item__label');
+  expect(await style(label(row(page, 'm', 'None')), 'text-transform')).toBe('uppercase');
+  expect(await style(label(row(page, 'm', 'Action')), 'text-transform')).toBe('none');
+});
+
+test('colours per state follow the tokens (§4)', async ({ page }) => {
+  const label = (r: Locator) => r.locator('.eds-list-item__label');
+  expect(await style(label(row(page, 'm', 'None')), 'color')).toBe(
+    await token(page, 'color-text-primary', 'color')
+  );
+  expect(await style(label(row(page, 'm', 'Danger')), 'color')).toBe(
+    await token(page, 'color-text-danger', 'color')
+  );
+  expect(await style(label(row(page, 'm', 'Static')), 'color')).toBe(
+    await token(page, 'color-text-secondary', 'color')
+  );
+  expect(await style(label(row(page, 'm', 'Disabled')), 'color')).toBe(
+    await token(page, 'color-text-disabled', 'color')
+  );
+  expect(await style(row(page, 'm', 'Value').locator('.eds-list-item__chevron'), 'color')).toBe(
+    await token(page, 'color-graphic-primary', 'color')
+  );
+  const selected = row(page, 'm', 'Selected');
+  expect(await style(label(selected), 'font-weight')).toBe('700');
+  const bar = selected.locator('.eds-list-item__target');
+  expect(await style(bar, 'width', '::after')).toBe('2px');
+  expect(await style(bar, 'background-color', '::after')).toBe(
+    await token(page, 'color-surface-inverse')
+  );
+});
+
+test('hover and pressed: the state layer on interactive rows only (L11)', async ({ page }) => {
+  const target = (label: string) => row(page, 'm', label).locator('.eds-list-item__target');
+  await target('None').hover();
+  await expect.poll(() => style(target('None'), 'opacity', '::before')).toBe('0.08');
+  await page.mouse.down();
+  await expect.poll(() => style(target('None'), 'opacity', '::before')).toBe('0.12');
+  await page.mouse.up();
+  await target('Static').hover();
+  expect(await style(target('Static'), 'opacity', '::before')).toBe('0');
+  // Hovering the action hovers only the action (L5)
+  await row(page, 'm', 'Action').locator('.eds-list-item__action').hover();
+  expect(await style(target('Action'), 'opacity', '::before')).toBe('0');
+});
+
+test('selecting keeps the label width (L9)', async ({ page }) => {
+  const tabs = page.locator('#tabs .eds-list-item__label');
+  const widths = async () => Promise.all((await tabs.all()).map(async (t) => (await box(t)).width));
+  const before = await widths();
+  await page.locator('#tabs .eds-list-item__target').first().click();
+  await expect(page.locator('#tabs .eds-list-item').first()).toHaveAttribute('data-selected');
+  expect(await widths()).toEqual(before);
+});
+
+test('focus: the inset ring on the row, also for a control row (L12, C11)', async ({ page }) => {
+  const ring = await token(page, 'color-border-focus', 'color');
+  const t = row(page, 'm', 'None').locator('.eds-list-item__target');
+  await t.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(t).toBeFocused();
+  expect(await style(t, 'box-shadow')).toContain(`${ring} 0px 0px 0px 2px inset`);
+
+  const sw = page.locator('#notifications').getByRole('switch');
+  await sw.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(sw).toBeFocused();
+  expect(await style(page.locator('#notifications'), 'box-shadow')).toContain(ring);
+  expect(await style(sw, 'outline-style')).toBe('none');
+});
+
+test('behaviour: control rows toggle anywhere; the action closes without navigating', async ({
+  page
+}) => {
+  await page.locator('#notifications').click({ position: { x: 20, y: 20 } });
+  await page.getByText('Weekly digest').click();
+  await page.locator('#settings').getByText('Suomi').click();
+  await expect(page.locator('#settings-value')).toHaveText(
+    'Notifications off, digest on, language fi'
+  );
+  await page.getByRole('button', { name: 'Close Inbox' }).click();
+  await expect(page.locator('#tabs .eds-list-item')).toHaveCount(2);
+  expect(new URL(page.url()).hash).toBe('');
+  await page.locator('#counter').click();
+  await expect(page.locator('#counter .eds-list-item__value')).toHaveText('1');
+});
+
+test('screenshot', async ({ page }) => {
+  await page.mouse.move(0, 0);
+  await expect(page.locator('.stage')).toHaveScreenshot('list-item-demo.png');
+});

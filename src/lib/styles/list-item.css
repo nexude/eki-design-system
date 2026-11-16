@@ -1,0 +1,247 @@
+/* EDS ListItem (code ListItem plan). Used by ListItem.svelte and plain markup:
+     <div class="eds-list-item" data-size="m">
+       <a class="eds-list-item__target" href="…">
+         <svg class="eds-icon">…</svg>
+         <span class="eds-list-item__text">
+           <span class="eds-list-item__label" data-label="Inbox">Inbox</span>
+         </span>
+         <span class="eds-list-item__trailing">…</span>
+       </a>
+     </div>
+   The target is an <a>, <button>, <label> (a control row) or <div> (Static).
+   A trailing action (data-action) is an IconButton after the target, never
+   inside it (L5). Row anatomy: Conventions §6b; states §4. */
+
+.eds-list-item {
+  /* Neutral by default */
+  --eds-list-item-label: var(--color-text-primary);
+  --eds-list-item-secondary: var(--color-text-secondary);
+  --eds-list-item-graphic: var(--color-graphic-primary);
+  --eds-list-item-layer: var(--color-graphic-primary);
+  /* Label/S and UI/S at M; Label/M and UI/M at L */
+  --eds-list-item-text-size: var(--text-size-body-s);
+  /* The trailing action: IconButton S in M rows, M in L rows */
+  --eds-list-item-action-size: var(--space-24);
+  /* Padding-X on the row and on the label block: Component/Padding-X at M,
+     Space/12 at L (Eki, 2026-11-16: L's 16 left the label too little room) */
+  --eds-list-item-padding-x: var(--component-padding-x);
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.eds-list-item[data-size='l'] {
+  --eds-list-item-text-size: var(--text-size-body-m);
+  --eds-list-item-action-size: var(--space-40);
+  --eds-list-item-padding-x: var(--space-12);
+}
+.eds-list-item[data-tone='danger'] {
+  --eds-list-item-label: var(--color-text-danger);
+  --eds-list-item-graphic: var(--color-graphic-danger);
+  --eds-list-item-layer: var(--color-graphic-danger);
+}
+/* Static: informational, Text/Secondary label (L3) */
+.eds-list-item[data-static] {
+  --eds-list-item-label: var(--color-text-secondary);
+  --eds-list-item-graphic: var(--color-graphic-secondary);
+}
+.eds-list-item[data-disabled] {
+  --eds-list-item-label: var(--color-text-disabled);
+  --eds-list-item-secondary: var(--color-text-disabled);
+  --eds-list-item-graphic: var(--color-graphic-disabled);
+}
+
+/* The target: the whole row. Hugs its content, min Component/Height,
+   Component/Padding-Y and the row's Padding-X around it (§6b). */
+.eds-list-item__target {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--component-height);
+  padding: var(--component-padding-y) var(--eds-list-item-padding-x);
+  margin: 0;
+  border: 0;
+  border-radius: var(--component-radius);
+  background: none;
+  color: var(--eds-list-item-label);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--eds-list-item-text-size);
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.eds-list-item:not([data-static]) > .eds-list-item__target {
+  cursor: pointer;
+}
+.eds-list-item[data-disabled] > .eds-list-item__target {
+  cursor: not-allowed;
+}
+/* Wider end padding on some rows, as Figma (Eki, 2026-11-16): control rows
+   at L, and Static Value rows (Space/12 at M, Space/16 at L) */
+.eds-list-item[data-size='l'][data-control] > .eds-list-item__target {
+  padding-inline-end: var(--space-16);
+}
+.eds-list-item[data-static][data-value] > .eds-list-item__target {
+  padding-inline-end: var(--space-12);
+}
+.eds-list-item[data-size='l'][data-static][data-value] > .eds-list-item__target {
+  padding-inline-end: var(--space-16);
+}
+/* Room for the action, which sits over the row's end (L5) */
+.eds-list-item[data-action] > .eds-list-item__target {
+  padding-inline-end: calc(var(--eds-list-item-action-size) + var(--space-8));
+}
+
+/* Leading icon or custom content (L7) */
+.eds-list-item__target > .eds-icon,
+.eds-list-item__start {
+  flex: none;
+  color: var(--eds-list-item-graphic);
+}
+.eds-list-item__start {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Label and description: the text block has its own Padding-X (§6b) */
+.eds-list-item__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 var(--eds-list-item-padding-x);
+}
+.eds-list-item__label {
+  display: inline-flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+/* labelCase="asTyped" (L1): content labels, such as page titles */
+.eds-list-item[data-case='as-typed'] .eds-list-item__label {
+  text-transform: none;
+}
+.eds-list-item[data-selected] .eds-list-item__label {
+  font-weight: 700;
+}
+/* Bold selected labels keep their width (Conventions §4, L9) */
+.eds-list-item__label::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+.eds-list-item__description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--eds-list-item-secondary);
+  font-weight: 400;
+}
+/* One line next to a Value or Tag (L10) */
+.eds-list-item[data-trailing-text] .eds-list-item__description {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+/* Trailing: Value, Tag, control, chevron (L4) */
+.eds-list-item__trailing {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+}
+.eds-list-item__value {
+  color: var(--eds-list-item-secondary);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.eds-list-item__chevron {
+  display: inline-flex;
+  /* The row's Graphic colour: Primary, Danger or Disabled (Eki, 2026-11-16) */
+  color: var(--eds-list-item-graphic);
+}
+.eds-list-item__trailing > .eds-checkbox__box,
+.eds-list-item__trailing > .eds-switch__track {
+  margin: 0;
+}
+
+/* The trailing action (L5): an IconButton over the row's end, 8 px in */
+.eds-list-item > .eds-list-item__action {
+  position: absolute;
+  inset-inline-end: var(--space-8);
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+}
+
+/* State layer (L11): hover and pressed on interactive rows */
+.eds-list-item__target::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--eds-list-item-layer);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .eds-list-item:not([data-static], [data-disabled]) > .eds-list-item__target:hover::before {
+    opacity: var(--opacity-hover);
+  }
+}
+.eds-list-item:not([data-static], [data-disabled]) > .eds-list-item__target:active::before {
+  opacity: var(--opacity-pressed);
+}
+
+/* Selected (L8): a 2 px Surface/Inverse bar at the start + Bold label */
+.eds-list-item[data-selected] > .eds-list-item__target::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--color-surface-inverse);
+  pointer-events: none;
+}
+
+/* Divider (L13): a full-width 1 px Border/Subtle line at the bottom */
+.eds-list-item[data-divider]::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-border-subtle);
+  pointer-events: none;
+}
+
+/* Focus (L12): the inset two-tone ring over the whole row, keyboard only.
+   A control row shows it when its input has keyboard focus, and the
+   control drops its own ring (C11). */
+.eds-list-item__target:focus-visible,
+.eds-list-item__target:has(:focus-visible) {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 var(--focus-width) var(--color-border-focus),
+    inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
+}
+.eds-list-item .eds-checkbox__input:focus-visible {
+  outline: none;
+  box-shadow: var(--eds-checkbox-border-shadow);
+}
+.eds-list-item .eds-switch__input:focus-visible {
+  outline: none;
+  box-shadow: var(--eds-switch-border-shadow);
+}
