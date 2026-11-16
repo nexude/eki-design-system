@@ -114,11 +114,9 @@ describe('Card', () => {
     const radio = screen.getByRole('radio', { name: 'Team plan' }) as HTMLInputElement;
     expect(described(radio)).toBe('€29 / month');
     expect(radio.checked).toBe(false);
-    expect(root(container).hasAttribute('data-selected')).toBe(false);
     // The hit area over the card is a label for the input
     await userEvent.click(container.querySelector('.eds-card__hit')!);
     expect(radio.checked).toBe(true);
-    expect(root(container).hasAttribute('data-selected')).toBe(true);
   });
 
   it('a checkbox card toggles from anywhere on the card (C6)', async () => {
@@ -126,7 +124,6 @@ describe('Card', () => {
     const box = screen.getByRole('checkbox', { name: 'Extras' }) as HTMLInputElement;
     await userEvent.click(container.querySelector('.eds-card__hit')!);
     expect(box.checked).toBe(true);
-    expect(root(container).hasAttribute('data-selected')).toBe(true);
     await userEvent.keyboard(' ');
     expect(box.checked).toBe(false);
   });

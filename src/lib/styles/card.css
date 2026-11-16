@@ -210,8 +210,10 @@
   opacity: var(--opacity-pressed);
 }
 
-/* Selected (C6): an inset Border/Contrast ring on Component/Stroke-Selected */
-.eds-card[data-selected]::after {
+/* Selected (C6): an inset Border/Contrast ring on Component/Stroke-Selected.
+   It follows the input's own checked state, not a prop: a radio unchecked
+   by a sibling in its group loses the ring even when `group` isn't bound. */
+.eds-card[data-interaction='selectable']:has(.eds-checkbox__input:checked)::after {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--eds-card-border-width));

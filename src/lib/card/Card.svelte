@@ -45,9 +45,9 @@
   const interaction = $derived(
     control ? 'selectable' : href !== undefined || onclick ? 'clickable' : 'static'
   );
-  const isSelected = $derived(
-    control === 'radio' ? group !== undefined && group === inputValue : !!control && checked
-  );
+  // Only the radio's initial checked state; the ring follows the input
+  // itself (card.css), so it stays right when `group` isn't bound
+  const isGroupValue = $derived(group !== undefined && group === inputValue);
   // No nested controls besides the menu on a clickable card (C14)
   const showFooter = $derived(!!footer && interaction !== 'clickable');
 
@@ -68,7 +68,6 @@
   data-surface={surface}
   data-layout={layout}
   data-interaction={interaction}
-  data-selected={isSelected ? '' : undefined}
 >
   {#if media}
     <div class="eds-card__media">{@render media()}</div>
@@ -114,7 +113,7 @@
             <ControlBox
               type="radio"
               id={inputId}
-              checked={isSelected}
+              checked={isGroupValue}
               {name}
               value={inputValue}
               onchange={radioChange}

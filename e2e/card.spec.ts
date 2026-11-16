@@ -67,6 +67,16 @@ test('surfaces and borders (F4)', async ({ page }) => {
   );
 });
 
+test('selected ring follows the input, also with an unbound group', async ({ page }) => {
+  const ring = (title: string) => style(card(page, 'm', 'raised', title), 'box-shadow', '::after');
+  expect(await ring('Selected')).toContain('inset');
+  expect(await ring('Selectable')).toBe('none');
+  // The demo grid passes group="b" without binding it, so each card keeps its own copy
+  await card(page, 'm', 'raised', 'Selectable').click({ position: { x: 20, y: 40 } });
+  await expect.poll(() => ring('Selectable')).toContain('inset');
+  expect(await ring('Selected')).toBe('none');
+});
+
 test('hover and pressed: state layer + Border/Strong on clickable cards only', async ({ page }) => {
   const strong = await token(page, 'color-border-strong', 'color');
   const clickable = card(page, 'm', 'raised', 'Clickable');
