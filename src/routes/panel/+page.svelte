@@ -1,0 +1,110 @@
+<script lang="ts">
+  // Panel (code Card and Panel plan): both surfaces, Link and Accordion,
+  // both sizes, plus the behaviour cases. Also the Playwright target
+  // (e2e/panel.spec.ts): ids are part of that test.
+  import Panel from '$lib/panel/Panel.svelte';
+  import Button from '$lib/button/Button.svelte';
+  import IconButton from '$lib/button/IconButton.svelte';
+  import type { ContainerSize } from '$lib/card/types';
+  import type { PanelSurface } from '$lib/panel/types';
+  import dotsVertical from '$lib/icons/dots-vertical.js';
+  import plus from '$lib/icons/plus.js';
+  import DemoStage from '../DemoStage.svelte';
+
+  const sizes: ContainerSize[] = ['m', 'l'];
+  const surfaces: PanelSurface[] = ['outline', 'muted'];
+  const body = 'Body: any content (text, lists, a form, a chart).';
+  let open = $state(true);
+  let draft = $state('');
+  let added = $state(0);
+</script>
+
+{#snippet menu()}
+  <IconButton icon={dotsVertical} label="More actions" variant="tertiary" tone="neutral" />
+{/snippet}
+
+<DemoStage title="Panel">
+  {#snippet intro()}
+    <p>
+      <code>&lt;Panel title="Tasks" href="/tasks"&gt;…&lt;/Panel&gt;</code>. Panels set their own
+      size (M by default), so the Size switch above doesn't change them.
+    </p>
+  {/snippet}
+
+  {#each sizes as size (size)}
+    <section id="size-{size}">
+      <h2 class="eds-text-label-s-medium">Size {size.toUpperCase()}</h2>
+      <div class="grid">
+        {#each surfaces as surface (surface)}
+          <Panel {size} {surface} title="Link" href="#link" {menu}>
+            <p>{body}</p>
+          </Panel>
+          <Panel {size} {surface} title="Accordion" collapsible {menu}>
+            <p>{body}</p>
+          </Panel>
+        {/each}
+        <Panel
+          {size}
+          title="Full"
+          href="#full"
+          tag={{ label: 'Tag' }}
+          action={{ label: 'Action', onclick: () => {} }}
+          {menu}
+        >
+          <p>{body}</p>
+          <p>A second part, spaced by the Content gap.</p>
+          {#snippet footer()}
+            <Button label="Action" variant="secondary" tone="neutral" />
+            <Button label="Action" variant="tertiary" tone="neutral" />
+          {/snippet}
+        </Panel>
+        <Panel {size} title="Folded" collapsible open={false}>
+          <p>{body}</p>
+        </Panel>
+      </div>
+    </section>
+  {/each}
+
+  <section>
+    <h2 class="eds-text-label-s-medium">Behaviour</h2>
+    <div class="grid">
+      <Panel
+        id="groceries"
+        title="Groceries"
+        surface="muted"
+        collapsible
+        bind:open
+        action={{ label: 'Add', icon: plus, onclick: () => added++ }}
+      >
+        <label class="eds-text-ui-s-regular">
+          Note <input id="draft" bind:value={draft} />
+        </label>
+      </Panel>
+      <Panel id="heading" title="Heading level 3" headingLevel={3}>
+        <p>{body}</p>
+      </Panel>
+    </div>
+    <p class="eds-text-ui-s-regular secondary" id="state">
+      Groceries {open ? 'open' : 'folded'}, added {added}, draft "{draft}"
+    </p>
+  </section>
+</DemoStage>
+
+<style>
+  section {
+    margin-top: var(--space-32);
+  }
+  .grid {
+    display: grid;
+    align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: var(--space-24);
+    margin-top: var(--space-16);
+  }
+  p {
+    margin: 0;
+  }
+  .secondary {
+    color: var(--color-text-secondary);
+  }
+</style>

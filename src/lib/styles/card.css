@@ -1,0 +1,233 @@
+/* EDS Card (code Card and Panel plan). Used by Card.svelte and plain markup:
+     <div class="eds-card" data-size="m" data-surface="raised" data-interaction="static">
+       <div class="eds-card__media"><img …></div>
+       <div class="eds-card__content">
+         <div class="eds-card__header">
+           <div class="eds-card__titles">
+             <h3 class="eds-card__title">Title</h3>
+             <p class="eds-card__description">…</p>
+           </div>
+         </div>
+         <div class="eds-card__body">…</div>
+         <div class="eds-card__footer">…</div>
+       </div>
+     </div>
+   A clickable card's title holds an <a> or <button class="eds-card__target">
+   stretched over the card (C5); a selectable card has an indicator and a
+   <label class="eds-card__hit"> over the card (C6). Anatomy: Conventions §6g. */
+
+.eds-card {
+  --eds-card-fill: var(--color-surface-raised);
+  /* At rest: Subtle when Static, Input when interactive (F4) */
+  --eds-card-border: var(--color-border-subtle);
+  --eds-card-border-width: var(--component-stroke);
+  --eds-card-padding: var(--space-16);
+  --eds-card-gap: var(--space-12);
+  --eds-card-title-size: var(--text-size-body-m);
+  --eds-card-text-size: var(--text-size-body-s);
+  /* Horizontal layout: the media column */
+  --eds-card-media-width: 120px;
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--eds-card-border-width) solid var(--eds-card-border);
+  background: var(--eds-card-fill);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--eds-card-text-size);
+  line-height: 1.2;
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+.eds-card[data-size='l'] {
+  --eds-card-padding: var(--space-24);
+  --eds-card-gap: var(--space-16);
+  --eds-card-title-size: var(--text-size-body-l);
+  --eds-card-text-size: var(--text-size-body-m);
+  --eds-card-media-width: 160px;
+}
+.eds-card[data-surface='outline'] {
+  --eds-card-fill: transparent;
+}
+.eds-card[data-surface='muted'] {
+  --eds-card-fill: var(--color-surface-foreground);
+  --eds-card-border-width: 0px;
+}
+.eds-card:not([data-interaction='static']) {
+  --eds-card-border: var(--color-border-input);
+}
+.eds-card[data-layout='horizontal'] {
+  flex-direction: row;
+}
+
+/* Media (C8): 16:9 on top, or a full-height start column */
+.eds-card__media {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-foreground);
+  color: var(--color-graphic-secondary);
+}
+.eds-card[data-layout='horizontal'] > .eds-card__media {
+  width: var(--eds-card-media-width);
+  aspect-ratio: auto;
+}
+.eds-card__media > :is(img, video, picture, svg:not(.eds-icon)) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eds-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--eds-card-gap);
+  min-width: 0;
+  padding: var(--eds-card-padding);
+}
+
+/* Header: start › titles › Tag › menu, arrow or indicator */
+.eds-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  min-width: 0;
+}
+.eds-card__start {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--color-graphic-primary);
+}
+.eds-card__titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.eds-card__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 600;
+  font-size: var(--eds-card-title-size);
+}
+.eds-card__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+.eds-card__header > .eds-tag {
+  flex: none;
+}
+.eds-card__arrow,
+.eds-card__indicator {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-graphic-primary);
+}
+.eds-card__indicator > .eds-checkbox__box {
+  margin: 0;
+}
+
+/* Body (C4): its parts get the Content gap, so they need no wrapper */
+.eds-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eds-card-gap);
+  min-width: 0;
+}
+.eds-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* Clickable (C5): the title's link or button covers the card */
+.eds-card__target {
+  all: unset;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.eds-card__target::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--eds-card-border-width));
+  z-index: 1;
+}
+/* Selectable (C6): the label covers the card */
+.eds-card__hit {
+  position: absolute;
+  inset: calc(-1 * var(--eds-card-border-width));
+  z-index: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The menu and the footer stay clickable above the hit area (C7) */
+.eds-card__menu,
+.eds-card__footer {
+  position: relative;
+  z-index: 2;
+}
+.eds-card__menu {
+  display: inline-flex;
+  flex: none;
+}
+
+/* State layer: hover and pressed on clickable cards, under the content */
+.eds-card::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--eds-card-border-width));
+  z-index: -1;
+  background: var(--color-graphic-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .eds-card[data-interaction='clickable']:hover {
+    --eds-card-border: var(--color-border-strong);
+  }
+  .eds-card[data-interaction='clickable']:hover::before {
+    opacity: var(--opacity-hover);
+  }
+}
+.eds-card[data-interaction='clickable']:has(.eds-card__target:active) {
+  --eds-card-border: var(--color-border-strong);
+}
+.eds-card[data-interaction='clickable']:has(.eds-card__target:active)::before {
+  opacity: var(--opacity-pressed);
+}
+
+/* Selected (C6): an inset Border/Contrast ring on Component/Stroke-Selected */
+.eds-card[data-selected]::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--eds-card-border-width));
+  z-index: 3;
+  box-shadow: inset 0 0 0 var(--component-stroke-selected) var(--color-border-contrast);
+  pointer-events: none;
+}
+
+/* Focus: the outset two-tone ring around the card, keyboard only. The
+   indicator drops its own ring (as ListItem's control rows). */
+.eds-card:has(.eds-card__target:focus-visible, .eds-checkbox__input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+.eds-card .eds-checkbox__input:focus-visible {
+  outline: none;
+  box-shadow: var(--eds-checkbox-border-shadow);
+}

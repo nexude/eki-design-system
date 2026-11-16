@@ -13,6 +13,8 @@
     <li><a href="/checkbox">Checkbox and RadioButton</a>: every size, format and state</li>
     <li><a href="/switch">Switch</a>: both sizes and every state</li>
     <li><a href="/list-item">ListItem</a>: every trailing part, state, tone and control row</li>
+    <li><a href="/card">Card</a>: every surface, interaction, layout and size</li>
+    <li><a href="/panel">Panel</a>: both surfaces, Link and Accordion, both sizes</li>
   </ul>
 </main>
 

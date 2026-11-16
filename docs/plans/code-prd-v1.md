@@ -157,6 +157,7 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 
 | D12, D12b | **Revised list and order accepted** (2026-11-14) |
 | D12, D12b | **Revised 2026-11-16 (Eki):** Checkbox, RadioButton and **Switch** are built with ListItem (its trailing controls), so Switch joins v1 and reverses D12's "Not Switch"; Checkbox moves up from after Card (`code-listitem-v1.md` §7) |
+| D12 | **Revised 2026-11-16 (Eki):** **Panel** joins v1 core next to Card: in Figma it's now its own component (it was `Card Type = Panel`), and both are built in one step (`code-card-panel-v1.md`) |
 | D13a, D13b | **Option B: view by view** after the token alias layer (2026-11-14) |
 | D14 | **A gate per component** for EDS issues #24–#34 (as recommended) |
 | D6 | **Revised after step 2 (2026-11-14): icons are exported from EDS Icons** via the REST images endpoint with a personal access token, not taken from `@tabler/icons` (§10b) |
@@ -353,6 +354,8 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-16:** Card and Panel step: plan `code-card-panel-v1.md` (F1–F8, C1–C15; Eki: as recommended, the Panel title stays Bold). Figma fixes done in EDS Components (Panel split clean-up, Card border rule, Usage frames). Code on `feat/card-panel`: `Card`, `Panel`, `card.css`, `panel.css`, demos `/card`, `/panel`; version 0.6.0, not yet released.
+- **2026-11-16:** 0.5.0 published by the `v0.5.0` tag run (43873042708); npm served it about 5 minutes later.
 - **2026-11-16:** ListItem step: plan `code-listitem-v1.md` (F2–F4, L1–L16, C1–C14; Eki: as recommended, plus Checkbox, RadioButton and Switch in the same step, D12 revised). Figma: ListItem got `Show chevron` and `Trailing = Action` (issue #24; the label case stays code-only). Code on `feat/listitem`: `ListItem`, `Checkbox`, `RadioButton`, `Switch`, `list-item.css`, `checkbox.css`, `switch.css`, demos `/list-item`, `/checkbox`, `/switch`; version 0.5.0, not yet released. Also fixed `tokens.css`: `[data-size="s"]` and `"l"` now re-declare every Size variable, so an S control inside an L region no longer keeps L's strokes.
 - **2026-11-16:** `@nexude/eds@0.4.0` published by the `v0.4.0` tag run (43748012943), about 6 minutes until npm served it.
 - **2026-11-15:** Tag step: plan `code-tag-v1.md` (T1–T15, Eki: as recommended). `Tag`, `IconTag` and `Choice` built on `feat/tag` with `tag.css`, demo `/tag`, 19 unit tests and 10 Playwright checks × Light / Dark; version 0.4.0, not yet released. Before that, the Figma side: IconTag, tags joined in `.Choice`, `.Choice/Segment` deprecated (`icontag-choice-v1.md`, PR #45, published by Eki).
