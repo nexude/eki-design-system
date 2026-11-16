@@ -64,11 +64,14 @@ export function buildCss({ tokens, styles } = loadTokens()) {
   };
 
   const of = (col) => [...tokens.values()].filter((t) => t.col === col && t.$type !== 'boolean' && name(t));
-  const decls = (col, mode) =>
+  // full: every variable, the default where the mode has no value of its own
+  const decls = (col, mode, full = false) =>
     of(col)
       .map((t) => {
-        const v = mode ? t.$extensions.eds.modes?.[mode] : t.$value;
-        if (mode && (v === undefined || JSON.stringify(v) === JSON.stringify(t.$value))) return null;
+        const own = mode ? t.$extensions.eds.modes?.[mode] : t.$value;
+        const v = own ?? t.$value;
+        if (mode && !full && (own === undefined || JSON.stringify(v) === JSON.stringify(t.$value)))
+          return null;
         return `  ${name(t)}: ${css(v, t)};`;
       })
       .filter(Boolean)
@@ -114,10 +117,12 @@ export function buildCss({ tokens, styles } = loadTokens()) {
   out += block('[data-brand="timeless"]', decls('brand', 'Timeless'));
   // D4c Motion
   out += media('(prefers-reduced-motion: reduce)', block(':root', decls('motion', 'Reduced'), '  '));
-  // D4d Size: M on :root; a component or region with an explicit size re-declares
-  out += block('[data-size="s"]', decls('size', 'S'));
+  // D4d Size: M on :root; a component or region with an explicit size
+  // re-declares every Size variable, so an S control inside an L region
+  // doesn't keep L's strokes
+  out += block('[data-size="s"]', decls('size', 'S', true));
   out += block('[data-size="m"]', decls('size'));
-  out += block('[data-size="l"]', decls('size', 'L'));
+  out += block('[data-size="l"]', decls('size', 'L', true));
   // D4e Responsive: Tablet from 600, Desktop from 1024 (only what differs)
   out += media('(min-width: 600px)', block(':root', respond('Tablet', 'Mobile'), '  '));
   out += media('(min-width: 1024px)', block(':root', respond('Desktop', 'Tablet'), '  '));

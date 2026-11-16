@@ -1,0 +1,182 @@
+/* EDS Switch (code ListItem plan §7). Used by Switch.svelte, ListItem.svelte
+   and plain markup:
+     <label class="eds-switch" data-size="m">
+       <span class="eds-switch__label">Dark mode</span>
+       <span class="eds-switch__track">
+         <input class="eds-switch__input" type="checkbox" role="switch" />
+         <span class="eds-switch__fill"></span>
+         <span class="eds-switch__thumb">
+           <span class="eds-switch__off"><svg class="eds-icon">…</svg></span>
+           <span class="eds-switch__on"><svg class="eds-icon">…</svg></span>
+         </span>
+         <span class="eds-switch__layer"></span>
+       </span>
+     </label>
+   Conventions §4 (Switch). The track is Component/Height high and twice as
+   wide; the thumb is half the track. */
+
+.eds-switch {
+  --eds-switch-text-size: var(--text-size-body-s);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--eds-switch-text-size);
+  line-height: 1.2;
+  text-transform: uppercase;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Label/S at M, Label/XS at S */
+.eds-switch[data-size='s'] {
+  --eds-switch-text-size: var(--text-size-body-xs);
+}
+/* Show label off: hidden, still the accessible name */
+.eds-switch__label[data-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eds-switch__track {
+  --eds-switch-border: var(--color-border-input);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  flex: none;
+  width: calc(2 * var(--component-height));
+  height: var(--component-height);
+}
+.eds-switch__track > * {
+  grid-area: 1 / 1;
+}
+/* The input is the track: Surface/Raised with the border */
+.eds-switch__input {
+  --eds-switch-border-shadow: inset 0 0 0 var(--component-stroke) var(--eds-switch-border);
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: var(--component-radius);
+  background: var(--color-surface-raised);
+  box-shadow: var(--eds-switch-border-shadow);
+  cursor: inherit;
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+.eds-switch__input:checked {
+  --eds-switch-border: var(--color-border-contrast);
+}
+/* The start half, filled when on (Figma's Space). It never carries the check. */
+.eds-switch__fill,
+.eds-switch__thumb {
+  box-sizing: border-box;
+  width: calc(50% - var(--component-stroke));
+  height: calc(100% - 2 * var(--component-stroke));
+  margin: var(--component-stroke);
+  pointer-events: none;
+}
+.eds-switch__fill {
+  justify-self: start;
+  background: var(--color-surface-inverse);
+  opacity: 0;
+  transition: opacity var(--duration-medium) var(--easing-standard);
+}
+.eds-switch__input:checked ~ .eds-switch__fill {
+  opacity: 1;
+}
+/* The thumb: at the start with an x and a divider when off, at the end
+   with a check when on */
+.eds-switch__thumb {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  background: var(--color-surface-raised);
+  box-shadow: inset calc(-1 * var(--component-stroke)) 0 0 0 var(--eds-switch-border);
+  transition:
+    translate var(--duration-medium) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
+}
+.eds-switch__thumb:dir(rtl) {
+  box-shadow: inset var(--component-stroke) 0 0 0 var(--eds-switch-border);
+}
+.eds-switch__input:checked ~ .eds-switch__thumb {
+  translate: 100% 0;
+  box-shadow: none;
+}
+.eds-switch__input:checked ~ .eds-switch__thumb:dir(rtl) {
+  translate: -100% 0;
+}
+.eds-switch__thumb > span {
+  display: grid;
+  grid-area: 1 / 1;
+  color: var(--color-graphic-primary);
+}
+.eds-switch__on,
+.eds-switch__input:checked ~ .eds-switch__thumb > .eds-switch__off {
+  visibility: hidden;
+}
+.eds-switch__input:checked ~ .eds-switch__thumb > .eds-switch__on {
+  visibility: visible;
+}
+/* Reduced motion: the thumb jumps (Conventions §4 Motion) */
+@media (prefers-reduced-motion: reduce) {
+  .eds-switch__thumb {
+    transition: none;
+  }
+}
+
+/* Hover: off changes the border; on adds a Graphic/Primary state layer */
+.eds-switch__layer {
+  border-radius: var(--component-radius);
+  background: var(--color-graphic-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .eds-switch:hover .eds-switch__input:not(:checked, :disabled) {
+    --eds-switch-border: var(--color-border-strong);
+  }
+  .eds-switch:hover .eds-switch__input:not(:checked, :disabled) ~ .eds-switch__thumb {
+    --eds-switch-border: var(--color-border-strong);
+  }
+  .eds-switch:hover .eds-switch__input:checked:not(:disabled) ~ .eds-switch__layer {
+    opacity: var(--opacity-hover);
+  }
+}
+
+/* Focus (§4): the outset two-tone ring around the track, keyboard only */
+.eds-switch__input:focus-visible {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow:
+    var(--eds-switch-border-shadow),
+    0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* Disabled */
+.eds-switch:has(.eds-switch__input:disabled) {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.eds-switch__input:disabled,
+.eds-switch__input:disabled ~ .eds-switch__thumb {
+  --eds-switch-border: var(--color-border-disabled);
+  background: transparent;
+}
+.eds-switch__input:disabled ~ .eds-switch__fill {
+  background: var(--color-surface-disabled-strong);
+}
+.eds-switch__input:disabled ~ .eds-switch__thumb > span {
+  color: var(--color-graphic-disabled);
+}

@@ -10,6 +10,9 @@
     <li><a href="/icons/demo">Icon</a>: the component's cases</li>
     <li><a href="/button">Button and IconButton</a>: every variant, tone and state</li>
     <li><a href="/tag">Tag, IconTag and Choice</a>: every variant, status, size and state</li>
+    <li><a href="/checkbox">Checkbox and RadioButton</a>: every size, format and state</li>
+    <li><a href="/switch">Switch</a>: both sizes and every state</li>
+    <li><a href="/list-item">ListItem</a>: every trailing part, state, tone and control row</li>
   </ul>
 </main>
 

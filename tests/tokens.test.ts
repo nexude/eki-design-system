@@ -69,7 +69,9 @@ describe('mode selectors (D4)', () => {
 
   it('re-declares the Size variables for data-size s, m and l', () => {
     const sizeVars = named.filter((t) => t.col === 'size').map((t) => t.$extensions.eds.css);
-    expect(block('[data-size="m"]')!.split('\n')).toHaveLength(sizeVars.length);
+    // Every size re-declares all of them, so S inside an L region doesn't keep L's strokes
+    for (const size of ['s', 'm', 'l'])
+      expect(block(`[data-size="${size}"]`)!.split('\n')).toHaveLength(sizeVars.length);
     expect(block('[data-size="s"]')).toContain('--icon-size: var(--space-16);');
     expect(block('[data-size="l"]')).toContain('--icon-stroke: 2px;');
   });
