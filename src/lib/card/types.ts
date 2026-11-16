@@ -1,0 +1,57 @@
+import type { Snippet } from 'svelte';
+import type { HTMLAttributes } from 'svelte/elements';
+import type { EdsIcon } from '../icon/types.js';
+import type { TagStatus } from '../tag/types.js';
+
+/** Card and Panel have M and L; they always set their own size */
+export type ContainerSize = 'm' | 'l';
+/** The title's heading level (C3) */
+export type HeadingLevel = 2 | 3 | 4 | 5 | 6;
+/** Figma's Surface on Card */
+export type CardSurface = 'raised' | 'outline' | 'muted';
+/** Figma's Layout: Horizontal puts the media in a start column */
+export type CardLayout = 'vertical' | 'horizontal';
+/** Figma's Interaction = Selectable: the indicator, and the whole card toggles it (C6) */
+export type CardControl = 'radio' | 'checkbox';
+
+export type CardProps = {
+  /** Required: the visible title, a heading */
+  title: string;
+  description?: string;
+  /** The start icon */
+  icon?: EdsIcon;
+  /** Other start content (an emoji); replaces `icon` (C9) */
+  start?: Snippet;
+  /** Default 'm' */
+  size?: ContainerSize;
+  /** Default 'raised' */
+  surface?: CardSurface;
+  /** Default 'vertical'. Only changes where the media goes */
+  layout?: CardLayout;
+  /** Default 3 (C3) */
+  headingLevel?: HeadingLevel;
+  /** An Informative Tag S after the title */
+  tag?: { label: string; status?: TagStatus };
+  /** The menu spot: put an overflow menu here. It stays clickable on a clickable card (C7) */
+  menu?: Snippet;
+  /** Media on top (Vertical) or in a start column (Horizontal), e.g. an <img> (C8) */
+  media?: Snippet;
+  /** Buttons at the card's size. Not on clickable cards (C14) */
+  footer?: Snippet;
+  /** The Body */
+  children?: Snippet;
+  /** Clickable: the title becomes a link stretched over the card (C5) */
+  href?: string;
+  /** Clickable: the title becomes a button stretched over the card (C5) */
+  onclick?: (event: MouseEvent) => void;
+  /** Selectable: the indicator; the whole card is its label (C6) */
+  control?: CardControl;
+  /** Bindable: checkbox cards */
+  checked?: boolean;
+  /** Bindable: radio cards, the group's selected value (selected when group === inputValue) */
+  group?: string;
+  /** Selectable: the input's name (required for radio cards) */
+  name?: string;
+  /** Selectable: the input's value (required for radio cards) */
+  inputValue?: string;
+} & Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onclick' | 'children'>;

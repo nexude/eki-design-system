@@ -1,0 +1,128 @@
+/* EDS Panel (code Card and Panel plan). Used by Panel.svelte and plain markup:
+     <section class="eds-panel" data-size="m" data-surface="outline" data-open>
+       <div class="eds-panel__header">
+         <div class="eds-panel__start" data-size="s">
+           <h2 class="eds-panel__title">Tasks</h2>
+           <a class="eds-button eds-button--icon" …>→</a>
+         </div>
+         <div class="eds-panel__end" data-size="s">Tag, Button, menu</div>
+       </div>
+       <div class="eds-panel__content">
+         <div class="eds-panel__body">…</div>
+       </div>
+     </section>
+   The header's controls are S in M panels and M in L (data-size on start
+   and end). Anatomy: the Panel page's Usage frame in Figma. */
+
+.eds-panel {
+  --eds-panel-border: var(--color-border-subtle);
+  --eds-panel-border-width: var(--component-stroke);
+  --eds-panel-divider: var(--color-border-subtle);
+  --eds-panel-fill: transparent;
+  --eds-panel-padding: var(--space-16);
+  --eds-panel-gap: var(--space-12);
+  --eds-panel-title-size: var(--text-size-body-m);
+  --eds-panel-text-size: var(--text-size-body-s);
+  /* Resolved here, at the panel's size, not the header controls' size */
+  --eds-panel-title-padding: var(--component-padding-x);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--eds-panel-border-width) solid var(--eds-panel-border);
+  background: var(--eds-panel-fill);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--eds-panel-text-size);
+  line-height: 1.2;
+}
+.eds-panel[data-size='l'] {
+  --eds-panel-padding: var(--space-24);
+  --eds-panel-gap: var(--space-16);
+  --eds-panel-title-size: var(--text-size-body-l);
+  --eds-panel-text-size: var(--text-size-body-m);
+}
+/* Muted: a filled step, no border; the divider is a Surface/Background gap */
+.eds-panel[data-surface='muted'] {
+  --eds-panel-fill: var(--color-surface-foreground);
+  --eds-panel-border-width: 0px;
+  --eds-panel-divider: var(--color-surface-background);
+}
+
+/* Header: Component/Height, 8 px in; start and end pushed apart. The
+   divider is its bottom border, outside that height (content-box), as in Figma */
+.eds-panel__header {
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: var(--component-height);
+  padding-inline: var(--space-8);
+}
+.eds-panel[data-open] > .eds-panel__header {
+  border-bottom: var(--component-stroke) solid var(--eds-panel-divider);
+}
+.eds-panel__start,
+.eds-panel__end {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.eds-panel__end {
+  flex: none;
+  gap: var(--space-8);
+}
+
+/* Title: Label/M / L Bold, uppercase, in its own Component/Padding-X box */
+.eds-panel__title {
+  min-width: 0;
+  margin: 0;
+  padding-inline: var(--eds-panel-title-padding);
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--eds-panel-title-size);
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The chevron points down; it turns 180° when open (as Accordion) */
+.eds-panel__chevron .eds-icon {
+  transition: rotate var(--duration-medium) var(--easing-standard);
+}
+.eds-panel[data-open] .eds-panel__chevron .eds-icon {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eds-panel__chevron .eds-icon {
+    transition: none;
+  }
+}
+
+.eds-panel__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eds-panel-gap);
+  min-width: 0;
+  padding: var(--eds-panel-padding);
+}
+.eds-panel__content[hidden] {
+  display: none;
+}
+/* Body (C4): its parts get the Content gap */
+.eds-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--eds-panel-gap);
+  min-width: 0;
+}
+.eds-panel__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}

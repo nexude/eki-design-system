@@ -56,6 +56,10 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 `<ListItem label labelCase icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). The props, semantics and decisions are in [`docs/plans/code-listitem-v1.md`](docs/plans/code-listitem-v1.md); the demos are at `/list-item`, `/checkbox` and `/switch`.
 
+### Containers
+
+`<Card title description icon start size surface layout headingLevel tag href onclick control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open tag action …>` with `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`. The props and decisions are in [`docs/plans/code-card-panel-v1.md`](docs/plans/code-card-panel-v1.md); the demos are at `/card` and `/panel`.
+
 ## Working on it
 
 | Command                           | What it does                                 |

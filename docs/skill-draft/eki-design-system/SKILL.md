@@ -198,9 +198,9 @@ Variables live in four layers:
     - `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L.
     - Subtle surface with a 1 px status edge: Inline start, Banner bottom, Toast top + Shadow M.
     - Props `Show title`, `Show action` (exposed Button), `Show dismiss` (IconButton). Field messages = Inline with title and dismiss off. Strong is v2.
-- **Card and Accordion (2026-11-08, Conventions §6g):**
-    - **`Card` Content:** `Surface` Raised / Outline / Muted × `Interaction` Static / Clickable (Hover / Pressed) / Selectable (Selected, Radio indicator) × `Layout` Vertical / Horizontal × `Size`. Header: icon, title UI Bold, description, Tag, menu or arrow. Body slot; footer Buttons; media.
-    - **`Card` Panel:** for dashboards. Uppercase `Label/L` Bold title + arrow + Action + menu, a divider, Body.
+- **Card, Panel and Accordion (Conventions §6g; anatomy in each component's description and Usage frame):**
+    - **`Card`:** one unit of content. `Surface` Raised / Outline / Muted × `Interaction` Static / Clickable / Selectable × `Layout` × `Size`. Title UI SemiBold. Code: `Card`.
+    - **`Panel`** (its own component since 2026-11-16): a section or dashboard tile. Uppercase Label Bold title, Link (arrow) or Accordion (chevron, `Open`), Tag, Action, menu, divider, Body. Code: `Panel`.
     - **`Accordion`:** Flush / Contained with an Items slot of `.Accordion/Item`: 16 variants (Style × Size × State), an `Open` boolean that shows the Body slot, `Focus`, start icon › title `Body/M` / `L` SemiBold (no description) › Tag › chevron (always `chevron-down` in Figma; code turns it when open).
     - Text card / Image card / Section card / LinkBox / the old Accordion no longer exist.
 - **Overlays (2026-11-08, Conventions §6h):** Raised + Border/Subtle + Shadow L on a `Surface/ModalOverlay` scrim; header bar (title UI/M Bold, close S), body slot, footer bar (Brand primary at the end).
