@@ -2,8 +2,8 @@
 // (required), '@nexude/eds/fonts.css' (optional), '@nexude/eds/icon.css' and
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
-// '@nexude/eds/panel.css' (for plain markup; the Svelte components load their
-// own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/panel.css', '@nexude/eds/menu.css' (for plain markup; the
+// Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -18,6 +18,7 @@ export { default as Switch } from './switch/Switch.svelte';
 export { default as ListItem } from './list-item/ListItem.svelte';
 export { default as Card } from './card/Card.svelte';
 export { default as Panel } from './panel/Panel.svelte';
+export { default as Menu } from './menu/Menu.svelte';
 export type {
   ChoiceOption,
   ChoiceProps,
@@ -50,5 +51,20 @@ export type {
   HeadingLevel
 } from './card/types.js';
 export type { PanelAction, PanelProps, PanelSurface } from './panel/types.js';
+export type {
+  MenuCheckbox,
+  MenuCloseReason,
+  MenuDivider,
+  MenuEntry,
+  MenuHeading,
+  MenuItem,
+  MenuLabelCase,
+  MenuPlacement,
+  MenuProps,
+  MenuSize,
+  MenuSpacer,
+  MenuStatus,
+  MenuTriggerProps
+} from './menu/types.js';
 export type { ButtonProps, ButtonTone, ButtonVariant, IconButtonProps } from './button/types.js';
 export type { EdsIcon, IconOptions, IconSize } from './icon/types.js';

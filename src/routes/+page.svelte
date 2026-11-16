@@ -15,6 +15,9 @@
     <li><a href="/list-item">ListItem</a>: every trailing part, state, tone and control row</li>
     <li><a href="/card">Card</a>: every surface, interaction, layout and size</li>
     <li><a href="/panel">Panel</a>: both surfaces, Link and Accordion, both sizes</li>
+    <li>
+      <a href="/menu">Menu</a>: actions, single and multi select, submenu, context menu, states
+    </li>
   </ul>
 </main>
 

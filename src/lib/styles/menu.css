@@ -1,0 +1,287 @@
+/* EDS Menu (code Menu plan). Used by Menu.svelte and plain markup:
+     <div class="eds-menu" data-size="m" popover="manual" role="menu">
+       <div class="eds-menu__heading">Section</div>
+       <button class="eds-menu__item" role="menuitem">
+         <svg class="eds-icon">…</svg>
+         <span class="eds-menu__text">
+           <span class="eds-menu__label">Copy link</span>
+           <span class="eds-menu__shortcut">Ctrl+C</span>
+         </span>
+       </button>
+       <div class="eds-menu__divider" role="separator"></div>
+     </div>
+   Row anatomy: Conventions §6b (shared with ListItem); states §4. Items get
+   data-tone="danger", data-case="as-typed"; the trailing check and submenu
+   chevron are .eds-menu__mark; a checkbox item has .eds-menu__box. */
+
+.eds-menu {
+  /* Row padding and the label block's padding: the label starts where a
+     heading's text starts (S 12, M 16, L 24 with no icon) */
+  --eds-menu-row-padding-x: var(--component-padding-x);
+  --eds-menu-label-padding-x: var(--component-padding-x);
+  /* Label/S and UI/S at M; a heading is one size smaller */
+  --eds-menu-text-size: var(--text-size-body-s);
+  --eds-menu-heading-size: var(--text-size-body-xs);
+  /* Each size's default width; never narrower than its trigger (C7) */
+  --eds-menu-width: 320px;
+
+  /* Reset the popover's UA styles (C4); Menu.svelte sets left / top */
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  min-width: max(var(--eds-menu-width), var(--eds-menu-trigger-width, 0px));
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: var(--component-padding-y) 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: var(--component-stroke) solid var(--color-border-input);
+  border-radius: var(--component-radius);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-m);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--eds-menu-text-size);
+  line-height: 1.2;
+  outline: none;
+  visibility: hidden;
+}
+.eds-menu[data-size='s'] {
+  --eds-menu-row-padding-x: var(--space-8);
+  --eds-menu-text-size: var(--text-size-body-xs);
+  --eds-menu-heading-size: var(--text-size-body-xxs);
+  --eds-menu-width: 240px;
+}
+/* L: Space/12 on the row and the label block, as ListItem L */
+.eds-menu[data-size='l'] {
+  --eds-menu-row-padding-x: var(--space-12);
+  --eds-menu-label-padding-x: var(--space-12);
+  --eds-menu-text-size: var(--text-size-body-m);
+  --eds-menu-heading-size: var(--text-size-body-s);
+  --eds-menu-width: 400px;
+}
+
+/* Enter: Medium, fade + Nudge from the trigger's side (C14). Reduced motion
+   sets the nudge to 0 in tokens.css, so only the fade stays. */
+.eds-menu[data-placed] {
+  visibility: visible;
+  animation: eds-menu-enter var(--duration-medium) var(--easing-enter);
+}
+.eds-menu[data-side='top'] {
+  --eds-menu-nudge: var(--motion-distance-nudge);
+}
+@keyframes eds-menu-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--eds-menu-nudge, calc(-1 * var(--motion-distance-nudge)));
+  }
+}
+
+/* Item: Component/Height, the row padding, then icon › label block › marks */
+.eds-menu__item {
+  --eds-menu-item-label: var(--color-text-primary);
+  --eds-menu-item-graphic: var(--color-graphic-primary);
+  --eds-menu-item-layer: var(--color-graphic-primary);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--component-height);
+  padding: 0 var(--eds-menu-row-padding-x);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--eds-menu-item-label);
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.eds-menu__item[data-case='as-typed'] {
+  text-transform: none;
+}
+.eds-menu__item[data-tone='danger'] {
+  --eds-menu-item-label: var(--color-text-danger);
+  --eds-menu-item-graphic: var(--color-graphic-danger);
+  --eds-menu-item-layer: var(--color-graphic-danger);
+}
+.eds-menu__item[aria-disabled='true'] {
+  --eds-menu-item-label: var(--color-text-disabled);
+  --eds-menu-item-graphic: var(--color-graphic-disabled);
+  cursor: not-allowed;
+}
+.eds-menu__item > .eds-icon,
+.eds-menu__start,
+.eds-menu__mark {
+  flex: none;
+  color: var(--eds-menu-item-graphic);
+}
+.eds-menu__start,
+.eds-menu__mark {
+  display: inline-flex;
+  align-items: center;
+}
+.eds-menu__mark[data-submenu] {
+  color: var(--color-graphic-secondary);
+}
+
+/* The label block has its own padding (§6b); the label truncates */
+.eds-menu__text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--component-gap);
+  min-width: 0;
+  padding: 0 var(--eds-menu-label-padding-x);
+}
+.eds-menu__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eds-menu__shortcut {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+  text-transform: none;
+}
+.eds-menu__item[aria-disabled='true'] .eds-menu__shortcut {
+  color: var(--color-text-disabled);
+}
+
+/* Checkbox items (multi select, M and L): a 24 px box, drawn as Checkbox's
+   (checkbox.css). An input can't sit inside a menu item, so it's a span. */
+.eds-menu__box {
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-24);
+  height: var(--space-24);
+  border-radius: var(--component-radius);
+  background: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 var(--component-stroke) var(--color-border-input);
+  color: var(--color-graphic-inverse);
+}
+.eds-menu__box[data-checked] {
+  background: var(--color-surface-inverse);
+  box-shadow: none;
+}
+.eds-menu__item[aria-disabled='true'] .eds-menu__box {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--component-stroke) var(--color-border-disabled);
+}
+.eds-menu__item[aria-disabled='true'] .eds-menu__box[data-checked] {
+  background: var(--color-surface-disabled-strong);
+  box-shadow: none;
+  color: var(--color-graphic-disabled);
+}
+/* Level 2: indented under a parent option, with a guide line */
+.eds-menu__indent {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: calc(var(--space-16) + var(--component-gap));
+}
+.eds-menu__indent::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 11px;
+  width: 1px;
+  background: var(--color-border-subtle);
+}
+
+/* State layer (§4): the highlighted item (hovered or focused, C12), and a
+   submenu's parent while the submenu is open */
+.eds-menu__item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--eds-menu-item-layer);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+.eds-menu__item:not([aria-disabled='true']):focus::before,
+.eds-menu__item[aria-expanded='true']::before {
+  opacity: var(--opacity-hover);
+}
+.eds-menu__item:not([aria-disabled='true']):active::before {
+  opacity: var(--opacity-pressed);
+}
+/* Focus: the inset two-tone ring, keyboard only */
+.eds-menu__item:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--focus-width) var(--color-border-focus),
+    inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
+}
+
+/* Heading, divider, spacer */
+.eds-menu__heading {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--component-height);
+  padding: 0 calc(var(--eds-menu-row-padding-x) + var(--eds-menu-label-padding-x));
+  color: var(--color-text-secondary);
+  font-size: var(--eds-menu-heading-size);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.eds-menu__divider,
+.eds-menu__spacer {
+  height: var(--space-8);
+}
+.eds-menu__divider {
+  display: flex;
+  align-items: center;
+}
+.eds-menu__divider::before {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-subtle);
+}
+
+/* Content states (C13): Loading, Empty, Error, centred as in Figma */
+.eds-menu__status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-12);
+  margin-block: calc(-1 * var(--component-padding-y));
+  padding: var(--space-12) var(--component-padding-x);
+  color: var(--color-text-secondary);
+}
+.eds-menu__message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--component-gap);
+  min-height: var(--space-24);
+}
+.eds-menu__status[data-status='loading'] .eds-icon {
+  animation: eds-menu-spin var(--duration-loader) var(--easing-linear) infinite;
+}
+.eds-menu__status > .eds-button {
+  width: 100%;
+}
+@keyframes eds-menu-spin {
+  to {
+    rotate: 1turn;
+  }
+}

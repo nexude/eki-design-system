@@ -60,6 +60,10 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 `<Card title description icon start size surface layout headingLevel tag href onclick control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open tag action …>` with `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`. The props and decisions are in [`docs/plans/code-card-panel-v1.md`](docs/plans/code-card-panel-v1.md); the demos are at `/card` and `/panel`.
 
+### Menus
+
+`<Menu label items size labelCase bind:open placement status onretry onclose>` from `@nexude/eds`, with a `trigger` snippet whose props you spread on a Button or IconButton (`{#snippet trigger(props)}<Button {...props} label="Actions" />{/snippet}`), or `at={{ x, y }}` for a context menu. `items` is a list of entries: items (actions, links, single-select options with `selected`, a `submenu`), `checkbox`, `heading`, `divider` and `spacer`. No library: the keyboard model and placement come from Second Brain's Menu. Plain markup uses `@nexude/eds/menu.css`. The props and decisions are in [`docs/plans/code-menu-v1.md`](docs/plans/code-menu-v1.md); the demo is at `/menu`.
+
 ## Working on it
 
 | Command                           | What it does                                 |

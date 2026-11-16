@@ -1,5 +1,5 @@
-// DOM test setup for components (jsdom). The shims are the APIs Bits UI and
-// Floating UI touch that jsdom lacks (found in the step 3 spike).
+// DOM test setup for components (jsdom): shims for browser APIs jsdom lacks
+// (first found in the step 3 spike).
 import { afterEach } from 'vitest';
 import { cleanup } from '@testing-library/svelte';
 import { configure } from '@testing-library/dom';
@@ -28,7 +28,8 @@ if (typeof document !== 'undefined') {
     document.body.innerHTML = '';
   });
 
-  // jsdom has no layout, so Floating UI's pre-positioning styles make Testing
-  // Library treat floating layers as hidden; include them in role queries.
+  // jsdom has no layout, so an overlay's pre-positioning styles (a menu is
+  // hidden until placed) make Testing Library treat it as hidden; include
+  // such layers in role queries.
   configure({ defaultHidden: true });
 }

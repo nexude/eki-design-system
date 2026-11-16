@@ -168,6 +168,9 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | S2 | **Fixed in Figma** by Eki (2026-11-15): `Space/72` → `var(--space-72)` |
 | S3 | **S variants kept and extended** (2026-11-15): Eki adjusted the dotted icons; `dots`, `dots-vertical`, `grip-horizontal` and `grip-vertical` are now sets with `Size=M` / `Size=S`, all visible (3429 components). Normal scaling doesn't work well for them, so the S drawing is used at S |
 | S4 | **As recommended** (2026-11-15): one ES module per icon; the shape is in §10d |
+| D2, D2b | **Reversed 2026-11-16 (Eki):** no Bits UI. Menu is built on Second Brain's own Menu code (`menu.ts` and its tests) ported into EDS. Dialog and Tooltip are decided in their own plans, native elements first (`<dialog>`, the Popover API). Reverses the "Go after the spike" row above (`code-menu-v1.md`) |
+| S1 | **Reversed 2026-11-16 (Eki, as recommended):** the menu closes on page scroll and resize, as Second Brain's does. Reverses the S1 row above (`code-menu-v1.md` C5) |
+| D12b | **Revised 2026-11-16 (Eki, as recommended):** Select leaves the "Menu, Select" pair and gets its own step after TextField, since it's a field and Field isn't coded (`code-menu-v1.md` C2) |
 
 **Signed off 2026-11-14.**
 
@@ -354,6 +357,8 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-16:** Menu step: plan `code-menu-v1.md` (E1–E6 checked, F1–F4, C1–C15; Eki: as recommended). D2 and D2b reversed (Eki): no Bits UI. Figma fixes F1–F4 done in EDS Components. Code on `feat/menu`: `Menu`, `menu.css`, `menu.ts` ported from Second Brain with its tests, demo `/menu`; version 0.7.0, not yet released. Select moves to its own step after TextField (C2), and S1 is reversed: the menu closes on page scroll and resize (C5).
+- **2026-11-16:** 0.6.0 published by the `v0.6.0` tag run (43932562093); npm served it about 5 minutes later.
 - **2026-11-16:** Card and Panel step: plan `code-card-panel-v1.md` (F1–F8, C1–C15; Eki: as recommended, the Panel title stays Bold). Figma fixes done in EDS Components (Panel split clean-up, Card border rule, Usage frames). Code on `feat/card-panel`: `Card`, `Panel`, `card.css`, `panel.css`, demos `/card`, `/panel`; version 0.6.0, not yet released.
 - **2026-11-16:** 0.5.0 published by the `v0.5.0` tag run (43873042708); npm served it about 5 minutes later.
 - **2026-11-16:** ListItem step: plan `code-listitem-v1.md` (F2–F4, L1–L16, C1–C14; Eki: as recommended, plus Checkbox, RadioButton and Switch in the same step, D12 revised). Figma: ListItem got `Show chevron` and `Trailing = Action` (issue #24; the label case stays code-only). Code on `feat/listitem`: `ListItem`, `Checkbox`, `RadioButton`, `Switch`, `list-item.css`, `checkbox.css`, `switch.css`, demos `/list-item`, `/checkbox`, `/switch`; version 0.5.0, not yet released. Also fixed `tokens.css`: `[data-size="s"]` and `"l"` now re-declare every Size variable, so an S control inside an L region no longer keeps L's strokes.
