@@ -65,6 +65,7 @@
     "./notification.css": "./dist/styles/notification.css",
     "./overlay.css": "./dist/styles/overlay.css",
     "./dialog.css": "./dist/styles/dialog.css",
+    "./drawer.css": "./dist/styles/drawer.css",
     "./field.css": "./dist/styles/field.css",
     "./select.css": "./dist/styles/select.css",
     "./calendar.css": "./dist/styles/calendar.css",
