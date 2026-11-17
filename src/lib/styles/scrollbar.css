@@ -3,17 +3,50 @@
    or to <html> for the page:
      <div class="eds-scroll" style="overflow: auto">…</div>
      <div class="eds-scroll" data-scroll="x" style="overflow-x: auto">…</div>
-   A 16 track with Space/4 around an 8 thumb (Border/Input). The thumb shows
-   while the area is hovered or holds focus; hovering the scrollbar adds the
-   state layer over the track. Room for it is kept, so the content doesn't
-   shift. Touch screens and forced colours keep the system's scrollbars. */
+   A 16 track with Space/4 around an 8 thumb (Border/Input). The thumb fades
+   in while the area is hovered or holds focus; hovering the scrollbar adds
+   the state layer over the track. Room for it is kept, so the content
+   doesn't shift. Touch screens and forced colours keep the system's.
+
+   Motion (Eki, 2026-11-17): the thumb fades Medium, ease-out, no delay.
+   The track's state layer waits a moment, then fades in Medium, ease-in, so
+   crossing the scrollbar quickly doesn't flash it. Browsers don't animate
+   the scrollbar's own parts or delay its :hover, so that needs the
+   `scrollbar` action (scrollbar.ts), which sets data-scrollbar on the
+   element; without it the track's hover is instant. */
+
+/* Registered, so the colours can fade on the element (browsers don't
+   animate the scrollbar's own parts) */
+@property --eds-scroll-thumb {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --eds-scroll-track {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
 
 @media (hover: hover) and (forced-colors: none) {
   .eds-scroll {
     --eds-scroll-thumb: transparent;
     --eds-scroll-track: transparent;
+    --eds-scroll-hover: color-mix(
+      in srgb,
+      var(--color-graphic-primary) calc(var(--opacity-hover) * 100%),
+      transparent
+    );
+    --eds-scroll-pressed: color-mix(
+      in srgb,
+      var(--color-graphic-primary) calc(var(--opacity-pressed) * 100%),
+      transparent
+    );
 
     scrollbar-gutter: stable;
+    transition:
+      --eds-scroll-thumb var(--duration-medium) var(--easing-enter),
+      --eds-scroll-track var(--duration-medium) var(--easing-exit);
   }
   /* Horizontal only (a strip of chips, a wide table): no room kept at the
      side, which would show as an empty 16 px column */
@@ -33,6 +66,14 @@
   .eds-scroll:focus-within {
     --eds-scroll-thumb: var(--color-border-input);
   }
+  /* The track's state layer (C6): from the `scrollbar` action, delayed and
+     faded; Pressed while the thumb is dragged */
+  .eds-scroll[data-scrollbar='hover'] {
+    --eds-scroll-track: var(--eds-scroll-hover);
+  }
+  .eds-scroll[data-scrollbar='pressed'] {
+    --eds-scroll-track: var(--eds-scroll-pressed);
+  }
 
   /* Chromium and Safari: Figma's exact sizes (C2) */
   .eds-scroll::-webkit-scrollbar {
@@ -40,21 +81,12 @@
     height: var(--space-16);
     background: var(--eds-scroll-track);
   }
-  /* The state layer over the whole track: Hover, and Pressed while the
-     thumb is dragged (C6) */
-  .eds-scroll::-webkit-scrollbar:hover {
-    --eds-scroll-track: color-mix(
-      in srgb,
-      var(--color-graphic-primary) calc(var(--opacity-hover) * 100%),
-      transparent
-    );
+  /* Without the action: the browser's own :hover, instant */
+  .eds-scroll:not([data-scrollbar])::-webkit-scrollbar:hover {
+    background: var(--eds-scroll-hover);
   }
-  .eds-scroll::-webkit-scrollbar:active {
-    --eds-scroll-track: color-mix(
-      in srgb,
-      var(--color-graphic-primary) calc(var(--opacity-pressed) * 100%),
-      transparent
-    );
+  .eds-scroll:not([data-scrollbar])::-webkit-scrollbar:active {
+    background: var(--eds-scroll-pressed);
   }
   .eds-scroll::-webkit-scrollbar-track,
   .eds-scroll::-webkit-scrollbar-corner {
@@ -76,7 +108,7 @@
   @supports not selector(::-webkit-scrollbar) {
     .eds-scroll {
       scrollbar-width: thin;
-      scrollbar-color: var(--eds-scroll-thumb) transparent;
+      scrollbar-color: var(--eds-scroll-thumb) var(--eds-scroll-track);
     }
   }
 }

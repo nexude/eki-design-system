@@ -3,6 +3,7 @@
   // both, and an area without the class to compare. Also the Playwright
   // target (e2e/scrollbar.spec.ts): ids are part of that test.
   import '$lib/styles/scrollbar.css';
+  import { scrollbar } from '$lib/scrollbar/scrollbar.js';
   import DemoStage from '../DemoStage.svelte';
 
   const rows = Array.from({ length: 30 }, (_, i) => `Row ${i + 1}`);
@@ -20,21 +21,21 @@
     <div>
       <h2 class="eds-text-label-s-medium">Vertical</h2>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div id="vertical" class="box eds-scroll" tabindex="0">
+      <div id="vertical" class="box eds-scroll" use:scrollbar tabindex="0">
         {#each rows as row (row)}<p>{row}</p>{/each}
       </div>
     </div>
     <div>
       <h2 class="eds-text-label-s-medium">Horizontal</h2>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div id="horizontal" class="strip eds-scroll" data-scroll="x" tabindex="0">
+      <div id="horizontal" class="strip eds-scroll" data-scroll="x" use:scrollbar tabindex="0">
         {#each rows as row (row)}<span>{row}</span>{/each}
       </div>
     </div>
     <div>
       <h2 class="eds-text-label-s-medium">Both</h2>
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div id="both" class="box eds-scroll" tabindex="0">
+      <div id="both" class="box eds-scroll" use:scrollbar tabindex="0">
         {#each rows as row (row)}<p class="wide">
             {row}: a long line that runs past the edge
           </p>{/each}

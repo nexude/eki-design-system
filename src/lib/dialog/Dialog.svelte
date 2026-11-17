@@ -6,6 +6,7 @@
   // button, Escape and a scrim click (not while `dirty`); an Alert only
   // through its actions, and Escape counts as Cancel. The look lives in
   // dialog.css (D1).
+  import { scrollbar } from '../scrollbar/scrollbar.js';
   import '../styles/icon.css';
   import '../styles/overlay.css';
   import '../styles/scrollbar.css';
@@ -115,7 +116,7 @@
       {/if}
     </header>
     {#if children}
-      <div class="eds-overlay__body eds-scroll" id={bodyId}>{@render children()}</div>
+      <div class="eds-overlay__body eds-scroll" id={bodyId} use:scrollbar>{@render children()}</div>
     {/if}
     {#if hasFooter}
       <footer class="eds-overlay__footer">

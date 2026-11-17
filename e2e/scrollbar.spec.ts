@@ -114,11 +114,31 @@ test('the thumb shows on hover and with focus inside: Border/Input, Space/4 arou
   const thumb = await token(page, 'color-border-input');
   await page.mouse.move(0, 0);
   expect(await at()).toEqual([raised, raised, raised]);
+  // It fades in (Medium, ease-out, no delay): part way at once, full after
   await page.mouse.move(b.x + 40, b.y + 40);
+  await page.waitForTimeout(400);
   expect(await at()).toEqual([thumb, raised, raised]);
   await page.mouse.move(0, 0);
   await box.focus();
+  await page.waitForTimeout(400);
   expect((await at())[0]).toBe(thumb);
+});
+
+test('the thumb fades with ease-out; the track waits, then eases in', async ({ page }) => {
+  const box = page.locator('#vertical');
+  const css = await box.evaluate((e) => getComputedStyle(e).transition);
+  expect(css).toContain('--eds-scroll-thumb 0.2s cubic-bezier(0, 0, 0.2, 1)');
+  expect(css).toContain('--eds-scroll-track 0.2s cubic-bezier(0.4, 0, 1, 1)');
+  // Crossing the scrollbar quickly never shows its hover
+  const b = (await box.boundingBox())!;
+  const raised = await token(page, 'color-surface-raised');
+  await page.mouse.move(b.x + b.width - 60, b.y + 200);
+  await page.mouse.move(b.x + b.width - 9, b.y + 200);
+  await page.waitForTimeout(40);
+  await page.mouse.move(b.x + b.width + 30, b.y + 200);
+  await page.waitForTimeout(300);
+  await expect(box).toHaveAttribute('data-scrollbar', 'rest');
+  expect((await pixels(page, box, [[-9, 200]]))[0]).toBe(raised);
 });
 
 test('the scrollbar: hover lays the state layer over the track, dragging Pressed', async ({
@@ -131,11 +151,17 @@ test('the scrollbar: hover lays the state layer over the track, dragging Pressed
   const x = b.x + b.width - 9;
   const raised = await token(page, 'color-surface-raised');
   await page.mouse.move(x, b.y + 200);
+  // Nothing yet: the hover waits SCROLLBAR_HOVER_DELAY
+  await expect(box).toHaveAttribute('data-scrollbar', 'rest');
+  await expect(box).toHaveAttribute('data-scrollbar', 'hover');
+  await page.waitForTimeout(300);
   const hovered = (await pixels(page, box, [[-9, 200]]))[0];
   expect(near(hovered, hover), `${hovered} ≈ ${hover}`).toBe(true);
   expect(hovered).not.toBe(raised);
   await page.mouse.move(x, b.y + 20);
   await page.mouse.down();
+  await expect(box).toHaveAttribute('data-scrollbar', 'pressed');
+  await page.waitForTimeout(300);
   const down = (await pixels(page, box, [[-9, 200]]))[0];
   expect(near(down, pressed), `${down} ≈ ${pressed}`).toBe(true);
   expect(down).not.toBe(hovered);
@@ -148,6 +174,7 @@ test('EDS overlays scroll with it, with no extra room in the body', async ({ pag
   await page.getByRole('button', { name: 'Long content', exact: true }).click();
   const body = page.locator('#long .eds-overlay__body');
   await expect(body).toHaveClass(/eds-scroll/);
+  await expect(body).toHaveAttribute('data-scrollbar', 'rest');
   expect(await scrollbarSize(body)).toEqual({ v: 16, h: 0 });
   expect(await body.evaluate((e) => getComputedStyle(e).scrollbarGutter)).toBe('auto');
 });

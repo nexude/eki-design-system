@@ -5,6 +5,7 @@
   // aria-activedescendant. Rows are Menu's (menu.css), in the top layer
   // right below the field, at least as wide as it. Closes on a press
   // outside, page scroll and resize, like Menu.
+  import { scrollbar } from '../scrollbar/scrollbar.js';
   import '../styles/icon.css';
   import '../styles/menu.css';
   import '../styles/scrollbar.css';
@@ -174,6 +175,7 @@
   bind:this={listEl}
   {id}
   class="eds-menu eds-select__list eds-scroll"
+  use:scrollbar
   data-size={size}
   data-placed={pos ? '' : undefined}
   popover="manual"

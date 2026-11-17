@@ -23,6 +23,7 @@ export { default as Notification } from './notification/Notification.svelte';
 export { default as Toaster } from './notification/Toaster.svelte';
 export { toast, dismissToast } from './notification/toast.svelte.js';
 export { default as Dialog } from './dialog/Dialog.svelte';
+export { scrollbar, SCROLLBAR_HOVER_DELAY } from './scrollbar/scrollbar.js';
 export { default as Drawer } from './drawer/Drawer.svelte';
 export { default as CommandPalette } from './command-palette/CommandPalette.svelte';
 export { default as TextField } from './field/TextField.svelte';
