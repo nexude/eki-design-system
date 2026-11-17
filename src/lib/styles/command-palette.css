@@ -1,0 +1,172 @@
+/* EDS CommandPalette (code overlays plan C10–C18; Conventions §6h), on
+   overlay.css with Menu's rows (menu.css). Used by CommandPalette.svelte:
+     <dialog class="eds-overlay eds-palette" data-size="m" aria-label="…">
+       <div class="eds-overlay__panel eds-palette__panel">
+         <div class="eds-palette__input">search icon › input role=combobox › Esc key</div>
+         <div class="eds-palette__results">
+           <div class="eds-palette__list" role="listbox">
+             groups of .eds-menu__heading + .eds-menu__item role=option, .eds-menu__divider
+           </div>
+           (or .eds-palette__state: Loading / Empty / Error)
+         </div>
+         <div class="eds-palette__footer">key hints</div>
+       </div>
+     </dialog>
+   Open it with showModal(). Top centre, 15 % of the screen from the top. */
+
+.eds-palette {
+  --eds-palette-width: 560px;
+  --eds-palette-top: 15vh;
+  --eds-palette-query-size: var(--text-size-body-l);
+  /* Menu's M rows */
+  --eds-menu-row-padding-x: var(--component-padding-x);
+  --eds-menu-label-padding-x: var(--component-padding-x);
+  --eds-menu-text-size: var(--text-size-body-s);
+  --eds-menu-heading-size: var(--text-size-body-xs);
+  /* Enter Slow, exit Medium (C18); the scrim follows */
+  --eds-overlay-enter: var(--duration-slow);
+  --eds-overlay-exit: var(--duration-medium);
+
+  width: min(var(--eds-palette-width), calc(100% - 2 * var(--space-16)));
+  margin: var(--eds-palette-top) auto auto;
+
+  /* Exit: Medium, fade. Enter timing is on [open] */
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) var(--easing-exit),
+    scale var(--duration-medium) var(--easing-exit),
+    display var(--duration-medium) allow-discrete,
+    overlay var(--duration-medium) allow-discrete;
+}
+/* L: Menu's L rows, the query one step up */
+.eds-palette[data-size='l'] {
+  --eds-palette-width: 720px;
+  --eds-palette-query-size: var(--text-size-body-xl);
+  --eds-menu-row-padding-x: var(--space-12);
+  --eds-menu-label-padding-x: var(--space-12);
+  --eds-menu-text-size: var(--text-size-body-m);
+  --eds-menu-heading-size: var(--text-size-body-s);
+}
+
+/* Enter: Slow, fade + Scale/Enter (Reduced motion: Scale/Enter is 1) */
+.eds-palette[open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--easing-enter);
+}
+@starting-style {
+  .eds-palette[open] {
+    opacity: 0;
+    scale: var(--motion-scale-enter);
+  }
+}
+
+/* The input row and the footer stay; the results scroll */
+.eds-palette__panel {
+  max-height: calc(100dvh - var(--eds-palette-top) - var(--space-16));
+  font-size: var(--eds-menu-text-size);
+  line-height: 1.2;
+}
+
+/* The input row: the icon as far from the sides as from the top and
+   bottom (the field's padding), then the query (UI/L, UI/XL at L), Esc */
+.eds-palette__input {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--component-gap);
+  padding: var(--component-padding-x);
+  border-bottom: var(--component-stroke) solid var(--color-border-subtle);
+  color: var(--color-graphic-secondary);
+}
+.eds-palette__input > .eds-icon {
+  flex: none;
+}
+.eds-palette__query {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--eds-palette-query-size);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.eds-palette__query::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+.eds-palette__key {
+  display: inline-flex;
+  flex: none;
+}
+
+.eds-palette__results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.eds-palette__list {
+  padding-block: var(--space-8);
+}
+.eds-palette__list .eds-menu__item {
+  cursor: pointer;
+}
+/* The active result: the hover state layer (Figma's Hover) */
+.eds-palette__list .eds-menu__item[data-active]:not([aria-disabled='true'])::before {
+  opacity: var(--opacity-hover);
+}
+.eds-palette__list .eds-menu__item:not([aria-disabled='true']):active::before {
+  opacity: var(--opacity-pressed);
+}
+
+/* Loading, Empty, Error: centred, Space/24 padding, Space/8 apart */
+.eds-palette__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+.eds-palette__message {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--text-size-body-m);
+  font-weight: 400;
+}
+.eds-palette__state:not([data-status='loading']) .eds-palette__message {
+  color: var(--color-text-primary);
+}
+.eds-palette__hint {
+  font-size: var(--text-size-body-s);
+}
+.eds-palette__state[data-status='loading'] .eds-icon {
+  animation: eds-menu-spin var(--duration-loader) var(--easing-linear) infinite;
+}
+
+/* Key hints: Tags S as keys, UI/XS labels */
+.eds-palette__footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8);
+  border-top: var(--component-stroke) solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-size-body-xs);
+}
+.eds-palette__hint-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
