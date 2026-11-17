@@ -10,13 +10,16 @@ const KINDS = [
   { kind: 'text-area', validates: true },
   { kind: 'search-input', validates: false },
   { kind: 'password-input', validates: true },
-  { kind: 'number-input', validates: true }
+  { kind: 'number-input', validates: true },
+  { kind: 'select', validates: true },
+  { kind: 'phone-input', validates: true }
 ];
 /** Inputs with buttons inside, and the state that shows them */
 const WITH_BUTTONS = [
   { kind: 'search-input', state: 'filled' },
   { kind: 'password-input', state: 'enabled' },
-  { kind: 'number-input', state: 'enabled' }
+  { kind: 'number-input', state: 'enabled' },
+  { kind: 'select', state: 'filled' }
 ];
 const SIZES = [
   { size: 'm', height: 40, stroke: 1, selected: 2, pad: 12 },

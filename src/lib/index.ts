@@ -3,7 +3,7 @@
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
 // '@nexude/eds/panel.css', '@nexude/eds/menu.css', '@nexude/eds/notification.css',
-// '@nexude/eds/dialog.css', '@nexude/eds/field.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/dialog.css', '@nexude/eds/field.css', '@nexude/eds/select.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -29,6 +29,9 @@ export { default as SearchInput } from './field/SearchInput.svelte';
 export { default as PasswordInput } from './field/PasswordInput.svelte';
 export { default as NumberInput } from './field/NumberInput.svelte';
 export { parseNumber, formatNumber } from './field/number.js';
+export { default as PhoneInput } from './field/PhoneInput.svelte';
+export { toE164, fromE164 } from './field/phone.js';
+export { default as Select } from './select/Select.svelte';
 export { trackModality } from './field/modality.js';
 export type {
   ChoiceOption,
@@ -100,10 +103,12 @@ export type {
   FieldSize,
   NumberInputProps,
   PasswordInputProps,
+  PhoneInputProps,
   SearchInputProps,
   TextAreaProps,
   TextFieldProps,
   TextFieldType
 } from './field/types.js';
+export type { SelectOption, SelectProps } from './select/types.js';
 export type { ButtonProps, ButtonTone, ButtonVariant, IconButtonProps } from './button/types.js';
 export type { EdsIcon, IconOptions, IconSize } from './icon/types.js';

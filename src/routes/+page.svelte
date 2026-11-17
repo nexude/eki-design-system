@@ -27,6 +27,9 @@
     <li>
       <a href="/inputs">Inputs</a>: every field input side by side at M and L, in each state
     </li>
+    <li>
+      <a href="/select">Select</a>: single, multiple with tags, a long list, in a dialog; PhoneInput
+    </li>
   </ul>
 </main>
 

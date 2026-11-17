@@ -90,3 +90,16 @@ export type NumberInputProps = FieldProps & {
   decreaseLabel?: string;
   increaseLabel?: string;
 } & Omit<HTMLInputAttributes, InputOwned | 'min' | 'max' | 'step'>;
+
+export type PhoneInputProps = FieldProps & {
+  /** Bindable: E.164 (+358401234567), '' when empty */
+  value?: string;
+  /** Bindable: ISO 3166-1 alpha-2. Default 'FI' */
+  country?: string;
+  /** Only these countries in the list (ISO codes) */
+  countries?: string[];
+  /** For the country names. Default: <html lang>, else the browser's */
+  locale?: string;
+  /** The country picker's name. Default "Country code" */
+  countryLabel?: string;
+} & Omit<HTMLInputAttributes, InputOwned | 'autocomplete'>;

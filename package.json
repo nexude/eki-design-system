@@ -65,6 +65,7 @@
     "./notification.css": "./dist/styles/notification.css",
     "./dialog.css": "./dist/styles/dialog.css",
     "./field.css": "./dist/styles/field.css",
+    "./select.css": "./dist/styles/select.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

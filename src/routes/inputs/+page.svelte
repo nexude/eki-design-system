@@ -7,6 +7,8 @@
   import SearchInput from '$lib/field/SearchInput.svelte';
   import PasswordInput from '$lib/field/PasswordInput.svelte';
   import NumberInput from '$lib/field/NumberInput.svelte';
+  import PhoneInput from '$lib/field/PhoneInput.svelte';
+  import Select from '$lib/select/Select.svelte';
   import type { FieldSize } from '$lib/field/types';
   import DemoStage from '../DemoStage.svelte';
 
@@ -16,6 +18,10 @@
   let notes = $state('');
   let query = $state('');
   let price = $state<number | null>(12.5);
+  const cities = ['Helsinki', 'Tampere', 'Turku', 'Oulu', 'Jyväskylä'].map((c) => ({
+    value: c.toLowerCase(),
+    label: c
+  }));
 </script>
 
 <DemoStage title="Inputs">
@@ -163,6 +169,80 @@
         />
         <NumberInput {size} label="Guests" value={4} success="Room for 4." data-state="success" />
         <NumberInput {size} label="Quantity" placeholder="0" disabled data-state="disabled" />
+      </div>
+
+      <h3 class="eds-text-ui-s-medium">Select</h3>
+      <div class="grid" data-kind="select">
+        <Select
+          {size}
+          label="City"
+          options={cities}
+          placeholder="Placeholder"
+          data-state="enabled"
+        />
+        <Select
+          {size}
+          label="Cities"
+          options={cities}
+          multiple
+          value={['helsinki', 'tampere', 'turku', 'oulu']}
+          clearable
+          required
+          description="Pick any."
+          data-state="filled"
+        />
+        <Select
+          {size}
+          label="City"
+          options={cities}
+          placeholder="Placeholder"
+          error="Select an option."
+          data-state="error"
+        />
+        <Select
+          {size}
+          label="City"
+          options={cities}
+          value="oulu"
+          success="Ships there."
+          data-state="success"
+        />
+        <Select
+          {size}
+          label="City"
+          options={cities}
+          placeholder="Placeholder"
+          disabled
+          data-state="disabled"
+        />
+      </div>
+
+      <h3 class="eds-text-ui-s-medium">PhoneInput</h3>
+      <div class="grid" data-kind="phone-input">
+        <PhoneInput {size} label="Phone" placeholder="40 123 4567" data-state="enabled" />
+        <PhoneInput
+          {size}
+          label="Phone"
+          required
+          value="+358401234567"
+          description="For delivery updates."
+          data-state="filled"
+        />
+        <PhoneInput
+          {size}
+          label="Phone"
+          value="+3584"
+          error="Enter the whole number."
+          data-state="error"
+        />
+        <PhoneInput
+          {size}
+          label="Phone"
+          value="+46701234567"
+          success="Verified."
+          data-state="success"
+        />
+        <PhoneInput {size} label="Phone" placeholder="40 123 4567" disabled data-state="disabled" />
       </div>
     </section>
   {/each}
