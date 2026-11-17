@@ -230,22 +230,23 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 | `Description` | `UI/S Regular` | `UI/M Regular` | `Text/Secondary` | `Description`, `Show description` |
 
 - Order: Label › Field › Message › Description, gaps `Space/4`, default width 320 (Fill in forms). `Show description` is **off by default** (Eki, 2026-11-07).
-- Disabled: every text in `Text/Disabled`, field without fill, `Border/DisabledStrong`, no Focus layer.
+- Disabled: every text in `Text/Disabled`, field without fill, `Border/Disabled`, no Focus layer.
 - A value the user can't change is text, not an input (label above, value below).
-- **Fields with buttons are split** (Eki, 2026-11-07, after the Astryx Date Input): `Field` (no border; `Surface/Raised` fill at rest) › **`Input`** (the text, its own full border in the state colour, its own `Focus` ring) › trailing **buttons** (IconButton Tertiary Neutral, S in M fields / M in L fields, **fixed 40 / 56 square**, border top / right / bottom in `Border/Input`, `Border/Danger` with Danger, `Border/DisabledStrong` + the IconButton's Disabled state when disabled). Each button is its own focus stop; clicking the input or the button can do the same thing (DateInput opens the calendar either way). PhoneInput's country code is a leading segment with its own border, hover state layer and `Focus country code` ring. Hover / Editing / Open apply to the `Input` only.
-- **Decorative icons** (search, chevron) sit inside the `Input` on `Icon/Size` one step down (an explicit Size mode on the icon), `Graphic/Secondary` / `Graphic/Disabled`.
+- **Buttons sit inside the field** (Eki, 2026-11-17; replaces the 2026-11-07 split fields): one bordered `Input` holds the `Text`, any decorative icon, then the buttons: IconButton Tertiary Neutral **one size down** (S in M fields, M in L), no borders of their own, `Space/8` from the end (NumberInput's two steppers sit together in `Buttons`). Each button is its own focus stop; clicking the text or the button can do the same thing (DateInput opens the calendar either way). PhoneInput's country code is still a leading segment with its own border, hover state layer and `Focus country code` ring. Hover / Editing / Open apply to the `Input`; in code, Editing follows the text control's focus, so a focused button shows only its own ring.
+- **Decorative icons** (search, chevron, PhoneInput's chevron) sit inside the `Input` on `Icon/Size` one step down (an explicit Size mode on the icon), `Graphic/Secondary` / `Graphic/Disabled`.
+- **Code (2026-11-17, `code-inputs-v1.md`):** one shared layer (`field.css` + a private `Field`) under every input. Props: `label`, `hasLabel`, `required`, `description`, `error` / `success` (message strings: `error` sets `aria-invalid`), `size` M / L (default M, never inherited), `disabled`; other attributes go to the control. Inputs fill their container. The message comes first in `aria-describedby`, then the description; no live role (focus the first invalid field on submit). The keyboard-only ring comes from `data-modality` on `<html>` (`trackModality`, installed by the first field).
 - **Per input** (all on this anatomy, 2026-11-06):
 
   | Input | Variants | Its own parts |
   |---|---|---|
   | TextField | 14 | none: the reference |
   | TextArea | 14 | field 120 / 160 px, `Padding-Y`, wraps; `Footer` row with `Description` + optional `Counter` |
-  | SearchInput | 8 (no `Invalid` / `Success`) | search icon at the end of the `Input`, separate `Clear` button (`Show clear`); label off by default |
-  | PasswordInput | 14 | separate show / hide button, exposed (swap its icon to `eye-off`); value dots by default |
-  | NumberInput | 14 | `Show unit` / `Unit` suffix, separate − / + buttons (`Show steppers`); placeholder 0 |
-  | DateInput | 14 | separate calendar button (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
+  | SearchInput | 8 (no `Invalid` / `Success`) | search icon, then a `Clear` button (`Show clear`) inside the `Input`; label off by default |
+  | PasswordInput | 14 | a show / hide button inside, exposed (swap its icon to `eye-off`); value dots by default |
+  | NumberInput | 14 | `Show unit` / `Unit` suffix, − / + buttons inside (`Show steppers`); placeholder 0 |
+  | DateInput | 14 | a calendar button inside (both it and the input open the calendar); placeholder `d.m.yyyy`; opens `Calendar` (Surface Raised, same Size) below the field |
   | PhoneInput | 14 | `Country code` button segment (own border, hover, `Focus country code`) + the number `Input` |
-  | Select | 14 (`State` Open instead of Editing) | `Show overflow` (Tag) and chevron in the `Input`, separate `Clear`, `Show tags` (`.Select/Tags`, §6i), the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
+  | Select | 14 (`State` Open instead of Editing) | `Show overflow` (Tag), the chevron and `Clear` in the `Input`, `Show tags` (`.Select/Tags`, §6i), the `.Select menu` in Open: **absolute, right below the field, covers what's under it** (`Show menu`). No leading icon. |
   | SelectionGroup | 6 (`Type` Checkbox / Radio × `Direction`, M; `Type` Tag Horizontal × `Size` M / S); `Invalid` is a boolean | `Options` (2–5 Checkbox / RadioButton, `Show option 3–5`) instead of a field; Tag: an `Items` slot (§6i) |
 
   | FileInput | 20 (sparse: `Type` Button: Enabled / Disabled; Dropzone: Enabled / Hover / Drag over / Disabled) | Button (Secondary Brand, Choose file) + `Selection` text, or a dashed Dropzone (Drag files here or browse); `Files` list of exposed `.FileItem` rows (Uploading / Uploaded / Error) |

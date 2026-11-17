@@ -1,6 +1,6 @@
 # Inputs (Figma check + code), v1
 
-**Status:** Plan, 2026-11-17. On `feat/inputs`. Code PRD step 6: TextField and Select lead the Next group (D12, D12b). Eki: "all the input fields next, all of them (except fieldset) in the same go, to keep the consistency". Waiting for Eki's "proceed" on §2 and §3.
+**Status:** Built, 2026-11-17. On `feat/inputs`, five commits. Code PRD step 6: TextField and Select lead the Next group (D12, D12b). Eki: "all the input fields next, all of them (except fieldset) in the same go, to keep the consistency", then "Proceed" (all as recommended, one PR at the end), and two calls during the build (§6). No PR yet.
 
 **Goal:** ship every input on the shared field anatomy (Conventions §6) in `@nexude/eds`, built together so they share one field layer, one set of prop names and one look: TextField, TextArea, SearchInput, PasswordInput, NumberInput, PhoneInput, DateInput (with Calendar), Select (with its tags), SelectionGroup and FileInput. FieldSet stays out. Second Brain's `PropertyField`, `DateField`, `SelectMenu`, `Checkbox` and `Radio` can then retire, view by view (D13b).
 
@@ -132,3 +132,21 @@ Nothing else needs changing: the sets agree on defaults, names and tokens.
 ## 6. Log
 
 - **2026-11-17:** plan written. Dialog merged (#51). Figma read: 11 input sets (+ `.Calendar/Day`, `.Select/Tags`, `.FileItem`), all default to M / Enabled / valid; found F1. No modality tracker in code yet.
+- **2026-11-17, found while building:**
+  - **Buttons in split fields had two sizes in Figma:** Password, Number and Date used IconButton M / L (24 / 32 icons), Search's and Select's Clear used S / M (16 / 24), as Conventions §6 says. **Eki: one size down**, and Eki moved NumberInput M's steppers inside the field (Enabled and Hover) and asked for the same everywhere. Asked about Search and Select's Clear: **move them inside too.**
+  - **Disabled fields use `Border/Disabled`** in Figma, not `Border/DisabledStrong` as Conventions said; Conventions fixed.
+  - **The hidden-label prop is `hasLabel`** (Checkbox already uses it), not the planned `hideLabel`.
+- **2026-11-17, Figma (EDS Components):**
+  - **NumberInput** (`17454:17183`, all 14): `Input` fills the field; `Text` (placeholder, value, unit; `Space/4`) › `Buttons` (Decrease, Increase: IconButton S / M, no borders); padding `Space/12` / `Component/Padding-X` start, `Space/8` end. Eki's two variants normalised to the same layers (Enabled had 8 + 4 text padding, Hover 12; now 12 both).
+  - **PasswordInput** (`17453:17083`), **DateInput** (`17454:17875`), **SearchInput** (`17453:16783`) and **Select** (`13082:58266`): the same, with the single button straight in the `Input`. The Search icon and Select's chevron are one size down; Select's Clear lost a fixed 40 / 56 size override.
+  - **PhoneInput** (`17456:18630`): the country-code chevron one size down.
+  - **F1:** the 10 input descriptions rewritten (`Invalid` / `Success`, Notification Inline, buttons inside) with a "Code:" line; Calendar got its Code line.
+  - **For Eki:** publish EDS Components.
+- **2026-11-17, code** (each stage gated and committed):
+  1. `field.css`, `Field`, `modality.ts`, **TextField**; `/inputs`; `e2e/inputs.spec.ts` loops its shared checks over every input kind.
+  2. **TextArea**, **SearchInput**, **PasswordInput**, **NumberInput** (`number.ts`); `field.css` switched to buttons inside (editing follows the text control's focus).
+  3. **Select** (with tags) and **PhoneInput** (`phone.ts`: an owned dial-code table, names from `Intl.DisplayNames`, E.164) on a private `Listbox` (`listbox.ts`, Menu's rows and placement); `/select`.
+  4. **Calendar** and **DateInput** (`dates.ts`); `/date` with today fixed to 2026-11-17. The calendar footer (`Show footer`, confirm-style) isn't in v1, like ranges (C24).
+  5. **SelectionGroup** and **FileInput** (`bytes.ts`); `/file-input` with a fake upload.
+  - **Checked in the browser (Playwright, light / dark):** every input at M and L: heights, paddings, strokes, label and text sizes, borders at rest / hover / editing / Danger / Danger hover / disabled, the keyboard-only ring, the Danger message; buttons 24 / 40, borderless, 8 from the end, their focus not editing. Select's keys, typeahead, list placement and width, multiple with +N and tags, Escape inside a dialog; PhoneInput's country typeahead and E.164; DateInput typing, the popover and its keys; the Calendar's views, paging and looks; FileInput's button, rows and dropzone states; SelectionGroup's spacing. Full suite: 302 checks.
+  - **Tests:** 214 unit tests in all (field, inputs, number, select + phone + listbox, dates, group + file).
