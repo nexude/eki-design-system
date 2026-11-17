@@ -64,6 +64,10 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 `<Menu label items size labelCase bind:open placement status onretry onclose>` from `@nexude/eds`, with a `trigger` snippet whose props you spread on a Button or IconButton (`{#snippet trigger(props)}<Button {...props} label="Actions" />{/snippet}`), or `at={{ x, y }}` for a context menu. `items` is a list of entries: items (actions, links, single-select options with `selected`, a `submenu`), `checkbox`, `heading`, `divider` and `spacer`. No library: the keyboard model and placement come from Second Brain's Menu. Plain markup uses `@nexude/eds/menu.css`. The props and decisions are in [`docs/plans/code-menu-v1.md`](docs/plans/code-menu-v1.md); the demo is at `/menu`.
 
+### Notifications
+
+`<Notification type status size title text action ondismiss>` from `@nexude/eds` (or a `children` snippet for rich text): Inline in content, Banner at the top of a page or section. Toasts: put one `<Toaster />` in the root layout and call `toast({ status, title, text, action, duration })` from anywhere; `dismissToast(id)` hides one. An app with a bottom nav sets `--eds-toaster-inset-bottom`. Plain markup uses `@nexude/eds/notification.css`. The props and decisions are in [`docs/plans/code-notification-v1.md`](docs/plans/code-notification-v1.md); the demo is at `/notification`.
+
 ## Working on it
 
 | Command                           | What it does                                 |

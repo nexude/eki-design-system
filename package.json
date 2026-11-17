@@ -62,6 +62,7 @@
     "./card.css": "./dist/styles/card.css",
     "./panel.css": "./dist/styles/panel.css",
     "./menu.css": "./dist/styles/menu.css",
+    "./notification.css": "./dist/styles/notification.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

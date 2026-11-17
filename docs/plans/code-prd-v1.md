@@ -170,6 +170,7 @@ Second Brain moves over in two stages: tokens first (an alias layer, so nothing 
 | S4 | **As recommended** (2026-11-15): one ES module per icon; the shape is in §10d |
 | D2, D2b | **Reversed 2026-11-16 (Eki):** no Bits UI. Menu is built on Second Brain's own Menu code (`menu.ts` and its tests) ported into EDS. Dialog and Tooltip are decided in their own plans, native elements first (`<dialog>`, the Popover API). Reverses the "Go after the spike" row above (`code-menu-v1.md`) |
 | S1 | **Reversed 2026-11-16 (Eki, as recommended):** the menu closes on page scroll and resize, as Second Brain's does. Reverses the S1 row above (`code-menu-v1.md` C5) |
+| Notification | **Revised 2026-11-17 (Eki, as recommended):** one `Notification` in code too (`type` inline / banner / toast) plus `Toaster` + `toast()`. Reverses the "three in code" note in `notification-v1.md` (2026-11-08) (`code-notification-v1.md` C1) |
 | D12b | **Revised 2026-11-16 (Eki, as recommended):** Select leaves the "Menu, Select" pair and gets its own step after TextField, since it's a field and Field isn't coded (`code-menu-v1.md` C2) |
 
 **Signed off 2026-11-14.**
@@ -357,6 +358,7 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-17:** Notification step: plan `code-notification-v1.md` (F1–F3, C1–C13; Eki: as recommended, the title stays SemiBold). Figma: L content padding and the description. Code on `feat/notification`: `Notification`, `Toaster`, `toast()` / `dismissToast()`, `notification.css`, demo `/notification`; in 0.7.0 with Menu, not yet released. CI for the Menu merge (#49) passed.
 - **2026-11-16:** Menu step: plan `code-menu-v1.md` (E1–E6 checked, F1–F4, C1–C15; Eki: as recommended). D2 and D2b reversed (Eki): no Bits UI. Figma fixes F1–F4 done in EDS Components. Code on `feat/menu`: `Menu`, `menu.css`, `menu.ts` ported from Second Brain with its tests, demo `/menu`; version 0.7.0, not yet released. Select moves to its own step after TextField (C2), and S1 is reversed: the menu closes on page scroll and resize (C5).
 - **2026-11-16:** 0.6.0 published by the `v0.6.0` tag run (43932562093); npm served it about 5 minutes later.
 - **2026-11-16:** Card and Panel step: plan `code-card-panel-v1.md` (F1–F8, C1–C15; Eki: as recommended, the Panel title stays Bold). Figma fixes done in EDS Components (Panel split clean-up, Card border rule, Usage frames). Code on `feat/card-panel`: `Card`, `Panel`, `card.css`, `panel.css`, demos `/card`, `/panel`; version 0.6.0, not yet released.

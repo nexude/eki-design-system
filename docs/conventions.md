@@ -317,9 +317,9 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
 ## 6f. Notification
 
-`Notification` (converted in place, keys kept), 2026-11-08. **One component in Figma; `InlineNotification`, `Banner` and `Toast` (+ `useToast`) in code**, sharing this look:
+`Notification` (converted in place, keys kept), 2026-11-08. **One component in Figma and in code** (`Notification` with `type`; toasts through `Toaster` + `toast()`, 2026-11-17):
 - **Axes:** `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L. Subtle only; **Strong** (solid status fills) is v2 and needs on-status text tokens first (white on `Surface/Warning` is 1.95:1).
-- **Anatomy:** a filled status icon (`Graphic/{Status}`) › `Title` (`UI/S` / `M` Bold, `Show title`) + `Text` (`UI/S` / `M`, wraps) › `Action` (an exposed Button Tertiary, `Show action`) › `Dismiss` (IconButton Tertiary, `Show dismiss`).
+- **Anatomy:** a filled status icon (`Graphic/{Status}`) › `Title` (`UI/S` / `M` SemiBold, `Show title`) + `Text` (`UI/S` / `M`, wraps); the first line is centred on the icon › `Action` (an exposed Button Tertiary, `Show action`) › `Dismiss` (IconButton Tertiary, `Show dismiss`).
 - **Surface:** `Surface/{Status}Subtle` with a 1 px `Border/{Status}` edge on `Component/Stroke`:
   - Inline: start edge.
   - Banner: bottom edge.
@@ -332,6 +332,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - Bottom end, max 5 at a time.
   - Info / Success auto-hide after 5 s; Warning / Danger stay. Pause on hover and focus.
   - Never the only place an error is shown.
+- **Code (2026-11-17):** Inline and Banner have no live role unless the app passes `role="status"` (or `"alert"` when urgent) for one that appears after load. The dismiss button exists only when there's a dismiss handler. `Toaster` is a labelled region in the top layer with a polite live list; Warning and Danger toasts are alerts. Hover or focus in the stack pauses every timer; an action also dismisses its toast. Toasts fade in from the bottom and fade out.
 
 ## 6g. Containers (Card, Panel, Accordion)
 

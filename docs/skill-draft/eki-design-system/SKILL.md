@@ -194,7 +194,7 @@ Variables live in four layers:
     - `.Tab`: `Selected` + `State`; optional icon; Count = Informative Tag S. Selected = Bold + `Graphic/Primary` indicator (`Component/Stroke-Selected`).
     - `Tabs`: Hug / Fill, a slot, `Show divider`, `Show overflow` (fade + "More tabs"; `Surface/Raised` in cards).
     - In code, Fill = `flex: 1 1 auto`, and a tab reserves its Bold width (Conventions §4, "Bold selected labels keep their width"). Tabs switch views; a `Choice` group switches modes.
-- **Notification (2026-11-08):** one component in Figma, three in code (`InlineNotification`, `Banner`, `Toast` + `useToast`).
+- **Notification (2026-11-08):** one component in Figma and in code: `Notification` (`type` inline / banner / toast), with `Toaster` + `toast()` for the toast stack, in `@nexude/eds` from 0.7.0 (`docs/plans/code-notification-v1.md`). Title SemiBold.
     - `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L.
     - Subtle surface with a 1 px status edge: Inline start, Banner bottom, Toast top + Shadow M.
     - Props `Show title`, `Show action` (exposed Button), `Show dismiss` (IconButton). Field messages = Inline with title and dismiss off. Strong is v2.

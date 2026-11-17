@@ -1,0 +1,153 @@
+/* EDS Notification and Toaster (code Notification plan). Used by
+   Notification.svelte, Toaster.svelte and plain markup:
+     <div class="eds-notification" data-type="inline" data-status="info" data-size="m">
+       <span class="eds-notification__icon"><svg class="eds-icon">…</svg></span>
+       <div class="eds-notification__content">
+         <p class="eds-notification__title">Title</p>
+         <div class="eds-notification__text">Text</div>
+       </div>
+       <!-- optional: an action Button and a dismiss IconButton, Tertiary Neutral S -->
+     </div>
+   Anatomy and statuses: Conventions §6f. Inline has its edge at the start,
+   Banner at the bottom, Toast at the top plus Shadow M. */
+
+.eds-notification {
+  --eds-notification-fill: var(--color-surface-brand-subtle);
+  --eds-notification-edge: var(--color-border-brand);
+  --eds-notification-graphic: var(--color-graphic-brand);
+  --eds-notification-padding-y: var(--space-8);
+  --eds-notification-text-size: var(--text-size-body-s);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--component-gap);
+  padding: var(--eds-notification-padding-y) var(--component-padding-x);
+  border: 0 solid var(--eds-notification-edge);
+  border-radius: var(--component-radius);
+  background: var(--eds-notification-fill);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--eds-notification-text-size);
+  line-height: 1.2;
+  text-align: start;
+}
+.eds-notification[data-size='l'] {
+  --eds-notification-padding-y: var(--space-12);
+  --eds-notification-text-size: var(--text-size-body-m);
+}
+.eds-notification[data-status='success'] {
+  --eds-notification-fill: var(--color-surface-success-subtle);
+  --eds-notification-edge: var(--color-border-success);
+  --eds-notification-graphic: var(--color-graphic-success);
+}
+.eds-notification[data-status='warning'] {
+  --eds-notification-fill: var(--color-surface-warning-subtle);
+  --eds-notification-edge: var(--color-border-warning);
+  --eds-notification-graphic: var(--color-graphic-warning);
+}
+.eds-notification[data-status='danger'] {
+  --eds-notification-fill: var(--color-surface-danger-subtle);
+  --eds-notification-edge: var(--color-border-danger);
+  --eds-notification-graphic: var(--color-graphic-danger);
+}
+
+/* One edge per type, on Component/Stroke */
+.eds-notification[data-type='inline'] {
+  border-inline-start-width: var(--component-stroke);
+}
+.eds-notification[data-type='banner'] {
+  border-bottom-width: var(--component-stroke);
+}
+.eds-notification[data-type='toast'] {
+  border-top-width: var(--component-stroke);
+  box-shadow: var(--shadow-m);
+}
+
+.eds-notification__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--eds-notification-graphic);
+}
+/* The first line is centred on the icon at both sizes (C11, F2) */
+.eds-notification__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-top: max(0px, calc((var(--icon-size) - 1.2em) / 2));
+  overflow-wrap: anywhere;
+}
+.eds-notification__title {
+  margin: 0;
+  font-weight: 600;
+}
+.eds-notification__text {
+  font-weight: 400;
+}
+.eds-notification__text :where(p) {
+  margin: 0;
+}
+.eds-notification__text :where(a) {
+  color: inherit;
+}
+.eds-notification > .eds-button {
+  flex: none;
+}
+
+/* The toast stack (C7, C8): bottom end, newest at the bottom. An app clears
+   its own bottom nav with --eds-toaster-inset-bottom. */
+.eds-toaster {
+  --eds-toaster-width: 360px;
+
+  position: fixed;
+  inset: auto;
+  inset-inline-end: calc(var(--space-16) + env(safe-area-inset-right, 0px));
+  bottom: calc(
+    var(--space-16) + var(--eds-toaster-inset-bottom, 0px) + env(safe-area-inset-bottom, 0px)
+  );
+  box-sizing: border-box;
+  width: min(var(--eds-toaster-width), calc(100vw - 2 * var(--space-16)));
+  max-height: calc(100vh - 2 * var(--space-16));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+  /* The empty stack never blocks the page under it */
+  pointer-events: none;
+}
+.eds-toaster[data-size='l'] {
+  --eds-toaster-width: 400px;
+}
+.eds-toaster__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eds-toaster__item {
+  pointer-events: auto;
+  /* Enter: Slow, fade + Nudge up from the bottom (C10) */
+  animation: eds-toast-enter var(--duration-slow) var(--easing-enter);
+}
+/* Exit: Medium, fade; Toaster removes it when the fade ends */
+.eds-toaster__item[data-leaving] {
+  animation: eds-toast-exit var(--duration-medium) var(--easing-exit) forwards;
+  pointer-events: none;
+}
+@keyframes eds-toast-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--motion-distance-nudge);
+  }
+}
+@keyframes eds-toast-exit {
+  to {
+    opacity: 0;
+  }
+}
