@@ -103,3 +103,15 @@ export type PhoneInputProps = FieldProps & {
   /** The country picker's name. Default "Country code" */
   countryLabel?: string;
 } & Omit<HTMLInputAttributes, InputOwned | 'autocomplete'>;
+
+export type SelectionGroupProps = Omit<FieldProps, 'size' | 'disabled'> & {
+  /** Figma's Type. 'radio' makes the group a radiogroup; 'tag' lays the
+   *  items out in a wrapping row. Default 'checkbox' */
+  type?: 'checkbox' | 'radio' | 'tag';
+  /** Checkbox and Radio only. Default 'vertical' */
+  direction?: 'vertical' | 'horizontal';
+  /** Disables every control inside (a disabled fieldset) */
+  disabled?: boolean;
+  /** The options: Checkboxes, RadioButtons, or Tags and Choice groups */
+  children: import('svelte').Snippet;
+};

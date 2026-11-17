@@ -3,7 +3,7 @@
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
 // '@nexude/eds/panel.css', '@nexude/eds/menu.css', '@nexude/eds/notification.css',
-// '@nexude/eds/dialog.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/dialog.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -35,6 +35,8 @@ export { default as Select } from './select/Select.svelte';
 export { default as Calendar } from './calendar/Calendar.svelte';
 export { default as DateInput } from './calendar/DateInput.svelte';
 export { parseDate, formatDate, isoWeek } from './calendar/dates.js';
+export { default as SelectionGroup } from './field/SelectionGroup.svelte';
+export { default as FileInput } from './file-input/FileInput.svelte';
 export { trackModality } from './field/modality.js';
 export type {
   ChoiceOption,
@@ -108,11 +110,13 @@ export type {
   PasswordInputProps,
   PhoneInputProps,
   SearchInputProps,
+  SelectionGroupProps,
   TextAreaProps,
   TextFieldProps,
   TextFieldType
 } from './field/types.js';
 export type { SelectOption, SelectProps } from './select/types.js';
 export type { CalendarProps, DateInputProps } from './calendar/types.js';
+export type { FileInputProps, FileItem } from './file-input/types.js';
 export type { ButtonProps, ButtonTone, ButtonVariant, IconButtonProps } from './button/types.js';
 export type { EdsIcon, IconOptions, IconSize } from './icon/types.js';

@@ -10,6 +10,11 @@
   import PhoneInput from '$lib/field/PhoneInput.svelte';
   import Select from '$lib/select/Select.svelte';
   import DateInput from '$lib/calendar/DateInput.svelte';
+  import SelectionGroup from '$lib/field/SelectionGroup.svelte';
+  import Checkbox from '$lib/checkbox/Checkbox.svelte';
+  import RadioButton from '$lib/checkbox/RadioButton.svelte';
+  import Tag from '$lib/tag/Tag.svelte';
+  import Choice from '$lib/tag/Choice.svelte';
   import type { FieldSize } from '$lib/field/types';
   import DemoStage from '../DemoStage.svelte';
 
@@ -19,6 +24,9 @@
   let notes = $state('');
   let query = $state('');
   let price = $state<number | null>(12.5);
+  let delivery = $state('home');
+  let pace = $state('steady');
+  let remote = $state(true);
   const cities = ['Helsinki', 'Tampere', 'Turku', 'Oulu', 'Jyväskylä'].map((c) => ({
     value: c.toLowerCase(),
     label: c
@@ -274,6 +282,44 @@
       </div>
     </section>
   {/each}
+
+  <section id="groups">
+    <h2 class="eds-text-label-s-medium">SelectionGroup</h2>
+    <div class="grid">
+      <SelectionGroup label="Notify me about" description="Pick any.">
+        <Checkbox label="Comments" checked />
+        <Checkbox label="Mentions" />
+        <Checkbox label="Weekly summary" />
+      </SelectionGroup>
+      <SelectionGroup
+        label="Delivery"
+        type="radio"
+        direction="horizontal"
+        required
+        error={delivery ? undefined : 'Choose one.'}
+      >
+        <RadioButton label="Home" name="delivery" value="home" bind:group={delivery} />
+        <RadioButton label="Pick-up point" name="delivery" value="pickup" bind:group={delivery} />
+      </SelectionGroup>
+      <SelectionGroup label="Filters" type="tag">
+        <Tag label="Remote" variant="selectable" bind:isSelected={remote} />
+        <Tag label="Full time" variant="selectable" />
+        <Choice
+          label="Pace"
+          bind:value={pace}
+          options={[
+            { value: 'calm', label: 'Calm' },
+            { value: 'steady', label: 'Steady' },
+            { value: 'fast', label: 'Fast' }
+          ]}
+        />
+      </SelectionGroup>
+      <SelectionGroup label="Notify me about" disabled error="Turn on notifications first.">
+        <Checkbox label="Comments" />
+        <Checkbox label="Mentions" />
+      </SelectionGroup>
+    </div>
+  </section>
 
   <section id="live">
     <h2 class="eds-text-label-s-medium">Live</h2>

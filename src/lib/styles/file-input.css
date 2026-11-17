@@ -1,0 +1,146 @@
+/* EDS FileInput (code inputs plan C19), on field.css. The file input itself
+   is visually hidden and named by the label; a Button (Secondary Brand) or
+   the dropzone opens it. Files are rows like Figma's .FileItem. */
+
+.eds-file__native,
+.eds-file__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Button: the button and the selection text */
+.eds-file__row {
+  display: flex;
+  align-items: center;
+  gap: var(--component-gap);
+  min-width: 0;
+}
+.eds-file__selection {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--eds-field-description-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dropzone: 120 / 160 tall, dashed Border/Input on Surface/Raised; hover
+   Border/Strong; drag over a 2 px Border/Contrast (twice at L) */
+.eds-file__dropzone {
+  --eds-file-zone-border: var(--eds-field-border);
+  --eds-file-zone-height: 120px;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--eds-file-zone-height);
+  margin: 0;
+  padding: var(--space-16);
+  border: var(--component-stroke) dashed var(--eds-file-zone-border);
+  border-radius: var(--component-radius);
+  background: var(--color-surface-raised);
+  color: var(--color-graphic-secondary);
+  font: inherit;
+  font-size: var(--eds-field-text-size);
+  cursor: pointer;
+}
+.eds-field[data-size='l'] .eds-file__dropzone {
+  --eds-file-zone-height: 160px;
+}
+.eds-field:not([data-invalid]) .eds-file__dropzone:not(:disabled, [data-over]):hover {
+  --eds-file-zone-border: var(--color-border-strong);
+}
+.eds-file__dropzone[data-over] {
+  --eds-file-zone-border: var(--color-border-contrast);
+
+  border-style: dashed;
+  border-width: var(--component-stroke-selected);
+}
+.eds-file__dropzone:focus-visible {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+.eds-file__dropzone:disabled {
+  background: none;
+  color: var(--color-graphic-disabled);
+  cursor: default;
+}
+.eds-file__prompt {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+.eds-file__browse {
+  color: var(--color-text-brand);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.eds-file__drop {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+.eds-file__dropzone:disabled .eds-file__prompt,
+.eds-file__dropzone:disabled .eds-file__browse {
+  color: var(--color-text-disabled);
+}
+
+/* The files: Component/Height rows on Surface/Raised */
+.eds-file__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eds-file__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--component-gap);
+  min-height: var(--component-height);
+  padding-inline-start: var(--component-padding-x);
+  background: var(--color-surface-raised);
+}
+.eds-file__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-graphic-secondary);
+}
+.eds-file__item[data-status='error'] .eds-file__icon {
+  color: var(--color-graphic-danger);
+}
+.eds-file__text {
+  display: flex;
+  flex: 1;
+  gap: var(--space-8);
+  min-width: 0;
+  font-size: var(--eds-field-description-size);
+}
+.eds-file__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eds-file__status {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+.eds-file__item[data-status='error'] .eds-file__status {
+  color: var(--color-text-danger);
+}
+.eds-file__actions {
+  display: flex;
+  flex: none;
+}

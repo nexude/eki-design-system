@@ -235,3 +235,27 @@ textarea.eds-field__native {
 .eds-field__native[inputmode='decimal'] {
   font-variant-numeric: tabular-nums;
 }
+
+/* SelectionGroup: a fieldset. A floated legend isn't drawn into the
+   border, so it becomes an ordinary flex item, spaced like a label */
+fieldset.eds-field > .eds-field__label {
+  float: inline-start;
+  width: 100%;
+}
+.eds-field__options {
+  display: flex;
+  flex-direction: column;
+}
+.eds-field__options[data-layout='horizontal'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-16);
+}
+.eds-field__options[data-layout='wrap'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.eds-field__options[data-layout='vertical'] > * {
+  align-self: flex-start;
+}

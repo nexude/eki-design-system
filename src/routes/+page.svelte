@@ -33,6 +33,9 @@
     <li>
       <a href="/date">Date</a>: DateInput (typing and the calendar popover) and an inline Calendar
     </li>
+    <li>
+      <a href="/file-input">FileInput</a>: the button and the dropzone, and a fake upload
+    </li>
   </ul>
 </main>
 
