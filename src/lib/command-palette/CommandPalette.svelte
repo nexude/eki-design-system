@@ -1,21 +1,26 @@
 <script lang="ts">
   // EDS CommandPalette (code overlays plan C10–C18): a modal at the top
-  // centre with a combobox input and a listbox of results, on the shared
-  // modal base. The app supplies `items` for the query (it filters and
-  // searches); ↑ / ↓ move the active result, wrapping; Enter runs it and
-  // closes; Escape clears the query, then closes. Rows are Menu's
-  // (menu.css); the look lives in overlay.css and command-palette.css.
+  // centre with a SearchInput as the combobox, a close button and a listbox
+  // of results, on the shared modal base. On phones it's a bottom sheet
+  // with the search at the bottom (C15). The app supplies `items` for the
+  // query (it filters and searches); ↑ / ↓ move the active result,
+  // wrapping; Enter runs it and closes; Escape clears the query, then
+  // closes. Rows are Menu's (menu.css); the look lives in overlay.css,
+  // field.css and command-palette.css.
   import '../styles/icon.css';
   import '../styles/overlay.css';
   import '../styles/menu.css';
   import '../styles/command-palette.css';
   import Icon from '../icon/Icon.svelte';
   import Tag from '../tag/Tag.svelte';
-  import search from '../icons/search.js';
+  import IconButton from '../button/IconButton.svelte';
+  import SearchInput from '../field/SearchInput.svelte';
+  import x from '../icons/x.js';
   import searchOff from '../icons/search-off.js';
   import alertCircle from '../icons/alert-circle.js';
   import loader from '../icons/loader-2.js';
   import { createModal } from '../overlay/modal.js';
+  import { createSheetDrag } from '../overlay/sheet-drag.js';
   import type {
     CommandEntry,
     CommandItem,
@@ -33,7 +38,8 @@
     status,
     labelCase = 'uppercase',
     placeholder = 'Search or type a command…',
-    label = 'Command palette',
+    label = 'Search',
+    closeLabel = 'Close',
     showFooter = true,
     messages: texts = {},
     oninput,
@@ -58,7 +64,7 @@
   const listId = `${uid}-list`;
   const optionId = (i: number) => `${uid}-option-${i}`;
   let dialog = $state<HTMLDialogElement>();
-  let input = $state<HTMLInputElement>();
+  let panel = $state<HTMLElement>();
   let list = $state<HTMLElement>();
 
   const isItem = (e: CommandEntry | undefined): e is CommandItem =>
@@ -124,14 +130,11 @@
     onclose?.(reason);
   }
 
-  // Escape clears a query first, then closes (C13)
+  // Escape clears a query first (SearchInput does that), then closes (C13)
   const modal = createModal({
     dialog: () => dialog,
-    focus: () => input,
-    onescape: () => {
-      if (value) setValue('');
-      else dismiss('escape');
-    },
+    focus: () => dialog?.querySelector<HTMLInputElement>('.eds-palette__search input'),
+    onescape: () => dismiss('escape'),
     onscrim: () => dismiss('scrim'),
     onclosed: () => {
       if (open) dismiss('escape');
@@ -140,10 +143,19 @@
 
   $effect(() => modal.sync(open));
 
-  function setValue(next: string) {
-    value = next;
-    oninput?.(next);
-  }
+  // Phones: the sheet drags down to close, as Drawer's Bottom
+  const phone = () => typeof matchMedia === 'function' && matchMedia('(max-width: 599px)').matches;
+  let dragY = $state(0);
+  let dragging = $state(false);
+  $effect(() => {
+    if (open) dragY = 0;
+  });
+  const drag = createSheetDrag({
+    enabled: phone,
+    height: () => panel?.offsetHeight ?? 1,
+    onmove: (dy, held) => ((dragY = dy), (dragging = held)),
+    onclose: () => dismiss('drag')
+  });
 
   function onkeydown(event: KeyboardEvent) {
     if (event.isComposing) return;
@@ -168,33 +180,65 @@
   bind:this={dialog}
   class={['eds-overlay eds-palette', className].filter(Boolean).join(' ')}
   data-size={size}
+  data-dragging={dragging ? '' : undefined}
+  style:--eds-palette-drag={dragY ? `${dragY}px` : undefined}
   aria-label={label}
   oncancel={modal.oncancel}
   onclose={modal.onclose}
   onpointerdown={modal.onpointerdown}
   onclick={modal.onclick}
 >
-  <div class="eds-overlay__panel eds-palette__panel">
-    <div class="eds-palette__input">
-      <Icon icon={search} />
-      <input
-        bind:this={input}
-        class="eds-palette__query"
-        type="text"
+  <div bind:this={panel} class="eds-overlay__panel eds-palette__panel">
+    <!-- Phones: a bottom sheet with a handle and a header (C15, Eki's
+         design); drags down to close. Hidden on wider screens -->
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div
+      class="eds-palette__sheet"
+      onpointerdown={drag.onpointerdown}
+      onpointermove={drag.onpointermove}
+      onpointerup={drag.onpointerup}
+      onpointercancel={drag.onpointerup}
+    >
+      <div class="eds-palette__handle" aria-hidden="true"></div>
+      <header class="eds-overlay__header">
+        <h2 class="eds-overlay__title">{label}</h2>
+        <IconButton
+          icon={x}
+          label={closeLabel}
+          variant="tertiary"
+          tone="neutral"
+          size="s"
+          onclick={() => dismiss('close')}
+        />
+      </header>
+    </div>
+
+    <div class="eds-palette__search">
+      <SearchInput
+        class="eds-palette__field"
+        {label}
+        {size}
+        {placeholder}
+        bind:value
         role="combobox"
         aria-expanded={!status && shown.length > 0}
         aria-controls={listId}
         aria-activedescendant={active >= 0 ? optionId(active) : undefined}
         aria-autocomplete="list"
-        aria-label={label}
         autocomplete="off"
         spellcheck="false"
-        {placeholder}
-        {value}
-        oninput={(e) => setValue(e.currentTarget.value)}
+        oninput={(e) => oninput?.(e.currentTarget.value)}
         {onkeydown}
       />
-      <span class="eds-palette__key" aria-hidden="true"><Tag label="Esc" size="s" /></span>
+      <IconButton
+        class="eds-palette__close"
+        icon={x}
+        label={closeLabel}
+        variant="tertiary"
+        tone="neutral"
+        {size}
+        onclick={() => dismiss('close')}
+      />
     </div>
 
     <div class="eds-palette__results" aria-live="polite" aria-busy={status === 'loading'}>

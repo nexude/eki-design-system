@@ -32,7 +32,7 @@ describe('CommandPalette', () => {
     const { container } = render(Harness, { items: entries() });
     const d = container.querySelector('dialog.eds-palette') as HTMLDialogElement;
     expect(d.open).toBe(true);
-    expect(d.getAttribute('aria-label')).toBe('Command palette');
+    expect(d.getAttribute('aria-label')).toBe('Search');
     expect(d.dataset.size).toBe('m');
     expect(document.activeElement).toBe(input());
     const list = screen.getByRole('listbox');
@@ -86,8 +86,10 @@ describe('CommandPalette', () => {
     await user.type(input(), 'aur');
     expect(oninput).toHaveBeenLastCalledWith('aur');
     expect(screen.getByTestId('value').textContent).toBe('aur');
-    await escape();
+    // The SearchInput clears on Escape and keeps the dialog open
+    await user.keyboard('{Escape}');
     expect(screen.getByTestId('value').textContent).toBe('');
+    expect(oninput).toHaveBeenLastCalledWith('');
     expect(screen.getByTestId('open').textContent).toBe('true');
     await escape();
     expect(onclose).toHaveBeenCalledWith('escape');

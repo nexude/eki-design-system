@@ -12,6 +12,7 @@
   import IconButton from '../button/IconButton.svelte';
   import x from '../icons/x.js';
   import { createModal } from '../overlay/modal.js';
+  import { createSheetDrag } from '../overlay/sheet-drag.js';
   import type { DrawerCloseReason, DrawerProps } from './types.js';
 
   // svelte-ignore custom_element_props_identifier
@@ -72,7 +73,6 @@
   // Bottom: dragging the handle or the header down moves the sheet; past a
   // third of its height, or a quick flick, it closes, else it springs back
   // (C7). Not while `dirty`
-  let drag: { id: number; y: number; t: number } | null = null;
   // How far it's pulled down, and whether a finger is still on it (no
   // transition then, so it follows the pointer)
   let dragY = $state(0);
@@ -82,27 +82,12 @@
     if (open) dragY = 0;
   });
 
-  function dragStart(event: PointerEvent) {
-    if (!bottom || dirty || event.button !== 0) return;
-    if ((event.target as Element).closest('button')) return;
-    drag = { id: event.pointerId, y: event.clientY, t: event.timeStamp };
-    dragging = true;
-    (event.currentTarget as Element).setPointerCapture(event.pointerId);
-  }
-  function dragMove(event: PointerEvent) {
-    if (!drag || event.pointerId !== drag.id) return;
-    dragY = Math.max(0, event.clientY - drag.y);
-  }
-  function dragEnd(event: PointerEvent) {
-    if (!drag || event.pointerId !== drag.id) return;
-    const speed = dragY / Math.max(1, event.timeStamp - drag.t);
-    drag = null;
-    dragging = false;
-    const height = panel?.offsetHeight ?? 1;
-    // Closing slides on from where it was let go; else it springs back
-    if (dragY > height / 3 || (dragY > 16 && speed > 0.5)) dismiss('drag');
-    else dragY = 0;
-  }
+  const drag = createSheetDrag({
+    enabled: () => bottom && !dirty,
+    height: () => panel?.offsetHeight ?? 1,
+    onmove: (dy, held) => ((dragY = dy), (dragging = held)),
+    onclose: () => dismiss('drag')
+  });
 </script>
 
 <dialog
@@ -131,19 +116,19 @@
       <div
         class="eds-drawer__handle"
         aria-hidden="true"
-        onpointerdown={dragStart}
-        onpointermove={dragMove}
-        onpointerup={dragEnd}
-        onpointercancel={dragEnd}
+        onpointerdown={drag.onpointerdown}
+        onpointermove={drag.onpointermove}
+        onpointerup={drag.onpointerup}
+        onpointercancel={drag.onpointerup}
       ></div>
     {/if}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <header
       class="eds-overlay__header"
-      onpointerdown={dragStart}
-      onpointermove={dragMove}
-      onpointerup={dragEnd}
-      onpointercancel={dragEnd}
+      onpointerdown={drag.onpointerdown}
+      onpointermove={drag.onpointermove}
+      onpointerup={drag.onpointerup}
+      onpointercancel={drag.onpointerup}
     >
       <h2 class="eds-overlay__title" id={titleId} tabindex="-1">{title}</h2>
       {#if showClose}

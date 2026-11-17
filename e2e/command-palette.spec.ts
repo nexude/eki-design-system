@@ -37,6 +37,21 @@ const openWith = async (page: Page, how: 'keys' | 'M' | 'L') => {
   return d;
 };
 const active = (d: Locator) => d.locator('[data-active] .eds-menu__label');
+const query = (d: Locator) => d.getByRole('combobox');
+/** The search row's height (with its divider), the field's x / y / width /
+ *  height in it, and the close button's gap / size / distance to the end */
+const searchRow = (d: Locator) =>
+  d.locator('.eds-palette__search').evaluate((row) => {
+    const r = row.getBoundingClientRect();
+    const f = row.querySelector('.eds-field__input')!.getBoundingClientRect();
+    const c = row.querySelector('.eds-palette__close')!.getBoundingClientRect();
+    const n = Math.round;
+    return {
+      row: n(r.height),
+      field: [n(f.x - r.x), n(f.y - r.y), n(f.width), n(f.height)],
+      close: [n(c.x - f.right), n(c.width), n(r.right - c.right)]
+    };
+  });
 
 test('M: 560 wide, 15 % from the top, centred; rows and bars as in Figma', async ({ page }) => {
   const view = page.viewportSize()!;
@@ -45,16 +60,10 @@ test('M: 560 wide, 15 % from the top, centred; rows and bars as in Figma', async
   expect(Math.round(b.width)).toBe(560);
   expect(Math.round(b.x)).toBe(Math.round((view.width - 560) / 2));
   expect(Math.round(b.y)).toBe(Math.round(view.height * 0.15));
-  // Input row: the icon 8 from every edge of the 40 row, the query UI/L
-  const row = await box(d.locator('.eds-palette__input'));
-  const icon = await box(d.locator('.eds-palette__input .eds-icon'));
-  expect([Math.round(icon.x - row.x), Math.round(icon.y - row.y), Math.round(icon.width)]).toEqual([
-    8, 8, 24
-  ]);
-  expect(Math.round(row.height)).toBe(40 + 1);
-  expect(await style(d.locator('.eds-palette__query'), 'font-size')).toBe(
-    await token(page, 'text-size-body-l', 'font-size')
-  );
+  // The search row: a SearchInput M and a close IconButton M, 8 all round
+  // and between them (Eki's header)
+  expect(await searchRow(d)).toEqual({ row: 56 + 1, field: [8, 8, 494, 40], close: [8, 40, 8] });
+  await expect(d.getByRole('button', { name: 'Close', exact: true })).toBeVisible();
   expect(Math.round((await box(d.locator('.eds-menu__item').first())).height)).toBe(40);
   expect(Math.round((await box(d.locator('.eds-palette__footer'))).height)).toBe(40 + 1);
   const panel = d.locator('.eds-palette__panel');
@@ -62,21 +71,56 @@ test('M: 560 wide, 15 % from the top, centred; rows and bars as in Figma', async
   expect(await style(d, 'background-color', '::backdrop')).toBe(
     await token(page, 'color-surface-modal-overlay')
   );
-  await expect(d.locator('.eds-palette__query')).toBeFocused();
+  await expect(query(d)).toBeFocused();
 });
 
-test('L: 720 wide, 56 rows, the icon 16 in, the query UI/XL', async ({ page }) => {
+test('L: 720 wide, 56 rows, the search row 16 all round', async ({ page }) => {
   const d = await openWith(page, 'L');
   expect(Math.round((await box(d)).width)).toBe(720);
-  const row = await box(d.locator('.eds-palette__input'));
-  const icon = await box(d.locator('.eds-palette__input .eds-icon'));
-  expect([Math.round(icon.x - row.x), Math.round(icon.y - row.y), Math.round(icon.width)]).toEqual([
-    16, 16, 32
-  ]);
+  expect(await searchRow(d)).toEqual({
+    row: 88 + 2,
+    field: [16, 16, 612, 56],
+    close: [16, 56, 16]
+  });
   expect(Math.round((await box(d.locator('.eds-menu__item').first())).height)).toBe(56);
-  expect(await style(d.locator('.eds-palette__query'), 'font-size')).toBe(
-    await token(page, 'text-size-body-xl', 'font-size')
+});
+
+test('the close button closes it', async ({ page }) => {
+  const d = await openWith(page, 'M');
+  await d.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(d).toHaveJSProperty('open', false);
+  await expect(page.locator('#state')).toHaveText('closed: close');
+});
+
+test('phones: a bottom sheet, the search at the bottom, no hints; drags down', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 760 });
+  const d = await openWith(page, 'M');
+  const b = await box(d);
+  expect([Math.round(b.x), Math.round(b.width), Math.round(b.y + b.height)]).toEqual([0, 375, 760]);
+  // Handle 16 + header 40 on top; the field fills the bottom row (no close
+  // there; the header has it); no key hints
+  const sheet = await box(d.locator('.eds-palette__sheet'));
+  expect(Math.round(sheet.height)).toBe(56);
+  await expect(d.locator('.eds-overlay__title')).toHaveText('Search');
+  const row = await box(d.locator('.eds-palette__search'));
+  const results = await box(d.locator('.eds-palette__results'));
+  expect(row.y).toBeGreaterThan(results.y);
+  expect(Math.round(row.y + row.height)).toBe(760);
+  expect(Math.round((await box(d.locator('.eds-palette__search .eds-field__input'))).width)).toBe(
+    375 - 16
   );
+  await expect(d.locator('.eds-palette__close')).toBeHidden();
+  await expect(d.locator('.eds-palette__footer')).toBeHidden();
+  await expect(query(d)).toBeFocused();
+  await expect(d).toHaveScreenshot('palette-phone.png');
+
+  const h = await box(d.locator('.eds-palette__handle'));
+  await page.mouse.move(h.x + h.width / 2, h.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(h.x + h.width / 2, h.y + b.height / 2, { steps: 10 });
+  await page.mouse.up();
+  await expect(d).toHaveJSProperty('open', false);
+  await expect(page.locator('#state')).toHaveText('closed: drag');
 });
 
 test('keys: filter, arrows wrap past disabled, Enter runs, Escape clears then closes', async ({
@@ -94,7 +138,7 @@ test('keys: filter, arrows wrap past disabled, Enter runs, Escape clears then cl
   await page.keyboard.press('ArrowDown');
   await expect(active(d)).toHaveText('Project Aurora');
   await page.keyboard.press('Escape');
-  await expect(d.locator('.eds-palette__query')).toHaveValue('');
+  await expect(query(d)).toHaveValue('');
   await expect(d).toHaveJSProperty('open', true);
   await page.keyboard.press('Escape');
   await expect(d).toHaveJSProperty('open', false);
@@ -138,11 +182,11 @@ test('Loading, Empty and Error', async ({ page }) => {
   await expect(d.getByRole('combobox')).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('narrow screens: Space/16 gutters', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 700 });
-  const d = await openWith(page, 'M');
+test('narrow screens above phones: L keeps Space/16 gutters', async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 700 });
+  const d = await openWith(page, 'L');
   const b = await box(d);
-  expect([Math.round(b.x), Math.round(b.width)]).toEqual([16, 375 - 32]);
+  expect([Math.round(b.x), Math.round(b.width)]).toEqual([16, 700 - 32]);
 });
 
 test('screenshot', async ({ page }) => {

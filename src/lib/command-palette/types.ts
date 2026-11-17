@@ -5,8 +5,9 @@ import type { MenuDivider, MenuHeading, MenuItem, MenuLabelCase } from '../menu/
 export type CommandPaletteSize = 'm' | 'l';
 /** Figma's Content besides Results: replaces the list */
 export type CommandPaletteStatus = 'loading' | 'empty' | 'error';
-/** How it closed: a result was run, Escape on an empty query, or a scrim click */
-export type CommandPaletteCloseReason = 'select' | 'escape' | 'scrim';
+/** How it closed: a result was run, Escape on an empty query, the close
+ *  button, a scrim click, or dragging the phone sheet down */
+export type CommandPaletteCloseReason = 'select' | 'escape' | 'close' | 'scrim' | 'drag';
 
 /** A result: Menu's item without submenus, selection or links. `onselect`
  *  runs it; the palette closes after */
@@ -29,8 +30,11 @@ export type CommandPaletteProps = {
   labelCase?: MenuLabelCase;
   /** The input's placeholder. Default "Search or type a command…" */
   placeholder?: string;
-  /** The palette's accessible name. Default "Command palette" */
+  /** The search field's and the palette's name, and the phone sheet's
+   *  title. Default "Search" */
   label?: string;
+  /** The close buttons' accessible name. Default "Close" */
+  closeLabel?: string;
   /** Figma's Show footer: the key hints. Default true */
   showFooter?: boolean;
   /** Texts, for translation */

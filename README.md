@@ -80,7 +80,7 @@ Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal(
 
 `<Drawer bind:open title placement width primary secondary onsubmit dirty onclose>`: `placement` `end` (default), `start` or `bottom` (the mobile sheet, which also drags down to close). `--eds-drawer-width` overrides the width, e.g. a 288 px navigation drawer.
 
-`<CommandPalette bind:open bind:value {items} {status} onclose>`: the app passes the results for the query (Menu's item shape, with headings and dividers) and filters or searches itself; `status` shows Loading, Empty or Error. It has no built-in shortcut, so bind your own:
+`<CommandPalette bind:open bind:value {items} {status} onclose>`: the app passes the results for the query (Menu's item shape, with headings and dividers) and filters or searches itself; `status` shows Loading, Empty or Error. Below 600 px it's a bottom sheet with the search at the bottom. It has no built-in shortcut, so bind your own:
 
 ```svelte
 <svelte:window
