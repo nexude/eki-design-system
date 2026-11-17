@@ -21,7 +21,7 @@ describe('Dialog', () => {
     expect(d.getAttribute('aria-labelledby')).toBe(title.id);
     expect(title.textContent).toBe('Rename page');
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
-    expect(d.querySelector('.eds-dialog__footer')).toBeNull();
+    expect(d.querySelector('.eds-overlay__footer')).toBeNull();
   });
 
   it('opens and closes with `open`; focus goes to the title, then back', async () => {

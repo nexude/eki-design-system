@@ -1,0 +1,135 @@
+/* EDS Drawer (code overlays plan C3–C9; Conventions §6h), on overlay.css.
+   Used by Drawer.svelte and plain markup:
+     <dialog class="eds-overlay eds-drawer" data-placement="end" data-width="m"
+             data-size="m" aria-labelledby="t">
+       <div class="eds-overlay__panel eds-drawer__panel">
+         <!-- Bottom only: <div class="eds-drawer__handle" aria-hidden="true"></div> -->
+         header › body › footer, as in overlay.css
+       </div>
+     </dialog>
+   Open it with showModal(). End / Start are full height and mirror in
+   right-to-left; Bottom hugs its content up to 90 % of the screen. */
+
+.eds-drawer {
+  --eds-drawer-width: 400px;
+  /* Where it slides from (C8): End from the end edge */
+  --eds-drawer-out: 100% 0;
+  /* Enter Slower, exit Slow; the scrim follows */
+  --eds-overlay-enter: var(--duration-slower);
+  --eds-overlay-exit: var(--duration-slow);
+
+  position: fixed;
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: min(var(--eds-drawer-width), calc(100% - var(--space-48)));
+  height: 100dvh;
+  margin: 0;
+
+  translate: var(--eds-drawer-out);
+  transition:
+    translate var(--duration-slow) var(--easing-exit),
+    display var(--duration-slow) allow-discrete,
+    overlay var(--duration-slow) allow-discrete;
+}
+.eds-drawer[data-width='l'] {
+  --eds-drawer-width: 560px;
+}
+.eds-drawer[data-placement='start'] {
+  --eds-drawer-out: -100% 0;
+
+  inset-inline: 0 auto;
+}
+.eds-drawer:dir(rtl) {
+  --eds-drawer-out: -100% 0;
+}
+.eds-drawer[data-placement='start']:dir(rtl) {
+  --eds-drawer-out: 100% 0;
+}
+.eds-drawer[data-placement='bottom'] {
+  --eds-drawer-out: 0 100%;
+
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+  max-height: 90dvh;
+}
+
+/* Enter: Slower, sliding in from its edge. A Bottom sheet follows the
+   finger while it's dragged (no transition then) */
+.eds-drawer[open] {
+  translate: 0 var(--eds-drawer-drag, 0px);
+  transition-duration: var(--duration-slower);
+  transition-timing-function: var(--easing-enter);
+}
+@starting-style {
+  .eds-drawer[open] {
+    translate: var(--eds-drawer-out);
+  }
+}
+.eds-drawer[data-dragging] {
+  transition: none;
+}
+
+/* Reduced motion: a fade instead of the slide */
+@media (prefers-reduced-motion: reduce) {
+  .eds-drawer {
+    --eds-drawer-out: 0 0;
+
+    opacity: 0;
+    transition-property: opacity, display, overlay;
+  }
+  .eds-drawer[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .eds-drawer[open] {
+      opacity: 0;
+    }
+  }
+}
+
+/* The panel fills the drawer; only the inner edge has the border */
+.eds-drawer__panel {
+  height: 100%;
+  max-height: inherit;
+  border: 0;
+  border-inline-start: var(--component-stroke) solid var(--color-border-subtle);
+}
+.eds-drawer[data-placement='start'] .eds-drawer__panel {
+  border-inline-start: 0;
+  border-inline-end: var(--component-stroke) solid var(--color-border-subtle);
+}
+.eds-drawer[data-placement='bottom'] .eds-drawer__panel {
+  max-height: 90dvh;
+  border-inline: 0;
+  border-top: var(--component-stroke) solid var(--color-border-subtle);
+}
+
+/* Bottom: a Space/16 handle area with a 32 × 4 Border/Input bar, then a
+   footer with one full-width primary (Space/16 each side) */
+.eds-drawer__handle {
+  flex: none;
+  height: var(--space-16);
+  cursor: grab;
+  touch-action: none;
+}
+.eds-drawer__handle::before {
+  content: '';
+  display: block;
+  width: var(--space-32);
+  height: var(--space-4);
+  margin: var(--space-8) auto 0;
+  background: var(--color-border-input);
+}
+.eds-drawer[data-placement='bottom'] .eds-overlay__header {
+  touch-action: none;
+}
+.eds-drawer[data-placement='bottom'] .eds-overlay__footer {
+  padding-inline: var(--space-16);
+}
+.eds-drawer[data-placement='bottom'] .eds-overlay__actions {
+  flex: 1;
+}
+.eds-drawer[data-placement='bottom'] .eds-drawer__primary {
+  flex: 1;
+}

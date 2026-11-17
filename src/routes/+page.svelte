@@ -25,6 +25,14 @@
       <a href="/dialog">Dialog</a>: widths, Alert, a form, long content, nested, a toast on top
     </li>
     <li>
+      <a href="/drawer">Drawer</a>: end, start, bottom sheet (drag it down), a form, a 288 nav
+      drawer
+    </li>
+    <li>
+      <a href="/command-palette">CommandPalette</a>: ⌘K / Ctrl K, groups, async search, Loading /
+      Empty / Error
+    </li>
+    <li>
       <a href="/inputs">Inputs</a>: every field input side by side at M and L, in each state
     </li>
     <li>

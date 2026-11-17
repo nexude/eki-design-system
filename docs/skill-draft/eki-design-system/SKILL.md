@@ -205,8 +205,8 @@ Variables live in four layers:
     - Text card / Image card / Section card / LinkBox / the old Accordion no longer exist.
 - **Overlays (2026-11-08, Conventions §6h):** Raised + Border/Subtle + Shadow L on a `Surface/ModalOverlay` scrim; header bar (title UI/M SemiBold, close S), body slot, footer bar (Brand primary at the end).
     - **`Dialog`:** `Type` Standard / Alert (no close; Tone Danger) × `Width` S / M / L × `Overflow`. Code: `Dialog` (native `<dialog>`) in `@nexude/eds` from 0.7.0 (`docs/plans/code-dialog-v1.md`).
-    - **`Drawer`:** `Placement` End / Start / Bottom × `Width` M / L.
-    - **`CommandPalette`:** input row + a Results slot of Menu items + Tag key hints; `Content` Results / Empty / Loading; `Show value` / `Show placeholder`.
+    - **`Drawer`:** `Placement` End / Start / Bottom × `Width` M / L. Code: `Drawer` in `@nexude/eds` from 0.7.0 (`docs/plans/code-drawer-palette-v1.md`).
+    - **`CommandPalette`:** input row + a Results slot of Menu items + Tag key hints; `Content` Results / Empty / Loading / Error; `Show value` / `Show placeholder`. Code: `CommandPalette` in `@nexude/eds` from 0.7.0; the app supplies the results.
     - No `Kbd` component: use Tag S.
 - **SelectionGroup `Type=Tag`** (2026-11-08, Conventions §6i): Size M / S, Horizontal; a wrapping `Items` slot (`Space/8`) of Tag or IconTag Selectable (on / off toggles), `Choice` (a joined pick-one group, public on the Tag page since 2026-11-15: `Type` Tag / IconTag × `Size` S / M, an `Items` slot of Tag or IconTag Selectable; use it on its own for scales and view modes) and a Tertiary IconButton (add). `Invalid` is a boolean. In a `Choice`, every item but the first turns `Show start border` off; each item has its own Focus. A single toggle is a Tag or IconTag, never a one-item `Choice`. `.Choice/Segment` is deprecated (2026-11-15). Code: toggles `aria-pressed`, each `Choice` a named radiogroup. **SegmentedControl no longer exists.**
 - **`.Select/Tags`:** Removable Tags (S in M fields, M in L) + Tertiary Neutral "Show all (n)" / "Show less" / "Clear all"; Disabled has no actions.

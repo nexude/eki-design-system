@@ -1,0 +1,244 @@
+/* EDS CommandPalette (code overlays plan C10–C18; Conventions §6h), on
+   overlay.css with Menu's rows (menu.css). Used by CommandPalette.svelte:
+     <dialog class="eds-overlay eds-palette" data-size="m" aria-label="…">
+       <div class="eds-overlay__panel eds-palette__panel">
+         <div class="eds-palette__sheet">phones: handle + header (title, close)</div>
+         <div class="eds-palette__search">a SearchInput (input role=combobox) › close IconButton</div>
+         <div class="eds-palette__results">
+           <div class="eds-palette__list" role="listbox">
+             groups of .eds-menu__heading + .eds-menu__item role=option, .eds-menu__divider
+           </div>
+           (or .eds-palette__state: Loading / Empty / Error)
+         </div>
+         <div class="eds-palette__footer">key hints</div>
+       </div>
+     </dialog>
+   Open it with showModal(). Top centre, 15 % of the screen from the top. */
+
+.eds-palette {
+  --eds-palette-width: 560px;
+  --eds-palette-top: 15vh;
+  /* Menu's M rows */
+  --eds-menu-row-padding-x: var(--component-padding-x);
+  --eds-menu-label-padding-x: var(--component-padding-x);
+  --eds-menu-text-size: var(--text-size-body-s);
+  --eds-menu-heading-size: var(--text-size-body-xs);
+  /* Enter Slow, exit Medium (C18); the scrim follows */
+  --eds-overlay-enter: var(--duration-slow);
+  --eds-overlay-exit: var(--duration-medium);
+
+  width: min(var(--eds-palette-width), calc(100% - 2 * var(--space-16)));
+  margin: var(--eds-palette-top) auto auto;
+
+  /* Exit: Medium, fade. Enter timing is on [open] */
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) var(--easing-exit),
+    scale var(--duration-medium) var(--easing-exit),
+    display var(--duration-medium) allow-discrete,
+    overlay var(--duration-medium) allow-discrete;
+}
+/* L: Menu's L rows */
+.eds-palette[data-size='l'] {
+  --eds-palette-width: 720px;
+  --eds-menu-row-padding-x: var(--space-12);
+  --eds-menu-label-padding-x: var(--space-12);
+  --eds-menu-text-size: var(--text-size-body-m);
+  --eds-menu-heading-size: var(--text-size-body-s);
+}
+
+/* Enter: Slow, fade + Scale/Enter (Reduced motion: Scale/Enter is 1) */
+.eds-palette[open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--easing-enter);
+}
+@starting-style {
+  .eds-palette[open] {
+    opacity: 0;
+    scale: var(--motion-scale-enter);
+  }
+}
+
+/* The input row and the footer stay; the results scroll */
+.eds-palette__panel {
+  max-height: calc(100dvh - var(--eds-palette-top) - var(--space-16));
+  font-size: var(--eds-menu-text-size);
+  line-height: 1.2;
+}
+
+/* The search row (Eki, 2026-11-17): a SearchInput (label hidden) and a
+   close IconButton the field's size, the field's padding all round and
+   between them */
+.eds-palette__search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--component-padding-x);
+  padding: var(--component-padding-x);
+  border-bottom: var(--component-stroke) solid var(--color-border-subtle);
+}
+.eds-palette__field {
+  flex: 1;
+}
+.eds-palette__close {
+  flex: none;
+}
+
+/* Phones only: the sheet's handle and header */
+.eds-palette__sheet {
+  display: none;
+}
+
+.eds-palette__results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.eds-palette__list {
+  padding-block: var(--space-8);
+}
+.eds-palette__list .eds-menu__item {
+  cursor: pointer;
+}
+/* The active result: the hover state layer (Figma's Hover) */
+.eds-palette__list .eds-menu__item[data-active]:not([aria-disabled='true'])::before {
+  opacity: var(--opacity-hover);
+}
+.eds-palette__list .eds-menu__item:not([aria-disabled='true']):active::before {
+  opacity: var(--opacity-pressed);
+}
+
+/* Loading, Empty, Error: centred, Space/24 padding, Space/8 apart */
+.eds-palette__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+.eds-palette__message {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--text-size-body-m);
+  font-weight: 400;
+}
+.eds-palette__state:not([data-status='loading']) .eds-palette__message {
+  color: var(--color-text-primary);
+}
+.eds-palette__hint {
+  font-size: var(--text-size-body-s);
+}
+.eds-palette__state[data-status='loading'] .eds-icon {
+  animation: eds-menu-spin var(--duration-loader) var(--easing-linear) infinite;
+}
+
+/* Key hints: Tags S as keys, UI/XS labels */
+.eds-palette__footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-8);
+  border-top: var(--component-stroke) solid var(--color-border-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-size-body-xs);
+}
+.eds-palette__hint-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Phones (C15, Eki's design): a bottom sheet like Drawer's Bottom. The
+   handle and a header (title, close) on top, the results, then the search
+   at the bottom within thumb reach; no key hints. Slides up Slower, down
+   Slow; drags down to close */
+@media (max-width: 599px) {
+  .eds-palette {
+    --eds-overlay-enter: var(--duration-slower);
+    --eds-overlay-exit: var(--duration-slow);
+
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 90dvh;
+    margin: 0;
+    opacity: 1;
+    translate: 0 100%;
+    transition:
+      translate var(--duration-slow) var(--easing-exit),
+      display var(--duration-slow) allow-discrete,
+      overlay var(--duration-slow) allow-discrete;
+  }
+  .eds-palette[open] {
+    translate: 0 var(--eds-palette-drag, 0px);
+    transition-duration: var(--duration-slower);
+  }
+  @starting-style {
+    .eds-palette[open] {
+      translate: 0 100%;
+    }
+  }
+  .eds-palette[data-dragging] {
+    transition: none;
+  }
+  .eds-palette__panel {
+    max-height: 90dvh;
+    border: 0;
+    border-top: var(--component-stroke) solid var(--color-border-subtle);
+  }
+  .eds-palette__sheet {
+    display: block;
+    flex: none;
+    touch-action: none;
+  }
+  .eds-palette__handle {
+    /* Keeps the bar's margin inside the 16 px area */
+    display: flow-root;
+    height: var(--space-16);
+    cursor: grab;
+  }
+  .eds-palette__handle::before {
+    content: '';
+    display: block;
+    width: var(--space-32);
+    height: var(--space-4);
+    margin: var(--space-8) auto 0;
+    background: var(--color-border-input);
+  }
+  .eds-palette__results {
+    order: 2;
+    border-bottom: var(--component-stroke) solid var(--color-border-subtle);
+  }
+  .eds-palette__search {
+    order: 3;
+    border-bottom: 0;
+  }
+  .eds-palette .eds-palette__close,
+  .eds-palette__footer {
+    display: none;
+  }
+}
+@media (max-width: 599px) and (prefers-reduced-motion: reduce) {
+  .eds-palette {
+    opacity: 0;
+    translate: 0 0;
+    transition-property: opacity, display, overlay;
+  }
+  .eds-palette[open] {
+    opacity: 1;
+  }
+  @starting-style {
+    .eds-palette[open] {
+      opacity: 0;
+      translate: 0 0;
+    }
+  }
+}
