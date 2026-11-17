@@ -9,7 +9,7 @@
 
 /** How long the pointer must rest on the scrollbar before it shows hover,
  *  so crossing it quickly doesn't flash */
-export const SCROLLBAR_HOVER_DELAY = 150;
+export const SCROLLBAR_HOVER_DELAY = 200;
 
 type State = 'rest' | 'hover' | 'pressed';
 

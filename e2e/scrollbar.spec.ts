@@ -124,13 +124,24 @@ test('the thumb shows on hover and with focus inside: Border/Input, Space/4 arou
   expect((await at())[0]).toBe(thumb);
 });
 
-test('the thumb fades with ease-out; the track waits, then eases in', async ({ page }) => {
+test('both fade in with Easing/Enter and out with Easing/Exit; the track waits', async ({
+  page
+}) => {
   const box = page.locator('#vertical');
-  const css = await box.evaluate((e) => getComputedStyle(e).transition);
-  expect(css).toContain('--eds-scroll-thumb 0.2s cubic-bezier(0, 0, 0.2, 1)');
-  expect(css).toContain('--eds-scroll-track 0.2s cubic-bezier(0.4, 0, 1, 1)');
-  // Crossing the scrollbar quickly never shows its hover
   const b = (await box.boundingBox())!;
+  const timing = () => box.evaluate((e) => getComputedStyle(e).transitionTimingFunction);
+  const enter = 'cubic-bezier(0, 0, 0.2, 1)';
+  const exit = 'cubic-bezier(0.4, 0, 1, 1)';
+  // A transition takes the timing of the state it goes to
+  await page.mouse.move(0, 0);
+  expect(await timing()).toBe(`${exit}, ${exit}`);
+  await page.mouse.move(b.x + 40, b.y + 200);
+  expect(await timing()).toBe(`${enter}, ${exit}`);
+  await page.mouse.move(b.x + b.width - 9, b.y + 200);
+  await expect(box).toHaveAttribute('data-scrollbar', 'hover');
+  expect(await timing()).toBe(`${enter}, ${enter}`);
+  expect(await box.evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0.2s, 0.2s');
+  // Crossing the scrollbar quickly never shows its hover
   const raised = await token(page, 'color-surface-raised');
   await page.mouse.move(b.x + b.width - 60, b.y + 200);
   await page.mouse.move(b.x + b.width - 9, b.y + 200);

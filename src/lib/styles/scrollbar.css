@@ -8,12 +8,12 @@
    the state layer over the track. Room for it is kept, so the content
    doesn't shift. Touch screens and forced colours keep the system's.
 
-   Motion (Eki, 2026-11-17): the thumb fades Medium, ease-out, no delay.
-   The track's state layer waits a moment, then fades in Medium, ease-in, so
-   crossing the scrollbar quickly doesn't flash it. Browsers don't animate
-   the scrollbar's own parts or delay its :hover, so that needs the
-   `scrollbar` action (scrollbar.ts), which sets data-scrollbar on the
-   element; without it the track's hover is instant. */
+   Motion (Eki, 2026-11-17): the thumb and the track's state layer fade in
+   with Easing/Enter and out with Easing/Exit, Medium. The track waits
+   200 ms first, so crossing the scrollbar quickly doesn't flash it.
+   Browsers don't animate the scrollbar's own parts or delay its :hover, so
+   the track needs the `scrollbar` action (scrollbar.ts), which sets
+   data-scrollbar on the element; without it the track's hover is instant. */
 
 /* Registered, so the colours can fade on the element (browsers don't
    animate the scrollbar's own parts) */
@@ -43,10 +43,15 @@
       transparent
     );
 
+    /* A transition takes the timing of the state it goes to: Exit here at
+       rest, Enter where each part shows */
+    --eds-scroll-thumb-easing: var(--easing-exit);
+    --eds-scroll-track-easing: var(--easing-exit);
+
     scrollbar-gutter: stable;
     transition:
-      --eds-scroll-thumb var(--duration-medium) var(--easing-enter),
-      --eds-scroll-track var(--duration-medium) var(--easing-exit);
+      --eds-scroll-thumb var(--duration-medium) var(--eds-scroll-thumb-easing),
+      --eds-scroll-track var(--duration-medium) var(--eds-scroll-track-easing);
   }
   /* Horizontal only (a strip of chips, a wide table): no room kept at the
      side, which would show as an empty 16 px column */
@@ -65,14 +70,17 @@
   .eds-scroll:hover,
   .eds-scroll:focus-within {
     --eds-scroll-thumb: var(--color-border-input);
+    --eds-scroll-thumb-easing: var(--easing-enter);
   }
-  /* The track's state layer (C6): from the `scrollbar` action, delayed and
-     faded; Pressed while the thumb is dragged */
+  /* The track's state layer (C6): from the `scrollbar` action, after its
+     delay; Pressed while the thumb is dragged */
   .eds-scroll[data-scrollbar='hover'] {
     --eds-scroll-track: var(--eds-scroll-hover);
+    --eds-scroll-track-easing: var(--easing-enter);
   }
   .eds-scroll[data-scrollbar='pressed'] {
     --eds-scroll-track: var(--eds-scroll-pressed);
+    --eds-scroll-track-easing: var(--easing-enter);
   }
 
   /* Chromium and Safari: Figma's exact sizes (C2) */
