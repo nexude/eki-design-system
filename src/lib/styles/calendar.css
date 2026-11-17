@@ -1,0 +1,215 @@
+/* EDS Calendar (code inputs plan C17; Conventions §6c). Used by
+   Calendar.svelte. Cells are Component/Height squares; the weekday row is
+   Icon/Size tall; the body keeps one height in every view so a popover
+   doesn't jump. Selection is neutral (Surface/Inverse); today has a
+   Border/Contrast outline and Bold text; a marker is a 4 px dot. */
+
+.eds-calendar {
+  --eds-calendar-cell: var(--component-height);
+  --eds-calendar-day-size: var(--text-size-body-s);
+  --eds-calendar-weekday-size: var(--text-size-body-xs);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  line-height: 1.2;
+}
+.eds-calendar[data-size='l'] {
+  --eds-calendar-day-size: var(--text-size-body-m);
+  --eds-calendar-weekday-size: var(--text-size-body-s);
+}
+/* Raised: in a popover */
+.eds-calendar[data-surface='raised'] {
+  padding: var(--space-8);
+  border: var(--component-stroke) solid var(--color-border-input);
+  border-radius: var(--component-radius);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-m);
+}
+
+.eds-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.eds-calendar__nav {
+  display: flex;
+}
+
+/* The same height in every view: the weekday row, the gap, six weeks */
+.eds-calendar__body {
+  display: flex;
+  height: calc(var(--icon-size) + var(--space-8) + 6 * var(--eds-calendar-cell));
+}
+
+.eds-calendar__grid {
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.eds-calendar__grid th,
+.eds-calendar__grid td {
+  padding: 0;
+}
+.eds-calendar__weekday,
+.eds-calendar__week {
+  color: var(--color-text-secondary);
+  font-size: var(--eds-calendar-weekday-size);
+  font-weight: 500;
+  text-align: center;
+  text-transform: uppercase;
+}
+.eds-calendar__grid thead th {
+  height: var(--icon-size);
+  padding-bottom: var(--space-8);
+  vertical-align: middle;
+}
+.eds-calendar__grid td,
+.eds-calendar__weekday {
+  width: var(--eds-calendar-cell);
+}
+.eds-calendar__week {
+  width: var(--icon-size);
+}
+.eds-calendar__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A day, a month or a year */
+.eds-calendar__day,
+.eds-calendar__cell {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--component-radius);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--eds-calendar-day-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.eds-calendar__day {
+  width: var(--eds-calendar-cell);
+  height: var(--eds-calendar-cell);
+  vertical-align: top;
+}
+/* State layer */
+.eds-calendar__day::before,
+.eds-calendar__cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-graphic-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.eds-calendar__day:not([aria-disabled='true']):hover::before,
+.eds-calendar__cell:not([aria-disabled='true']):hover::before {
+  opacity: var(--opacity-hover);
+}
+.eds-calendar__day:not([aria-disabled='true']):active::before,
+.eds-calendar__cell:not([aria-disabled='true']):active::before {
+  opacity: var(--opacity-pressed);
+}
+/* Selected: Surface/Inverse */
+.eds-calendar__day[data-selected],
+.eds-calendar__cell[data-selected] {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+.eds-calendar__day[data-selected]::before,
+.eds-calendar__cell[data-selected]::before {
+  background: var(--color-graphic-inverse);
+}
+/* Today: an inner Border/Contrast outline and Bold */
+.eds-calendar__day[data-today] {
+  box-shadow: inset 0 0 0 var(--component-stroke) var(--color-border-contrast);
+  font-weight: 700;
+}
+/* Marker: a 4 px dot under the number */
+.eds-calendar__day[data-marker]::after {
+  content: '';
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: 50%;
+  background: var(--color-graphic-primary);
+  translate: -50% 0;
+}
+.eds-calendar__day[data-selected][data-marker]::after {
+  background: var(--color-graphic-inverse);
+}
+.eds-calendar__day[aria-disabled='true'],
+.eds-calendar__cell[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+/* Focus: the outset two-tone ring, keyboard only, above its neighbours */
+.eds-calendar__day:focus-visible,
+.eds-calendar__cell:focus-visible {
+  z-index: 1;
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+.eds-calendar__day[data-today]:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--component-stroke) var(--color-border-contrast),
+    0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* Months (3 × 4) and Years (2 × 5) fill the body */
+.eds-calendar__cells {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(var(--eds-calendar-columns), 1fr);
+  grid-auto-rows: 1fr;
+}
+.eds-calendar__cell {
+  width: 100%;
+  height: 100%;
+}
+
+/* DateInput's popover: the top layer, right below the field (placeMenu),
+   hidden until placed; enters like a menu (Medium, fade + Nudge) */
+.eds-date__popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+  visibility: hidden;
+}
+.eds-date__popover[data-placed] {
+  visibility: visible;
+  animation: eds-date-enter var(--duration-medium) var(--easing-enter);
+}
+@keyframes eds-date-enter {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--motion-distance-nudge));
+  }
+}

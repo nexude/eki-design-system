@@ -30,6 +30,9 @@
     <li>
       <a href="/select">Select</a>: single, multiple with tags, a long list, in a dialog; PhoneInput
     </li>
+    <li>
+      <a href="/date">Date</a>: DateInput (typing and the calendar popover) and an inline Calendar
+    </li>
   </ul>
 </main>
 

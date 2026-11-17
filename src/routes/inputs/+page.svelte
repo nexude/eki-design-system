@@ -9,6 +9,7 @@
   import NumberInput from '$lib/field/NumberInput.svelte';
   import PhoneInput from '$lib/field/PhoneInput.svelte';
   import Select from '$lib/select/Select.svelte';
+  import DateInput from '$lib/calendar/DateInput.svelte';
   import type { FieldSize } from '$lib/field/types';
   import DemoStage from '../DemoStage.svelte';
 
@@ -215,6 +216,33 @@
           disabled
           data-state="disabled"
         />
+      </div>
+
+      <h3 class="eds-text-ui-s-medium">DateInput</h3>
+      <div class="grid" data-kind="date-input">
+        <DateInput {size} label="Due date" data-state="enabled" />
+        <DateInput
+          {size}
+          label="Due date"
+          required
+          value="2026-11-17"
+          description="Use format d.m.yyyy"
+          data-state="filled"
+        />
+        <DateInput
+          {size}
+          label="Due date"
+          error="Enter a date in the format d.m.yyyy."
+          data-state="error"
+        />
+        <DateInput
+          {size}
+          label="Due date"
+          value="2026-12-24"
+          success="We deliver then."
+          data-state="success"
+        />
+        <DateInput {size} label="Due date" disabled data-state="disabled" />
       </div>
 
       <h3 class="eds-text-ui-s-medium">PhoneInput</h3>
