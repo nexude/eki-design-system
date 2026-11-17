@@ -7,7 +7,9 @@
   // through its actions, and Escape counts as Cancel. The look lives in
   // dialog.css (D1).
   import '../styles/icon.css';
+  import '../styles/overlay.css';
   import '../styles/dialog.css';
+  import { createModal } from '../overlay/modal.js';
   import Button from '../button/Button.svelte';
   import IconButton from '../button/IconButton.svelte';
   import Icon from '../icon/Icon.svelte';
@@ -37,60 +39,36 @@
   const uid = $props.id();
   const titleId = `${uid}-title`;
   const bodyId = `${uid}-body`;
-  let dialog: HTMLDialogElement;
-  let opener: HTMLElement | null = null;
-  // The pointer went down on the scrim (the <dialog> itself), not inside
-  let downOnScrim = false;
+  let dialog = $state<HTMLDialogElement>();
 
   const isAlert = $derived(type === 'alert');
   const danger = $derived(isAlert && tone === 'danger');
   const hasFooter = $derived(Boolean(primary || secondary || footerStart));
 
-  // Focus on open (C6): an autofocus element in the body, else an Alert's
-  // secondary action, else the title
-  function focusInitial() {
-    const auto = dialog.querySelector<HTMLElement>('[autofocus]');
-    const cancel = isAlert ? dialog.querySelector<HTMLElement>('.eds-dialog__secondary') : null;
-    (auto ?? cancel ?? dialog.querySelector<HTMLElement>('.eds-dialog__title'))?.focus();
-  }
-
-  $effect(() => {
-    if (open && !dialog.open) {
-      opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      dialog.showModal();
-      focusInitial();
-    } else if (!open && dialog.open) {
-      dialog.close();
+  // Escape is Cancel in an Alert (C5); the scrim does nothing in an Alert
+  // or while `dirty`. Focus on open (C6): an autofocus element in the body,
+  // else an Alert's secondary action, else the title
+  const modal = createModal({
+    dialog: () => dialog,
+    focus: () =>
+      dialog?.querySelector<HTMLElement>('[autofocus]') ??
+      (isAlert ? dialog?.querySelector<HTMLElement>('.eds-dialog__secondary') : null) ??
+      dialog?.querySelector<HTMLElement>('.eds-overlay__title'),
+    onescape: () => dismiss(isAlert ? 'cancel' : 'escape'),
+    onscrim: () => {
+      if (!isAlert && !dirty) dismiss('scrim');
+    },
+    onclosed: () => {
+      if (open) dismiss(isAlert ? 'cancel' : 'escape');
     }
   });
+
+  $effect(() => modal.sync(open));
 
   function dismiss(reason: DialogCloseReason) {
     if (reason === 'cancel') secondary?.onclick?.();
     open = false;
     onclose?.(reason);
-  }
-
-  // Escape (C5). Chrome may skip `cancel` and close straight away after
-  // repeated Escapes; `close` below catches that case
-  function onCancel(event: Event) {
-    event.preventDefault();
-    dismiss(isAlert ? 'cancel' : 'escape');
-  }
-  function onClose() {
-    if (open) dismiss(isAlert ? 'cancel' : 'escape');
-    if (opener?.isConnected) opener.focus();
-    opener = null;
-  }
-
-  // A scrim click is a click on the <dialog> itself: the panel fills it.
-  // Both ends must be on the scrim, so a text drag that ends outside stays
-  function onPointerDown(event: PointerEvent) {
-    downOnScrim = event.target === dialog;
-  }
-  function onClick(event: MouseEvent) {
-    const scrim = event.target === dialog && downOnScrim;
-    downOnScrim = false;
-    if (scrim && !isAlert && !dirty) dismiss('scrim');
   }
 
   function submit(event: SubmitEvent) {
@@ -102,7 +80,7 @@
 <dialog
   {...rest}
   bind:this={dialog}
-  class={['eds-dialog', className].filter(Boolean).join(' ')}
+  class={['eds-overlay eds-dialog', className].filter(Boolean).join(' ')}
   data-type={type}
   data-width={width}
   data-tone={danger ? 'danger' : undefined}
@@ -110,19 +88,19 @@
   role={isAlert ? 'alertdialog' : undefined}
   aria-labelledby={titleId}
   aria-describedby={isAlert && children ? bodyId : undefined}
-  oncancel={onCancel}
-  onclose={onClose}
-  onpointerdown={onPointerDown}
-  onclick={onClick}
+  oncancel={modal.oncancel}
+  onclose={modal.onclose}
+  onpointerdown={modal.onpointerdown}
+  onclick={modal.onclick}
 >
   <svelte:element
     this={onsubmit ? 'form' : 'div'}
-    class="eds-dialog__panel"
+    class="eds-overlay__panel eds-dialog__panel"
     onsubmit={onsubmit ? submit : undefined}
   >
-    <header class="eds-dialog__header">
+    <header class="eds-overlay__header">
       {#if danger}<span class="eds-dialog__icon"><Icon icon={dangerIcon} /></span>{/if}
-      <h2 class="eds-dialog__title" id={titleId} tabindex="-1">{title}</h2>
+      <h2 class="eds-overlay__title" id={titleId} tabindex="-1">{title}</h2>
       {#if !isAlert}
         <IconButton
           class="eds-dialog__close"
@@ -136,12 +114,12 @@
       {/if}
     </header>
     {#if children}
-      <div class="eds-dialog__body" id={bodyId}>{@render children()}</div>
+      <div class="eds-overlay__body" id={bodyId}>{@render children()}</div>
     {/if}
     {#if hasFooter}
-      <footer class="eds-dialog__footer">
-        {#if footerStart}<div class="eds-dialog__footer-start">{@render footerStart()}</div>{/if}
-        <div class="eds-dialog__actions">
+      <footer class="eds-overlay__footer">
+        {#if footerStart}<div class="eds-overlay__footer-start">{@render footerStart()}</div>{/if}
+        <div class="eds-overlay__actions">
           {#if secondary}
             <Button
               class="eds-dialog__secondary"

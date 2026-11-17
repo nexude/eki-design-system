@@ -1,0 +1,143 @@
+/* EDS overlay standard (Conventions §6h; code overlays plan C1): the parts
+   Dialog, Drawer and CommandPalette share. A modal is a native <dialog>
+   with .eds-overlay opened with showModal(); the panel inside holds:
+     <header class="eds-overlay__header">
+       <h2 class="eds-overlay__title" id="t" tabindex="-1">Title</h2>
+       <!-- a close IconButton Tertiary Neutral S -->
+     </header>
+     <div class="eds-overlay__body">…</div>
+     <footer class="eds-overlay__footer">
+       <div class="eds-overlay__footer-start">…</div>
+       <div class="eds-overlay__actions"><!-- Tertiary Neutral + Primary Brand Buttons --></div>
+     </footer>
+   Each component's own stylesheet sizes, places and animates the panel. */
+
+/* The <dialog> is only the box the panel fills, so a click on the
+   <dialog> itself is a click on the scrim */
+.eds-overlay {
+  box-sizing: border-box;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  text-align: start;
+}
+
+/* The scrim: Surface/ModalOverlay, a dim without blur. Enters with the
+   panel's enter timing, leaves with its exit timing */
+.eds-overlay::backdrop {
+  background: var(--color-surface-modal-overlay);
+  opacity: 0;
+  transition:
+    opacity var(--eds-overlay-exit) var(--easing-exit),
+    display var(--eds-overlay-exit) allow-discrete,
+    overlay var(--eds-overlay-exit) allow-discrete;
+}
+.eds-overlay[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--eds-overlay-enter);
+  transition-timing-function: var(--easing-enter);
+}
+@starting-style {
+  .eds-overlay[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The page behind doesn't scroll while a modal is open */
+html:has(.eds-overlay:modal) {
+  overflow: hidden;
+}
+
+/* The surface: Surface/Raised, a 1 px Border/Subtle, Shadow L, sharp */
+.eds-overlay__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: var(--component-stroke) solid var(--color-border-subtle);
+  border-radius: 0;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-l);
+}
+
+.eds-overlay__header {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--component-height);
+  padding-inline: var(--space-16) var(--component-padding-x);
+  border-bottom: var(--component-stroke) solid var(--color-border-subtle);
+}
+.eds-overlay__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-size-body-m);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Focused on open so a screen reader starts here; it isn't a control */
+.eds-overlay__title:focus {
+  outline: none;
+}
+.eds-overlay__header > .eds-button {
+  flex: none;
+}
+
+/* The body scrolls; the header and footer stay */
+.eds-overlay__body {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  padding: var(--space-24);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--text-size-body-m);
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.eds-overlay__body :where(p) {
+  margin: 0;
+}
+
+/* 64 tall with its divider, as in Figma. On a narrow screen the start
+   control takes its own line and the actions stay at the end */
+.eds-overlay__footer {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  /* Whole pixels: the divider + Space/12 above (less the divider), a 40
+     Button, Space/12 below */
+  padding-block: calc(var(--space-12) - var(--component-stroke)) var(--space-12);
+  padding-inline: var(--space-24) var(--space-12);
+  border-top: var(--component-stroke) solid var(--color-border-subtle);
+}
+.eds-overlay__footer-start {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.eds-overlay__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-inline-start: auto;
+}

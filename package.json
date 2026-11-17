@@ -63,6 +63,7 @@
     "./panel.css": "./dist/styles/panel.css",
     "./menu.css": "./dist/styles/menu.css",
     "./notification.css": "./dist/styles/notification.css",
+    "./overlay.css": "./dist/styles/overlay.css",
     "./dialog.css": "./dist/styles/dialog.css",
     "./field.css": "./dist/styles/field.css",
     "./select.css": "./dist/styles/select.css",

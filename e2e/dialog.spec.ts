@@ -46,8 +46,8 @@ test('widths 400 / 560 / 720, header 40 and footer 64 with dividers', async ({ p
   ] as const) {
     const d = await open(page, `Open ${w.toUpperCase()}`, `dialog-${w}`);
     expect(Math.round((await box(d)).width)).toBe(px);
-    const header = d.locator('.eds-dialog__header');
-    const footer = d.locator('.eds-dialog__footer');
+    const header = d.locator('.eds-overlay__header');
+    const footer = d.locator('.eds-overlay__footer');
     expect(Math.round((await box(header)).height)).toBe(40);
     expect(Math.round((await box(footer)).height)).toBe(64);
     expect(await style(header, 'border-bottom-width')).toBe('1px');
@@ -68,7 +68,7 @@ test('surface, border, shadow and the scrim', async ({ page }) => {
   expect(await style(d, 'background-color', '::backdrop')).toBe(
     await token(page, 'color-surface-modal-overlay')
   );
-  expect(await style(d.locator('.eds-dialog__title'), 'font-weight')).toBe('600');
+  expect(await style(d.locator('.eds-overlay__title'), 'font-weight')).toBe('600');
 });
 
 test('narrow screens: 16 px gutters, the footer start wraps', async ({ page }) => {
@@ -77,8 +77,8 @@ test('narrow screens: 16 px gutters, the footer start wraps', async ({ page }) =
   const b = await box(d);
   expect(Math.round(b.x)).toBe(16);
   expect(Math.round(b.width)).toBe(360 - 32);
-  const start = await box(d.locator('.eds-dialog__footer-start'));
-  const actions = await box(d.locator('.eds-dialog__actions'));
+  const start = await box(d.locator('.eds-overlay__footer-start'));
+  const actions = await box(d.locator('.eds-overlay__actions'));
   expect(actions.y).toBeGreaterThan(start.y);
   // The panel's 1 px border, then the footer's Space/12
   expect(Math.round(b.x + b.width - (actions.x + actions.width))).toBe(13);
@@ -88,7 +88,7 @@ test('focus: the title, autofocus wins, Cancel in an Alert; Tab skips the page; 
   page
 }) => {
   let d = await open(page, 'Open S', 'dialog-s');
-  await expect(d.locator('.eds-dialog__title')).toBeFocused();
+  await expect(d.locator('.eds-overlay__title')).toBeFocused();
   // The page is inert: Tab moves through the dialog, and past its end the
   // browser's own UI (the body here), never the page behind
   const seen = new Set<string>();
@@ -171,12 +171,12 @@ test('long content scrolls the body; the page behind does not scroll', async ({ 
   const b = await box(d);
   expect(Math.round(b.y)).toBeGreaterThanOrEqual(32);
   expect(Math.round(b.y + b.height)).toBeLessThanOrEqual(vh - 32);
-  const body = d.locator('.eds-dialog__body');
-  const header = await box(d.locator('.eds-dialog__header'));
+  const body = d.locator('.eds-overlay__body');
+  const header = await box(d.locator('.eds-overlay__header'));
   await body.hover();
   await page.mouse.wheel(0, 600);
   await expect.poll(() => body.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
-  expect((await box(d.locator('.eds-dialog__header'))).y).toBe(header.y);
+  expect((await box(d.locator('.eds-overlay__header'))).y).toBe(header.y);
   await page.mouse.move(10, 10);
   await page.mouse.wheel(0, 600);
   expect(await page.evaluate(() => scrollY)).toBe(0);
