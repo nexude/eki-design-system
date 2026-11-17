@@ -56,10 +56,16 @@ describe('date arithmetic', () => {
   it('a month as Monday-first weeks with blanks', () => {
     const weeks = monthWeeks(2026, 11);
     expect(weeks).toHaveLength(6);
-    expect(weeks[0].slice(0, 6)).toEqual(Array(6).fill(null));
-    expect(weeks[0][6]).toEqual({ y: 2026, m: 11, d: 1 });
-    expect(weeks[5][0]).toEqual({ y: 2026, m: 11, d: 30 });
-    expect(monthWeeks(2027, 2)).toHaveLength(4);
+    expect(weeks[0].days.slice(0, 6)).toEqual(Array(6).fill(null));
+    expect(weeks[0].days[6]).toEqual({ y: 2026, m: 11, d: 1 });
+    expect(weeks[5].days[0]).toEqual({ y: 2026, m: 11, d: 30 });
+    // Starts on a Monday: an empty week first, then one after (weeks 4–9)
+    const feb = monthWeeks(2027, 2);
+    expect(feb).toHaveLength(6);
+    expect(feb.map((w) => isoWeek(w.monday))).toEqual([4, 5, 6, 7, 8, 9]);
+    expect(feb[0].days).toEqual(Array(7).fill(null));
+    expect(feb[1].days[0]).toEqual({ y: 2027, m: 2, d: 1 });
+    expect(feb[5].days).toEqual(Array(7).fill(null));
   });
   it('clamps into a range', () => {
     const min = { y: 2026, m: 11, d: 10 };

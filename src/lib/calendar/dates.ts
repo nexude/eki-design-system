@@ -70,19 +70,25 @@ export function isoWeek(a: Ymd): number {
   return Math.floor((toDate(thursday).getTime() - toDate(jan1).getTime()) / (7 * 86_400_000)) + 1;
 }
 
-/** The month as weeks of 7 days from Monday; days outside it are null */
-export function monthWeeks(y: number, m: number): (Ymd | null)[][] {
+/** The month as six weeks of 7 days from Monday, each with its Monday (for
+ *  the week number); days outside the month are null. Always six, so the
+ *  height never changes: a month starting on a Monday gets an empty week
+ *  first, and empty weeks fill the end (Eki, 2026-11-17: February 2027 shows
+ *  weeks 4–9) */
+export function monthWeeks(y: number, m: number): { monday: Ymd; days: (Ymd | null)[] }[] {
   const first = { y, m, d: 1 };
-  const lead = weekday(first);
+  const lead = weekday(first) || 7;
   const days = daysInMonth(y, m);
-  const cells: (Ymd | null)[] = [
-    ...Array(lead).fill(null),
-    ...Array.from({ length: days }, (_, i) => ({ y, m, d: i + 1 }))
-  ];
-  while (cells.length % 7) cells.push(null);
-  const weeks = [];
-  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
-  return weeks;
+  return Array.from({ length: 6 }, (_, w) => {
+    const monday = addDays(first, 7 * w - lead);
+    return {
+      monday,
+      days: Array.from({ length: 7 }, (_, i) => {
+        const d = 7 * w + i - lead + 1;
+        return d >= 1 && d <= days ? { y, m, d } : null;
+      })
+    };
+  });
 }
 
 export const inRange = (a: Ymd, min: Ymd | null, max: Ymd | null): boolean =>

@@ -71,6 +71,10 @@
 .eds-calendar__weekday {
   width: var(--eds-calendar-cell);
 }
+/* Every week a cell tall, an empty one too, so the six rows never stretch */
+.eds-calendar__grid tbody tr {
+  height: var(--eds-calendar-cell);
+}
 .eds-calendar__week {
   width: var(--icon-size);
 }

@@ -77,11 +77,7 @@
         : `${decade}–${decade + 9}`
   );
   // Six rows always, so the height doesn't jump between months
-  const weeks = $derived.by(() => {
-    const w = monthWeeks(focused.y, focused.m);
-    while (w.length < 6) w.push(Array(7).fill(null));
-    return w;
-  });
+  const weeks = $derived(monthWeeks(focused.y, focused.m));
   // Monday … Sunday, from a known Monday (2024-01-01)
   const weekdays = $derived(
     Array.from({ length: 7 }, (_, i) => {
@@ -221,10 +217,9 @@
           {#each weeks as week, r (r)}
             <tr>
               {#if weekNumbers}
-                {@const first = week.find((d) => d)}
-                <th class="eds-calendar__week" scope="row">{first ? isoWeek(first) : ''}</th>
+                <th class="eds-calendar__week" scope="row">{isoWeek(week.monday)}</th>
               {/if}
-              {#each week as day, c (c)}
+              {#each week.days as day, c (c)}
                 <td role="gridcell" aria-selected={day ? same(day, selected) : undefined}>
                   {#if day}
                     {@const current = same(day, focused)}
