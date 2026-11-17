@@ -72,9 +72,26 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 Every input shares one field anatomy (label, required *, the field, message, description) and one set of props: `label`, `hasLabel`, `required`, `description`, `error` and `success` (message strings), `size` (`m` / `l`), `disabled`, `bind:value`; other attributes go to the control. `TextField`, `TextArea`, `SearchInput`, `PasswordInput`, `NumberInput`, `PhoneInput`, `DateInput`, `Select`, `SelectionGroup` and `FileInput` from `@nexude/eds`, plus `Calendar` on its own. Plain markup uses `@nexude/eds/field.css` (and `select.css`, `calendar.css`, `file-input.css`). The props and decisions are in [`docs/plans/code-inputs-v1.md`](docs/plans/code-inputs-v1.md); the demos are at `/inputs`, `/select`, `/date` and `/file-input`.
 
-### Dialogs
+### Overlays
 
-`<Dialog bind:open title type width tone primary secondary onsubmit dirty onclose>` from `@nexude/eds`, with the body as children and an optional `footerStart` snippet. It's a native `<dialog>` opened with `showModal()`. The secondary action closes it; the primary only runs its `onclick`, and the app sets `open = false` when the work is done. `type="alert"` (with `tone="danger"` for deletes) closes only through its actions. Plain markup uses `@nexude/eds/dialog.css`. The props and decisions are in [`docs/plans/code-dialog-v1.md`](docs/plans/code-dialog-v1.md); the demo is at `/dialog`.
+Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal()`, on one shared base: focus moves in and back to the opener, the page behind is inert and doesn't scroll, and Escape and a scrim click close them (except an Alert, or while `dirty`). Plain markup uses `@nexude/eds/overlay.css` plus the component's own stylesheet. The props and decisions are in [`docs/plans/code-dialog-v1.md`](docs/plans/code-dialog-v1.md) and [`docs/plans/code-drawer-palette-v1.md`](docs/plans/code-drawer-palette-v1.md); the demos are at `/dialog`, `/drawer` and `/command-palette`.
+
+`<Dialog bind:open title type width tone primary secondary onsubmit dirty onclose>` from `@nexude/eds`, with the body as children and an optional `footerStart` snippet. It's a native `<dialog>` opened with `showModal()`. The secondary action closes it; the primary only runs its `onclick`, and the app sets `open = false` when the work is done. `type="alert"` (with `tone="danger"` for deletes) closes only through its actions. Plain markup uses `@nexude/eds/dialog.css`.
+
+`<Drawer bind:open title placement width primary secondary onsubmit dirty onclose>`: `placement` `end` (default), `start` or `bottom` (the mobile sheet, which also drags down to close). `--eds-drawer-width` overrides the width, e.g. a 288 px navigation drawer.
+
+`<CommandPalette bind:open bind:value {items} {status} onclose>`: the app passes the results for the query (Menu's item shape, with headings and dividers) and filters or searches itself; `status` shows Loading, Empty or Error. It has no built-in shortcut, so bind your own:
+
+```svelte
+<svelte:window
+  onkeydown={(e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      paletteOpen = !paletteOpen;
+    }
+  }}
+/>
+```
 
 ## Working on it
 

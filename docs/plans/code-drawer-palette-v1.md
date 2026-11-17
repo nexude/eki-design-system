@@ -1,6 +1,6 @@
 # Drawer and CommandPalette (Figma check + code), v1
 
-**Status:** Building, 2026-11-17. On `feat/overlays`. Code PRD step 6, Next group (D12): Drawer and CommandPalette, the two overlays left after Dialog. Eki: "Plan Drawer and CommandPalette next", then "proceed with the recommendations", F4 "yes, add", and for C15 "design it for me in Figma first" (the phone layout is drawn for review before it's coded).
+**Status:** Built, 2026-11-17. On `feat/overlays`. Code PRD step 6, Next group (D12): Drawer and CommandPalette, the two overlays left after Dialog. Eki: "Plan Drawer and CommandPalette next", then "proceed with the recommendations", F4 "yes, add", and for C15 "design it for me in Figma first" (the phone layout is drawn for review before it's coded).
 
 **Goal:** ship `Drawer` and `CommandPalette` in `@nexude/eds` 0.7.0 (still unreleased), on the overlay base that Dialog started, with demo pages and tests. Second Brain can then replace its custom slide-in navigation (Drawer Start) and `SearchModal` (CommandPalette), as the redesign draws them.
 
@@ -89,3 +89,18 @@
 ## 6. Log
 
 - **2026-11-17:** plan written. Inputs on PR #52. Figma read: Drawer's 5 and CommandPalette's 6 variants, both Usage frames; found F1–F5. Second Brain: the custom nav drawer and `SearchModal` (loading, failed, empty, recent).
+- **2026-11-17, Figma (EDS Components):**
+  - **F1:** the 4 End / Start footers fill (399 / 559 inside the edge).
+  - **F2:** the Drawer Usage frame now says the handle is `Border/Input`.
+  - **F3:** CommandPalette M Empty and Loading input rows take Results' row: 40 tall, `Component/Padding-X`, `Component/Gap`, the icon 8 from every edge.
+  - **F4:** `Content=Error` at M and L (`17834:16877`, `17834:16928`): Empty's layout, `alert-circle`, "Search failed", "Check your connection and try again."; the description lists it.
+  - **F5:** Drawer and CommandPalette descriptions name the code.
+  - **C15, for review:** "CommandPalette · Phone layout (proposal)" (`17835:16837`) beside the set: full screen, no scrim; results above, stacking from the bottom; the input row docked above the keyboard with Clear and a Tertiary Cancel; no Esc key or hint footer; an empty query shows Recent. Not built until Eki reviews it.
+  - **Found, not changed:** the L Empty / Loading / Error footers pad `Space/16` at the start, L Results `Space/8`; code uses `Space/8` everywhere.
+  - **For Eki:** publish EDS Components.
+- **2026-11-17, code** (each step gated and committed):
+  1. **Base:** `createModal()` (private) and `overlay.css` from Dialog; Dialog's tests and screenshots unchanged.
+  2. **Drawer** and `/drawer`.
+  3. **CommandPalette** and `/command-palette` (Ctrl / ⌘ K in the demo).
+  - **Checked in the browser (Playwright, light / dark):** Drawer widths 400 / 560 at full height, the inner-edge border, 40 header and 64 footer, Space/48 on narrow screens, the 288 override, RTL, the scrim, focus back, `dirty`, a scrolling body, the sheet's hug, handle, full-width primary and drag (a short pull springs back, a long one closes). CommandPalette at M 560 and L 720, 15 % from the top; input rows 40 / 64 with the icon 8 / 16 in; rows 40 / 56; footer 40; the keys, hover, click, scrim; Loading / Empty / Error; 16 px gutters at 375.
+  - **Note:** Menu's divider is 8 tall where Figma's `.Menu/Divider` is 9, so a palette with a divider is 1 px shorter than the drawing (Menu's, not new).
