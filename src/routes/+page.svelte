@@ -18,6 +18,9 @@
     <li>
       <a href="/menu">Menu</a>: actions, single and multi select, submenu, context menu, states
     </li>
+    <li>
+      <a href="/notification">Notification</a>: inline, banner and toast, every status and size
+    </li>
   </ul>
 </main>
 
