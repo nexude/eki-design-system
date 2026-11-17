@@ -8,7 +8,7 @@
   import IconButton from '../button/IconButton.svelte';
   import Icon from '../icon/Icon.svelte';
   import searchIcon from '../icons/search.js';
-  import x from '../icons/x.js';
+  import circleX from '../icons/circle-x.js';
   import { focusFromPadding } from './field.js';
   import type { SearchInputProps } from './types.js';
 
@@ -68,10 +68,9 @@
           aria-describedby={ids.describedby}
           onkeydown={keydown}
         />
-        <span class="eds-field__icon"><Icon icon={searchIcon} size={inner} /></span>
         {#if value && !disabled}
           <IconButton
-            icon={x}
+            icon={circleX}
             label={clearLabel}
             variant="tertiary"
             tone="neutral"
@@ -79,6 +78,7 @@
             onclick={clear}
           />
         {/if}
+        <span class="eds-field__icon"><Icon icon={searchIcon} size={inner} /></span>
       </div>
     </div>
   {/snippet}

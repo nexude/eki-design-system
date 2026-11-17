@@ -4,19 +4,20 @@
      <div class="eds-field__input">
        <button class="eds-field__native eds-select__trigger" role="combobox">
          <span class="eds-select__value">Helsinki</span>
-         <span class="eds-field__icon"><svg class="eds-icon">chevron-down</svg></span>
        </button>
        <!-- optional Clear IconButton -->
+       <span class="eds-field__icon"><svg class="eds-icon">chevron-down</svg></span>
      </div>
    The list is a .eds-menu with role="listbox" and .eds-select__list. */
 
-/* The trigger covers the Input's start padding, so a press anywhere opens it */
+/* The trigger covers the Input's start padding; a press on the chevron or
+   the end padding opens it too (Select.svelte) */
 .eds-select__trigger {
   display: flex;
   align-items: center;
   gap: var(--component-gap);
-  margin-inline-start: calc(-1 * var(--eds-field-padding-x));
-  padding-inline-start: var(--eds-field-padding-x);
+  margin-inline-start: calc(-1 * var(--eds-field-inset));
+  padding-inline-start: var(--eds-field-inset);
   cursor: pointer;
   text-align: start;
 }
@@ -76,7 +77,10 @@
   gap: var(--component-gap);
   min-height: var(--component-height);
   margin: 0;
-  padding-inline: var(--space-12) var(--component-padding-x);
+  /* The chevron is as far from the segment's end as from its top and
+     bottom: the field's padding on both sides (the end border is the
+     Input's, so only the start takes the stroke off) */
+  padding-inline: var(--eds-field-inset) var(--eds-field-padding-x);
   border: var(--component-stroke) solid var(--eds-field-border);
   border-inline-end: 0;
   border-radius: var(--component-radius);

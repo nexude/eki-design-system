@@ -16,7 +16,7 @@
   import Tag from '../tag/Tag.svelte';
   import chevronDown from '../icons/chevron-down.js';
   import chevronUp from '../icons/chevron-up.js';
-  import x from '../icons/x.js';
+  import circleX from '../icons/circle-x.js';
   import Listbox from './Listbox.svelte';
   import { isPrintable, type ListOption } from './listbox.js';
   import type { SelectProps } from './types.js';
@@ -123,6 +123,17 @@
     trigger?.focus();
   }
 
+  /** A press on the chevron or the padding (not on a button) toggles the
+   *  list, keeping the focus on the trigger. On mousedown, as only its
+   *  preventDefault stops the browser moving focus (which would close it) */
+  function pressBox(event: MouseEvent) {
+    if (disabled || (event.target as Element).closest('button')) return;
+    event.preventDefault();
+    trigger?.focus();
+    if (open) open = false;
+    else show();
+  }
+
   // The +N overflow: as many labels as fit in the trigger, then a count.
   // Measured in a hidden span of our own, so Svelte's text isn't touched
   let shown = $state(Infinity);
@@ -196,7 +207,10 @@
 >
   {#snippet children(ids)}
     <div class="eds-field__control">
-      <div class="eds-field__input" bind:this={box}>
+      <!-- A mouse convenience: the chevron and the end padding open the list
+           as the trigger does; the keyboard reaches the trigger itself -->
+      <!-- svelte-ignore a11y_no_static_element_interactions -->
+      <div class="eds-field__input" bind:this={box} onmousedown={pressBox}>
         <button
           {...rest}
           bind:this={trigger}
@@ -229,13 +243,10 @@
               ><Tag label="+{overflow}" size="s" aria-label="and {overflow} more" /></span
             >
           {/if}
-          <span class="eds-field__icon"
-            ><Icon icon={open ? chevronUp : chevronDown} size={inner} /></span
-          >
         </button>
         {#if clearable && picked.length && !disabled}
           <IconButton
-            icon={x}
+            icon={circleX}
             label={clearLabel}
             variant="tertiary"
             tone="neutral"
@@ -243,6 +254,9 @@
             onclick={clear}
           />
         {/if}
+        <span class="eds-field__icon"
+          ><Icon icon={open ? chevronUp : chevronDown} size={inner} /></span
+        >
       </div>
     </div>
     {#if name}

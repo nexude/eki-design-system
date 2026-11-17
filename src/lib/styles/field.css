@@ -5,8 +5,8 @@
        <div class="eds-field__control">
          <div class="eds-field__input">
            <input class="eds-field__native" id="name" />
-           <!-- optional: a decorative .eds-field__icon, then buttons (IconButton
-                Tertiary Neutral one size down: S in M fields, M in L) -->
+           <!-- optional: buttons (IconButton Tertiary Neutral one size down: S in
+                M fields, M in L), then a decorative .eds-field__icon -->
          </div>
        </div>
        <!-- a Notification Inline M with .eds-field__message -->
@@ -18,6 +18,9 @@
 .eds-field {
   --eds-field-border: var(--color-border-input);
   --eds-field-padding-x: var(--space-12);
+  /* Figma draws the stroke inside the box, CSS outside the padding: the
+     paddings take the stroke off so text and icons sit where Figma has them */
+  --eds-field-inset: calc(var(--eds-field-padding-x) - var(--component-stroke));
   --eds-field-text-size: var(--text-size-body-m);
   --eds-field-label-size: var(--text-size-body-s);
   --eds-field-description-size: var(--text-size-body-s);
@@ -38,6 +41,7 @@
 }
 .eds-field[data-size='l'] {
   --eds-field-padding-x: var(--component-padding-x);
+  --eds-field-inset: calc(var(--eds-field-padding-x) - var(--component-stroke));
   --eds-field-text-size: var(--text-size-body-l);
   --eds-field-label-size: var(--text-size-body-m);
   --eds-field-description-size: var(--text-size-body-m);
@@ -91,10 +95,10 @@
   display: flex;
   flex: 1;
   align-items: center;
-  gap: var(--component-gap);
+  gap: var(--space-8);
   min-width: 0;
   min-height: var(--component-height);
-  padding-inline: var(--eds-field-padding-x);
+  padding-inline: var(--eds-field-inset);
   border: var(--component-stroke) solid var(--eds-field-border);
   border-radius: var(--component-radius);
   cursor: text;
@@ -148,12 +152,13 @@
 .eds-field__native:disabled::placeholder {
   color: var(--color-text-disabled);
 }
-/* Inside the Input, after the text: a unit, a decorative icon (one size
-   down, Graphic/Secondary), then the buttons (IconButton Tertiary Neutral one
-   size down, no borders of their own). With an icon or buttons the end
-   padding is Space/8, so they sit centred in the field's height */
-.eds-field__input:has(> .eds-field__icon, > .eds-field__buttons, > .eds-button) {
-  padding-inline-end: var(--space-8);
+/* Inside the Input, after the text (Space/8 apart): a unit, the buttons
+   (IconButton Tertiary Neutral one size down, Graphic/Primary, no borders of
+   their own), then a decorative icon (one size down, Graphic/Secondary).
+   Whatever sits at the end is as far from the end border as from the top and
+   bottom ones: buttons Space/8, an icon the field's padding (Eki, 2026-11-17) */
+.eds-field__input:has(> .eds-field__buttons:last-child, > .eds-button:last-child) {
+  padding-inline-end: calc(var(--space-8) - var(--component-stroke));
 }
 .eds-field__unit {
   flex: none;
@@ -211,14 +216,12 @@
    it grows downwards when dragged */
 .eds-field__input:has(> textarea.eds-field__native) {
   align-items: stretch;
-  padding-block: var(--component-padding-y);
+  padding-block: calc(var(--component-padding-y) - var(--component-stroke));
 }
 textarea.eds-field__native {
   --eds-field-area-height: 120px;
 
-  min-height: calc(
-    var(--eds-field-area-height) - 2 * var(--component-padding-y) - 2 * var(--component-stroke)
-  );
+  min-height: calc(var(--eds-field-area-height) - 2 * var(--component-padding-y));
   resize: vertical;
 }
 .eds-field[data-size='l'] textarea.eds-field__native {

@@ -50,6 +50,14 @@ const style = (l: Locator, prop: string) =>
 const field = (page: Page, size: string, kind: string, state: string) =>
   page.locator(`#size-${size} [data-kind=${kind}] .eds-field:has([data-state=${state}])`);
 const box = (l: Locator) => l.locator('.eds-field__input');
+/** Where the text starts, from the Input's outer edge */
+const textStart = (input: Locator) =>
+  input.evaluate((box) => {
+    const native = box.querySelector('.eds-field__native')!;
+    const text = native.querySelector('.eds-select__value') ?? native;
+    const pad = text === native ? parseFloat(getComputedStyle(native).paddingLeft) : 0;
+    return Math.round(text.getBoundingClientRect().left + pad - box.getBoundingClientRect().left);
+  });
 
 for (const { kind, validates } of KINDS) {
   test.describe(kind, () => {
@@ -62,7 +70,9 @@ for (const { kind, validates } of KINDS) {
           expect(Math.round((await input.boundingBox())!.height)).toBe(s.height);
         }
         expect(await style(input, 'border-top-width')).toBe(`${s.stroke}px`);
-        expect(await style(input, 'padding-left')).toBe(`${s.pad}px`);
+        // The text starts the field's padding in from the outer edge (Figma
+        // strokes inside, so the border counts towards it)
+        expect(await textStart(input)).toBe(s.pad);
         expect(await style(f.locator('.eds-field__label'), 'font-size')).toBe(
           await token(page, s.size === 'm' ? 'text-size-body-s' : 'text-size-body-m', 'font-size')
         );
@@ -148,11 +158,27 @@ for (const { kind, state } of WITH_BUTTONS) {
         expect([Math.round(bb.width), Math.round(bb.height)]).toEqual([px, px]);
         expect(await style(b, 'border-top-style')).toBe('none');
       }
-      // Space/8 from the end of the field to the last button
-      const last = (await buttons.last().boundingBox())!;
+      // Whatever sits at the end (a button, or the search icon / chevron
+      // after Clear) is as far from the end edge as from the top one
+      const end = box(f).locator(':scope > :last-child');
+      const e = (await end.boundingBox())!;
       const outer = (await box(f).boundingBox())!;
-      const stroke = size === 'm' ? 1 : 2;
-      expect(Math.round(outer.x + outer.width - stroke - (last.x + last.width))).toBe(8);
+      expect(Math.round(outer.x + outer.width - (e.x + e.width))).toBe(Math.round(e.y - outer.y));
+      // Buttons Graphic/Primary; a decorative icon Graphic/Secondary, last
+      for (const b of await buttons.all()) {
+        expect(await style(b.locator('svg'), 'color')).toBe(
+          await token(page, 'color-graphic-primary', 'color')
+        );
+      }
+      const icon = box(f).locator('.eds-field__icon');
+      if (await icon.count()) {
+        await expect(icon).toHaveCSS(
+          'color',
+          await token(page, 'color-graphic-secondary', 'color')
+        );
+        expect(e.x).toBe((await icon.boundingBox())!.x);
+        expect((await buttons.last().boundingBox())!.x).toBeLessThan(e.x);
+      }
     }
     const f = field(page, 'm', kind, state);
     await box(f).locator('.eds-button').first().focus();
@@ -168,6 +194,31 @@ test('TextField: a press on the padding focuses the input', async ({ page }) => 
   const b = (await box(f).boundingBox())!;
   await page.mouse.click(b.x + 4, b.y + b.height / 2);
   await expect(f.locator('input')).toBeFocused();
+});
+
+test('PhoneInput: the chevron sits as far from the segment end as from its top', async ({
+  page
+}) => {
+  for (const size of ['m', 'l']) {
+    const seg = field(page, size, 'phone-input', 'enabled').locator('.eds-field__segment');
+    await seg.scrollIntoViewIfNeeded();
+    const s = (await seg.boundingBox())!;
+    const i = (await seg.locator('.eds-field__icon').boundingBox())!;
+    expect(Math.round(s.x + s.width - (i.x + i.width))).toBe(Math.round(i.y - s.y));
+  }
+});
+
+test('Select: a press on the chevron opens the list and keeps focus on the trigger', async ({
+  page
+}) => {
+  const f = field(page, 'm', 'select', 'enabled');
+  // Still scrolling the page into place would close the list
+  await f.locator('.eds-field__icon').scrollIntoViewIfNeeded();
+  await f.locator('.eds-field__icon').click();
+  await expect(f.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true');
+  await expect(f.getByRole('combobox')).toBeFocused();
+  await f.locator('.eds-field__icon').click();
+  await expect(f.getByRole('combobox')).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('screenshot', async ({ page }) => {
