@@ -367,7 +367,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
 `Dialog`, `Drawer` and `CommandPalette` (2026-11-08) share one overlay standard, after Astryx. Menu and Toast are lighter overlays (Shadow M, no scrim).
 - **Surface:** `Surface/Raised` + 1 px `Border/Subtle` + **Shadow L**, sharp, on a **`Surface/ModalOverlay`** scrim (a dim, no blur).
-- **Header bar:** `Component/Height`, a bottom `Border/Subtle` divider, title `UI/M` Bold, close IconButton S.
+- **Header bar:** `Component/Height`, a bottom `Border/Subtle` divider, title `UI/M` SemiBold, close IconButton S.
 - **Body:** a slot, `Space/24` padding.
 - **Footer bar:** 64 tall, a top divider. Optional start control, then the secondary and primary actions at the end. **Primary actions are Brand** (Danger in a destructive Alert).
 - **Width:** the only size axis.
@@ -381,6 +381,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - Alert (`alertdialog`): only its actions.
 
   Focus moves in on open, stays inside, and returns to the opener on close.
+- **Dialog in code (2026-11-17):** a native `<dialog>` opened with `showModal()`; the page behind is inert and doesn't scroll. The secondary action closes it; the primary only runs, and the app closes it when the work is done. A dialog with `dirty` ignores the scrim click. Focus goes to an `autofocus` field, else an Alert's Cancel, else the title. Long content scrolls the body, so there's no Overflow prop. A toast shows above an open dialog but can't be clicked until it closes (the page is inert).
 - **Drawer:** `Placement` End / Start / Bottom (start / end mirror in RTL). Bottom = the mobile sheet with a drag handle and a full-width primary.
 - **CommandPalette:** results reuse `.Menu/Item` / `.Menu/Heading` / `.Menu/Divider`. Key hints are Informative Tags S. Content Results / Empty / Loading.
 

@@ -68,6 +68,10 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 `<Notification type status size title text action ondismiss>` from `@nexude/eds` (or a `children` snippet for rich text): Inline in content, Banner at the top of a page or section. Toasts: put one `<Toaster />` in the root layout and call `toast({ status, title, text, action, duration })` from anywhere; `dismissToast(id)` hides one. An app with a bottom nav sets `--eds-toaster-inset-bottom`. Plain markup uses `@nexude/eds/notification.css`. The props and decisions are in [`docs/plans/code-notification-v1.md`](docs/plans/code-notification-v1.md); the demo is at `/notification`.
 
+### Dialogs
+
+`<Dialog bind:open title type width tone primary secondary onsubmit dirty onclose>` from `@nexude/eds`, with the body as children and an optional `footerStart` snippet. It's a native `<dialog>` opened with `showModal()`. The secondary action closes it; the primary only runs its `onclick`, and the app sets `open = false` when the work is done. `type="alert"` (with `tone="danger"` for deletes) closes only through its actions. Plain markup uses `@nexude/eds/dialog.css`. The props and decisions are in [`docs/plans/code-dialog-v1.md`](docs/plans/code-dialog-v1.md); the demo is at `/dialog`.
+
 ## Working on it
 
 | Command                           | What it does                                 |

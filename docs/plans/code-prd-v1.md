@@ -358,6 +358,7 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-17:** Dialog step: plan `code-dialog-v1.md` (F1–F3, C1–C14; Eki: as recommended, no `confirm()` function yet). Figma: the title stays SemiBold (Usage text fixed), the footer fills, the description. Code on `feat/dialog`: `Dialog` on the native `<dialog>`, `dialog.css`, demo `/dialog`; in 0.7.0 with Menu and Notification, not yet released. Notification merged (#50).
 - **2026-11-17:** Notification step: plan `code-notification-v1.md` (F1–F3, C1–C13; Eki: as recommended, the title stays SemiBold). Figma: L content padding and the description. Code on `feat/notification`: `Notification`, `Toaster`, `toast()` / `dismissToast()`, `notification.css`, demo `/notification`; in 0.7.0 with Menu, not yet released. CI for the Menu merge (#49) passed.
 - **2026-11-16:** Menu step: plan `code-menu-v1.md` (E1–E6 checked, F1–F4, C1–C15; Eki: as recommended). D2 and D2b reversed (Eki): no Bits UI. Figma fixes F1–F4 done in EDS Components. Code on `feat/menu`: `Menu`, `menu.css`, `menu.ts` ported from Second Brain with its tests, demo `/menu`; version 0.7.0, not yet released. Select moves to its own step after TextField (C2), and S1 is reversed: the menu closes on page scroll and resize (C5).
 - **2026-11-16:** 0.6.0 published by the `v0.6.0` tag run (43932562093); npm served it about 5 minutes later.

@@ -1,0 +1,184 @@
+/* EDS Dialog (code Dialog plan). Used by Dialog.svelte and plain markup:
+     <dialog class="eds-dialog" data-type="standard" data-width="s" data-size="m"
+             aria-labelledby="t">
+       <div class="eds-dialog__panel">        (or a <form>)
+         <header class="eds-dialog__header">
+           <h2 class="eds-dialog__title" id="t" tabindex="-1">Title</h2>
+           <!-- Standard: a close IconButton Tertiary Neutral S -->
+         </header>
+         <div class="eds-dialog__body">…</div>
+         <footer class="eds-dialog__footer">
+           <div class="eds-dialog__footer-start">…</div>
+           <div class="eds-dialog__actions"><!-- Tertiary Neutral + Primary Brand Buttons --></div>
+         </footer>
+       </div>
+     </dialog>
+   Open it with showModal(). Anatomy and dismissal: Conventions §6h. The
+   header, body and footer classes are the overlay standard Drawer and
+   CommandPalette will reuse. */
+
+.eds-dialog {
+  --eds-dialog-width: 400px;
+
+  /* The <dialog> is only the box the panel fills, so a click on the
+     <dialog> itself is a click on the scrim */
+  box-sizing: border-box;
+  width: min(var(--eds-dialog-width), calc(100% - 2 * var(--space-16)));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  text-align: start;
+
+  /* Exit: Medium, fade (C11). Enter timing is on [open] */
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) var(--easing-exit),
+    scale var(--duration-medium) var(--easing-exit),
+    display var(--duration-medium) allow-discrete,
+    overlay var(--duration-medium) allow-discrete;
+}
+.eds-dialog[data-width='m'] {
+  --eds-dialog-width: 560px;
+}
+.eds-dialog[data-width='l'] {
+  --eds-dialog-width: 720px;
+}
+
+/* Enter: Slow, fade + Scale/Enter (Reduced motion: Scale/Enter is 1) */
+.eds-dialog[open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--easing-enter);
+}
+@starting-style {
+  .eds-dialog[open] {
+    opacity: 0;
+    scale: var(--motion-scale-enter);
+  }
+}
+
+/* The scrim: Surface/ModalOverlay, a dim without blur (C10) */
+.eds-dialog::backdrop {
+  background: var(--color-surface-modal-overlay);
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) var(--easing-exit),
+    display var(--duration-medium) allow-discrete,
+    overlay var(--duration-medium) allow-discrete;
+}
+.eds-dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--easing-enter);
+}
+@starting-style {
+  .eds-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The page behind doesn't scroll while a dialog is open */
+html:has(.eds-dialog:modal) {
+  overflow: hidden;
+}
+
+.eds-dialog__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* The header and footer stay; the body scrolls (C8) */
+  max-height: calc(100dvh - 2 * var(--space-32));
+  margin: 0;
+  border: var(--component-stroke) solid var(--color-border-subtle);
+  border-radius: 0;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-l);
+}
+
+.eds-dialog__header {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--component-height);
+  padding-inline: var(--space-16) var(--component-padding-x);
+  border-bottom: var(--component-stroke) solid var(--color-border-subtle);
+}
+.eds-dialog__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-graphic-danger);
+}
+.eds-dialog__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-size-body-m);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Focused on open so a screen reader starts here; it isn't a control */
+.eds-dialog__title:focus {
+  outline: none;
+}
+.eds-dialog__header > .eds-button {
+  flex: none;
+}
+
+.eds-dialog__body {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-height: 0;
+  padding: var(--space-24);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--text-size-body-m);
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.eds-dialog__body :where(p) {
+  margin: 0;
+}
+
+/* 64 tall with its divider, as in Figma. On a narrow screen the start
+   control takes its own line and the actions stay at the end (C9) */
+.eds-dialog__footer {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  /* Whole pixels: the divider + Space/12 above (less the divider), a 40
+     Button, Space/12 below */
+  padding-block: calc(var(--space-12) - var(--component-stroke)) var(--space-12);
+  padding-inline: var(--space-24) var(--space-12);
+  border-top: var(--component-stroke) solid var(--color-border-subtle);
+}
+.eds-dialog__footer-start {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.eds-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  margin-inline-start: auto;
+}

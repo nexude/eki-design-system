@@ -21,6 +21,9 @@
     <li>
       <a href="/notification">Notification</a>: inline, banner and toast, every status and size
     </li>
+    <li>
+      <a href="/dialog">Dialog</a>: widths, Alert, a form, long content, nested, a toast on top
+    </li>
   </ul>
 </main>
 
