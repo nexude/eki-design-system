@@ -24,6 +24,18 @@
     <li>
       <a href="/dialog">Dialog</a>: widths, Alert, a form, long content, nested, a toast on top
     </li>
+    <li>
+      <a href="/inputs">Inputs</a>: every field input side by side at M and L, in each state
+    </li>
+    <li>
+      <a href="/select">Select</a>: single, multiple with tags, a long list, in a dialog; PhoneInput
+    </li>
+    <li>
+      <a href="/date">Date</a>: DateInput (typing and the calendar popover) and an inline Calendar
+    </li>
+    <li>
+      <a href="/file-input">FileInput</a>: the button and the dropzone, and a fake upload
+    </li>
   </ul>
 </main>
 

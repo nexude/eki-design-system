@@ -64,6 +64,10 @@
     "./menu.css": "./dist/styles/menu.css",
     "./notification.css": "./dist/styles/notification.css",
     "./dialog.css": "./dist/styles/dialog.css",
+    "./field.css": "./dist/styles/field.css",
+    "./select.css": "./dist/styles/select.css",
+    "./calendar.css": "./dist/styles/calendar.css",
+    "./file-input.css": "./dist/styles/file-input.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

@@ -1,0 +1,151 @@
+/* EDS Select and PhoneInput's country code (code inputs plan C13, C15, C16),
+   on top of field.css and menu.css. The trigger is the field's text control
+   (.eds-field__native), so it takes the field's editing look and ring:
+     <div class="eds-field__input">
+       <button class="eds-field__native eds-select__trigger" role="combobox">
+         <span class="eds-select__value">Helsinki</span>
+       </button>
+       <!-- optional Clear IconButton -->
+       <span class="eds-field__icon"><svg class="eds-icon">chevron-down</svg></span>
+     </div>
+   The list is a .eds-menu with role="listbox" and .eds-select__list. */
+
+/* The trigger covers the Input's start padding; a press on the chevron or
+   the end padding opens it too (Select.svelte) */
+.eds-select__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--component-gap);
+  margin-inline-start: calc(-1 * var(--eds-field-inset));
+  padding-inline-start: var(--eds-field-inset);
+  cursor: pointer;
+  text-align: start;
+}
+.eds-select__trigger:disabled {
+  cursor: default;
+}
+.eds-select__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eds-select__value[data-placeholder] {
+  color: var(--color-text-secondary);
+}
+.eds-select__trigger:disabled .eds-select__value {
+  color: var(--color-text-disabled);
+}
+.eds-select__more {
+  display: inline-flex;
+  flex: none;
+}
+/* Measures how many labels fit (Select.svelte) */
+.eds-select__measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The list: as wide as the field, no wider by default */
+.eds-select__list {
+  --eds-menu-width: 0px;
+}
+/* The active option (aria-activedescendant): the hover state layer, plus
+   the inset ring for keyboard users */
+.eds-select__list .eds-menu__item[data-active]:not([aria-disabled='true'])::before {
+  opacity: var(--opacity-hover);
+}
+[data-modality='keyboard'] .eds-select__list .eds-menu__item[data-active] {
+  box-shadow:
+    inset 0 0 0 var(--focus-width) var(--color-border-focus),
+    inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
+}
+
+/* PhoneInput: the country code is a segment at the start with its own
+   border (no end border: the Input's start border is shared) and a hover
+   state layer */
+.eds-field__segment {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--component-gap);
+  min-height: var(--component-height);
+  margin: 0;
+  /* The chevron is as far from the segment's end as from its top and
+     bottom: the field's padding on both sides (the end border is the
+     Input's, so only the start takes the stroke off) */
+  padding-inline: var(--eds-field-inset) var(--eds-field-padding-x);
+  border: var(--component-stroke) solid var(--eds-field-border);
+  border-inline-end: 0;
+  border-radius: var(--component-radius);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--eds-field-text-size);
+  font-weight: 400;
+  cursor: pointer;
+}
+.eds-field__segment::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-graphic-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+.eds-field__segment:not(:disabled):hover::before,
+.eds-field__segment[aria-expanded='true']::before {
+  opacity: var(--opacity-hover);
+}
+.eds-field__segment:focus-visible {
+  z-index: 1;
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+.eds-field__segment:disabled {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+.eds-field__segment .eds-field__icon {
+  color: var(--color-graphic-secondary);
+}
+.eds-field__segment:disabled .eds-field__icon {
+  color: var(--color-graphic-disabled);
+}
+
+/* .Select/Tags (Conventions §6i): removable Tags (S in M fields, M in L)
+   in a wrapping list, two rows until "Show all", then the actions */
+.eds-select__tags {
+  --eds-select-tag-height: var(--space-24);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+.eds-field[data-size='l'] .eds-select__tags {
+  --eds-select-tag-height: var(--space-40);
+}
+.eds-select__tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eds-select__tag-list > li[hidden] {
+  display: none;
+}
+.eds-select__actions {
+  display: flex;
+  gap: var(--space-8);
+}

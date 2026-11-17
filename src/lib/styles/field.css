@@ -1,0 +1,264 @@
+/* EDS field anatomy (code inputs plan C1). Every input uses it; plain markup
+   can too:
+     <div class="eds-field" data-size="m">
+       <label class="eds-field__label" for="name">Name<span class="eds-field__required" aria-hidden="true">*</span></label>
+       <div class="eds-field__control">
+         <div class="eds-field__input">
+           <input class="eds-field__native" id="name" />
+           <!-- optional: buttons (IconButton Tertiary Neutral one size down: S in
+                M fields, M in L), then a decorative .eds-field__icon -->
+         </div>
+       </div>
+       <!-- a Notification Inline M with .eds-field__message -->
+       <div class="eds-field__footer"><p class="eds-field__description">…</p></div>
+     </div>
+   Anatomy and states: Conventions §6 and §4. The
+   keyboard ring needs data-modality on <html> (modality.ts). */
+
+.eds-field {
+  --eds-field-border: var(--color-border-input);
+  --eds-field-padding-x: var(--space-12);
+  /* Figma draws the stroke inside the box, CSS outside the padding: the
+     paddings take the stroke off so text and icons sit where Figma has them */
+  --eds-field-inset: calc(var(--eds-field-padding-x) - var(--component-stroke));
+  --eds-field-text-size: var(--text-size-body-m);
+  --eds-field-label-size: var(--text-size-body-s);
+  --eds-field-description-size: var(--text-size-body-s);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  line-height: 1.2;
+  text-align: start;
+}
+.eds-field[data-size='l'] {
+  --eds-field-padding-x: var(--component-padding-x);
+  --eds-field-inset: calc(var(--eds-field-padding-x) - var(--component-stroke));
+  --eds-field-text-size: var(--text-size-body-l);
+  --eds-field-label-size: var(--text-size-body-m);
+  --eds-field-description-size: var(--text-size-body-m);
+}
+.eds-field[data-invalid] {
+  --eds-field-border: var(--color-border-danger);
+}
+.eds-field[data-disabled],
+.eds-field:disabled {
+  --eds-field-border: var(--color-border-disabled);
+
+  color: var(--color-text-disabled);
+}
+
+/* Label: Label/S (M) or Label/M (L) Medium, with the required * */
+.eds-field__label {
+  display: flex;
+  gap: var(--space-4);
+  padding: 0;
+  font-size: var(--eds-field-label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.eds-field__label[data-hidden],
+.eds-field__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The Field: Surface/Raised at rest, no fill while editing or disabled */
+.eds-field__control {
+  display: flex;
+  min-width: 0;
+  background: var(--color-surface-raised);
+}
+.eds-field__control:has(.eds-field__native:focus),
+.eds-field[data-disabled] .eds-field__control,
+.eds-field:disabled .eds-field__control {
+  background: none;
+}
+
+/* The Input: the bordered box. Hover Border/Strong (Danger keeps its
+   border); editing Border/Contrast at Stroke-Selected, drawn inside so the
+   text doesn't move */
+.eds-field__input {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  min-height: var(--component-height);
+  padding-inline: var(--eds-field-inset);
+  border: var(--component-stroke) solid var(--eds-field-border);
+  border-radius: var(--component-radius);
+  cursor: text;
+}
+.eds-field:not([data-invalid], [data-disabled], :disabled)
+  .eds-field__input:hover:not(:has(.eds-field__native:focus)) {
+  border-color: var(--color-border-strong);
+}
+.eds-field__input:has(.eds-field__native:focus) {
+  border-color: var(--color-border-contrast);
+  box-shadow: inset 0 0 0 calc(var(--component-stroke-selected) - var(--component-stroke))
+    var(--color-border-contrast);
+}
+/* The keyboard-only two-tone ring (C6) */
+[data-modality='keyboard'] .eds-field__input:has(.eds-field__native:focus) {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow:
+    inset 0 0 0 calc(var(--component-stroke-selected) - var(--component-stroke))
+      var(--color-border-contrast),
+    0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+.eds-field[data-disabled] .eds-field__input,
+.eds-field:disabled .eds-field__input {
+  cursor: default;
+}
+
+/* The native control: no box of its own */
+.eds-field__native {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: calc(var(--component-height) - 2 * var(--component-stroke));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--eds-field-text-size);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: none;
+}
+.eds-field__native::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+.eds-field__native:disabled,
+.eds-field__native:disabled::placeholder {
+  color: var(--color-text-disabled);
+}
+/* Inside the Input, after the text (Space/8 apart): a unit, the buttons
+   (IconButton Tertiary Neutral one size down, Graphic/Primary, no borders of
+   their own), then a decorative icon (one size down, Graphic/Secondary).
+   Whatever sits at the end is as far from the end border as from the top and
+   bottom ones: buttons Space/8, an icon the field's padding (Eki, 2026-11-17) */
+.eds-field__input:has(> .eds-field__buttons:last-child, > .eds-button:last-child) {
+  padding-inline-end: calc(var(--space-8) - var(--component-stroke));
+}
+.eds-field__unit {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: var(--eds-field-text-size);
+  font-weight: 400;
+}
+.eds-field__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-graphic-secondary);
+}
+.eds-field__input > .eds-button,
+.eds-field__buttons {
+  flex: none;
+}
+.eds-field__buttons {
+  display: flex;
+}
+.eds-field[data-disabled] .eds-field__unit {
+  color: var(--color-text-disabled);
+}
+.eds-field[data-disabled] .eds-field__icon {
+  color: var(--color-graphic-disabled);
+}
+
+/* Message and description */
+.eds-field__message {
+  width: 100%;
+}
+.eds-field__footer {
+  display: flex;
+  gap: var(--space-8);
+  justify-content: space-between;
+}
+.eds-field__description,
+.eds-field__counter {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--eds-field-description-size);
+  font-weight: 400;
+}
+.eds-field__counter {
+  flex: none;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.eds-field[data-disabled] .eds-field__description,
+.eds-field[data-disabled] .eds-field__counter,
+.eds-field:disabled .eds-field__description {
+  color: var(--color-text-disabled);
+}
+
+/* TextArea: a 120 / 160 field, Component/Padding-Y, text from the top;
+   it grows downwards when dragged */
+.eds-field__input:has(> textarea.eds-field__native) {
+  align-items: stretch;
+  padding-block: calc(var(--component-padding-y) - var(--component-stroke));
+}
+textarea.eds-field__native {
+  --eds-field-area-height: 120px;
+
+  min-height: calc(var(--eds-field-area-height) - 2 * var(--component-padding-y));
+  resize: vertical;
+}
+.eds-field[data-size='l'] textarea.eds-field__native {
+  --eds-field-area-height: 160px;
+}
+
+/* SearchInput: the browser's own clear button gives way to ours */
+.eds-field__native[type='search']::-webkit-search-cancel-button,
+.eds-field__native[type='search']::-webkit-search-decoration {
+  appearance: none;
+}
+
+/* NumberInput: digits line up */
+.eds-field__native[inputmode='decimal'] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SelectionGroup: a fieldset. A floated legend isn't drawn into the
+   border, so it becomes an ordinary flex item, spaced like a label */
+fieldset.eds-field > .eds-field__label {
+  float: inline-start;
+  width: 100%;
+}
+.eds-field__options {
+  display: flex;
+  flex-direction: column;
+}
+.eds-field__options[data-layout='horizontal'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--space-16);
+}
+.eds-field__options[data-layout='wrap'] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.eds-field__options[data-layout='vertical'] > * {
+  align-self: flex-start;
+}
