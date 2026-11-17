@@ -72,6 +72,10 @@ The names are the EDS Icons component names; the demo app lists them all at `/ic
 
 Every input shares one field anatomy (label, required *, the field, message, description) and one set of props: `label`, `hasLabel`, `required`, `description`, `error` and `success` (message strings), `size` (`m` / `l`), `disabled`, `bind:value`; other attributes go to the control. `TextField`, `TextArea`, `SearchInput`, `PasswordInput`, `NumberInput`, `PhoneInput`, `DateInput`, `Select`, `SelectionGroup` and `FileInput` from `@nexude/eds`, plus `Calendar` on its own. Plain markup uses `@nexude/eds/field.css` (and `select.css`, `calendar.css`, `file-input.css`). The props and decisions are in [`docs/plans/code-inputs-v1.md`](docs/plans/code-inputs-v1.md); the demos are at `/inputs`, `/select`, `/date` and `/file-input`.
 
+### Scrollbars
+
+Add `class="eds-scroll"` to a scrolling element (or to `<html>` for the page) for the EDS scrollbar: the browser's own scrollbar, styled from `@nexude/eds/scrollbar.css`. It keeps room for itself; for an area that only scrolls sideways add `data-scroll="x"` so no empty column is kept at the side. EDS's overlays and menus use it already. The decisions are in [`docs/plans/code-scrollbar-v1.md`](docs/plans/code-scrollbar-v1.md); the demo is at `/scrollbar`.
+
 ### Overlays
 
 Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal()`, on one shared base: focus moves in and back to the opener, the page behind is inert and doesn't scroll, and Escape and a scrim click close them (except an Alert, or while `dirty`). Plain markup uses `@nexude/eds/overlay.css` plus the component's own stylesheet. The props and decisions are in [`docs/plans/code-dialog-v1.md`](docs/plans/code-dialog-v1.md) and [`docs/plans/code-drawer-palette-v1.md`](docs/plans/code-drawer-palette-v1.md); the demos are at `/dialog`, `/drawer` and `/command-palette`.

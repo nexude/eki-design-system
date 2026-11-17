@@ -233,7 +233,10 @@ test('a toast shows above an open dialog and its scrim (C12)', async ({ page }) 
 test('screenshot', async ({ page }) => {
   await open(page, 'Rename a page', 'rename');
   await page.mouse.move(0, 0);
-  await expect(page).toHaveScreenshot('dialog-form.png');
+  // The centred dialog starts on a fractional pixel (its height follows the
+  // text), so its footer buttons round to one row or the next between runs
+  // (about 180 pixels); sizes are checked exactly above
+  await expect(page).toHaveScreenshot('dialog-form.png', { maxDiffPixels: 400 });
   await page.keyboard.press('Escape');
   await open(page, 'Delete page', 'delete');
   await expect(page).toHaveScreenshot('dialog-alert.png');

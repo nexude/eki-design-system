@@ -7,6 +7,7 @@
   // outside, page scroll and resize, like Menu.
   import '../styles/icon.css';
   import '../styles/menu.css';
+  import '../styles/scrollbar.css';
   import '../styles/select.css';
   import { onMount, tick } from 'svelte';
   import Icon from '../icon/Icon.svelte';
@@ -172,7 +173,7 @@
 <div
   bind:this={listEl}
   {id}
-  class="eds-menu eds-select__list"
+  class="eds-menu eds-select__list eds-scroll"
   data-size={size}
   data-placed={pos ? '' : undefined}
   popover="manual"

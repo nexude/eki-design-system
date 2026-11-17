@@ -262,7 +262,7 @@
 <div
   bind:this={menuEl}
   {id}
-  class="eds-menu"
+  class="eds-menu eds-scroll"
   data-size={size}
   data-eds-menu={rootId}
   data-placed={pos ? '' : undefined}

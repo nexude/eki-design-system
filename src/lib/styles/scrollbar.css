@@ -1,0 +1,82 @@
+/* EDS scrollbars (code scrollbar plan C1–C8; Figma `Scrollbar`). The
+   browser's own scrollbars, styled; add the class to any scrolling element,
+   or to <html> for the page:
+     <div class="eds-scroll" style="overflow: auto">…</div>
+     <div class="eds-scroll" data-scroll="x" style="overflow-x: auto">…</div>
+   A 16 track with Space/4 around an 8 thumb (Border/Input). The thumb shows
+   while the area is hovered or holds focus; hovering the scrollbar adds the
+   state layer over the track. Room for it is kept, so the content doesn't
+   shift. Touch screens and forced colours keep the system's scrollbars. */
+
+@media (hover: hover) and (forced-colors: none) {
+  .eds-scroll {
+    --eds-scroll-thumb: transparent;
+    --eds-scroll-track: transparent;
+
+    scrollbar-gutter: stable;
+  }
+  /* Horizontal only (a strip of chips, a wide table): no room kept at the
+     side, which would show as an empty 16 px column */
+  .eds-scroll[data-scroll='x'] {
+    overflow-y: hidden;
+    scrollbar-gutter: auto;
+  }
+  /* EDS's own scrolling parts keep no extra room: an overlay body's padding
+     already holds the scrollbar (Figma draws it there), and a list's rows
+     run to the edge. Their content is fixed by the time they scroll */
+  .eds-overlay__body.eds-scroll,
+  .eds-palette__results.eds-scroll,
+  .eds-menu.eds-scroll {
+    scrollbar-gutter: auto;
+  }
+  .eds-scroll:hover,
+  .eds-scroll:focus-within {
+    --eds-scroll-thumb: var(--color-border-input);
+  }
+
+  /* Chromium and Safari: Figma's exact sizes (C2) */
+  .eds-scroll::-webkit-scrollbar {
+    width: var(--space-16);
+    height: var(--space-16);
+    background: var(--eds-scroll-track);
+  }
+  /* The state layer over the whole track: Hover, and Pressed while the
+     thumb is dragged (C6) */
+  .eds-scroll::-webkit-scrollbar:hover {
+    --eds-scroll-track: color-mix(
+      in srgb,
+      var(--color-graphic-primary) calc(var(--opacity-hover) * 100%),
+      transparent
+    );
+  }
+  .eds-scroll::-webkit-scrollbar:active {
+    --eds-scroll-track: color-mix(
+      in srgb,
+      var(--color-graphic-primary) calc(var(--opacity-pressed) * 100%),
+      transparent
+    );
+  }
+  .eds-scroll::-webkit-scrollbar-track,
+  .eds-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  .eds-scroll::-webkit-scrollbar-thumb {
+    /* Space/4 of transparent border around the 8 thumb */
+    border: var(--space-4) solid transparent;
+    border-radius: calc(var(--brand-radius-minimal) + var(--space-4));
+    background: var(--eds-scroll-thumb) padding-box;
+  }
+  .eds-scroll::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  /* Firefox can't size them: thin, in the same colours (C2). Only where
+     the ::-webkit- rules don't apply, as Chromium drops those once these
+     are set */
+  @supports not selector(::-webkit-scrollbar) {
+    .eds-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--eds-scroll-thumb) transparent;
+    }
+  }
+}

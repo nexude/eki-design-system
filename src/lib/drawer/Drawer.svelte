@@ -7,6 +7,7 @@
   // lives in overlay.css and drawer.css.
   import '../styles/icon.css';
   import '../styles/overlay.css';
+  import '../styles/scrollbar.css';
   import '../styles/drawer.css';
   import Button from '../button/Button.svelte';
   import IconButton from '../button/IconButton.svelte';
@@ -144,7 +145,7 @@
       {/if}
     </header>
     {#if children}
-      <div class="eds-overlay__body">{@render children()}</div>
+      <div class="eds-overlay__body eds-scroll">{@render children()}</div>
     {/if}
     {#if hasFooter}
       <footer class="eds-overlay__footer">
