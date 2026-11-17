@@ -39,10 +39,15 @@
   display: flex;
 }
 
-/* The same height in every view: the weekday row, the gap, six weeks */
+/* The same size in every view: seven days (and the week numbers) wide; the
+   weekday row, the gap and six weeks tall */
 .eds-calendar__body {
   display: flex;
+  width: calc(7 * var(--eds-calendar-cell));
   height: calc(var(--icon-size) + var(--space-8) + 6 * var(--eds-calendar-cell));
+}
+.eds-calendar[data-week-numbers] .eds-calendar__body {
+  width: calc(var(--icon-size) + 7 * var(--eds-calendar-cell));
 }
 
 .eds-calendar__grid {
@@ -182,12 +187,17 @@
     0 0 0 var(--focus-offset) var(--color-border-focus-halo);
 }
 
-/* Months (3 × 4) and Years (2 × 5) fill the body */
+/* Months (3 × 4) and Years (2 × 5) fill the body; with week numbers, half
+   the week column on each side keeps them centred, as in Figma */
 .eds-calendar__cells {
   display: grid;
   flex: 1;
+  box-sizing: border-box;
   grid-template-columns: repeat(var(--eds-calendar-columns), 1fr);
   grid-auto-rows: 1fr;
+}
+.eds-calendar[data-week-numbers] .eds-calendar__cells {
+  padding-inline: calc(var(--icon-size) / 2);
 }
 .eds-calendar__cell {
   width: 100%;

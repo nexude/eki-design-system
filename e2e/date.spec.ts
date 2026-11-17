@@ -104,6 +104,33 @@ test('inline calendar: views, paging and the grid keys', async ({ page }) => {
   expect(Math.round(h)).toBe(24 + 8 + 6 * 40);
 });
 
+test('every view keeps the size; the title shows the view icon', async ({ page }) => {
+  const cal = page.locator('#inline-m .eds-calendar');
+  const title = cal.locator('.eds-calendar__title');
+  const size = async () => {
+    const b = (await cal.boundingBox())!;
+    return [Math.round(b.width), Math.round(b.height)];
+  };
+  // calendar-week, -month, -time: three different drawings
+  const icon = () => title.locator('svg').innerHTML();
+  // Seven days and the week numbers wide (this one has them)
+  const days = await size();
+  expect(days[0]).toBe(24 + 7 * 40);
+  const names = [await icon()];
+  await title.click();
+  expect(await size()).toEqual(days);
+  names.push(await icon());
+  // Months 3 × 4 fill the body, centred past half the week column each side
+  const jan = (await cal.locator('.eds-calendar__cell').first().boundingBox())!;
+  expect([Math.round(jan.width), Math.round(jan.height)]).toEqual([93, 68]);
+  await title.click();
+  expect(await size()).toEqual(days);
+  names.push(await icon());
+  const year = (await cal.locator('.eds-calendar__cell').first().boundingBox())!;
+  expect([Math.round(year.width), Math.round(year.height)]).toEqual([140, 54]);
+  expect(new Set(names.filter(Boolean)).size).toBe(3);
+});
+
 test('selected, today and markers look as in Figma', async ({ page }) => {
   const cal = page.locator('#inline-m .eds-calendar');
   const sel = cal.locator('.eds-calendar__day[data-selected]');

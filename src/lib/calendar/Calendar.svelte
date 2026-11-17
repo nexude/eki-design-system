@@ -13,6 +13,9 @@
   import IconButton from '../button/IconButton.svelte';
   import chevronLeft from '../icons/chevron-left.js';
   import chevronRight from '../icons/chevron-right.js';
+  import calendarWeek from '../icons/calendar-week.js';
+  import calendarMonth from '../icons/calendar-month.js';
+  import calendarTime from '../icons/calendar-time.js';
   import { pageLocale } from '../field/number.js';
   import {
     addDays,
@@ -165,11 +168,13 @@
   data-size={size}
   data-surface={surface}
   data-view={view}
-  data-week-numbers={weekNumbers && view === 'days' ? '' : undefined}
+  data-week-numbers={weekNumbers ? '' : undefined}
 >
   <div class="eds-calendar__header">
+    <!-- The view's icon, as in Figma: week, month, decade (calendar-time) -->
     <Button
       class="eds-calendar__title"
+      startIcon={view === 'days' ? calendarWeek : view === 'months' ? calendarMonth : calendarTime}
       label={title}
       variant="tertiary"
       tone="neutral"
