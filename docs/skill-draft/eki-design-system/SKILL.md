@@ -203,8 +203,8 @@ Variables live in four layers:
     - **`Panel`** (its own component since 2026-11-16): a section or dashboard tile. Uppercase Label Bold title, Link (arrow) or Accordion (chevron, `Open`), Tag, Action, menu, divider, Body. Code: `Panel`.
     - **`Accordion`:** Flush / Contained with an Items slot of `.Accordion/Item`: 16 variants (Style × Size × State), an `Open` boolean that shows the Body slot, `Focus`, start icon › title `Body/M` / `L` SemiBold (no description) › Tag › chevron (always `chevron-down` in Figma; code turns it when open).
     - Text card / Image card / Section card / LinkBox / the old Accordion no longer exist.
-- **Overlays (2026-11-08, Conventions §6h):** Raised + Border/Subtle + Shadow L on a `Surface/ModalOverlay` scrim; header bar (title UI/M Bold, close S), body slot, footer bar (Brand primary at the end).
-    - **`Dialog`:** `Type` Standard / Alert (no close; Tone Danger) × `Width` S / M / L × `Overflow`.
+- **Overlays (2026-11-08, Conventions §6h):** Raised + Border/Subtle + Shadow L on a `Surface/ModalOverlay` scrim; header bar (title UI/M SemiBold, close S), body slot, footer bar (Brand primary at the end).
+    - **`Dialog`:** `Type` Standard / Alert (no close; Tone Danger) × `Width` S / M / L × `Overflow`. Code: `Dialog` (native `<dialog>`) in `@nexude/eds` from 0.7.0 (`docs/plans/code-dialog-v1.md`).
     - **`Drawer`:** `Placement` End / Start / Bottom × `Width` M / L.
     - **`CommandPalette`:** input row + a Results slot of Menu items + Tag key hints; `Content` Results / Empty / Loading; `Show value` / `Show placeholder`.
     - No `Kbd` component: use Tag S.

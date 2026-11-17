@@ -15,6 +15,16 @@ if (typeof document !== 'undefined') {
   Element.prototype.scrollIntoView ??= function () {};
   Element.prototype.hasPointerCapture ??= () => false;
   Element.prototype.releasePointerCapture ??= () => {};
+  // jsdom has no showModal(): a dialog just gets `open`, and close() fires
+  // `close` as browsers do
+  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+    if (!this.open) return;
+    this.open = false;
+    this.dispatchEvent(new Event('close'));
+  };
   globalThis.PointerEvent ??= class extends MouseEvent {
     pointerType: string;
     constructor(type: string, init: PointerEventInit = {}) {
