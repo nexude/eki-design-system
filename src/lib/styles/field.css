@@ -5,13 +5,14 @@
        <div class="eds-field__control">
          <div class="eds-field__input">
            <input class="eds-field__native" id="name" />
+           <!-- optional: a decorative .eds-field__icon, then buttons (IconButton
+                Tertiary Neutral one size down: S in M fields, M in L) -->
          </div>
-         <!-- split fields: buttons with .eds-field__button (IconButton Tertiary Neutral, the field's size) -->
        </div>
        <!-- a Notification Inline M with .eds-field__message -->
        <div class="eds-field__footer"><p class="eds-field__description">…</p></div>
      </div>
-   Anatomy, states and the split-field rule: Conventions §6 and §4. The
+   Anatomy and states: Conventions §6 and §4. The
    keyboard ring needs data-modality on <html> (modality.ts). */
 
 .eds-field {
@@ -60,7 +61,8 @@
   font-weight: 500;
   text-transform: uppercase;
 }
-.eds-field__label[data-hidden] {
+.eds-field__label[data-hidden],
+.eds-field__hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -75,7 +77,7 @@
   min-width: 0;
   background: var(--color-surface-raised);
 }
-.eds-field__control:has(.eds-field__input:focus-within),
+.eds-field__control:has(.eds-field__native:focus),
 .eds-field[data-disabled] .eds-field__control,
 .eds-field:disabled .eds-field__control {
   background: none;
@@ -98,16 +100,16 @@
   cursor: text;
 }
 .eds-field:not([data-invalid], [data-disabled], :disabled)
-  .eds-field__input:hover:not(:focus-within) {
+  .eds-field__input:hover:not(:has(.eds-field__native:focus)) {
   border-color: var(--color-border-strong);
 }
-.eds-field__input:focus-within {
+.eds-field__input:has(.eds-field__native:focus) {
   border-color: var(--color-border-contrast);
   box-shadow: inset 0 0 0 calc(var(--component-stroke-selected) - var(--component-stroke))
     var(--color-border-contrast);
 }
 /* The keyboard-only two-tone ring (C6) */
-[data-modality='keyboard'] .eds-field__input:focus-within {
+[data-modality='keyboard'] .eds-field__input:has(.eds-field__native:focus) {
   outline: var(--focus-width) solid var(--color-border-focus);
   outline-offset: var(--focus-offset);
   box-shadow:
@@ -146,32 +148,36 @@
 .eds-field__native:disabled::placeholder {
   color: var(--color-text-disabled);
 }
-/* A unit or an icon inside the Input (Conventions §6: decorative icons one
-   size down, Graphic/Secondary) */
-.eds-field__affix {
-  display: inline-flex;
+/* Inside the Input, after the text: a unit, a decorative icon (one size
+   down, Graphic/Secondary), then the buttons (IconButton Tertiary Neutral one
+   size down, no borders of their own). With an icon or buttons the end
+   padding is Space/8, so they sit centred in the field's height */
+.eds-field__input:has(> .eds-field__icon, > .eds-field__buttons, > .eds-button) {
+  padding-inline-end: var(--space-8);
+}
+.eds-field__unit {
   flex: none;
-  align-items: center;
   color: var(--color-text-secondary);
   font-size: var(--eds-field-text-size);
+  font-weight: 400;
 }
-.eds-field__affix .eds-icon {
+.eds-field__icon {
+  display: inline-flex;
+  flex: none;
   color: var(--color-graphic-secondary);
 }
-.eds-field[data-disabled] .eds-field__affix,
-.eds-field[data-disabled] .eds-field__affix .eds-icon {
+.eds-field__input > .eds-button,
+.eds-field__buttons {
+  flex: none;
+}
+.eds-field__buttons {
+  display: flex;
+}
+.eds-field[data-disabled] .eds-field__unit {
   color: var(--color-text-disabled);
 }
-
-/* Split fields: each button is its own square segment, bordered on three
-   sides in the rest colour (Input, Danger or Disabled), never Contrast */
-.eds-field__control > .eds-field__button {
-  flex: none;
-  width: var(--component-height);
-  height: auto;
-  min-height: var(--component-height);
-  border: var(--component-stroke) solid var(--eds-field-border);
-  border-inline-start: 0;
+.eds-field[data-disabled] .eds-field__icon {
+  color: var(--color-graphic-disabled);
 }
 
 /* Message and description */
@@ -199,4 +205,33 @@
 .eds-field[data-disabled] .eds-field__counter,
 .eds-field:disabled .eds-field__description {
   color: var(--color-text-disabled);
+}
+
+/* TextArea: a 120 / 160 field, Component/Padding-Y, text from the top;
+   it grows downwards when dragged */
+.eds-field__input:has(> textarea.eds-field__native) {
+  align-items: stretch;
+  padding-block: var(--component-padding-y);
+}
+textarea.eds-field__native {
+  --eds-field-area-height: 120px;
+
+  min-height: calc(
+    var(--eds-field-area-height) - 2 * var(--component-padding-y) - 2 * var(--component-stroke)
+  );
+  resize: vertical;
+}
+.eds-field[data-size='l'] textarea.eds-field__native {
+  --eds-field-area-height: 160px;
+}
+
+/* SearchInput: the browser's own clear button gives way to ours */
+.eds-field__native[type='search']::-webkit-search-cancel-button,
+.eds-field__native[type='search']::-webkit-search-decoration {
+  appearance: none;
+}
+
+/* NumberInput: digits line up */
+.eds-field__native[inputmode='decimal'] {
+  font-variant-numeric: tabular-nums;
 }

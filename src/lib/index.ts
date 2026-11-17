@@ -24,6 +24,11 @@ export { default as Toaster } from './notification/Toaster.svelte';
 export { toast, dismissToast } from './notification/toast.svelte.js';
 export { default as Dialog } from './dialog/Dialog.svelte';
 export { default as TextField } from './field/TextField.svelte';
+export { default as TextArea } from './field/TextArea.svelte';
+export { default as SearchInput } from './field/SearchInput.svelte';
+export { default as PasswordInput } from './field/PasswordInput.svelte';
+export { default as NumberInput } from './field/NumberInput.svelte';
+export { parseNumber, formatNumber } from './field/number.js';
 export { trackModality } from './field/modality.js';
 export type {
   ChoiceOption,
@@ -90,6 +95,15 @@ export type {
   DialogType,
   DialogWidth
 } from './dialog/types.js';
-export type { FieldProps, FieldSize, TextFieldProps, TextFieldType } from './field/types.js';
+export type {
+  FieldProps,
+  FieldSize,
+  NumberInputProps,
+  PasswordInputProps,
+  SearchInputProps,
+  TextAreaProps,
+  TextFieldProps,
+  TextFieldType
+} from './field/types.js';
 export type { ButtonProps, ButtonTone, ButtonVariant, IconButtonProps } from './button/types.js';
 export type { EdsIcon, IconOptions, IconSize } from './icon/types.js';

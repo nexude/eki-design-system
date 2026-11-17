@@ -3,8 +3,21 @@
 // an input that drifts from the others fails here.
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-/** data-kind on /inputs; each stage adds its inputs */
-const KINDS = ['text-field'];
+/** data-kind on /inputs; each stage adds its inputs. `validates`: has the
+ *  error and success states (SearchInput doesn't) */
+const KINDS = [
+  { kind: 'text-field', validates: true },
+  { kind: 'text-area', validates: true },
+  { kind: 'search-input', validates: false },
+  { kind: 'password-input', validates: true },
+  { kind: 'number-input', validates: true }
+];
+/** Inputs with buttons inside, and the state that shows them */
+const WITH_BUTTONS = [
+  { kind: 'search-input', state: 'filled' },
+  { kind: 'password-input', state: 'enabled' },
+  { kind: 'number-input', state: 'enabled' }
+];
 const SIZES = [
   { size: 'm', height: 40, stroke: 1, selected: 2, pad: 12 },
   { size: 'l', height: 56, stroke: 2, selected: 4, pad: 16 }
@@ -33,13 +46,16 @@ const field = (page: Page, size: string, kind: string, state: string) =>
   page.locator(`#size-${size} [data-kind=${kind}] .eds-field:has([data-state=${state}])`);
 const box = (l: Locator) => l.locator('.eds-field__input');
 
-for (const kind of KINDS) {
+for (const { kind, validates } of KINDS) {
   test.describe(kind, () => {
     test('height, padding, stroke and text sizes per size', async ({ page }) => {
       for (const s of SIZES) {
         const f = field(page, s.size, kind, 'enabled');
         const input = box(f);
-        expect(Math.round((await input.boundingBox())!.height)).toBe(s.height);
+        // TextArea is taller (120 / 160); every other input is Component/Height
+        if (kind !== 'text-area') {
+          expect(Math.round((await input.boundingBox())!.height)).toBe(s.height);
+        }
         expect(await style(input, 'border-top-width')).toBe(`${s.stroke}px`);
         expect(await style(input, 'padding-left')).toBe(`${s.pad}px`);
         expect(await style(f.locator('.eds-field__label'), 'font-size')).toBe(
@@ -67,14 +83,16 @@ for (const kind of KINDS) {
       expect(await style(input, 'box-shadow')).toContain('inset');
       expect(await style(control, 'background-color')).toBe('rgba(0, 0, 0, 0)');
 
-      const danger = box(field(page, 'm', kind, 'error'));
-      expect(await style(danger, 'border-top-color')).toBe(
-        await token(page, 'color-border-danger')
-      );
-      await danger.hover();
-      expect(await style(danger, 'border-top-color')).toBe(
-        await token(page, 'color-border-danger')
-      );
+      if (validates) {
+        const danger = box(field(page, 'm', kind, 'error'));
+        expect(await style(danger, 'border-top-color')).toBe(
+          await token(page, 'color-border-danger')
+        );
+        await danger.hover();
+        expect(await style(danger, 'border-top-color')).toBe(
+          await token(page, 'color-border-danger')
+        );
+      }
 
       const disabled = field(page, 'm', kind, 'disabled');
       expect(await style(box(disabled), 'border-top-color')).toBe(
@@ -98,6 +116,7 @@ for (const kind of KINDS) {
     });
 
     test('Danger shows an Inline message named in aria-describedby', async ({ page }) => {
+      test.skip(!validates, 'no error state');
       const f = field(page, 'm', kind, 'error');
       const message = f.locator('.eds-field__message');
       await expect(message).toHaveAttribute('data-status', 'danger');
@@ -107,8 +126,40 @@ for (const kind of KINDS) {
   });
 }
 
+for (const { kind, state } of WITH_BUTTONS) {
+  test(`${kind}: buttons inside, one size down, no borders; their focus isn't editing`, async ({
+    page
+  }) => {
+    for (const [size, px] of [
+      ['m', 24],
+      ['l', 40]
+    ] as const) {
+      const f = field(page, size, kind, state);
+      await box(f).scrollIntoViewIfNeeded();
+      const buttons = box(f).locator('.eds-button');
+      expect(await buttons.count()).toBeGreaterThan(0);
+      for (const b of await buttons.all()) {
+        const bb = (await b.boundingBox())!;
+        expect([Math.round(bb.width), Math.round(bb.height)]).toEqual([px, px]);
+        expect(await style(b, 'border-top-style')).toBe('none');
+      }
+      // Space/8 from the end of the field to the last button
+      const last = (await buttons.last().boundingBox())!;
+      const outer = (await box(f).boundingBox())!;
+      const stroke = size === 'm' ? 1 : 2;
+      expect(Math.round(outer.x + outer.width - stroke - (last.x + last.width))).toBe(8);
+    }
+    const f = field(page, 'm', kind, state);
+    await box(f).locator('.eds-button').first().focus();
+    expect(await style(box(f), 'border-top-color')).not.toBe(
+      await token(page, 'color-border-contrast')
+    );
+  });
+}
+
 test('TextField: a press on the padding focuses the input', async ({ page }) => {
   const f = field(page, 'l', 'text-field', 'enabled');
+  await box(f).scrollIntoViewIfNeeded();
   const b = (await box(f).boundingBox())!;
   await page.mouse.click(b.x + 4, b.y + b.height / 2);
   await expect(f.locator('input')).toBeFocused();

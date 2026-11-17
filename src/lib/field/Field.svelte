@@ -22,6 +22,7 @@
     group = false,
     groupRole,
     labelFor = true,
+    labelSuffix,
     class: className = '',
     style,
     children,
@@ -35,6 +36,8 @@
     groupRole?: 'radiogroup';
     /** Off: the label isn't tied with `for` (a button control uses aria-labelledby) */
     labelFor?: boolean;
+    /** Read with the label but not shown, e.g. a unit: " (€)" */
+    labelSuffix?: string;
     children: Snippet<[FieldIds]>;
     /** Extra text next to the description (TextArea's counter); give it `${id}-footer` */
     footer?: Snippet;
@@ -59,7 +62,8 @@
 </script>
 
 {#snippet labelText()}
-  {label}{#if required}<span class="eds-field__required" aria-hidden="true">*</span>{/if}
+  {label}{#if labelSuffix}<span class="eds-field__hidden">{labelSuffix}</span
+    >{/if}{#if required}<span class="eds-field__required" aria-hidden="true">*</span>{/if}
 {/snippet}
 
 {#snippet rest()}

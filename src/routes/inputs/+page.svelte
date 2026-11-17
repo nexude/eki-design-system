@@ -3,12 +3,19 @@
   // in each state, so drift between them shows. Also the Playwright target
   // (e2e/inputs.spec.ts): the ids and data-kind values are part of that test.
   import TextField from '$lib/field/TextField.svelte';
+  import TextArea from '$lib/field/TextArea.svelte';
+  import SearchInput from '$lib/field/SearchInput.svelte';
+  import PasswordInput from '$lib/field/PasswordInput.svelte';
+  import NumberInput from '$lib/field/NumberInput.svelte';
   import type { FieldSize } from '$lib/field/types';
   import DemoStage from '../DemoStage.svelte';
 
   const sizes: FieldSize[] = ['m', 'l'];
   let name = $state('');
   let email = $state('eki@example');
+  let notes = $state('');
+  let query = $state('');
+  let price = $state<number | null>(12.5);
 </script>
 
 <DemoStage title="Inputs">
@@ -59,6 +66,104 @@
         />
         <TextField {size} label="Name" placeholder="Placeholder" disabled data-state="disabled" />
       </div>
+
+      <h3 class="eds-text-ui-s-medium">TextArea</h3>
+      <div class="grid" data-kind="text-area">
+        <TextArea {size} label="Notes" placeholder="Placeholder" data-state="enabled" />
+        <TextArea
+          {size}
+          label="Notes"
+          required
+          value="Bring the long ladder."
+          description="Visible to the whole team."
+          counter
+          maxlength={200}
+          data-state="filled"
+        />
+        <TextArea {size} label="Notes" error="Write at least one sentence." data-state="error" />
+        <TextArea {size} label="Notes" value="Thanks!" success="Saved." data-state="success" />
+        <TextArea {size} label="Notes" placeholder="Placeholder" disabled data-state="disabled" />
+      </div>
+
+      <h3 class="eds-text-ui-s-medium">SearchInput</h3>
+      <div class="grid" data-kind="search-input">
+        <SearchInput {size} label="Search pages" placeholder="Search" data-state="enabled" />
+        <SearchInput
+          {size}
+          label="Search pages"
+          hasLabel
+          value="lamp"
+          description="Titles and text."
+          data-state="filled"
+        />
+        <SearchInput
+          {size}
+          label="Search pages"
+          placeholder="Search"
+          disabled
+          data-state="disabled"
+        />
+      </div>
+
+      <h3 class="eds-text-ui-s-medium">PasswordInput</h3>
+      <div class="grid" data-kind="password-input">
+        <PasswordInput
+          {size}
+          label="Password"
+          autocomplete="current-password"
+          data-state="enabled"
+        />
+        <PasswordInput
+          {size}
+          label="New password"
+          required
+          value="correct horse"
+          autocomplete="new-password"
+          description="At least 12 characters."
+          data-state="filled"
+        />
+        <PasswordInput
+          {size}
+          label="Password"
+          value="hunter2"
+          error="That password is too short."
+          data-state="error"
+        />
+        <PasswordInput
+          {size}
+          label="Password"
+          value="correct horse battery"
+          success="Strong."
+          data-state="success"
+        />
+        <PasswordInput {size} label="Password" disabled data-state="disabled" />
+      </div>
+
+      <h3 class="eds-text-ui-s-medium">NumberInput</h3>
+      <div class="grid" data-kind="number-input">
+        <NumberInput {size} label="Quantity" placeholder="0" data-state="enabled" />
+        <NumberInput
+          {size}
+          label="Price"
+          unit="€"
+          required
+          value={12.5}
+          step={0.5}
+          min={0}
+          description="Including VAT."
+          data-state="filled"
+        />
+        <NumberInput
+          {size}
+          label="Guests"
+          value={14}
+          max={10}
+          error="Enter a number from 1 to 10."
+          data-state="error"
+        />
+        <NumberInput {size} label="Guests" value={4} success="Room for 4." data-state="success" />
+        <NumberInput {size} label="Quantity" placeholder="0" disabled data-state="disabled" />
+      </div>
     </section>
   {/each}
 
@@ -81,9 +186,20 @@
           : undefined}
       />
       <TextField label="Search the page" hasLabel={false} placeholder="Hidden label" />
+      <TextArea label="Notes" bind:value={notes} counter maxlength={40} />
+      <SearchInput label="Filter" bind:value={query} placeholder="Type, then Escape" />
+      <NumberInput
+        label="Price"
+        unit="€"
+        bind:value={price}
+        step={0.5}
+        min={0}
+        max={20}
+        description="0–20, steps of 0,50."
+      />
     </div>
     <p class="eds-text-body-s-regular">
-      <output id="values">{name} · {email}</output>
+      <output id="values">{name} · {email} · {notes.length} · {query} · {price}</output>
     </p>
   </section>
 </DemoStage>

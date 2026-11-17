@@ -1,4 +1,4 @@
-import type { HTMLInputAttributes } from 'svelte/elements';
+import type { HTMLInputAttributes, HTMLTextareaAttributes } from 'svelte/elements';
 
 /** Inputs have M and L; they always set their own size (code inputs plan C2) */
 export type FieldSize = 'm' | 'l';
@@ -50,3 +50,43 @@ export type TextFieldProps = FieldProps & {
 } & Omit<HTMLInputAttributes, InputOwned>;
 
 export type { InputOwned };
+
+export type TextAreaProps = FieldProps & {
+  /** Bindable */
+  value?: string;
+  /** Shows the character count (with maxlength: "n / max") next to the description */
+  counter?: boolean;
+} & Omit<HTMLTextareaAttributes, InputOwned>;
+
+export type SearchInputProps = Omit<FieldProps, 'error' | 'success' | 'required'> & {
+  /** Bindable */
+  value?: string;
+  /** The clear button's accessible name. Default "Clear" */
+  clearLabel?: string;
+} & Omit<HTMLInputAttributes, InputOwned>;
+
+export type PasswordInputProps = FieldProps & {
+  /** Bindable */
+  value?: string;
+  /** Bindable: the password shown as text */
+  visible?: boolean;
+  /** The show / hide button's accessible name. Default "Show password" */
+  showLabel?: string;
+} & Omit<HTMLInputAttributes, InputOwned>;
+
+export type NumberInputProps = FieldProps & {
+  /** Bindable: null when empty */
+  value?: number | null;
+  min?: number;
+  max?: number;
+  /** Default 1: the steppers and the arrow keys */
+  step?: number;
+  /** Default true: the − / + buttons */
+  steppers?: boolean;
+  /** A suffix inside the field (€, kg); it joins the accessible name */
+  unit?: string;
+  /** For the decimal separator. Default: <html lang>, else the browser's */
+  locale?: string;
+  decreaseLabel?: string;
+  increaseLabel?: string;
+} & Omit<HTMLInputAttributes, InputOwned | 'min' | 'max' | 'step'>;
