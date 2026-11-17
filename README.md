@@ -1,6 +1,14 @@
-# eki-design-system
+# @nexude/eds
 
-Code for the Eki Design System (EDS): the `@nexude/eds` package, its demo app, and the design system docs. The plan is [`docs/plans/code-prd-v1.md`](docs/plans/code-prd-v1.md) and the rules are in [`docs/conventions.md`](docs/conventions.md).
+The Eki Design System (EDS) for Svelte 5: design tokens as CSS variables, icons, and components with a class-based CSS layer you can also use in plain markup.
+
+## Install
+
+```bash
+npm install @nexude/eds
+```
+
+Needs Svelte 5.20 or later.
 
 ## Using the package
 
@@ -18,6 +26,8 @@ Modes are attributes on any element, most often `<html>`:
 | `data-brand` | `timeless`      | Instrument         |
 
 Reduced motion follows `prefers-reduced-motion`. The responsive text sizes switch at 600 and 1024 px.
+
+The Svelte components load their own CSS. For plain markup, import the component's stylesheet, e.g. `@nexude/eds/button.css`.
 
 ### Icons
 
@@ -42,45 +52,45 @@ Outside Svelte, `iconElement(check, { size, label })` from `@nexude/eds/dom` ret
 - **Drawn twice:** `dots`, `dots-vertical`, `grip-horizontal` and `grip-vertical` switch to their S drawing at S.
 - **Spinning:** `loader-2` spins by itself.
 
-The names are the EDS Icons component names; the demo app lists them all at `/icons`. Licence: [ICONS-LICENSE.md](ICONS-LICENSE.md).
+Pass only the package's own icon modules to `Icon` and `iconElement`: they insert the drawing as markup.
 
 ### Buttons
 
-`<Button label variant tone size startIcon endIcon disabled isLoading href>` and `<IconButton label icon …>` from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/button.css`. The props, defaults and states are in [`docs/plans/code-button-v1.md`](docs/plans/code-button-v1.md); the demo shows every variant at `/button`.
+`<Button label variant tone size startIcon endIcon disabled isLoading href>` and `<IconButton label icon …>` from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/button.css`.
 
 ### Tags
 
-`<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly>` (a joined pick-one group) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default). The props, semantics and decisions are in [`docs/plans/code-tag-v1.md`](docs/plans/code-tag-v1.md); the demo shows every variant at `/tag`.
+`<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly>` (a joined pick-one group) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default).
 
 ### Lists and controls
 
-`<ListItem label labelCase icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). The props, semantics and decisions are in [`docs/plans/code-listitem-v1.md`](docs/plans/code-listitem-v1.md); the demos are at `/list-item`, `/checkbox` and `/switch`.
+`<ListItem label labelCase icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default).
 
 ### Containers
 
-`<Card title description icon start size surface layout headingLevel tag href onclick control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open tag action …>` with `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`. The props and decisions are in [`docs/plans/code-card-panel-v1.md`](docs/plans/code-card-panel-v1.md); the demos are at `/card` and `/panel`.
+`<Card title description icon start size surface layout headingLevel tag href onclick control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open tag action …>` with `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`.
 
 ### Menus
 
-`<Menu label items size labelCase bind:open placement status onretry onclose>` from `@nexude/eds`, with a `trigger` snippet whose props you spread on a Button or IconButton (`{#snippet trigger(props)}<Button {...props} label="Actions" />{/snippet}`), or `at={{ x, y }}` for a context menu. `items` is a list of entries: items (actions, links, single-select options with `selected`, a `submenu`), `checkbox`, `heading`, `divider` and `spacer`. No library: the keyboard model and placement come from Second Brain's Menu. Plain markup uses `@nexude/eds/menu.css`. The props and decisions are in [`docs/plans/code-menu-v1.md`](docs/plans/code-menu-v1.md); the demo is at `/menu`.
+`<Menu label items size labelCase bind:open placement status onretry onclose>` from `@nexude/eds`, with a `trigger` snippet whose props you spread on a Button or IconButton (`{#snippet trigger(props)}<Button {...props} label="Actions" />{/snippet}`), or `at={{ x, y }}` for a context menu. `items` is a list of entries: items (actions, links, single-select options with `selected`, a `submenu`), `checkbox`, `heading`, `divider` and `spacer`. Plain markup uses `@nexude/eds/menu.css`.
 
 ### Notifications
 
-`<Notification type status size title text action ondismiss>` from `@nexude/eds` (or a `children` snippet for rich text): Inline in content, Banner at the top of a page or section. Toasts: put one `<Toaster />` in the root layout and call `toast({ status, title, text, action, duration })` from anywhere; `dismissToast(id)` hides one. An app with a bottom nav sets `--eds-toaster-inset-bottom`. Plain markup uses `@nexude/eds/notification.css`. The props and decisions are in [`docs/plans/code-notification-v1.md`](docs/plans/code-notification-v1.md); the demo is at `/notification`.
+`<Notification type status size title text action ondismiss>` from `@nexude/eds` (or a `children` snippet for rich text): Inline in content, Banner at the top of a page or section. Toasts: put one `<Toaster />` in the root layout and call `toast({ status, title, text, action, duration })` from anywhere; `dismissToast(id)` hides one. An app with a bottom nav sets `--eds-toaster-inset-bottom`. Plain markup uses `@nexude/eds/notification.css`.
 
 ### Inputs
 
-Every input shares one field anatomy (label, required *, the field, message, description) and one set of props: `label`, `hasLabel`, `required`, `description`, `error` and `success` (message strings), `size` (`m` / `l`), `disabled`, `bind:value`; other attributes go to the control. `TextField`, `TextArea`, `SearchInput`, `PasswordInput`, `NumberInput`, `PhoneInput`, `DateInput`, `Select`, `SelectionGroup` and `FileInput` from `@nexude/eds`, plus `Calendar` on its own. Plain markup uses `@nexude/eds/field.css` (and `select.css`, `calendar.css`, `file-input.css`). The props and decisions are in [`docs/plans/code-inputs-v1.md`](docs/plans/code-inputs-v1.md); the demos are at `/inputs`, `/select`, `/date` and `/file-input`.
+Every input shares one field anatomy (label, required *, the field, message, description) and one set of props: `label`, `hasLabel`, `required`, `description`, `error` and `success` (message strings), `size` (`m` / `l`), `disabled`, `bind:value`; other attributes go to the control. `TextField`, `TextArea`, `SearchInput`, `PasswordInput`, `NumberInput`, `PhoneInput`, `DateInput`, `Select`, `SelectionGroup` and `FileInput` from `@nexude/eds`, plus `Calendar` on its own. Plain markup uses `@nexude/eds/field.css` (and `select.css`, `calendar.css`, `file-input.css`).
 
 ### Scrollbars
 
-Add `class="eds-scroll"` to a scrolling element (or to `<html>` for the page) for the EDS scrollbar: the browser's own scrollbar, styled from `@nexude/eds/scrollbar.css`. It keeps room for itself; for an area that only scrolls sideways add `data-scroll="x"` so no empty column is kept at the side. Add `use:scrollbar` (from `@nexude/eds`) too, so the scrollbar's hover waits a moment and fades in instead of flashing; without it the hover is instant. EDS's overlays and menus use both already. The decisions are in [`docs/plans/code-scrollbar-v1.md`](docs/plans/code-scrollbar-v1.md); the demo is at `/scrollbar`.
+Add `class="eds-scroll"` to a scrolling element (or to `<html>` for the page) for the EDS scrollbar: the browser's own scrollbar, styled from `@nexude/eds/scrollbar.css`. It keeps room for itself; for an area that only scrolls sideways add `data-scroll="x"` so no empty column is kept at the side. Add `use:scrollbar` (from `@nexude/eds`) too, so the scrollbar's hover waits a moment and fades in instead of flashing; without it the hover is instant. EDS's overlays and menus use both already.
 
 ### Overlays
 
-Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal()`, on one shared base: focus moves in and back to the opener, the page behind is inert and doesn't scroll, and Escape and a scrim click close them (except an Alert, or while `dirty`). Plain markup uses `@nexude/eds/overlay.css` plus the component's own stylesheet. The props and decisions are in [`docs/plans/code-dialog-v1.md`](docs/plans/code-dialog-v1.md) and [`docs/plans/code-drawer-palette-v1.md`](docs/plans/code-drawer-palette-v1.md); the demos are at `/dialog`, `/drawer` and `/command-palette`.
+Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal()`, on one shared base: focus moves in and back to the opener, the page behind is inert and doesn't scroll, and Escape and a scrim click close them (except an Alert, or while `dirty`). Plain markup uses `@nexude/eds/overlay.css` plus the component's own stylesheet.
 
-`<Dialog bind:open title type width tone primary secondary onsubmit dirty onclose>` from `@nexude/eds`, with the body as children and an optional `footerStart` snippet. It's a native `<dialog>` opened with `showModal()`. The secondary action closes it; the primary only runs its `onclick`, and the app sets `open = false` when the work is done. `type="alert"` (with `tone="danger"` for deletes) closes only through its actions. Plain markup uses `@nexude/eds/dialog.css`.
+`<Dialog bind:open title type width tone primary secondary onsubmit dirty onclose>` from `@nexude/eds`, with the body as children and an optional `footerStart` snippet. The secondary action closes it; the primary only runs its `onclick`, and the app sets `open = false` when the work is done. `type="alert"` (with `tone="danger"` for deletes) closes only through its actions. Plain markup uses `@nexude/eds/dialog.css`.
 
 `<Drawer bind:open title placement width primary secondary onsubmit dirty onclose>`: `placement` `end` (default), `start` or `bottom` (the mobile sheet, which also drags down to close). `--eds-drawer-width` overrides the width, e.g. a 288 px navigation drawer.
 
@@ -97,44 +107,8 @@ Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal(
 />
 ```
 
-## Working on it
-
-| Command                           | What it does                                 |
-| --------------------------------- | -------------------------------------------- |
-| `npm run dev`                     | Demo app on http://localhost:5191            |
-| `npm test`                        | Vitest                                       |
-| `npm run e2e`                     | Playwright: the demo pages in Light and Dark |
-| `npm run check`                   | `svelte-check`                               |
-| `npm run lint` / `npm run format` | Prettier and ESLint                          |
-| `npm run package`                 | Builds `dist/` and runs `publint`            |
-
-### Updating tokens from Figma
-
-1. The agent runs [`scripts/figma/export-variables.js`](scripts/figma/export-variables.js) in EDS Foundations through the Figma MCP. It only reads. The result goes to `tokens/.figma-export.json`, which is gitignored.
-2. `npm run tokens` writes `tokens/*.json` (W3C design tokens, the truth for code) and `src/lib/styles/tokens.css`.
-3. The PR diff shows the change. The build stops on duplicate CSS names or broken aliases, and a test fails if the committed CSS is stale.
-
-### Updating icons from Figma
-
-1. `npm run icons:export` exports every icon from EDS Icons through the Figma REST API into `icons/*.svg`, normalised (needs `FIGMA_TOKEN`, a personal access token, set on your machine only, never in CI).
-2. The PR diff shows every added, changed and removed drawing. The JS modules are generated from `icons/` before `dev`, `check`, `test` and `package`.
-
-### Releasing
-
-Releases publish from GitHub Actions ([`publish.yml`](.github/workflows/publish.yml)), not from a laptop. npm trusted publishing means no npm token is stored anywhere, and each release carries provenance pointing at its commit.
-
-1. Bump `version` in `package.json` (and the lockfile: `npm version 0.3.0 --no-git-tag-version`) in the PR that ships the change, and merge it.
-2. Tag the merge commit and push the tag:
-
-   ```bash
-   git tag -a v0.3.0 -m "@nexude/eds 0.3.0" <merge commit>
-   git push origin v0.3.0
-   ```
-
-3. The workflow checks that the tag matches `package.json` and is on `main`, runs lint, check, the tests and Playwright, builds on Linux and publishes. A failed check publishes nothing; fix it, then delete and push the tag again.
-
-One-time setup on npmjs.com: the package's **Settings → Trusted publishing**, GitHub Actions, owner `nexude`, repository `eki-design-system`, workflow `publish.yml`.
-
 ## Licence
 
-All rights reserved (`UNLICENSED`). The icon drawings are derived from [Tabler Icons](https://tabler.io/icons) (MIT): see [ICONS-LICENSE.md](ICONS-LICENSE.md).
+All rights reserved (`UNLICENSED`). The icon drawings are derived from [Tabler Icons](https://tabler.io/icons) (MIT): see `ICONS-LICENSE.md` in the package.
+
+Working on EDS itself: see `DEVELOPMENT.md` in the repository.
