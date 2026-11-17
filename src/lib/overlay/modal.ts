@@ -22,6 +22,13 @@ export type ModalOptions = {
 export function createModal(options: ModalOptions) {
   let opener: HTMLElement | null = null;
   let downOnScrim = false;
+  // `close` events still to come from our own dialog.close() calls
+  let ownCloses = 0;
+
+  function restoreFocus() {
+    if (opener?.isConnected) opener.focus();
+    opener = null;
+  }
 
   return {
     /** Shows or closes the <dialog> to match `open` (call from an $effect) */
@@ -33,17 +40,26 @@ export function createModal(options: ModalOptions) {
         dialog.showModal();
         options.focus()?.focus();
       } else if (!open && dialog.open) {
+        ownCloses++;
         dialog.close();
+        restoreFocus();
       }
     },
     oncancel(event: Event) {
       event.preventDefault();
       options.onescape();
     },
+    // The `close` event comes a moment after close(). Ours are already
+    // handled in sync(); and if it was opened again in between, a late
+    // event must not close it or move focus
     onclose() {
+      if (ownCloses > 0) {
+        ownCloses--;
+        return;
+      }
+      if (options.dialog()?.open) return;
       options.onclosed();
-      if (opener?.isConnected) opener.focus();
-      opener = null;
+      restoreFocus();
     },
     onpointerdown(event: PointerEvent) {
       downOnScrim = event.target === options.dialog();
