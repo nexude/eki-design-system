@@ -33,6 +33,9 @@
       Empty / Error
     </li>
     <li>
+      <a href="/scrollbar">Scrollbar</a>: vertical, horizontal, both; hover and focus show the thumb
+    </li>
+    <li>
       <a href="/inputs">Inputs</a>: every field input side by side at M and L, in each state
     </li>
     <li>

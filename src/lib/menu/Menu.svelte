@@ -7,6 +7,7 @@
   // lives in menu.css (D1).
   import '../styles/icon.css';
   import '../styles/menu.css';
+  import '../styles/scrollbar.css';
   import MenuList from './MenuList.svelte';
   import type { MenuCloseReason, MenuProps, MenuTriggerProps } from './types.js';
 

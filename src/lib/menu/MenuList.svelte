@@ -5,6 +5,7 @@
   // It sits in the top layer (popover="manual", C4), opens beside its anchor,
   // flips and clamps to stay on screen (placeMenu), focuses its first enabled
   // item and runs the keyboard model from menu.ts. The look lives in menu.css.
+  import { scrollbar } from '../scrollbar/scrollbar.js';
   import { onMount, tick } from 'svelte';
   import Button from '../button/Button.svelte';
   import Icon from '../icon/Icon.svelte';
@@ -262,7 +263,8 @@
 <div
   bind:this={menuEl}
   {id}
-  class="eds-menu"
+  class="eds-menu eds-scroll"
+  use:scrollbar
   data-size={size}
   data-eds-menu={rootId}
   data-placed={pos ? '' : undefined}

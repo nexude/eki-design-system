@@ -3,7 +3,7 @@
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
 // '@nexude/eds/panel.css', '@nexude/eds/menu.css', '@nexude/eds/notification.css',
-// '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -23,6 +23,7 @@ export { default as Notification } from './notification/Notification.svelte';
 export { default as Toaster } from './notification/Toaster.svelte';
 export { toast, dismissToast } from './notification/toast.svelte.js';
 export { default as Dialog } from './dialog/Dialog.svelte';
+export { scrollbar, SCROLLBAR_HOVER_DELAY } from './scrollbar/scrollbar.js';
 export { default as Drawer } from './drawer/Drawer.svelte';
 export { default as CommandPalette } from './command-palette/CommandPalette.svelte';
 export { default as TextField } from './field/TextField.svelte';

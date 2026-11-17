@@ -7,8 +7,10 @@
   // wrapping; Enter runs it and closes; Escape clears the query, then
   // closes. Rows are Menu's (menu.css); the look lives in overlay.css,
   // field.css and command-palette.css.
+  import { scrollbar } from '../scrollbar/scrollbar.js';
   import '../styles/icon.css';
   import '../styles/overlay.css';
+  import '../styles/scrollbar.css';
   import '../styles/menu.css';
   import '../styles/command-palette.css';
   import Icon from '../icon/Icon.svelte';
@@ -241,7 +243,12 @@
       />
     </div>
 
-    <div class="eds-palette__results" aria-live="polite" aria-busy={status === 'loading'}>
+    <div
+      class="eds-palette__results eds-scroll"
+      use:scrollbar
+      aria-live="polite"
+      aria-busy={status === 'loading'}
+    >
       {#if status}
         <div class="eds-palette__state" data-status={status}>
           {#if status === 'loading'}
