@@ -9,7 +9,7 @@ The code repo for EDS: the `@nexude/eds` package, its demo app, and the design s
 | Design (values, variables, components, icons)  | The Figma libraries: file keys and library rules in the skill draft, `docs/skill-draft/eki-design-system/SKILL.md` ("Source of truth", "Editing rules") |
 | Rules (naming, props, states, sizing)          | `docs/conventions.md`                                                                                                                                   |
 | The code plan, decisions, steps and log        | `docs/plans/code-prd-v1.md`; one plan per piece of work in `docs/plans/`                                                                                |
-| Commands, releasing, updating tokens and icons | `README.md`                                                                                                                                             |
+| Commands, releasing, updating tokens and icons | `DEVELOPMENT.md` (`README.md` is the package's consumer README: it ships to npm, so no internal links, setup or names)                                  |
 | Token values in code                           | `tokens/*.json`, generated from Figma; shown at `/tokens` in the demo                                                                                   |
 | Icons in code                                  | `icons/*.svg`, exported from Figma; shown at `/icons`                                                                                                   |
 | Planned work                                   | Issues on `nexude/eki-design-system` (no project board)                                                                                                 |
@@ -35,7 +35,7 @@ Docs drift when the same fact is written in several places and only some get upd
 - **`FIGMA_TOKEN`** (Eki's personal access token, a user environment variable): never print it, ask for it, commit it, or put it in CI. Checks test only that it exists.
 - **Commits, PRs, publishing:**
   - No PR unless Eki asks. On "open the PR and merge": do both, then switch back to an up-to-date `main`.
-  - Releases go out only through a version tag (`README.md`, "Releasing"). Push one only when Eki says so.
+  - Releases go out only through a version tag (`DEVELOPMENT.md`, "Releasing"). Push one only when Eki says so.
   - `.claude/launch.json` is machine-local: never commit it.
 - **Gates before a commit:** `npm run lint`, `npm run check`, `npm test`, and `npm run e2e` for anything visible.
 

@@ -1,6 +1,6 @@
 # Icon licence
 
-The icons in `@nexude/eds/icons` are drawn in EDS Icons (Figma). Most of them are [Tabler Icons](https://tabler.io/icons) 2.5.0 drawings under their current Tabler names, and 7 come from later Tabler releases (code PRD §10b). Tabler Icons is released under the MIT licence below, which covers those drawings. The rest of `@nexude/eds` is not open source (`UNLICENSED`, all rights reserved).
+The icons in `@nexude/eds/icons` are drawn in EDS Icons (Figma). Most of them are [Tabler Icons](https://tabler.io/icons) 2.5.0 drawings under their current Tabler names, and 7 come from later Tabler releases. Tabler Icons is released under the MIT licence below, which covers those drawings. The rest of `@nexude/eds` is not open source (`UNLICENSED`, all rights reserved).
 
 ```
 MIT License
