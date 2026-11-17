@@ -24,6 +24,9 @@
     <li>
       <a href="/dialog">Dialog</a>: widths, Alert, a form, long content, nested, a toast on top
     </li>
+    <li>
+      <a href="/inputs">Inputs</a>: every field input side by side at M and L, in each state
+    </li>
   </ul>
 </main>
 

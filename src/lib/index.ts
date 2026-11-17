@@ -3,7 +3,7 @@
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
 // '@nexude/eds/panel.css', '@nexude/eds/menu.css', '@nexude/eds/notification.css',
-// '@nexude/eds/dialog.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/dialog.css', '@nexude/eds/field.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -23,6 +23,8 @@ export { default as Notification } from './notification/Notification.svelte';
 export { default as Toaster } from './notification/Toaster.svelte';
 export { toast, dismissToast } from './notification/toast.svelte.js';
 export { default as Dialog } from './dialog/Dialog.svelte';
+export { default as TextField } from './field/TextField.svelte';
+export { trackModality } from './field/modality.js';
 export type {
   ChoiceOption,
   ChoiceProps,
@@ -88,5 +90,6 @@ export type {
   DialogType,
   DialogWidth
 } from './dialog/types.js';
+export type { FieldProps, FieldSize, TextFieldProps, TextFieldType } from './field/types.js';
 export type { ButtonProps, ButtonTone, ButtonVariant, IconButtonProps } from './button/types.js';
 export type { EdsIcon, IconOptions, IconSize } from './icon/types.js';
