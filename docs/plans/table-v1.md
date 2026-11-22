@@ -1,6 +1,6 @@
 # Table (Figma overhaul + code), v1
 
-**Status:** Figma drawn, waiting for Eki's review, 2026-11-22. On `feat/table`. Eki: "overhaul the table component in EDS Figma and then build it in code after that". Issue #29 (Table: rebuild on the `.TableCell` proposal). Eki on §2: proceed as recommended, except **vertical lines as a toggle** (F2), **no zebra rows** (F2) and **a Size L for two-line cells** (F3). A review of the drawn Table comes before §3 (code).
+**Status:** Figma done, 2026-11-22 (Eki reviewed and adjusted the cells; F9 done). Next: confirm §3, then the code. On `feat/table`. Eki: "overhaul the table component in EDS Figma and then build it in code after that". Issue #29 (Table: rebuild on the `.TableCell` proposal). Eki on §2: proceed as recommended, except **vertical lines as a toggle** (F2), **no zebra rows** (F2) and **a Size L for two-line cells** (F3). A review of the drawn Table comes before §3 (code).
 
 **Goal:** replace the HDS-era Table in EDS Components with a row-based Table on EDS tokens, drawn from the `.TableCell` proposal Second Brain already uses, then ship it in `@nexude/eds` with a CSS layer and a Svelte component, so Second Brain's Library, type tables, Inbox, Trash and Journal tables can move to it.
 
@@ -88,4 +88,9 @@ The new Table is drawn **next to** the old one; the old parts move to Deprecated
   1. **Meta:** at every size the first value is linked to `Value`, the second to `Description` and `Show secondary`.
   2. **Actions cells are fixed-width** (S and M 120, L 140 by default) with their content **end-aligned**, like Number cells, so a column lines up whatever the buttons; S keeps no padding.
   3. **Examples:** every body cell takes its header cell's width (L: 300 / 140 / 120 / 120; Trash: 40 / 280 / 140 / 140 / 300), and the Trash Deleted dates are set again.
+- **2026-11-22, F9 (Eki: "Yes, deprecate them"):**
+  - **Deprecated, not deleted:** the old parts are still used outside the Table page: **CookieConsent** and `.CookieConsent.Selection` (7 tables, 186 cells) and the **EDS Overview** cover. On the Deprecated Components page now, renamed so they don't clash with the new `Table`: `xx_Table` (with `.❌_DeprecatedIndicator` on its 4 variants, locked), `xx_Table column`, `.xx_Table.Header`, `.xx_Table.Cell`, each described `Status: Deprecated (2026-11-22)`, the replacement and why it's kept. Their documentation frames went with them (`xx_Table`, `xx_Table subcomponents`); every old instance is still linked.
+  - **Deleted:** the old Examples frame (only examples).
+  - **The Table page now:** the `.Documentation header` (status Beta, a new definition), a **Usage** frame (when to use, anatomy, sizes and states, in code; Drawer's layout), and **Components** (the new parts and the two examples).
+  - **Still to do, later:** rebuild CookieConsent's table and the EDS Overview cover on the new Table, then delete the `xx_` parts. **For Eki:** publish EDS Components.
 
