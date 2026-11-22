@@ -84,4 +84,8 @@ The new Table is drawn **next to** the old one; the old parts move to Deprecated
     2. **Hugging Actions cells break the column:** a header Actions cell and its body cells only line up if their content happens to be the same width; in the Trash example the rows' rules now stop 89 px short of the header.
     3. **The examples' widths drifted:** the L example's Number cells went back to the default 140 (the header kept 120).
   - **For code:** S needs a 16 px checkbox and a fill-less tag label of its own; nothing in Checkbox or Tag draws those today.
+- **2026-11-22, fixed (Eki: "fix all three"):**
+  1. **Meta:** at every size the first value is linked to `Value`, the second to `Description` and `Show secondary`.
+  2. **Actions cells are fixed-width** (S and M 120, L 140 by default) with their content **end-aligned**, like Number cells, so a column lines up whatever the buttons; S keeps no padding.
+  3. **Examples:** every body cell takes its header cell's width (L: 300 / 140 / 120 / 120; Trash: 40 / 280 / 140 / 140 / 300), and the Trash Deleted dates are set again.
 
