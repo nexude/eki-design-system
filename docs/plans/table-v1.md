@@ -93,4 +93,10 @@ The new Table is drawn **next to** the old one; the old parts move to Deprecated
   - **Deleted:** the old Examples frame (only examples).
   - **The Table page now:** the `.Documentation header` (status Beta, a new definition), a **Usage** frame (when to use, anatomy, sizes and states, in code; Drawer's layout), and **Components** (the new parts and the two examples).
   - **Still to do, later:** rebuild CookieConsent's table and the EDS Overview cover on the new Table, then delete the `xx_` parts. **For Eki:** publish EDS Components.
+- **2026-11-22, the Table page organised like Select** (Eki): four frames side by side, 1600 wide on `Surface/Foreground`:
+  - **Table** (`17885:17659`, Dark): the `.Documentation header` (Beta) and the `Table` set, its variants in one column by size (Rows, Loading, Empty, Error) so the set fits the frame.
+  - **Subcomponents** (`17885:17661`, Dark): a header and the set for `.Table/Cell`, then for `.Table/Row`.
+  - **Specifications** (`17885:17978`): Select's Specifications header, then `.Documentation subheading`s with labelled instances: Sizes (S, M, L), Row states (Enabled, Hover, Pressed, Selected, Focus), Content (Loading, Empty, Error), Options (the L two-line / column-rule table and the M selection-and-actions table).
+  - **Usage** (`17882:25889`).
+  - The interim "Components" frame is gone.
 
