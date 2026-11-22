@@ -72,4 +72,16 @@ The new Table is drawn **next to** the old one; the old parts move to Deprecated
   - **Examples (new)** (`17877:20840`): L with two-line cells, Number columns and column rules; M Trash-style with a select-all Checkbox in the header, a selected and a hovered row, Restore / Delete forever actions.
   - **Not done yet:** F9 (deprecating the old parts and rebuilding the page) waits for Eki's review. The header's own Hover state (sortable headers) isn't drawn: in code it's the standard state layer.
   - **Small calls made while drawing:** the 1 px rules aren't bound to `Component/Stroke` (it's 2 at L; the proposal's rule is 1 px at every size); there's no emoji component in EDS, so Lead holds an icon that UI Specs can swap for its Emoji; a header's select-all is a Checkbox cell in the header row.
+- **2026-11-22, Eki's changes to `.Table/Cell`** (read back):
+  - `Show description` is now **`Show secondary`**. At **S and M the secondary text sits on the same line** (a horizontal `Content`, baseline-aligned, `Space/8` apart; `UI/XXS Regular` at S, `UI/XS` at M); **only L stacks it** as a second line.
+  - **Header:** a `Surface/Raised` fill (a neutral header band); `Label/S Medium` at M and L (`Label/XS` at S).
+  - **The rule under each cell is bound to `Component/Stroke`** (2 px at L).
+  - **Meta:** `UI/S Regular` at M and L; a second value (`Show secondary`).
+  - **S is its own thing:** the **Tag cell holds no Tag component** (a text label, `Label/XXS Medium` `Text/Secondary`, no fill or border, as a Tag S doesn't fit a 24 px row cleanly), padding `Space/4`; the **Checkbox cell is a 16 px box** (not the Checkbox component), padding `Space/4`; the **Actions cell has no padding**.
+  - **M / L:** Tag and Actions cells pad `Space/8`; Checkbox cells are 40 / 56 square; **Actions cells hug their content**.
+  - **Found after the change:**
+    1. **Meta's text isn't wired:** at S and M its first value has no link to `Value`, and at L the second value is linked to `Value` too (so it repeats the first) instead of `Description`. Instances can't set a Meta cell's text: the Trash example's Deleted column now reads "Value".
+    2. **Hugging Actions cells break the column:** a header Actions cell and its body cells only line up if their content happens to be the same width; in the Trash example the rows' rules now stop 89 px short of the header.
+    3. **The examples' widths drifted:** the L example's Number cells went back to the default 140 (the header kept 120).
+  - **For code:** S needs a 16 px checkbox and a fill-less tag label of its own; nothing in Checkbox or Tag draws those today.
 
