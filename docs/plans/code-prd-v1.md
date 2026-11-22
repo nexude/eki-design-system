@@ -359,6 +359,7 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-22:** 0.8.0 published by the `v0.8.0` tag run (45037156722); npm served it about 3 minutes later. Table merged (#61, `78772cf`), closing #29.
 - **2026-11-22:** Table step: plan `table-v1.md` (F1–F10, C1–C10; Eki: vertical lines as a toggle, no zebra rows, L for two-line cells, the rest as recommended). Figma first: a new `Table`, `.Table/Row` and `.Table/Cell` (Eki adjusted the cells), the old parts deprecated, the page organised like Select. Code on `feat/table`: `Table`, `table.css`, demo `/table`; version 0.8.0, not yet released.
 - **2026-11-17:** Scrollbar step: plan `code-scrollbar-v1.md` (F1–F4, C1–C8; Eki: proceed as recommended). Figma: the thumb `Border/Input`, the arrows gone, a set `Orientation` × `State`, a description. Code on `feat/scrollbar`: `scrollbar.css` and `.eds-scroll`, used by the overlays, Menu and Select's list. Overlays merged (#53).
 - **2026-11-17:** Overlays step: plan `code-drawer-palette-v1.md` (F1–F5, C1–C19; Eki: as recommended, F4 yes, the phone layout drawn first). Figma: Drawer footers fill, the handle's Usage text, CommandPalette M input rows on the edge rule, a new `Content=Error`, Code lines; a phone layout proposal for review. Code on `feat/overlays`: the shared modal base and `overlay.css`, Drawer, CommandPalette. Still 0.7.0, not yet released. Inputs merged (#52).
