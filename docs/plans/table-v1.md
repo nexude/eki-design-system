@@ -1,6 +1,6 @@
 # Table (Figma overhaul + code), v1
 
-**Status:** Figma done, 2026-11-22 (Eki reviewed and adjusted the cells; F9 done). Next: confirm §3, then the code. On `feat/table`. Eki: "overhaul the table component in EDS Figma and then build it in code after that". Issue #29 (Table: rebuild on the `.TableCell` proposal). Eki on §2: proceed as recommended, except **vertical lines as a toggle** (F2), **no zebra rows** (F2) and **a Size L for two-line cells** (F3). A review of the drawn Table comes before §3 (code).
+**Status:** Code in progress, 2026-11-22. Figma done (Eki reviewed and adjusted the cells; F9 done; the page organised like Select). Eki on §3: "Yes, as recommended" (C2: `columns` + `rows`). On `feat/table`. Eki: "overhaul the table component in EDS Figma and then build it in code after that". Issue #29 (Table: rebuild on the `.TableCell` proposal). Eki on §2: proceed as recommended, except **vertical lines as a toggle** (F2), **no zebra rows** (F2) and **a Size L for two-line cells** (F3). A review of the drawn Table comes before §3 (code).
 
 **Goal:** replace the HDS-era Table in EDS Components with a row-based Table on EDS tokens, drawn from the `.TableCell` proposal Second Brain already uses, then ship it in `@nexude/eds` with a CSS layer and a Svelte component, so Second Brain's Library, type tables, Inbox, Trash and Journal tables can move to it.
 
@@ -99,4 +99,13 @@ The new Table is drawn **next to** the old one; the old parts move to Deprecated
   - **Specifications** (`17885:17978`): Select's Specifications header, then `.Documentation subheading`s with labelled instances: Sizes (S, M, L), Row states (Enabled, Hover, Pressed, Selected, Focus), Content (Loading, Empty, Error), Options (the L two-line / column-rule table and the M selection-and-actions table).
   - **Usage** (`17882:25889`).
   - The interim "Components" frame is gone.
-
+- **2026-11-22, §3 confirmed against the final drawing** (Eki: as recommended):
+  - C2 `columns` + `rows`, with `kind` per column: `lead`, `text`, `meta`, `number`, `tag`, `actions` (an `actions` snippet per row) and `custom` (a `cell` snippet); selection adds the Checkbox column itself.
+  - From the final cells: `size` S / M / L; the header on `Surface/Raised`, `Label/XS` at S and `Label/S` at M / L; one rule under every row on `Component/Stroke`; `columnRules` for vertical lines; a column's `secondary` value on the same line at S and M and on a second line at L; Meta at the body size from M up; S draws the tag as a plain label, the checkbox as a 16 px box (Checkbox, shrunk by `table.css`) and Actions without padding; Actions fixed-width and end-aligned.
+- **2026-11-22, code built** on `feat/table` (version 0.8.0, not released):
+  - `Table` (`src/lib/table/`), `table.css` (exported as `@nexude/eds/table.css`), demo `/table`, 10 unit tests (`tests/table.test.ts`) and 11 Playwright checks × Light / Dark with 4 screenshots (`e2e/table.spec.ts`).
+  - Cell sizes read from `.Table/Cell`: padding `Space/8` / `12` / `16`; Tag and Actions padding `Space/4` / `0` at S; the sort arrow Icon S (M at L).
+  - **Found while building:** the rule has to be painted inside the cell, not a CSS border, or an S row with a 24 px IconButton grows to 25 px (Figma's stroke is inside). An end-aligned sortable header puts its arrow before the text, so the text lines up with the numbers.
+  - **Additions within C7:** `stickyFirstColumn` (the first column after the Checkbox column), `maxHeight`, and `--eds-table-surface` for what sticky cells paint.
+  - Hover and Pressed show only on rows that link; a selectable row without a link toggles only through its checkbox.
+- **2026-11-22, the sticky column kept** (Eki: keep the sticky header and first column, styled like the other columns): sticky cells now change only their fill (the table's surface under the state layer), so they keep the row rule, the column rules and, in the header, `Surface/Raised`. Before, they replaced the whole background and lost the rules, and the sticky header cells showed the page surface.

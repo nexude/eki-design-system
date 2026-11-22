@@ -32,6 +32,7 @@ Each component's props, defaults and decisions are in its plan; the demo app sho
 | Scrollbar                                                                                                                        | [`code-scrollbar-v1.md`](docs/plans/code-scrollbar-v1.md)           | `/scrollbar`                                 |
 | Dialog                                                                                                                           | [`code-dialog-v1.md`](docs/plans/code-dialog-v1.md)                 | `/dialog`                                    |
 | Drawer, CommandPalette                                                                                                           | [`code-drawer-palette-v1.md`](docs/plans/code-drawer-palette-v1.md) | `/drawer`, `/command-palette`                |
+| Table                                                                                                                            | [`table-v1.md`](docs/plans/table-v1.md)                             | `/table`                                     |
 
 ## Updating tokens from Figma
 

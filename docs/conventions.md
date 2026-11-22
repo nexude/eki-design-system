@@ -412,6 +412,16 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 - **Room:** scrollable content keeps room for it, so the content doesn't move when it appears. An overlay body's padding already holds it.
 - **In code:** the browser's own scrollbars, styled by `scrollbar.css`: `.eds-scroll` on a scrolling element or `<html>`; `data-scroll="x"` for a sideways-only area (no side gutter). Browsers don't delay or animate the scrollbar's own hover, so the delayed track hover needs the `scrollbar` action (`use:scrollbar`); without it, the hover is instant. Chromium and Safari get the exact sizes, Firefox a thin scrollbar in the same colours; touch screens and forced colours keep the system's.
 
+## 6k. Table
+
+`Table` (2026-11-22, `docs/plans/table-v1.md`): a list of records in rows and columns. Not a layout grid, and not a spreadsheet.
+- **Anatomy:** a header row (`Surface/Raised`, `Label` text in `Text/Secondary`) over body rows; one `Border/Subtle` rule under every row on `Component/Stroke`, drawn inside the row so a row stays `Component/Height`. `Column rule` (code `columnRules`) adds vertical rules. No zebra rows.
+- **Cells** (`.Table/Cell` `Kind`): Header, Lead (the row's name, UI Medium, an optional icon or emoji), Text, Meta (`Text/Secondary`), Number (end-aligned, tabular figures), Tag, Checkbox, Actions (fixed width, end-aligned). A cell's secondary value sits on the same line at S and M and on a second line at L: use L when a column needs two lines.
+- **S is dense and draws some kinds its own way:** the tag is a plain `Label/XXS` label, the checkbox a 16 px box, Actions have no padding.
+- **Rows:** Hover and Pressed are the state layer recipe (§4) on rows that link; Selected is a 2 px `Surface/Inverse` bar on the start edge (neutral, no fill); keyboard focus is the inset ring over the whole row.
+- **States:** Loading / Empty / Error replace the body with one block under the header (Error has a Retry Tertiary Button), like Menu and CommandPalette.
+- **In code:** a native `<table>` (not a grid: links, checkboxes and buttons in cells are ordinary Tab stops), named by its caption. The lead cell is the row header and holds the row's one link; a stretched link makes the whole row the click target, with controls above it. Sorting is controlled (the app sorts; the header shows `aria-sort`). Long text truncates with an ellipsis and keeps the full text in a `title`. The table scrolls in its own `.eds-scroll` container with a sticky header and, optionally, a sticky first column.
+
 ## 7. Lifecycle
 
 | Status | Meaning |
