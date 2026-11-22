@@ -47,6 +47,9 @@
     <li>
       <a href="/file-input">FileInput</a>: the button and the dropzone, and a fake upload
     </li>
+    <li>
+      <a href="/table">Table</a>: sizes, sorting, row links, selection, column rules, states
+    </li>
   </ul>
 </main>
 

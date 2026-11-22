@@ -82,6 +82,27 @@ Pass only the package's own icon modules to `Icon` and `iconElement`: they inser
 
 Every input shares one field anatomy (label, required *, the field, message, description) and one set of props: `label`, `hasLabel`, `required`, `description`, `error` and `success` (message strings), `size` (`m` / `l`), `disabled`, `bind:value`; other attributes go to the control. `TextField`, `TextArea`, `SearchInput`, `PasswordInput`, `NumberInput`, `PhoneInput`, `DateInput`, `Select`, `SelectionGroup` and `FileInput` from `@nexude/eds`, plus `Calendar` on its own. Plain markup uses `@nexude/eds/field.css` (and `select.css`, `calendar.css`, `file-input.css`).
 
+### Tables
+
+`<Table caption {columns} {rows} size sort onsort rowHref selectable bind:selected status onretry columnRules stickyFirstColumn maxHeight>` from `@nexude/eds`, a native `<table>` in a scroll container with a sticky header. Each column has a `key`, a `label` and a `kind`: `lead` (the row's name, with an optional `start` icon or emoji; it becomes the row's link with `rowHref`, and the whole row is the click target), `text`, `meta`, `number` (end-aligned, tabular figures), `tag`, `actions` (an `actions` snippet per row) or `custom` (a `cell` snippet). `value` and `secondary` read a row's values (a second value sits on the same line at S and M, on a second line at L); `width` and `sortable` are optional. The Table never sorts: handle `onsort` and pass the sorted rows and `sort` back. `caption` names the table and is visually hidden unless `showCaption`. Sticky cells paint `--eds-table-surface`: set it to the surface the table sits on. Plain markup uses `@nexude/eds/table.css`.
+
+```svelte
+<Table
+  caption="Pages"
+  columns={[
+    { key: 'name', label: 'Name', kind: 'lead', sortable: true },
+    { key: 'updated', label: 'Updated', kind: 'meta', value: (p) => formatDate(p.updated) },
+    { key: 'actions', label: 'Actions', kind: 'actions' }
+  ]}
+  rows={sorted}
+  {sort}
+  onsort={(next) => (sort = next)}
+  rowHref={(p) => `/pages/${p.id}`}
+>
+  {#snippet actions(page)}<IconButton label="More" icon={dots} size="s" />{/snippet}
+</Table>
+```
+
 ### Scrollbars
 
 Add `class="eds-scroll"` to a scrolling element (or to `<html>` for the page) for the EDS scrollbar: the browser's own scrollbar, styled from `@nexude/eds/scrollbar.css`. It keeps room for itself; for an area that only scrolls sideways add `data-scroll="x"` so no empty column is kept at the side. Add `use:scrollbar` (from `@nexude/eds`) too, so the scrollbar's hover waits a moment and fades in instead of flashing; without it the hover is instant. EDS's overlays and menus use both already.
