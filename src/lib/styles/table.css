@@ -1,5 +1,5 @@
 /* EDS Table (Table plan §3). Used by Table.svelte and plain markup:
-     <div class="eds-table eds-scroll" data-size="m">
+     <div class="eds-table eds-scroll" data-size="m" data-scroll="x">
        <table class="eds-table__table">
          <caption class="eds-table__caption" data-hidden>Pages</caption>
          <thead>
@@ -22,8 +22,13 @@
          </tbody>
        </table>
      </div>
-   The wrapper scrolls (C7) and takes `data-rules` for the column rules and
-   `data-sticky` for a sticky first column. Rows are Component/Height, the
+   `data-scroll` says what scrolls (Table scroll plan T1): `both`, the
+   wrapper both ways under its sticky header (the default; give it a
+   max-height); `x`, sideways only, with no room kept for a vertical
+   scrollbar; `none`, nothing: drop `eds-scroll` and the header sticks to
+   whatever scrolls around the table, `--eds-table-sticky-top` below its top.
+   The wrapper takes `data-rules` for the column rules and `data-sticky` for
+   a sticky first column. Rows are Component/Height, the
    rules Component/Stroke in Border/Subtle; the cell padding, the text and
    the secondary value's placement change with the size (Figma .Table/Cell). */
 
@@ -38,6 +43,8 @@
   /* What sticky cells paint under their content; set it to the surface the
      table sits on */
   --eds-table-surface: var(--color-surface-background);
+  /* The header row's height; the scrollbar's header band follows it */
+  --eds-table-header-height: var(--component-height);
   --eds-table-cell-padding-x: var(--space-12);
   --eds-table-text-size: var(--text-size-body-s);
   --eds-table-secondary-size: var(--text-size-body-xs);
@@ -54,6 +61,16 @@
   font-family: var(--font-ui);
   -webkit-tap-highlight-color: transparent;
 }
+/* What scrolls (T1). Set here, not only in scrollbar.css, whose rules apply
+   to mouse and trackpad screens alone */
+.eds-table[data-scroll='x'] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.eds-table[data-scroll='none'] {
+  overflow: visible;
+}
+
 .eds-table[data-size='s'] {
   --eds-table-cell-padding-x: var(--space-8);
   --eds-table-text-size: var(--text-size-body-xs);
@@ -149,11 +166,17 @@ thead .eds-table__cell {
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
+  height: var(--eds-table-header-height);
   --eds-table-cell-fill: var(--color-surface-raised);
   color: var(--color-text-secondary);
   font-size: var(--eds-table-header-size);
   font-weight: 500;
   text-transform: uppercase;
+}
+/* Not scrolling itself, the table's header sticks to the view around it,
+   below an app bar if the app sets the offset (T2) */
+.eds-table[data-scroll='none'] thead .eds-table__cell {
+  inset-block-start: var(--eds-table-sticky-top, 0px);
 }
 .eds-table__heading {
   display: block;
@@ -168,7 +191,7 @@ thead .eds-table__cell {
   align-items: center;
   gap: var(--space-4);
   max-width: 100%;
-  height: var(--component-height);
+  height: var(--eds-table-header-height);
   color: inherit;
   cursor: pointer;
 }
@@ -392,6 +415,28 @@ thead .eds-table__cell {
 .eds-table[data-sticky] thead .eds-table__cell:is([data-kind='checkbox'], [data-sticky]) {
   z-index: 3;
   --eds-table-cell-fill: var(--color-surface-raised);
+}
+
+/* The vertical scrollbar of a table that scrolls both ways (T4): the track
+   starts below the header, and the header's Surface/Raised band and its
+   rule run on over the scrollbar, so the header reads edge to edge.
+   Chromium and Safari only; Firefox keeps its thin scrollbar beside it */
+@media (hover: hover) and (forced-colors: none) {
+  .eds-table:not([data-scroll='x'], [data-scroll='none'])::-webkit-scrollbar-track:vertical {
+    margin-top: var(--eds-table-header-height);
+  }
+  .eds-table:not([data-scroll='x'], [data-scroll='none'])::-webkit-scrollbar:vertical {
+    background-image:
+      var(--eds-table-rule),
+      linear-gradient(var(--color-surface-raised), var(--color-surface-raised));
+    background-position:
+      0 calc(var(--eds-table-header-height) - var(--component-stroke)),
+      0 0;
+    background-size:
+      100% var(--component-stroke),
+      100% var(--eds-table-header-height);
+    background-repeat: no-repeat;
+  }
 }
 
 /* Loading / Empty / Error: one block under the header (F6, C8) */

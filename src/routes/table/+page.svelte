@@ -12,6 +12,8 @@
   import folder from '$lib/icons/folder.js';
   import notebook from '$lib/icons/notebook.js';
   import type { TableColumn, TableSize, TableSort, TableStatus } from '$lib/table/types';
+  import { scrollbar } from '$lib/scrollbar/scrollbar.js';
+  import '$lib/styles/scrollbar.css';
   import DemoStage from '../DemoStage.svelte';
 
   type Page = {
@@ -247,6 +249,18 @@
     />
   </section>
 
+  <section id="view-scroll">
+    <h2 class="eds-text-label-s-medium">
+      scroll="none": the view scrolls, the header sticks to it
+    </h2>
+    <div class="view eds-scroll" use:scrollbar>
+      <div class="bar eds-text-label-s-medium">App bar</div>
+      <Table caption="Pages in a scrolling view" scroll="none" {columns} rows={many}>
+        {#snippet actions(p)}{@render menu(p)}{/snippet}
+      </Table>
+    </div>
+  </section>
+
   <section id="states">
     <h2 class="eds-text-label-s-medium">Loading, Empty, Error</h2>
     <Choice
@@ -275,6 +289,24 @@
     flex-direction: column;
     gap: var(--space-16);
     margin-block-end: var(--space-32);
+  }
+  /* A view that scrolls, with a sticky app bar the table's header sticks
+     below (--eds-table-sticky-top) */
+  .view {
+    --eds-table-sticky-top: var(--space-40);
+    max-height: 320px;
+    overflow: auto;
+    border: var(--component-stroke) solid var(--color-border-subtle);
+  }
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    height: var(--space-40);
+    padding-inline: var(--space-12);
+    background: var(--color-surface-foreground);
   }
   .stack {
     display: flex;

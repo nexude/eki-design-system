@@ -86,6 +86,25 @@ const scrollbarSize = (el: Locator) =>
     return { v: e.offsetWidth - e.clientWidth - bx, h: e.offsetHeight - e.clientHeight - by };
   });
 
+test('Table, scrolling both ways: the header band and its rule run over the scrollbar; the thumb starts below the header (Table scroll plan T4)', async ({
+  page
+}) => {
+  await page.goto('/table');
+  await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+  const wrap = page.locator('#scroll-table');
+  // Hovered, so the thumb shows; the header is 40 at M
+  await wrap.hover();
+  await page.waitForTimeout(600);
+  const [band, rule, thumb] = await pixels(page, wrap, [
+    [-8, 10],
+    [-8, 39],
+    [-8, 50]
+  ]);
+  expect(band).toBe(await token(page, 'color-surface-raised'));
+  expect(rule).toBe(await token(page, 'color-border-subtle'));
+  expect(thumb).toBe(await token(page, 'color-border-input'));
+});
+
 test('16 wide and tall; room kept when nothing overflows; none at the side of a strip', async ({
   page
 }) => {

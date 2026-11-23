@@ -173,6 +173,31 @@ test('scrolling: the header and the first column stay in view', async ({ page })
   );
 });
 
+test('room for a vertical scrollbar only where the table scrolls both ways (scroll plan T1)', async ({
+  page
+}) => {
+  const gutter = (l: Locator) => l.evaluate((e) => e.offsetWidth - e.clientWidth);
+  for (const id of ['#size-m', '#interactive', '#two-line'])
+    expect(await gutter(page.locator(`${id} .eds-table`))).toBe(0);
+  expect(await gutter(page.locator('#view-scroll .eds-table'))).toBe(0);
+  expect(await gutter(page.locator('#scroll-table'))).toBe(16);
+});
+
+test('scroll="none": the header sticks to the view, below its app bar (T2)', async ({ page }) => {
+  const view = page.locator('#view-scroll .view');
+  await view.evaluate((e) => (e.scrollTop = 400));
+  const top = (await box(view)).y + 1; // inside the view's border
+  const header = await box(view.locator('thead th').first());
+  expect(Math.round(header.y - top)).toBe(40);
+});
+
+test('the header height follows --eds-table-header-height (T3)', async ({ page }) => {
+  const wrap = page.locator('#scroll-table');
+  await wrap.evaluate((e) => e.style.setProperty('--eds-table-header-height', '24px'));
+  expect(Math.round((await box(wrap.locator('thead th').nth(1))).height)).toBe(24);
+  expect(Math.round((await box(wrap.locator('tbody tr').first())).height)).toBe(40);
+});
+
 test('states: Loading, Empty and Error with Retry', async ({ page }) => {
   const states = page.locator('#states');
   await expect(states.getByRole('status')).toContainText('Loading…');

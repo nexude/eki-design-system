@@ -1,6 +1,6 @@
 # Table scrolling and the Second Brain font bug, v1
 
-**Status:** Plan, 2026-11-23. Waiting for Eki's "proceed". Two issues Eki found taking EDS 0.8.0 into Second Brain: the brand fonts load only on the PC the work was done on, and the Table keeps an empty scrollbar column although the view scrolls, not the table.
+**Status:** Built, 2026-11-23. Eki: "proceed as recommended, fonts fix first" (T4 as drawn here; no Figma drawing of a scrolling table). Two issues Eki found taking EDS 0.8.0 into Second Brain: the brand fonts load only on the PC the work was done on, and the Table keeps an empty scrollbar column although the view scrolls, not the table.
 
 **Goal:** say which repo owns each bug, fix the fonts in Second Brain, and give the Table a scroll mode set per table, with a scrollbar that reads as part of the table when the table does scroll.
 
@@ -53,3 +53,8 @@
 ## Log
 
 - **2026-11-23:** plan written. Second Brain cloned to read `app.css` and `PageTableBody.svelte`; the font bug reproduced with a Vite 8 build; the Table's gutter measured on the `/table` demo.
+- **2026-11-23, built.**
+  - **Second Brain (S1, S2):** the `@fontsource` imports moved above the first rule; `tests/css-imports.test.ts` fails on any late `@import` (it lists all 10 font imports against the old file). Production build before: no Plex `@font-face` and no `.woff2` at all; after: 52 faces, 49 files. On `claude/optimistic-cori-8nive8` there.
+  - **EDS (T1 to T4):** `scroll` prop and `data-scroll` (`TableScroll` exported); `--eds-table-sticky-top`; `--eds-table-header-height`; the scrollbar's header band and track margin. `scrollbar.css` sets only `background-color` on the scrollbar now, so the Table can paint its band over it. A demo of `scroll="none"` in a scrolling view with an app bar. Version 0.9.0.
+  - **Checked (Chromium):** gutter 0 on every `x` and `none` table, 16 on the `both` one; the `none` header sits 40 below the view's top after scrolling; the scrollbar's pixels under the header are Surface/Raised and Border/Subtle, and the thumb starts below the header. With the band rules switched off, the pixel under the header is the thumb (the old look), so the test catches it.
+  - **Not updated:** the Windows screenshot baselines (`table-*.png`, `scrollbar-*.png`). The tables are 16 px wider inside now, so they'll differ; CI skips image comparison.

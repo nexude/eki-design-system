@@ -87,14 +87,15 @@
   .eds-scroll::-webkit-scrollbar {
     width: var(--space-16);
     height: var(--space-16);
-    background: var(--eds-scroll-track);
+    /* Only the colour, so a scrolling part can paint over it (Table) */
+    background-color: var(--eds-scroll-track);
   }
   /* Without the action: the browser's own :hover, instant */
   .eds-scroll:not([data-scrollbar])::-webkit-scrollbar:hover {
-    background: var(--eds-scroll-hover);
+    background-color: var(--eds-scroll-hover);
   }
   .eds-scroll:not([data-scrollbar])::-webkit-scrollbar:active {
-    background: var(--eds-scroll-pressed);
+    background-color: var(--eds-scroll-pressed);
   }
   .eds-scroll::-webkit-scrollbar-track,
   .eds-scroll::-webkit-scrollbar-corner {
