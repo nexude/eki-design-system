@@ -142,6 +142,7 @@ export type {
   TableColumnKind,
   TableMessages,
   TableProps,
+  TableScroll,
   TableSize,
   TableSort,
   TableSortDirection,

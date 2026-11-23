@@ -188,4 +188,20 @@ describe('Table', () => {
     expect(container.querySelector('caption')!.hasAttribute('data-hidden')).toBe(false);
     expect(screen.getAllByRole('rowheader')[0].hasAttribute('data-sticky')).toBe(true);
   });
+
+  it('scrolls sideways only, unless it has a max height or says otherwise (scroll plan T1)', () => {
+    const wrap = (props: Record<string, unknown>) => {
+      const { container, unmount } = render(Harness, { columns, rows, ...props });
+      const el = container.querySelector<HTMLElement>('.eds-table')!;
+      const result = [el.dataset.scroll, el.classList.contains('eds-scroll')];
+      unmount();
+      return result;
+    };
+    expect(wrap({})).toEqual(['x', true]);
+    expect(wrap({ maxHeight: 320 })).toEqual(['both', true]);
+    expect(wrap({ scroll: 'both' })).toEqual(['both', true]);
+    expect(wrap({ maxHeight: 320, scroll: 'x' })).toEqual(['x', true]);
+    // Nothing to scroll: no scrollbar styles either
+    expect(wrap({ scroll: 'none' })).toEqual(['none', false]);
+  });
 });

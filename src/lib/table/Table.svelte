@@ -1,6 +1,7 @@
 <script lang="ts" generics="Row">
   // EDS Table (Table plan §3, C1–C10): a native <table> drawn from `columns`
-  // and `rows`, in a scroll container with a sticky header. Sorting is
+  // and `rows`, with a sticky header; `scroll` says whether the table or the
+  // view around it scrolls (Table scroll plan T1). Sorting is
   // controlled (the app sorts and passes `sort` back); a row with `rowHref`
   // links its lead cell and the whole row is the click target; `selectable`
   // adds the Checkbox column. The look lives in table.css.
@@ -41,6 +42,7 @@
     onretry,
     messages: texts = {},
     maxHeight,
+    scroll,
     actions,
     cell,
     class: className = '',
@@ -95,6 +97,11 @@
       sort?.key === c.key && sort.direction === 'ascending' ? 'descending' : 'ascending';
     onsort?.({ key: c.key, direction });
   }
+
+  // What scrolls (Table scroll plan T1): the table itself only when it has
+  // a height to stay within, else sideways only, so no room is kept for a
+  // vertical scrollbar it never shows
+  const scrolls = $derived(scroll ?? (maxHeight !== undefined ? 'both' : 'x'));
 
   const span = $derived(columns.length + (selectable ? 1 : 0));
   const sortIcon = $derived(size === 'l' ? 'm' : 's');
@@ -152,8 +159,9 @@
 
 <div
   {...rest}
-  class={['eds-table', 'eds-scroll', className].filter(Boolean).join(' ')}
+  class={['eds-table', scrolls !== 'none' && 'eds-scroll', className].filter(Boolean).join(' ')}
   data-size={size}
+  data-scroll={scrolls}
   data-rules={columnRules ? '' : undefined}
   data-sticky={stickyFirstColumn ? '' : undefined}
   style:max-height={width(maxHeight)}

@@ -10,6 +10,9 @@ export type TableSortDirection = 'ascending' | 'descending';
 export type TableSort = { key: string; direction: TableSortDirection };
 /** Replaces the rows: Figma's Content Loading / Empty / Error */
 export type TableStatus = 'loading' | 'empty' | 'error';
+/** What scrolls: the table both ways, the table sideways only, or nothing
+ *  (the page or view around it scrolls) */
+export type TableScroll = 'both' | 'x' | 'none';
 
 export type TableColumn<Row> = {
   /** Unique; also the default field to read from a row */
@@ -78,6 +81,12 @@ export type TableProps<Row> = {
   messages?: Partial<TableMessages>;
   /** The body scrolls under a sticky header beyond this height (a CSS length) */
   maxHeight?: number | string;
+  /** 'both': the table scrolls both ways, its header sticks inside it, and
+   *  room is kept for the vertical scrollbar. 'x': sideways only, no room
+   *  kept. 'none': the table doesn't scroll; its header sticks to whatever
+   *  scrolls around it (offset with --eds-table-sticky-top). Default: 'both'
+   *  with `maxHeight`, else 'x' */
+  scroll?: TableScroll;
   /** Columns of kind 'actions' */
   actions?: Snippet<[Row]>;
   /** Columns of kind 'custom' */
