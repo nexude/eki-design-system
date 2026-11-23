@@ -136,6 +136,27 @@ test('selecting keeps the label width (L9)', async ({ page }) => {
   expect(await widths()).toEqual(before);
 });
 
+test('truncate: one line with an ellipsis; a label that fits shows none (#59)', async ({
+  page
+}) => {
+  const labels = page.locator('#truncate .eds-list-item__label');
+  const metrics = (l: Locator) =>
+    l.evaluate((e) => ({
+      overflows: e.scrollWidth > e.clientWidth,
+      lines: Math.round(
+        e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)
+      )
+    }));
+  const long = labels.nth(0);
+  expect(await metrics(long)).toEqual({ overflows: true, lines: 1 });
+  expect(await style(long, 'text-overflow')).toBe('ellipsis');
+  await expect(long).toHaveAttribute('title', /long name/);
+  // Selected and short: the bold copy doesn't push it into an ellipsis
+  expect(await metrics(labels.nth(1))).toEqual({ overflows: false, lines: 1 });
+  // Without truncate it still wraps
+  expect((await metrics(labels.nth(2))).lines).toBeGreaterThan(1);
+});
+
 test('focus: the inset ring on the row, also for a control row (L12, C11)', async ({ page }) => {
   const ring = await token(page, 'color-border-focus', 'color');
   const t = row(page, 'm', 'None').locator('.eds-list-item__target');

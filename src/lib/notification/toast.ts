@@ -3,6 +3,12 @@
 // leaving step so the exit fade can run (C10). Toaster.svelte draws it;
 // `toast()` and `dismissToast()` are the public API, callable from any code
 // (Svelte or plain DOM) in the browser.
+//
+// Plain TypeScript, no runes (#60): '@nexude/eds/dom' exports it, and that
+// entry must load without the Svelte compiler. `createSubscriber` makes
+// reads reactive inside Svelte; every change makes a new array and new item
+// objects, so a keyed {#each} sees it.
+import { createSubscriber } from 'svelte/reactivity';
 import type { NotificationStatus, ToastOptions } from './types.js';
 
 export const MAX_VISIBLE = 5;
@@ -20,14 +26,29 @@ export type ToastItem = Omit<ToastOptions, 'status' | 'duration'> & {
 type Timer = { remaining: number; startedAt: number; handle?: ReturnType<typeof setTimeout> };
 
 class ToastStore {
-  /** Shown first, then queued, oldest first */
-  items = $state<ToastItem[]>([]);
+  #items: ToastItem[] = [];
+  #notify: (() => void) | undefined;
+  #subscribe = createSubscriber((update) => {
+    this.#notify = update;
+    return () => (this.#notify = undefined);
+  });
   #timers = new Map<string, Timer>();
   #paused = false;
   #next = 0;
 
+  /** Shown first, then queued, oldest first */
+  get items(): readonly ToastItem[] {
+    this.#subscribe();
+    return this.#items;
+  }
+
   get visible() {
     return this.items.slice(0, MAX_VISIBLE);
+  }
+
+  #set(items: ToastItem[]) {
+    this.#items = items;
+    this.#notify?.();
   }
 
   add(options: ToastOptions): string {
@@ -35,25 +56,24 @@ class ToastStore {
     const duration =
       options.duration ?? (status === 'info' || status === 'success' ? AUTO_HIDE_MS : 0);
     const id = `eds-toast-${++this.#next}`;
-    this.items.push({ ...options, id, status, duration, leaving: false });
+    this.#set([...this.#items, { ...options, id, status, duration, leaving: false }]);
     this.#sync();
     return id;
   }
 
   /** Starts the exit; Toaster calls `remove` when the fade ends */
   dismiss(id: string) {
-    const item = this.items.find((t) => t.id === id);
+    const item = this.#items.find((t) => t.id === id);
     if (!item || item.leaving) return;
     this.#stop(id);
     this.#timers.delete(id);
-    item.leaving = true;
+    this.#set(this.#items.map((t) => (t.id === id ? { ...t, leaving: true } : t)));
     setTimeout(() => this.remove(id), LEAVE_FALLBACK_MS);
   }
 
   remove(id: string) {
-    const i = this.items.findIndex((t) => t.id === id);
-    if (i < 0) return;
-    this.items.splice(i, 1);
+    if (!this.#items.some((t) => t.id === id)) return;
+    this.#set(this.#items.filter((t) => t.id !== id));
     this.#timers.delete(id);
     this.#sync();
   }
@@ -79,13 +99,13 @@ class ToastStore {
   clear() {
     for (const id of this.#timers.keys()) this.#stop(id);
     this.#timers.clear();
-    this.items = [];
+    this.#set([]);
     this.#paused = false;
   }
 
   // A shown toast with a duration gets a timer once; queued ones wait
   #sync() {
-    for (const t of this.visible) {
+    for (const t of this.#items.slice(0, MAX_VISIBLE)) {
       if (t.leaving || t.duration <= 0 || this.#timers.has(t.id)) continue;
       this.#timers.set(t.id, { remaining: t.duration, startedAt: Date.now() });
       if (!this.#paused) this.#start(t.id);

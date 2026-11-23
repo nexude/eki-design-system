@@ -8,7 +8,7 @@
   import Checkbox from '$lib/checkbox/Checkbox.svelte';
   import Menu from '$lib/menu/Menu.svelte';
   import Toaster from '$lib/notification/Toaster.svelte';
-  import { toast } from '$lib/notification/toast.svelte.js';
+  import { toast } from '$lib/notification/toast.js';
   import chevronDown from '$lib/icons/chevron-down.js';
   import type { DialogCloseReason, DialogWidth } from '$lib/dialog/types';
   import type { MenuEntry } from '$lib/menu/types';

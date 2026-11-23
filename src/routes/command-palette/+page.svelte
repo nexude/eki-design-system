@@ -3,13 +3,16 @@
   // page filters a static list of pages and commands (C12), "slow" in the
   // query shows Loading, "fail" shows Error. Also the Playwright target
   // (e2e/command-palette.spec.ts): ids and labels are part of that test.
+  import { goto } from '$app/navigation';
   import CommandPalette from '$lib/command-palette/CommandPalette.svelte';
   import Button from '$lib/button/Button.svelte';
   import layout from '$lib/icons/layout-dashboard.js';
   import users from '$lib/icons/users.js';
   import plus from '$lib/icons/plus.js';
+  import table from '$lib/icons/table.js';
   import type {
     CommandEntry,
+    CommandItem,
     CommandPaletteCloseReason,
     CommandPaletteSize,
     CommandPaletteStatus
@@ -38,9 +41,11 @@
     'Budget 2027',
     'Recipes'
   ];
-  const commands = [
+  const commands: (CommandItem & { go?: string })[] = [
     { label: 'Create project', shortcut: '⌘ N', icon: plus },
     { label: 'Invite people', shortcut: '⌘ I', icon: users },
+    // An app navigates from a result (#58): this one goes to /table
+    { label: 'Go to Table', icon: table, go: '/table' },
     { label: 'Archive project', disabled: true }
   ];
 
@@ -60,7 +65,12 @@
     if (p.length && c.length) out.push({ kind: 'divider' });
     if (c.length) {
       out.push({ kind: 'heading', label: 'Commands' });
-      for (const x of c) out.push({ ...x, labelCase: 'uppercase', onselect: ran(x.label) });
+      for (const { go, ...x } of c)
+        out.push({
+          ...x,
+          labelCase: 'uppercase',
+          onselect: go ? () => goto(go) : ran(x.label)
+        });
     }
     return out;
   });

@@ -25,6 +25,8 @@ describe('@nexude/eds/dom', () => {
     const files = [...graph(join(LIB, 'dom.ts'))].map((f) => f.slice(LIB.length + 1));
     expect(files.filter((f) => f.endsWith('.svelte'))).toEqual([]);
     expect(files).toContain(join('icon', 'dom.ts'));
+    // Toasts (#60): the store is plain TypeScript
+    expect(files).toContain(join('notification', 'toast.ts'));
   });
 
   it('is in the package exports', () => {

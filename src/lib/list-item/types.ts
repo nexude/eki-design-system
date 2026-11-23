@@ -28,6 +28,9 @@ export type ListItemProps = {
   label: string;
   /** Default 'uppercase' (L1) */
   labelCase?: ListItemLabelCase;
+  /** One line with an ellipsis instead of wrapping, the full label in a
+   *  tooltip (#59): lists of page names, sidebars. Default false */
+  truncate?: boolean;
   description?: string;
   /** The leading icon */
   icon?: EdsIcon;

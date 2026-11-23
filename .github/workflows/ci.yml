@@ -32,3 +32,6 @@ jobs:
       - run: npm run e2e
 
       - run: npm run package
+
+      # The built '@nexude/eds/dom' loads in plain Node, toasts included (#60)
+      - run: node scripts/check-dom-entry.mjs

@@ -83,6 +83,28 @@
   {/each}
 
   <section>
+    <h2 class="eds-text-label-s-medium">truncate: one line with an ellipsis</h2>
+    <div class="list narrow" id="truncate">
+      <ListItem
+        label="A page with a long name that doesn't fit the sidebar"
+        labelCase="asTyped"
+        href="#long"
+        truncate
+      >
+        {#snippet start()}<span aria-hidden="true">📄</span>{/snippet}
+      </ListItem>
+      <ListItem label="Weekly groceries" labelCase="asTyped" href="#inbox" isSelected truncate>
+        {#snippet start()}<span aria-hidden="true">📥</span>{/snippet}
+      </ListItem>
+      <ListItem
+        label="A page with a long name that wraps without truncate"
+        labelCase="asTyped"
+        href="#wrap"
+      />
+    </div>
+  </section>
+
+  <section>
     <h2 class="eds-text-label-s-medium">Behaviour</h2>
     <div class="list" id="tabs">
       {#each tabs as tab (tab)}
@@ -153,6 +175,10 @@
     max-width: 400px;
     margin-top: var(--space-16);
     background: var(--color-surface-raised);
+  }
+  /* Sidebar-narrow, so the long labels overflow */
+  .narrow {
+    max-width: 240px;
   }
   .secondary {
     color: var(--color-text-secondary);

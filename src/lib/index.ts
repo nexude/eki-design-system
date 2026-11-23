@@ -21,7 +21,7 @@ export { default as Panel } from './panel/Panel.svelte';
 export { default as Menu } from './menu/Menu.svelte';
 export { default as Notification } from './notification/Notification.svelte';
 export { default as Toaster } from './notification/Toaster.svelte';
-export { toast, dismissToast } from './notification/toast.svelte.js';
+export { toast, dismissToast } from './notification/toast.js';
 export { default as Dialog } from './dialog/Dialog.svelte';
 export { scrollbar, SCROLLBAR_HOVER_DELAY } from './scrollbar/scrollbar.js';
 export { default as Drawer } from './drawer/Drawer.svelte';

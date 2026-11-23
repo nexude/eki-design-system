@@ -7,7 +7,7 @@ import {
   dismissToast,
   toast,
   toasts
-} from '../src/lib/notification/toast.svelte.js';
+} from '../src/lib/notification/toast.js';
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => {

@@ -9,6 +9,7 @@
        </a>
      </div>
    The target is an <a>, <button>, <label> (a control row) or <div> (Static).
+   `data-truncate` keeps the label to one line with an ellipsis (#59).
    A trailing action (data-action) is an IconButton after the target, never
    inside it (L5). Row anatomy: Conventions §6b; states §4. */
 
@@ -137,6 +138,19 @@
   overflow: hidden;
   visibility: hidden;
   font-weight: 700;
+}
+/* truncate (#59): one line with an ellipsis. The label fills the text
+   block, so selecting can't change its width (L9), and the bold copy goes
+   on its own line, where it doesn't count towards the ellipsis */
+.eds-list-item[data-truncate] .eds-list-item__label {
+  display: block;
+  overflow: hidden;
+  overflow-wrap: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eds-list-item[data-truncate] .eds-list-item__label::after {
+  display: block;
 }
 .eds-list-item__description {
   display: -webkit-box;
