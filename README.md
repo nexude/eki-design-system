@@ -84,12 +84,12 @@ Every input shares one field anatomy (label, required *, the field, message, des
 
 ### Tables
 
-`<Table caption {columns} {rows} size sort onsort rowHref selectable bind:selected status onretry columnRules stickyFirstColumn maxHeight scroll>` from `@nexude/eds`, a native `<table>` with a sticky header. Each column has a `key`, a `label` and a `kind`: `lead` (the row's name, with an optional `start` icon or emoji; it becomes the row's link with `rowHref`, and the whole row is the click target), `text`, `meta`, `number` (end-aligned, tabular figures), `tag`, `actions` (an `actions` snippet per row) or `custom` (a `cell` snippet). `value` and `secondary` read a row's values (a second value sits on the same line at S and M, on a second line at L); `width` and `sortable` are optional. The Table never sorts: handle `onsort` and pass the sorted rows and `sort` back. `caption` names the table and is visually hidden unless `showCaption`. Sticky cells paint `--eds-table-surface`: set it to the surface the table sits on. Plain markup uses `@nexude/eds/table.css`.
+`<Table caption {columns} {rows} size sort onsort rowHref selectable bind:selected status onretry columnRules stickyFirstColumn maxHeight scroll>` from `@nexude/eds`, a native `<table>` in a `Border/Subtle` frame, with a sticky header. Each column has a `key`, a `label` and a `kind`: `lead` (the row's name, with an optional `start` icon or emoji; it becomes the row's link with `rowHref`, and the whole row is the click target), `text`, `meta`, `number` (end-aligned, tabular figures), `tag`, `actions` (an `actions` snippet per row) or `custom` (a `cell` snippet). `value` and `secondary` read a row's values (a second value sits on the same line at S and M, on a second line at L); `width` and `sortable` are optional. The Table never sorts: handle `onsort` and pass the sorted rows and `sort` back. `caption` names the table and is visually hidden unless `showCaption`. Sticky cells paint `--eds-table-surface`: set it to the surface the table sits on. Plain markup uses `@nexude/eds/table.css`.
 
 `scroll` sets what scrolls:
 
 - `'x'` (the default): the table scrolls sideways when it's wider than its container, and keeps no room for a vertical scrollbar.
-- `'both'` (the default with `maxHeight`): the table scrolls both ways and its header sticks inside it. The vertical scrollbar starts below the header, and the header's band runs over it.
+- `'both'` (the default with `maxHeight`): the table scrolls both ways and its header sticks inside it. The scrollbars sit inside the frame, set off from the rows by a rule; the vertical one starts below the header, and the header's band runs over it.
 - `'none'`: the table doesn't scroll, and its header sticks to the page or view that scrolls around it. Set `--eds-table-sticky-top` to keep it below a sticky app bar. Use it when the columns fit.
 
 `--eds-table-header-height` sets the header row's height (`Component/Height` by default).
