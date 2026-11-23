@@ -1,6 +1,6 @@
 # Table (Figma overhaul + code), v1
 
-**Status:** Code in progress, 2026-11-22. Figma done (Eki reviewed and adjusted the cells; F9 done; the page organised like Select). Eki on §3: "Yes, as recommended" (C2: `columns` + `rows`). On `feat/table`. Eki: "overhaul the table component in EDS Figma and then build it in code after that". Issue #29 (Table: rebuild on the `.TableCell` proposal). Eki on §2: proceed as recommended, except **vertical lines as a toggle** (F2), **no zebra rows** (F2) and **a Size L for two-line cells** (F3). A review of the drawn Table comes before §3 (code).
+**Status:** Done, 2026-11-22: merged in #61 and published in 0.8.0. Scrolling follow-up: `table-scroll-v1.md` (0.9.0). Still open: rebuild CookieConsent and the EDS Overview cover on the new Table, then delete the `xx_` parts. Figma done (Eki reviewed and adjusted the cells; F9 done; the page organised like Select). Eki on §3: "Yes, as recommended" (C2: `columns` + `rows`). Eki: "overhaul the table component in EDS Figma and then build it in code after that". Issue #29 (Table: rebuild on the `.TableCell` proposal). Eki on §2: proceed as recommended, except **vertical lines as a toggle** (F2), **no zebra rows** (F2) and **a Size L for two-line cells** (F3). A review of the drawn Table comes before §3 (code).
 
 **Goal:** replace the HDS-era Table in EDS Components with a row-based Table on EDS tokens, drawn from the `.TableCell` proposal Second Brain already uses, then ship it in `@nexude/eds` with a CSS layer and a Svelte component, so Second Brain's Library, type tables, Inbox, Trash and Journal tables can move to it.
 
@@ -109,3 +109,8 @@ The new Table is drawn **next to** the old one; the old parts move to Deprecated
   - **Additions within C7:** `stickyFirstColumn` (the first column after the Checkbox column), `maxHeight`, and `--eds-table-surface` for what sticky cells paint.
   - Hover and Pressed show only on rows that link; a selectable row without a link toggles only through its checkbox.
 - **2026-11-22, the sticky column kept** (Eki: keep the sticky header and first column, styled like the other columns): sticky cells now change only their fill (the table's surface under the state layer), so they keep the row rule, the column rules and, in the header, `Surface/Raised`. Before, they replaced the whole background and lost the rules, and the sticky header cells showed the page surface.
+- **2026-11-22, Figma descriptions updated** (Eki: add the Code line, then update the out-of-date lines):
+  - **`Table`:** a Code line in Drawer's form; the header is a `Surface/Raised` band with `Label/S` (`Label/XS` at S); the rule is on `Component/Stroke` (2 px at L); `Show secondary` stacks only at L.
+  - **`.Table/Cell`:** the same header, rule and `Show secondary` facts, Meta at the body size, Actions fixed-width and end-aligned, and a paragraph on what S draws its own way.
+  - `.Table/Row` was already right. **For Eki:** publish EDS Components.
+- **2026-11-22, shipped:** merged in #61 (`78772cf`, closing #29) and published in 0.8.0 (the `v0.8.0` tag run).
