@@ -21,6 +21,7 @@
   let {
     label,
     labelCase = 'uppercase',
+    truncate = false,
     description,
     icon,
     start,
@@ -80,7 +81,12 @@
     <Icon {icon} />
   {/if}
   <span class="eds-list-item__text">
-    <span class="eds-list-item__label" id={labelId} data-label={label}>{label}</span>
+    <span
+      class="eds-list-item__label"
+      id={labelId}
+      data-label={label}
+      title={truncate ? label : undefined}>{label}</span
+    >
     {#if description}
       <span class="eds-list-item__description" id={descriptionId}>{description}</span>
     {/if}
@@ -134,6 +140,7 @@
   data-size={size}
   data-tone={tone === 'danger' ? 'danger' : undefined}
   data-case={labelCase === 'asTyped' ? 'as-typed' : undefined}
+  data-truncate={truncate ? '' : undefined}
   data-static={kind === 'static' ? '' : undefined}
   data-selected={isSelected && kind !== 'static' ? '' : undefined}
   data-disabled={disabled ? '' : undefined}

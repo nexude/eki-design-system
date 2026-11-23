@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import { createRawSnippet } from 'svelte';
 import Notification from '../src/lib/notification/Notification.svelte';
 import Toaster from '../src/lib/notification/Toaster.svelte';
-import { toast, toasts } from '../src/lib/notification/toast.svelte.js';
+import { toast, toasts } from '../src/lib/notification/toast.js';
 
 afterEach(() => toasts.clear());
 

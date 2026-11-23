@@ -1,6 +1,6 @@
 # Fixes for 0.9.0: palette navigation, ListItem truncation, plain-DOM toasts, italic
 
-**Status:** Plan, 2026-11-23. Waiting for Eki's "proceed". Eki: "Put these fixes in 0.9.0" (#58, #59, #60, and the italic font found while checking Second Brain). Each one replaces a workaround in Second Brain. Figma isn't touched.
+**Status:** Built, 2026-11-23, except #58 (not reproduced; held for Eki, see the log). Eki: "proceed, truncate code-only". Eki: "Put these fixes in 0.9.0" (#58, #59, #60, and the italic font found while checking Second Brain). Each one replaces a workaround in Second Brain. Figma isn't touched.
 
 **Goal:** ship the four in the unreleased 0.9.0, next to the Table scroll work (`table-scroll-v1.md`), so Second Brain can delete its workarounds when it updates.
 
@@ -52,3 +52,8 @@
 ## Log
 
 - **2026-11-23:** plan written. Inspected `CommandPalette.svelte`, `overlay/modal.ts`, `list-item.css` and its types, `dom.ts`, `toast.svelte.ts`, `fonts.css`, and the three issues.
+- **2026-11-23, built.** Eki: "proceed, truncate code-only".
+  - **#58 not reproduced, so P1 is held.** A demo result calling SvelteKit's `goto()` in `onselect` lands on its page (Enter and click, light and dark; now an e2e regression test). In Second Brain itself, with its workaround reverted locally (not committed) and its dev vault, `goto()` in `onselect` navigated every time: opened by Ctrl+K, by a click on the sidebar field and by typing into it; from home and from a page; by Enter and by click (Chromium). Reordering `onselect` and `onclose` would change behaviour without a known cause, so it isn't in this change. The README now says a result can navigate.
+  - **#59:** `truncate` as planned. The e2e uses a selected label that fits only without its bold copy: it ends in "…" with the copy left inline (Second Brain's bug) and passes with the copy on its own line.
+  - **#60, plan corrected:** `svelte-package` doesn't compile runes in `.svelte.ts` (it only strips the TypeScript), so the store still needed the Svelte compiler; loading the built `dist/dom.js` in Node failed with `$state is not defined`. The store is now plain TypeScript (`notification/toast.ts`): reads go through `createSubscriber` from `svelte/reactivity`, and every change makes a new array and new item objects. `scripts/check-dom-entry.mjs` loads the built entry in plain Node and shows a toast; CI runs it after `npm run package`.
+  - **Italic:** `400-italic.css` in `fonts.css`; `e2e/fonts.spec.ts` checks the face loads (fails without the import).

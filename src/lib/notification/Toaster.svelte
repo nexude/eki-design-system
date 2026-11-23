@@ -6,9 +6,9 @@
   // Danger as alerts. The look lives in notification.css.
   import '../styles/notification.css';
   import Notification from './Notification.svelte';
-  import { toasts } from './toast.svelte.js';
+  import { toasts } from './toast.js';
   import type { ToasterProps } from './types.js';
-  import type { ToastItem } from './toast.svelte.js';
+  import type { ToastItem } from './toast.js';
 
   let { size = 'm', label = 'Notifications' }: ToasterProps = $props();
 

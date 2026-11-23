@@ -14,7 +14,7 @@ Needs Svelte 5.20 or later.
 
 ```js
 import '@nexude/eds/tokens.css'; // required: every EDS variable, the mode selectors, shadows, .eds-text-* classes
-import '@nexude/eds/fonts.css'; // optional: the Instrument fonts (IBM Plex, Doto)
+import '@nexude/eds/fonts.css'; // optional: the Instrument fonts (IBM Plex, Doto), with the italic for body text
 ```
 
 Modes are attributes on any element, most often `<html>`:
@@ -45,7 +45,7 @@ Every EDS icon is its own module, so an app bundles only the ones it imports:
 <!-- 16 px, announced as "Done" -->
 ```
 
-Outside Svelte, `iconElement(check, { size, label })` from `@nexude/eds/dom` returns the same `<svg>`; load `@nexude/eds/icon.css` once for its styles. `@nexude/eds/dom` never loads a `.svelte` file, so plain-DOM code, Node and test runners without the Svelte plugin can import it.
+Outside Svelte, `iconElement(check, { size, label })` from `@nexude/eds/dom` returns the same `<svg>`; load `@nexude/eds/icon.css` once for its styles. `@nexude/eds/dom` never loads a `.svelte` file, so plain-DOM code, Node and test runners without the Svelte plugin can import it. It also has `toast()` and `dismissToast()`: the same toasts as the Svelte entry's, shown by the app's `<Toaster />`.
 
 - **Size** follows `Icon/Size` (16 / 24 / 32) and the line `Icon/Stroke` (1 / 1 / 2 px), from the `size` prop or the nearest `data-size`.
 - **Colour** is `currentColor`: set `color` to a `Graphic/*` token.
@@ -64,7 +64,7 @@ Pass only the package's own icon modules to `Icon` and `iconElement`: they inser
 
 ### Lists and controls
 
-`<ListItem label labelCase icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default).
+`<ListItem label labelCase truncate icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). ListItem labels wrap; `truncate` keeps one line with an ellipsis and the full label in a tooltip (plain markup: `data-truncate`).
 
 ### Containers
 
@@ -123,7 +123,7 @@ Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal(
 
 `<Drawer bind:open title placement width primary secondary onsubmit dirty onclose>`: `placement` `end` (default), `start` or `bottom` (the mobile sheet, which also drags down to close). `--eds-drawer-width` overrides the width, e.g. a 288 px navigation drawer.
 
-`<CommandPalette bind:open bind:value {items} {status} onclose>`: the app passes the results for the query (Menu's item shape, with headings and dividers) and filters or searches itself; `status` shows Loading, Empty or Error. Below 600 px it's a bottom sheet with the search at the bottom. It has no built-in shortcut, so bind your own:
+`<CommandPalette bind:open bind:value {items} {status} onclose>`: the app passes the results for the query (Menu's item shape, with headings and dividers) and filters or searches itself; a result's `onselect` runs, then the palette closes, and it can navigate (SvelteKit's `goto()`); `status` shows Loading, Empty or Error. Below 600 px it's a bottom sheet with the search at the bottom. It has no built-in shortcut, so bind your own:
 
 ```svelte
 <svelte:window

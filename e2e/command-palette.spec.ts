@@ -165,6 +165,18 @@ test('hover makes a result active; a click runs it; a scrim click closes', async
   await expect(page.locator('#state')).toHaveText('closed: scrim');
 });
 
+test('a result can navigate: goto() in onselect lands on the page (#58)', async ({ page }) => {
+  for (const how of ['Enter', 'click'] as const) {
+    await page.goto('/command-palette');
+    await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+    const d = await openWith(page, 'M');
+    await query(d).fill('go to table');
+    if (how === 'Enter') await page.keyboard.press('Enter');
+    else await d.getByRole('option', { name: /Go to Table/i }).click();
+    await expect(page).toHaveURL(/\/table$/);
+  }
+});
+
 test('Loading, Empty and Error', async ({ page }) => {
   const d = await openWith(page, 'M');
   const state = d.locator('.eds-palette__state');

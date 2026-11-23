@@ -5,7 +5,7 @@
   import Notification from '$lib/notification/Notification.svelte';
   import Toaster from '$lib/notification/Toaster.svelte';
   import Button from '$lib/button/Button.svelte';
-  import { toast, toasts } from '$lib/notification/toast.svelte.js';
+  import { toast, toasts } from '$lib/notification/toast.js';
   import type {
     NotificationSize,
     NotificationStatus,

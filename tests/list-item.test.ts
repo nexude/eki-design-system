@@ -15,6 +15,22 @@ const root = (c: HTMLElement) => c.querySelector('.eds-list-item') as HTMLElemen
 const target = (c: HTMLElement) => c.querySelector('.eds-list-item__target') as HTMLElement;
 
 describe('ListItem', () => {
+  it('truncate: data-truncate and the full label as a title (#59)', () => {
+    const { container } = render(ListItem, {
+      label: 'A long page name',
+      truncate: true,
+      href: '#'
+    });
+    const row = container.querySelector('.eds-list-item')!;
+    expect(row.hasAttribute('data-truncate')).toBe(true);
+    expect(row.querySelector('.eds-list-item__label')!.getAttribute('title')).toBe(
+      'A long page name'
+    );
+    const plain = render(ListItem, { label: 'Wraps', href: '#' }).container;
+    expect(plain.querySelector('[data-truncate]')).toBeNull();
+    expect(plain.querySelector('.eds-list-item__label')!.hasAttribute('title')).toBe(false);
+  });
+
   it('href → a link, onclick → a button, neither → Static (L3)', () => {
     const link = render(ListItem, { label: 'Inbox', href: '/inbox' });
     expect(target(link.container).tagName).toBe('A');
