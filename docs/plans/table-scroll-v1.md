@@ -1,6 +1,6 @@
 # Table scrolling and the Second Brain font bug, v1
 
-**Status:** Built, 2026-11-23. Eki: "proceed as recommended, fonts fix first" (T4 as drawn here; no Figma drawing of a scrolling table). Two issues Eki found taking EDS 0.8.0 into Second Brain: the brand fonts load only on the PC the work was done on, and the Table keeps an empty scrollbar column although the view scrolls, not the table.
+**Status:** Shipped, 2026-11-23: merged in #62 and #63, published in 0.9.0. Eki: "proceed as recommended, fonts fix first" (T4 as drawn here; no Figma drawing of a scrolling table). Two issues Eki found taking EDS 0.8.0 into Second Brain: the brand fonts load only on the PC the work was done on, and the Table keeps an empty scrollbar column although the view scrolls, not the table.
 
 **Goal:** say which repo owns each bug, fix the fonts in Second Brain, and give the Table a scroll mode set per table, with a scrollbar that reads as part of the table when the table does scroll.
 
@@ -61,3 +61,4 @@
 - **2026-11-23, matched to Figma's Table.** Eki: "Doesn't look right, see how I drew the scrollbar into the Table component in Figma" (EDS Components, Table, `Show scrollbar`). Figma read: the Table has a `Component/Stroke` `Border/Subtle` frame; the Scrollbar is a column of the body (below the header), with a `Border/Subtle` rule on its left, `Space/4` padding and the 8 px `Border/Input` thumb, no track fill; the last row has no rule. Eki chose to frame the coded Table too (replacing T5's "not in scope" for the frame).
   - **Built:** the frame on `.eds-table` (so Second Brain's stand-in border is no longer needed); no rule under the last row, column rules kept; the vertical scrollbar's rule below the header (on the right in RTL); the same rule along the horizontal scrollbar's top edge and both in the corner where they meet (Figma draws no horizontal scrollbar; this follows the vertical one).
   - **Checked (Chromium, light and dark):** e2e 386 passed; new tests for the frame and last row at S / M / L, and the scrollbar column's rule by pixel (fails with the rule switched off). The sticky header and first column now stick inside the frame.
+- **2026-11-23, published:** 0.9.0 by the `v0.9.0` tag run (45261493648). Next: the Second Brain bump (T6).

@@ -1,6 +1,6 @@
 # Fixes for 0.9.0: palette navigation, ListItem truncation, plain-DOM toasts, italic
 
-**Status:** Built, 2026-11-23, except #58 (not reproduced; held for Eki, see the log). Eki: "proceed, truncate code-only". Eki: "Put these fixes in 0.9.0" (#58, #59, #60, and the italic font found while checking Second Brain). Each one replaces a workaround in Second Brain. Figma isn't touched.
+**Status:** Shipped, 2026-11-23: merged in #64, published in 0.9.0, except #58 (not reproduced; held for Eki, see the log). Eki: "proceed, truncate code-only". Eki: "Put these fixes in 0.9.0" (#58, #59, #60, and the italic font found while checking Second Brain). Each one replaces a workaround in Second Brain. Figma isn't touched.
 
 **Goal:** ship the four in the unreleased 0.9.0, next to the Table scroll work (`table-scroll-v1.md`), so Second Brain can delete its workarounds when it updates.
 
@@ -57,3 +57,4 @@
   - **#59:** `truncate` as planned. The e2e uses a selected label that fits only without its bold copy: it ends in "…" with the copy left inline (Second Brain's bug) and passes with the copy on its own line.
   - **#60, plan corrected:** `svelte-package` doesn't compile runes in `.svelte.ts` (it only strips the TypeScript), so the store still needed the Svelte compiler; loading the built `dist/dom.js` in Node failed with `$state is not defined`. The store is now plain TypeScript (`notification/toast.ts`): reads go through `createSubscriber` from `svelte/reactivity`, and every change makes a new array and new item objects. `scripts/check-dom-entry.mjs` loads the built entry in plain Node and shows a toast; CI runs it after `npm run package`.
   - **Italic:** `400-italic.css` in `fonts.css`; `e2e/fonts.spec.ts` checks the face loads (fails without the import).
+- **2026-11-23, published:** 0.9.0 by the `v0.9.0` tag run (45261493648). Second Brain can drop its workarounds when it updates.
