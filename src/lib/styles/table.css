@@ -27,7 +27,7 @@
    max-height); `x`, sideways only, with no room kept for a vertical
    scrollbar; `none`, nothing: drop `eds-scroll` and the header sticks to
    whatever scrolls around the table, `--eds-table-sticky-top` below its top.
-   The wrapper takes `data-rules` for the column rules and `data-sticky` for
+   The wrapper draws the frame and takes `data-rules` for the column rules and `data-sticky` for
    a sticky first column. Rows are Component/Height, the
    rules Component/Stroke in Border/Subtle; the cell padding, the text and
    the secondary value's placement change with the size (Figma .Table/Cell). */
@@ -55,8 +55,12 @@
   --eds-table-checkbox-padding-x: var(--space-8);
   --eds-table-rule: linear-gradient(var(--color-border-subtle), var(--color-border-subtle));
   position: relative;
+  box-sizing: border-box;
   max-width: 100%;
   overflow: auto;
+  /* The frame (Figma Table): the scrollbars sit inside it, and it closes
+     the last row, which draws no rule of its own */
+  border: var(--component-stroke) solid var(--color-border-subtle);
   color: var(--color-text-primary);
   font-family: var(--font-ui);
   -webkit-tap-highlight-color: transparent;
@@ -155,6 +159,19 @@
   --eds-table-cell-rules:
     var(--eds-table-rule) bottom / 100% var(--component-stroke) no-repeat,
     var(--eds-table-rule) left / var(--component-stroke) 100% no-repeat;
+}
+/* The last row: the frame is its rule; column rules stay */
+.eds-table tbody .eds-table__row:last-child > .eds-table__cell {
+  --eds-table-cell-rules: none;
+}
+.eds-table[data-rules] tbody .eds-table__row:last-child > .eds-table__cell:not(:last-child) {
+  --eds-table-cell-rules: var(--eds-table-rule) right / var(--component-stroke) 100% no-repeat;
+}
+.eds-table[data-rules]
+  tbody
+  .eds-table__row:last-child
+  > .eds-table__cell:not(:last-child):dir(rtl) {
+  --eds-table-cell-rules: var(--eds-table-rule) left / var(--component-stroke) 100% no-repeat;
 }
 .eds-table__cell[data-align='end'] {
   text-align: end;
@@ -417,25 +434,56 @@ thead .eds-table__cell {
   --eds-table-cell-fill: var(--color-surface-raised);
 }
 
-/* The vertical scrollbar of a table that scrolls both ways (T4): the track
-   starts below the header, and the header's Surface/Raised band and its
-   rule run on over the scrollbar, so the header reads edge to edge.
-   Chromium and Safari only; Firefox keeps its thin scrollbar beside it */
+/* The scrollbars as Figma draws them in the Table (Show scrollbar): a
+   column of the body, inside the frame, set off from the rows by a
+   Border/Subtle rule. The vertical one, in a table that scrolls both ways
+   (T4), starts below the header: the track starts there and the header's
+   Surface/Raised band and its rule run on over the scrollbar, so the header
+   reads edge to edge. The horizontal one gets the same rule along its top
+   edge (Figma doesn't draw it). Chromium and Safari only; Firefox keeps its
+   thin scrollbars */
 @media (hover: hover) and (forced-colors: none) {
+  /* Where both meet, both rules, so the lines join */
+  .eds-table.eds-scroll::-webkit-scrollbar-corner {
+    background:
+      var(--eds-table-rule) 0 0 / 100% var(--component-stroke) no-repeat,
+      var(--eds-table-rule) 0 0 / var(--component-stroke) 100% no-repeat;
+  }
+  .eds-table.eds-scroll:dir(rtl)::-webkit-scrollbar-corner {
+    background:
+      var(--eds-table-rule) 0 0 / 100% var(--component-stroke) no-repeat,
+      var(--eds-table-rule) 100% 0 / var(--component-stroke) 100% no-repeat;
+  }
+  .eds-table::-webkit-scrollbar:horizontal {
+    background-image: var(--eds-table-rule);
+    background-position: 0 0;
+    background-size: 100% var(--component-stroke);
+    background-repeat: no-repeat;
+  }
   .eds-table:not([data-scroll='x'], [data-scroll='none'])::-webkit-scrollbar-track:vertical {
     margin-top: var(--eds-table-header-height);
   }
   .eds-table:not([data-scroll='x'], [data-scroll='none'])::-webkit-scrollbar:vertical {
     background-image:
       var(--eds-table-rule),
-      linear-gradient(var(--color-surface-raised), var(--color-surface-raised));
+      linear-gradient(var(--color-surface-raised), var(--color-surface-raised)),
+      var(--eds-table-rule);
     background-position:
       0 calc(var(--eds-table-header-height) - var(--component-stroke)),
-      0 0;
+      0 0,
+      0 var(--eds-table-header-height);
     background-size:
       100% var(--component-stroke),
-      100% var(--eds-table-header-height);
+      100% var(--eds-table-header-height),
+      var(--component-stroke) 100%;
     background-repeat: no-repeat;
+  }
+  /* In RTL the scrollbar is on the left: its rule faces the rows */
+  .eds-table:not([data-scroll='x'], [data-scroll='none']):dir(rtl)::-webkit-scrollbar:vertical {
+    background-position:
+      0 calc(var(--eds-table-header-height) - var(--component-stroke)),
+      0 0,
+      100% var(--eds-table-header-height);
   }
 }
 

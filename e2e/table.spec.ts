@@ -148,12 +148,14 @@ test('scrolling: the header and the first column stay in view', async ({ page })
     e.scrollTop = 200;
     e.scrollLeft = 300;
   });
+  // They stick inside the frame
+  const frame = await wrap.evaluate((e) => ({ top: e.clientTop, left: e.clientLeft }));
   const header = await box(wrap.locator('thead th').nth(1));
-  expect(Math.round(header.y)).toBe(Math.round(start.y));
+  expect(Math.round(header.y)).toBe(Math.round(start.y + frame.top));
   const checkbox = await box(wrap.locator('tbody td[data-kind="checkbox"]').nth(8));
   const lead = await box(wrap.locator('tbody th[data-sticky]').nth(8));
-  expect(Math.round(checkbox.x)).toBe(Math.round(start.x));
-  expect(Math.round(lead.x)).toBe(Math.round(start.x + checkbox.width));
+  expect(Math.round(checkbox.x)).toBe(Math.round(start.x + frame.left));
+  expect(Math.round(lead.x)).toBe(Math.round(start.x + frame.left + checkbox.width));
   // Sticky cells look like the others: the same rule, the header's
   // Surface/Raised, over an opaque surface so scrolled cells don't show
   const rule = await token(page, 'color-border-subtle', 'color');
@@ -176,7 +178,13 @@ test('scrolling: the header and the first column stay in view', async ({ page })
 test('room for a vertical scrollbar only where the table scrolls both ways (scroll plan T1)', async ({
   page
 }) => {
-  const gutter = (l: Locator) => l.evaluate((e) => e.offsetWidth - e.clientWidth);
+  // The scrollbar's room: the box less its content and its frame
+  const gutter = (l: Locator) =>
+    l.evaluate((e) => {
+      const cs = getComputedStyle(e);
+      const frame = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+      return e.offsetWidth - e.clientWidth - frame;
+    });
   for (const id of ['#size-m', '#interactive', '#two-line'])
     expect(await gutter(page.locator(`${id} .eds-table`))).toBe(0);
   expect(await gutter(page.locator('#view-scroll .eds-table'))).toBe(0);
@@ -196,6 +204,27 @@ test('the header height follows --eds-table-header-height (T3)', async ({ page }
   await wrap.evaluate((e) => e.style.setProperty('--eds-table-header-height', '24px'));
   expect(Math.round((await box(wrap.locator('thead th').nth(1))).height)).toBe(24);
   expect(Math.round((await box(wrap.locator('tbody tr').first())).height)).toBe(40);
+});
+
+test('a Border/Subtle frame closes the table; the last row draws no rule (Figma Table)', async ({
+  page
+}) => {
+  const rule = await token(page, 'color-border-subtle', 'color');
+  for (const size of ['s', 'm', 'l']) {
+    const table = page.locator(`#size-${size} .eds-table`);
+    const stroke = size === 'l' ? '2px' : '1px';
+    for (const side of ['top', 'right', 'bottom', 'left']) {
+      expect(await style(table, `border-${side}-width`)).toBe(stroke);
+      expect(await style(table, `border-${side}-color`)).toBe(rule);
+    }
+    const rows = table.locator('tbody tr');
+    expect(await style(rows.first().locator('td').first(), 'background-image')).toContain(rule);
+    expect(await style(rows.last().locator('td').first(), 'background-image')).not.toContain(rule);
+  }
+  // Column rules stay on the last row
+  const last = page.locator('#two-line tbody tr').last().locator('td').first();
+  expect(await style(last, 'background-image')).toContain(rule);
+  expect(await style(last, 'background-size')).toMatch(/^2px 100%/);
 });
 
 test('states: Loading, Empty and Error with Retry', async ({ page }) => {

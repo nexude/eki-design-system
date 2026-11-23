@@ -92,17 +92,25 @@ test('Table, scrolling both ways: the header band and its rule run over the scro
   await page.goto('/table');
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
   const wrap = page.locator('#scroll-table');
-  // Hovered, so the thumb shows; the header is 40 at M
+  // Hovered, so the thumb shows. Inside the 1 px frame: the header is 40 at
+  // M (its rule on its last pixel), the scrollbar the 16 px left of the
+  // frame's right edge, its rule on its first pixel
   await wrap.hover();
   await page.waitForTimeout(600);
-  const [band, rule, thumb] = await pixels(page, wrap, [
+  const [band, headerRule, thumb, columnRule, track] = await pixels(page, wrap, [
     [-8, 10],
-    [-8, 39],
-    [-8, 50]
+    [-8, 40],
+    [-8, 50],
+    [-17, 120],
+    [-16, 120]
   ]);
+  const subtle = await token(page, 'color-border-subtle');
   expect(band).toBe(await token(page, 'color-surface-raised'));
-  expect(rule).toBe(await token(page, 'color-border-subtle'));
+  expect(headerRule).toBe(subtle);
   expect(thumb).toBe(await token(page, 'color-border-input'));
+  // Figma's Scrollbar in the Table: a Border/Subtle rule faces the rows
+  expect(columnRule).toBe(subtle);
+  expect(track).not.toBe(subtle);
 });
 
 test('16 wide and tall; room kept when nothing overflows; none at the side of a strip', async ({
