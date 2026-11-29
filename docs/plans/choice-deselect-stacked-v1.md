@@ -1,6 +1,6 @@
 # Choice: deselectable and stacked, v1
 
-**Status:** Code done 2026-11-29 on `feat/choice-deselect-stacked` (not committed); Figma (D7) on hold: Eki, "Don't add them in Figma yet". Eki proceeded on the plan and the issues 2026-11-29 · **Date:** 2026-11-29 · **Scope:** EDS Components, Tag page (`.Choice`); `@nexude/eds` `Choice`, `tag.css`, the `/tag` demo. Release as 0.10.0 when Eki says.
+**Status:** Shipped, 2026-11-29: merged in #70, published in 0.10.0. Figma (D7) on hold: Eki, "Don't add them in Figma yet". Eki proceeded on the plan and the issues 2026-11-29 · **Date:** 2026-11-29 · **Scope:** EDS Components, Tag page (`.Choice`); `@nexude/eds` `Choice`, `tag.css`, the `/tag` demo. Release as 0.10.0 when Eki says.
 
 **Goal:** Second Brain's journal day (UI Specs `669:105450`, nexude/second-brain#397) needs two things `Choice` can't do yet: clearing a picked option (Mood, Energy, Work | Free and option habits can all be "not recorded"), and Mood and Energy as five full-width tiles with the option's emoji above its label. Issues: #68 (deselectable), #69 (stacked).
 
@@ -29,4 +29,4 @@
 2. Code: `Choice.svelte` (D1–D5), `tag.css` (stacked rules), types, unit tests (deselect by click/Space, arrows don't clear, Tab stop after clear, stacked renders the icon or emoji above the label), `/tag` demo with a Mood example and a stacked icon example. Done.
 3. e2e: keyboard on a deselectable Choice; stacked at 320 px with no sideways scroll; stacked geometry for emoji and icons. Done (`e2e/tag.spec.ts` green; 8 screenshot / phone tests in Table, CommandPalette and ListItem also fail on `main`).
 4. Gates: `npm run lint`, `npm run check`, `npm test`, `npm run e2e`.
-5. PR when Eki asks; 0.10.0 by version tag when Eki says (DEVELOPMENT.md, Releasing).
+5. PR when Eki asks; 0.10.0 by version tag when Eki says (DEVELOPMENT.md, Releasing). Done: #70 (`fe25d91`), release PR #71, 0.10.0 by the `v0.10.0` tag run (46262450789).
