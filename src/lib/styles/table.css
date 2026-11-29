@@ -342,7 +342,6 @@ thead .eds-table__cell {
   text-align: center;
 }
 .eds-table__cell[data-kind='checkbox'] .eds-checkbox {
-  padding-block: 0;
   vertical-align: middle;
 }
 .eds-table[data-size='s'] .eds-table__cell[data-kind='checkbox'] .eds-checkbox__box {

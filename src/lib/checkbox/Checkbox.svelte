@@ -22,16 +22,19 @@
   }: CheckboxProps = $props();
 
   const id = $props.id();
+  // Long and To-do: the S box (24 px, top-aligned) beside a Body/S label
+  const boxSize = $derived(format === 'short' ? size : 's');
 </script>
 
 <label
   class={['eds-checkbox', className].filter(Boolean).join(' ')}
-  data-size={format === 'short' ? size : 'm'}
+  data-size={boxSize}
   data-format={format}
 >
   <ControlBox
     {...rest}
     type="checkbox"
+    size={boxSize}
     bind:checked
     bind:indeterminate
     {disabled}

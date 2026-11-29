@@ -2,7 +2,8 @@ import type { HTMLInputAttributes } from 'svelte/elements';
 
 /** Checkbox and RadioButton have only M and S; they always set their own size (C3) */
 export type ControlSize = 'm' | 's';
-/** Figma's Format: Short (uppercase, hugs), Long (sentence case, wraps), To-do (struck through when checked) */
+/** Figma's Format: Short (uppercase, hugs), Long (sentence case, wraps). To-do is
+ * Figma's Long with Checked = Done: struck through when checked */
 export type CheckboxFormat = 'short' | 'long' | 'todo';
 
 // Other attributes and events go to the <input>
@@ -30,7 +31,7 @@ export type CheckboxProps = Shared &
     checked?: boolean;
     /** Bindable: the mixed state (a minus). Cleared by the next click */
     indeterminate?: boolean;
-    /** Default 'short'. Long and To-do are M only */
+    /** Default 'short'. Long and To-do always use the S box, with a Body/S label */
     format?: CheckboxFormat;
     /** For a standalone checkbox (consent): native required + a visible * */
     required?: boolean;

@@ -56,14 +56,22 @@
   color: var(--color-text-disabled);
 }
 
-/* Label: Label/S (M) or Label/M (L) Medium, with the required * */
+/* Label: Label/S (M) or Label/M (L) Medium in Text/Secondary, with the
+   required * in Text/Primary (Eki, 2026-11-29). Disabled: both Text/Disabled */
 .eds-field__label {
   display: flex;
   gap: var(--space-4);
   padding: 0;
   font-size: var(--eds-field-label-size);
+  color: var(--color-text-secondary);
   font-weight: 500;
   text-transform: uppercase;
+}
+.eds-field__required {
+  color: var(--color-text-primary);
+}
+.eds-field:is([data-disabled], :disabled) :is(.eds-field__label, .eds-field__required) {
+  color: var(--color-text-disabled);
 }
 .eds-field__label[data-hidden],
 .eds-field__hidden {
@@ -249,10 +257,15 @@ fieldset.eds-field > .eds-field__label {
   display: flex;
   flex-direction: column;
 }
+/* Checkbox and radio groups hold S options (Eki, 2026-11-29): vertical
+   ones Component/Gap apart, horizontal ones Space/24 */
+.eds-field__options[data-layout='vertical'] {
+  gap: var(--component-gap);
+}
 .eds-field__options[data-layout='horizontal'] {
   flex-direction: row;
   flex-wrap: wrap;
-  column-gap: var(--space-16);
+  column-gap: var(--space-24);
 }
 .eds-field__options[data-layout='wrap'] {
   flex-direction: row;

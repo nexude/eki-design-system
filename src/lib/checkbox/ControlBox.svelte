@@ -12,14 +12,18 @@
   // svelte-ignore custom_element_props_identifier
   let {
     type,
+    size = 's',
     checked = $bindable(false),
     indeterminate = $bindable(false),
     onchange,
     ...rest
-  }: { type: 'checkbox' | 'radio'; checked?: boolean; indeterminate?: boolean } & Omit<
-    HTMLInputAttributes,
-    'type' | 'checked' | 'indeterminate'
-  > = $props();
+  }: {
+    type: 'checkbox' | 'radio';
+    /** The control's size: M marks are L icons (32 px), S marks M icons (24 px) */
+    size?: 'm' | 's';
+    checked?: boolean;
+    indeterminate?: boolean;
+  } & Omit<HTMLInputAttributes, 'type' | 'size' | 'checked' | 'indeterminate'> = $props();
 
   let input: HTMLInputElement | undefined = $state();
 
@@ -48,7 +52,7 @@
   {#if type === 'radio'}
     <span class="eds-checkbox__dot"></span>
   {:else}
-    <span class="eds-checkbox__check"><Icon icon={check} size="m" /></span>
-    <span class="eds-checkbox__minus"><Icon icon={minus} size="m" /></span>
+    <span class="eds-checkbox__check"><Icon icon={check} size={size === 'm' ? 'l' : 'm'} /></span>
+    <span class="eds-checkbox__minus"><Icon icon={minus} size={size === 'm' ? 'l' : 'm'} /></span>
   {/if}
 </span>

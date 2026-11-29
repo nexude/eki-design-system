@@ -99,7 +99,7 @@ test.describe('SelectionGroup', () => {
     await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
   });
 
-  test('legend like a label; vertical, horizontal (Space/16) and tag (Space/8) layouts', async ({
+  test('legend like a label; vertical (Component/Gap), horizontal (Space/24) and tag (Space/8) layouts', async ({
     page
   }) => {
     const groups = page.locator('#groups fieldset.eds-field');
@@ -113,7 +113,8 @@ test.describe('SelectionGroup', () => {
     const radios = groups.nth(1).locator('.eds-checkbox, .eds-radio');
     const a = (await radios.nth(0).boundingBox())!;
     const b = (await radios.nth(1).boundingBox())!;
-    expect(Math.round(b.x - (a.x + a.width))).toBe(16);
+    expect(Math.round(b.x - (a.x + a.width))).toBe(24);
+    expect(await style(first.locator('.eds-field__options'), 'row-gap')).toBe('8px');
     expect(await style(groups.nth(2).locator('.eds-field__options'), 'row-gap')).toBe('8px');
     await expect(page.getByRole('radiogroup', { name: /Delivery/ })).toBeVisible();
   });

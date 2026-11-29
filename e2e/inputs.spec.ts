@@ -82,6 +82,15 @@ for (const { kind, validates } of KINDS) {
       }
     });
 
+    test('label: Text/Secondary, disabled Text/Disabled', async ({ page }) => {
+      expect(
+        await style(field(page, 'm', kind, 'enabled').locator('.eds-field__label'), 'color')
+      ).toBe(await token(page, 'color-text-secondary', 'color'));
+      expect(
+        await style(field(page, 'm', kind, 'disabled').locator('.eds-field__label'), 'color')
+      ).toBe(await token(page, 'color-text-disabled', 'color'));
+    });
+
     test('borders: rest, hover, editing, Danger, Danger hover, disabled', async ({ page }) => {
       const input = box(field(page, 'm', kind, 'enabled'));
       const control = field(page, 'm', kind, 'enabled').locator('.eds-field__control');
