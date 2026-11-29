@@ -359,6 +359,7 @@ Built as planned on `feat/package-scaffold`. Nothing is committed or published.
 
 ## 11. Log
 
+- **2026-11-29:** 0.10.0 published by the `v0.10.0` tag run (46262450789) from `05e9f9a` (release PR #71). It holds Choice `deselectable`, the `stacked` layout and `ChoiceOption.emoji` (`choice-deselect-stacked-v1.md`, #70, closing #68 and #69). Figma is on hold (D7).
 - **2026-11-23:** 0.9.0 published by the `v0.9.0` tag run (45261493648) from `9b3c838`; npm served it about 5 minutes later. It holds the Table scroll modes (`table-scroll-v1.md`, #62, #63) and the fixes for Second Brain (`fixes-0.9.0-v1.md`, #64).
 - **2026-11-22:** 0.8.0 published by the `v0.8.0` tag run (45037156722); npm served it about 3 minutes later. Table merged (#61, `78772cf`), closing #29.
 - **2026-11-22:** Table step: plan `table-v1.md` (F1–F10, C1–C10; Eki: vertical lines as a toggle, no zebra rows, L for two-line cells, the rest as recommended). Figma first: a new `Table`, `.Table/Row` and `.Table/Cell` (Eki adjusted the cells), the old parts deprecated, the page organised like Select. Code on `feat/table`: `Table`, `table.css`, demo `/table`; version 0.8.0, not yet released.
