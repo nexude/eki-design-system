@@ -47,8 +47,13 @@ export type ChoiceOption = {
   value: string;
   /** The visible label, or the accessible name when the group is iconOnly */
   label: string;
-  /** The start icon, or the whole item when the group is iconOnly */
+  /** The start icon, the whole item when the group is iconOnly, or the
+   *  glyph above the label when the layout is stacked */
   icon?: EdsIcon;
+  /** A text glyph for user data (e.g. a mood's emoji), drawn where the icon
+   *  would be: above the label when stacked, before it otherwise. `icon`
+   *  wins when both are set (#69) */
+  emoji?: string;
   disabled?: boolean;
 };
 
@@ -61,6 +66,14 @@ export type ChoiceProps = {
   size?: TagSize;
   /** Every item draws as an IconTag; each option's icon is required */
   iconOnly?: boolean;
+  /** 'stacked': the group fills its container, items share the width and
+   *  draw their icon or emoji above the label, two control heights tall (#69).
+   *  Default 'inline' */
+  layout?: 'inline' | 'stacked';
+  /** Activating the checked item clears the group: value → undefined,
+   *  onchange(null). Arrow keys never clear (#68). Default false */
+  deselectable?: boolean;
   disabled?: boolean;
-  onchange?: (value: string) => void;
+  /** null only when deselectable and the checked item was activated */
+  onchange?: (value: string | null) => void;
 } & Omit<HTMLAttributes<HTMLSpanElement>, 'onchange' | 'role'>;
