@@ -287,9 +287,9 @@
     <h2 class="eds-text-label-s-medium">SelectionGroup</h2>
     <div class="grid">
       <SelectionGroup label="Notify me about" description="Pick any.">
-        <Checkbox label="Comments" checked />
-        <Checkbox label="Mentions" />
-        <Checkbox label="Weekly summary" />
+        <Checkbox label="Comments" size="s" checked />
+        <Checkbox label="Mentions" size="s" />
+        <Checkbox label="Weekly summary" size="s" />
       </SelectionGroup>
       <SelectionGroup
         label="Delivery"
@@ -298,8 +298,14 @@
         required
         error={delivery ? undefined : 'Choose one.'}
       >
-        <RadioButton label="Home" name="delivery" value="home" bind:group={delivery} />
-        <RadioButton label="Pick-up point" name="delivery" value="pickup" bind:group={delivery} />
+        <RadioButton label="Home" size="s" name="delivery" value="home" bind:group={delivery} />
+        <RadioButton
+          label="Pick-up point"
+          size="s"
+          name="delivery"
+          value="pickup"
+          bind:group={delivery}
+        />
       </SelectionGroup>
       <SelectionGroup label="Filters" type="tag">
         <Tag label="Remote" variant="selectable" bind:isSelected={remote} />
@@ -315,8 +321,8 @@
         />
       </SelectionGroup>
       <SelectionGroup label="Notify me about" disabled error="Turn on notifications first.">
-        <Checkbox label="Comments" />
-        <Checkbox label="Mentions" />
+        <Checkbox label="Comments" size="s" />
+        <Checkbox label="Mentions" size="s" />
       </SelectionGroup>
     </div>
   </section>

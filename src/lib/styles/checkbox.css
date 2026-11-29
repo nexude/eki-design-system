@@ -4,15 +4,16 @@
        <span class="eds-checkbox__box">
          <input class="eds-checkbox__input" type="checkbox" />
          <span class="eds-checkbox__layer"></span>
-         <span class="eds-checkbox__check"><svg class="eds-icon" data-size="m">…</svg></span>
-         <span class="eds-checkbox__minus"><svg class="eds-icon" data-size="m">…</svg></span>
+         <span class="eds-checkbox__check"><svg class="eds-icon" data-size="l">…</svg></span>
+         <span class="eds-checkbox__minus"><svg class="eds-icon" data-size="l">…</svg></span>
        </span>
        <span class="eds-checkbox__text"><span class="eds-checkbox__label">Label</span></span>
      </label>
    A radio is the same with `eds-radio` on the label, `type="radio"` and a
    `<span class="eds-checkbox__dot">` instead of the icons.
-   Colours and states: Conventions §4. The box is a fixed 24 px at both sizes;
-   the row is Component/Height (C2, C3). */
+   The icons are L at M and M at S.
+   Colours and states: Conventions §4. The box / circle is Component/Height:
+   40 px at M, 24 px at S (Eki, 2026-11-29). Long and To-do use S. */
 
 .eds-checkbox {
   --eds-checkbox-text-size: var(--text-size-body-s);
@@ -22,8 +23,6 @@
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-8);
-  /* M: Component/Padding-Y around the box (40 px row); S: none (24 px row) */
-  padding-block: max(0px, calc((var(--component-height) - var(--space-24)) / 2));
   color: var(--color-text-primary);
   font-family: var(--font-ui);
   font-weight: 500;
@@ -34,13 +33,19 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-/* Label/S at M, Label/XS at S */
+/* M: the text centred beside the box, Space/16 apart. Label/S at M,
+   Label/XS at S */
+.eds-checkbox[data-size='m'] {
+  align-items: center;
+  gap: var(--space-16);
+}
 .eds-checkbox[data-size='s'] {
   --eds-checkbox-text-size: var(--text-size-body-xs);
 }
-/* Long and To-do: Body/S, sentence case, wraps (M only) */
+/* Long and To-do: the S box beside a Body/S label, sentence case, wraps */
 .eds-checkbox[data-format='long'],
 .eds-checkbox[data-format='todo'] {
+  --eds-checkbox-text-size: var(--text-size-body-s);
   display: flex;
   max-width: 100%;
   font-family: var(--font-body);
@@ -56,6 +61,11 @@
   flex: none;
   width: var(--space-24);
   height: var(--space-24);
+}
+/* Outside a Checkbox / RadioButton (ListItem, Card) the box stays 24 px */
+.eds-checkbox[data-size='m'] .eds-checkbox__box {
+  width: var(--component-height);
+  height: var(--component-height);
 }
 .eds-checkbox__box > * {
   grid-area: 1 / 1;
@@ -85,7 +95,7 @@
   --eds-checkbox-fill: var(--color-surface-inverse);
   --eds-checkbox-border: transparent;
 }
-/* The marks: M icons (24 px) at both sizes, as Figma's S box */
+/* The marks: L icons (32 px) at M, M icons (24 px) at S (ControlBox) */
 .eds-checkbox__check,
 .eds-checkbox__minus {
   display: grid;
@@ -99,7 +109,8 @@
   visibility: visible;
 }
 
-/* Radio: a circle; selected = a 2 px Border/Contrast ring and a 12 px dot */
+/* Radio: a circle; selected = a 2 px Border/Contrast ring and a dot, 24 px
+   at M and 12 px at S */
 .eds-radio .eds-checkbox__input,
 .eds-checkbox__input[type='radio'] {
   border-radius: var(--radius-full);
@@ -117,6 +128,10 @@
   background: var(--color-surface-inverse);
   pointer-events: none;
   visibility: hidden;
+}
+.eds-checkbox[data-size='m'] .eds-checkbox__dot {
+  width: var(--space-24);
+  height: var(--space-24);
 }
 .eds-checkbox__input:checked ~ .eds-checkbox__dot {
   visibility: visible;

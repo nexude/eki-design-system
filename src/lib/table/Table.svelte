@@ -184,7 +184,7 @@
             <Checkbox
               label={t.selectAll}
               hasLabel={false}
-              size={size === 's' ? 's' : 'm'}
+              size="s"
               checked={all}
               indeterminate={some}
               disabled={keys.length === 0}
@@ -253,7 +253,7 @@
                 <Checkbox
                   label={t.selectRow(nameOf(row))}
                   hasLabel={false}
-                  size={size === 's' ? 's' : 'm'}
+                  size="s"
                   checked={isSelected}
                   onchange={(e) => toggle(key, e.currentTarget.checked)}
                 />

@@ -55,9 +55,20 @@ describe('Checkbox', () => {
     expect(container.querySelector('.eds-checkbox__text')!.hasAttribute('data-hidden')).toBe(true);
   });
 
-  it('Long and To-do are M only', () => {
-    const { container } = render(Checkbox, { label: 'Buy milk', format: 'todo', size: 's' });
-    expect((container.querySelector('.eds-checkbox') as HTMLElement).dataset.size).toBe('m');
+  it('Long and To-do always use the S box', () => {
+    const { container } = render(Checkbox, { label: 'Buy milk', format: 'todo', size: 'm' });
+    expect((container.querySelector('.eds-checkbox') as HTMLElement).dataset.size).toBe('s');
+  });
+
+  it('M marks are L icons, S marks M icons', () => {
+    for (const [size, icon] of [
+      ['m', 'l'],
+      ['s', 'm']
+    ] as const) {
+      const { container } = render(Checkbox, { label: 'Done', size, checked: true });
+      const svg = container.querySelector('.eds-checkbox__check svg') as SVGElement;
+      expect(svg.dataset.size).toBe(icon);
+    }
   });
 
   it('disabled: the input is disabled and ignores clicks', async () => {

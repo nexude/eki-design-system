@@ -33,16 +33,31 @@ const input = (page: Page, section: string, name: string) =>
     exact: true
   });
 
-test('rows are 40 / 24 px; the box is 24 px at both sizes (C3)', async ({ page }) => {
+test('rows and boxes are Component/Height: 40 px at M, 24 px at S', async ({ page }) => {
   for (const [size, px] of [
     ['m', 40],
     ['s', 24]
   ] as const) {
     for (const row of await page.locator(`#checkbox-${size} .eds-checkbox`).all())
       expect(Math.round((await box(row)).height)).toBe(px);
-    const b = await box(input(page, `checkbox-${size}`, 'Unchecked'));
-    expect([Math.round(b.width), Math.round(b.height)]).toEqual([24, 24]);
+    for (const section of [`checkbox-${size}`, `radio-${size}`]) {
+      const b = await box(input(page, section, 'Unchecked'));
+      expect([Math.round(b.width), Math.round(b.height)]).toEqual([px, px]);
+    }
   }
+});
+
+test('M: Space/16 to the text, a 32 px check and a 24 px radio dot', async ({ page }) => {
+  const row = page.locator('#checkbox-m .eds-checkbox').first();
+  expect(await style(row, 'column-gap')).toBe('16px');
+  const check = page
+    .locator('#checkbox-m .eds-checkbox')
+    .nth(1)
+    .locator('.eds-checkbox__check svg');
+  expect(Math.round((await box(check)).width)).toBe(32);
+  const dot = page.locator('#radio-m .eds-checkbox__dot').nth(1);
+  await expect(dot).toBeVisible();
+  expect(Math.round((await box(dot)).width)).toBe(24);
 });
 
 test('colours: rest, checked, radio ring and dot, disabled (§4)', async ({ page }) => {
