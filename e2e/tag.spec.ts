@@ -172,3 +172,62 @@ test('screenshot', async ({ page }) => {
   await page.mouse.move(0, 0);
   await expect(page.locator('.stage')).toHaveScreenshot('tag-demo.png');
 });
+
+test('stacked Choice: items share the width, emoji above label, two heights tall (#69)', async ({
+  page
+}) => {
+  const group = page.locator('#mood [role="radiogroup"]');
+  const items = group.getByRole('radio');
+  const g = await box(group);
+  const boxes = await Promise.all((await items.all()).map(box));
+  const widths = boxes.map((b) => Math.round(b.width));
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+  expect(Math.round(boxes.at(-1)!.x + boxes.at(-1)!.width)).toBe(Math.round(g.x + g.width));
+  const height = await page.evaluate(() => {
+    const t = document.querySelector('#mood .eds-tag') as HTMLElement;
+    return (
+      t.getBoundingClientRect().height /
+      parseFloat(getComputedStyle(t).getPropertyValue('--component-height'))
+    );
+  });
+  expect(height).toBeCloseTo(2, 1);
+  const first = items.first();
+  const emoji = await box(first.locator('.eds-tag__emoji'));
+  const label = await box(first.locator('.eds-tag__label'));
+  expect(emoji.y + emoji.height).toBeLessThanOrEqual(label.y + 1);
+});
+
+test('stacked Choice fits 320 px without sideways scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  const overflow = await page.evaluate(() => {
+    const g = document.querySelector('#mood [role="radiogroup"]') as HTMLElement;
+    return g.scrollWidth - g.clientWidth;
+  });
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test('deselectable Choice: Space on the checked item clears it (#68)', async ({ page }) => {
+  const group = page.locator('#mood');
+  const good = group.getByRole('radio', { name: 'Good' });
+  await good.click();
+  await expect(page.locator('#mood-value')).toHaveText('Mood: good');
+  await page.keyboard.press('Space');
+  await expect(page.locator('#mood-value')).toHaveText('Mood: none');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#mood-value')).toHaveText('Mood: fantastic');
+});
+
+test('stacked Choice with icons: the icon sits above the label at Icon/Size (#69)', async ({
+  page
+}) => {
+  const item = page.locator('#stacked-icons').getByRole('radio', { name: 'List' });
+  const icon = await box(item.locator('svg.eds-icon:visible').first());
+  const label = await box(item.locator('.eds-tag__label'));
+  expect(icon.y + icon.height).toBeLessThanOrEqual(label.y + 1);
+  const size = await item.evaluate((el) =>
+    parseFloat(getComputedStyle(el).getPropertyValue('--icon-size'))
+  );
+  expect(Math.round(icon.width)).toBe(size);
+  // Centred over the label
+  expect(Math.abs(icon.x + icon.width / 2 - (label.x + label.width / 2))).toBeLessThanOrEqual(1);
+});

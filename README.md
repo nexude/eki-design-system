@@ -60,7 +60,7 @@ Pass only the package's own icon modules to `Icon` and `iconElement`: they inser
 
 ### Tags
 
-`<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly>` (a joined pick-one group) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default).
+`<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly layout deselectable>` (a joined pick-one group; `deselectable` lets a tap on the selected item clear it, `layout="stacked"` fills the row with items that show their icon or `emoji` above the label) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default).
 
 ### Lists and controls
 

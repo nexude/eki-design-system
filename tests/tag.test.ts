@@ -193,4 +193,92 @@ describe('Choice', () => {
     render(Choice, { label: 'View', options, disabled: true });
     expect(screen.getAllByRole('radio').every((r) => (r as HTMLButtonElement).disabled)).toBe(true);
   });
+
+  it('clicking the checked item does nothing unless deselectable', async () => {
+    const onchange = vi.fn();
+    render(Choice, { label: 'View', options, value: 'list', onchange });
+    await userEvent.click(screen.getByRole('radio', { name: 'List' }));
+    expect(screen.getByRole('radio', { name: 'List' }).getAttribute('aria-checked')).toBe('true');
+    expect(onchange).not.toHaveBeenCalled();
+  });
+
+  it('deselectable: a click or Space on the checked item clears it (#68)', async () => {
+    const onchange = vi.fn();
+    render(Choice, { label: 'View', options, value: 'list', deselectable: true, onchange });
+    const list = screen.getByRole('radio', { name: 'List' });
+    await userEvent.click(list);
+    expect(onchange).toHaveBeenLastCalledWith(null);
+    expect(
+      screen.getAllByRole('radio').every((r) => r.getAttribute('aria-checked') === 'false')
+    ).toBe(true);
+    // Nothing checked: the Tab stop goes back to the first enabled item
+    expect(list.getAttribute('tabindex')).toBe('0');
+    // Space picks it again, and a second Space clears it
+    list.focus();
+    await userEvent.keyboard(' ');
+    expect(onchange).toHaveBeenLastCalledWith('list');
+    await userEvent.keyboard(' ');
+    expect(onchange).toHaveBeenLastCalledWith(null);
+  });
+
+  it('deselectable: arrows never clear, even with one enabled option', async () => {
+    const onchange = vi.fn();
+    render(Choice, {
+      label: 'Day',
+      options: [{ value: 'w', label: 'Work' }],
+      value: 'w',
+      deselectable: true,
+      onchange
+    });
+    screen.getByRole('radio', { name: 'Work' }).focus();
+    await userEvent.keyboard('{ArrowRight}{Home}{End}');
+    expect(onchange).not.toHaveBeenCalled();
+    expect(screen.getByRole('radio', { name: 'Work' }).getAttribute('aria-checked')).toBe('true');
+  });
+
+  it('stacked: the emoji is drawn, hidden from the name, before the label (#69)', () => {
+    const { container } = render(Choice, {
+      label: 'Mood',
+      layout: 'stacked',
+      size: 'm',
+      options: [
+        { value: 'bad', label: 'Bad', emoji: '😞' },
+        { value: 'good', label: 'Good' }
+      ]
+    });
+    expect(container.querySelector('.eds-choice')!.getAttribute('data-layout')).toBe('stacked');
+    const bad = screen.getByRole('radio', { name: 'Bad' });
+    const emoji = bad.querySelector('.eds-tag__emoji')!;
+    expect(emoji.textContent).toBe('😞');
+    expect(emoji.getAttribute('aria-hidden')).toBe('true');
+    expect(emoji.nextElementSibling?.classList.contains('eds-tag__label')).toBe(true);
+    expect(screen.getByRole('radio', { name: 'Good' }).querySelector('.eds-tag__emoji')).toBeNull();
+  });
+
+  it('stacked: an icon option draws its icon before the label, in the place of the emoji', () => {
+    const { container } = render(Choice, {
+      label: 'View',
+      layout: 'stacked',
+      size: 'm',
+      options: [
+        { value: 'list', label: 'List', icon: layoutList },
+        { value: 'map', label: 'Map', icon: map }
+      ]
+    });
+    const list = screen.getByRole('radio', { name: 'List' });
+    const svg = list.querySelector('svg.eds-icon')!;
+    expect(svg.nextElementSibling?.classList.contains('eds-tag__label')).toBe(true);
+    expect(container.querySelector('.eds-tag__emoji')).toBeNull();
+    expect(drawn(container)).toEqual([normalised(layoutList), normalised(map)]);
+  });
+
+  it('an icon wins over an emoji; inline layout has no data-layout', () => {
+    const { container } = render(Choice, {
+      label: 'View',
+      options: [{ value: 'list', label: 'List', icon: layoutList, emoji: '📋' }]
+    });
+    expect(container.querySelector('.eds-choice')!.hasAttribute('data-layout')).toBe(false);
+    expect(container.querySelector('.eds-tag__emoji')).toBeNull();
+    expect(drawn(container)).toEqual([normalised(layoutList)]);
+  });
 });

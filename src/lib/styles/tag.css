@@ -207,3 +207,39 @@
 .eds-choice > .eds-tag::after {
   inset: min(0px, calc((var(--component-height) - 44px) / 2)) 0;
 }
+
+/* A text glyph in an option (user data, e.g. a mood's emoji, #69): UI/XL,
+   in the icon's place */
+.eds-tag__emoji {
+  font-family: var(--font-ui);
+  font-size: var(--text-size-body-xl);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: none;
+}
+.eds-tag:not([data-size='m']) .eds-tag__emoji {
+  font-size: var(--text-size-body-m);
+}
+
+/* Stacked Choice (#69): the group fills its container, items share the
+   width equally and stack the icon or emoji above the label, two control heights
+   tall. Labels wrap rather than push the row sideways. */
+.eds-choice[data-layout='stacked'] {
+  display: flex;
+  width: 100%;
+}
+.eds-choice[data-layout='stacked'] > .eds-tag {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: calc(2 * var(--component-height));
+  padding: var(--space-4) 0;
+  white-space: normal;
+  text-align: center;
+}
+.eds-choice[data-layout='stacked'] .eds-tag__label {
+  max-width: 100%;
+  padding: 0 var(--space-4);
+  overflow-wrap: anywhere;
+}

@@ -2,6 +2,9 @@
   // EDS Choice (code Tag plan T7–T11): a joined pick-one group of Selectable
   // tags, Figma's `.Choice`. A radio group: one Tab stop, arrow keys move
   // focus and selection together (WAI-ARIA radio group pattern).
+  // Deselectable (#68): activating the checked item clears the group; the
+  // arrows never do. Stacked (#69): items share the width, the icon or emoji
+  // above the label.
   import '../styles/icon.css';
   import '../styles/tag.css';
   import Icon from '../icon/Icon.svelte';
@@ -14,6 +17,8 @@
     options,
     size = 's',
     iconOnly = false,
+    layout = 'inline',
+    deselectable = false,
     disabled = false,
     onchange,
     class: className = '',
@@ -29,6 +34,16 @@
     if (checked >= 0 && enabled(checked)) return checked;
     return options.findIndex((_, i) => enabled(i));
   });
+
+  // A click, or Space / Enter (they click the button)
+  function activate(i: number) {
+    if (deselectable && enabled(i) && options[i].value === value) {
+      value = undefined;
+      onchange?.(null);
+      return;
+    }
+    select(i, false);
+  }
 
   function select(i: number, focus: boolean) {
     if (!enabled(i)) return;
@@ -65,6 +80,7 @@
 <span
   {...rest}
   class={['eds-choice', className].filter(Boolean).join(' ')}
+  data-layout={layout === 'stacked' ? 'stacked' : undefined}
   role="radiogroup"
   aria-label={label}
   aria-disabled={disabled || undefined}
@@ -84,10 +100,12 @@
       data-selected={checked ? '' : undefined}
       data-disabled={enabled(i) ? undefined : ''}
       disabled={!enabled(i)}
-      onclick={() => select(i, false)}
+      onclick={() => activate(i)}
       onkeydown={(e) => keydown(e, i)}
     >
-      {#if option.icon}<Icon icon={option.icon} />{/if}
+      {#if option.icon}<Icon icon={option.icon} />
+      {:else if option.emoji}<span class="eds-tag__emoji" aria-hidden="true">{option.emoji}</span>
+      {/if}
       {#if !iconOnly}
         <span class="eds-tag__label" data-label={option.label}>{option.label}</span>
       {/if}

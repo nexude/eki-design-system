@@ -19,6 +19,8 @@
   let day = $state('work');
   let drinks = $state('1');
   let view = $state('list');
+  let mood = $state<string | undefined>(undefined);
+  let stackedView = $state<string | undefined>('grid');
 </script>
 
 <DemoStage title="Tag">
@@ -131,10 +133,49 @@
         <span class="eds-tag__label">Plain markup</span>
       </span>
     </div>
+    <div class="stacked" id="mood">
+      <Choice
+        size="m"
+        label="Mood"
+        layout="stacked"
+        deselectable
+        bind:value={mood}
+        options={[
+          { value: 'miserable', label: 'Miserable', emoji: '😭' },
+          { value: 'bad', label: 'Bad', emoji: '😞' },
+          { value: 'fine', label: 'Fine', emoji: '🫤' },
+          { value: 'good', label: 'Good', emoji: '☺️' },
+          { value: 'fantastic', label: 'Fantastic', emoji: '😍' }
+        ]}
+      />
+      <span class="eds-text-ui-s-regular secondary" id="mood-value">Mood: {mood ?? 'none'}</span>
+    </div>
+    <div class="stacked" id="stacked-icons">
+      <Choice
+        size="m"
+        label="Stacked view"
+        layout="stacked"
+        deselectable
+        bind:value={stackedView}
+        options={[
+          { value: 'list', label: 'List', icon: layoutList },
+          { value: 'grid', label: 'Grid', icon: layoutGrid },
+          { value: 'map', label: 'Map', icon: map }
+        ]}
+      />
+    </div>
   </section>
 </DemoStage>
 
 <style>
+  .stacked {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    max-width: 688px;
+    margin-top: var(--space-16);
+  }
+
   section {
     margin-top: var(--space-32);
   }
