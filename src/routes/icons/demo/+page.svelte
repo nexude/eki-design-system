@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   // The Icon component's cases (code Icon plan I11); also the Playwright
   // target (e2e/icon.spec.ts), so ids here are part of that test.
   import Icon from '$lib/icon/Icon.svelte';
@@ -21,7 +22,7 @@
     <p>
       <code>&lt;Icon icon={'{check}'} size="s" label="Done" /&gt;</code>. Without
       <code>size</code> an icon takes the size of its context; without <code>label</code> it's
-      decorative. <a href="/icons">All icons</a>.
+      decorative. <a href={resolve('/icons')}>All icons</a>.
     </p>
   {/snippet}
 

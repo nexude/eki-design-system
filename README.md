@@ -2,6 +2,8 @@
 
 The Eki Design System (EDS) for Svelte 5: design tokens as CSS variables, icons, and components with a class-based CSS layer you can also use in plain markup.
 
+**Demo:** every component and token, live: [nexude.github.io/eki-design-system](https://nexude.github.io/eki-design-system/)
+
 ## Install
 
 ```bash

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   // CommandPalette (code overlays plan C10–C18): ⌘K / Ctrl K opens it, the
   // page filters a static list of pages and commands (C12), "slow" in the
   // query shows Loading, "fail" shows Error. Also the Playwright target
@@ -45,7 +46,7 @@
     { label: 'Create project', shortcut: '⌘ N', icon: plus },
     { label: 'Invite people', shortcut: '⌘ I', icon: users },
     // An app navigates from a result (#58): this one goes to /table
-    { label: 'Go to Table', icon: table, go: '/table' },
+    { label: 'Go to Table', icon: table, go: resolve('/table') },
     { label: 'Archive project', disabled: true }
   ];
 

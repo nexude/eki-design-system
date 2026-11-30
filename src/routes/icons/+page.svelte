@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   // Every EDS icon (code Icon plan I11): the visual check after an export.
   import Icon from '$lib/icon/Icon.svelte';
   import type { EdsIcon } from '$lib/icon/types';
@@ -25,7 +26,7 @@
       >. Size and stroke follow the Size switch; the four sets drawn twice in Figma (<code
         >dots</code
       >, <code>dots-vertical</code>, <code>grip-horizontal</code>, <code>grip-vertical</code>)
-      switch drawing at S. <a href="/icons/demo">Component cases</a>.
+      switch drawing at S. <a href={resolve('/icons/demo')}>Component cases</a>.
     </p>
   {/snippet}
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   // Button and IconButton (code Button plan): every Variant × Color with
   // Enabled / Disabled / Loading, the sizes, an inherited size and plain
   // markup. Also the Playwright target (e2e/button.spec.ts): ids are part
@@ -70,7 +71,13 @@
   <section>
     <h2 class="eds-text-label-s-medium">Link, click count, plain markup</h2>
     <div class="row">
-      <Button id="link" href="/icons" label="All icons" variant="tertiary" endIcon={arrowRight} />
+      <Button
+        id="link"
+        href={resolve('/icons')}
+        label="All icons"
+        variant="tertiary"
+        endIcon={arrowRight}
+      />
       <Button id="counter" label="Clicked {clicks}" variant="secondary" onclick={() => clicks++} />
       <button id="plain" class="eds-button" data-variant="secondary" data-tone="neutral">
         <span class="eds-button__label">Plain markup</span>
