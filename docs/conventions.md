@@ -34,7 +34,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 | Property | Values | Code | Notes |
 |---|---|---|---|
-| `Size` | S / M / L | `size="s" \| "m" \| "l"`, which sets `data-size` (the attribute in `tokens.css`) | Changed from `sm` / `md` / `lg` on 2026-11-15 (code Icon plan, I1). Each variant sets an explicit mode on the Foundations **Size** collection. XL was removed 2026-11-11 (`docs/plans/size-xl-removal-v1.md`). |
+| `Size` | S / M / L | `size="s" \| "m" \| "l"`, which sets `data-size` (the attribute in `tokens.css`) | Changed from `sm` / `md` / `lg` on 2026-11-15 (code Icon plan, I1). Each variant sets an explicit mode on the Foundations **Size** collection. XL was removed 2026-11-11. |
 | `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop. Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable.) |
 | `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
@@ -43,7 +43,7 @@ This page is the contract between Figma and code. A component that follows it ca
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
 | `Checked` | False / True / Indeterminate (Checkbox), False / True (RadioButton, Switch) | `checked`, `indeterminate` | Form controls use `Checked`, not `Selected`. |
 | `Format` | Short / Long (Checkbox only) | `format="short" \| "long" \| "todo"` | Checkbox: Short = uppercase label, hugs, S or M. Long = sentence-case `Body/S` label that wraps, S box only, fixed width (320 default). **To-do** = Long with `Checked=Done` in Figma, `format="todo"` in code: a markdown-style task item for notes and task lists (not forms), struck through in `Text/Secondary` when checked (text style `Body/S Regular Strikethrough`). RadioButton has no `Format`. One format per group. |
-| `Invalid` (inputs) | False / True (variant) | `isInvalid` + `errorMessage` | 2026-11-11, `docs/plans/input-status-v1.md`. Separate from `State` (an invalid field can be hovered or edited). True = `Border/Danger` on the input and its buttons, plus the Danger message (Notification **Inline**, title and dismiss off). No Disabled variant. Code: `isInvalid` sets `aria-invalid`; `errorMessage` is linked with `aria-describedby`. While editing, the field shows the neutral active border. |
+| `Invalid` (inputs) | False / True (variant) | `isInvalid` + `errorMessage` | 2026-11-11. Separate from `State` (an invalid field can be hovered or edited). True = `Border/Danger` on the input and its buttons, plus the Danger message (Notification **Inline**, title and dismiss off). No Disabled variant. Code: `isInvalid` sets `aria-invalid`; `errorMessage` is linked with `aria-describedby`. While editing, the field shows the neutral active border. |
 | `Success` (inputs) | boolean | `successMessage` | Shows the Success message (Notification Inline). The field itself doesn't change. Works on `Invalid=False` variants that aren't Disabled; on the others it does nothing (Figma can't hide a property per variant). Code: `successMessage` is linked with `aria-describedby` and ignored when `isInvalid` is set or the input is disabled. |
 | `Invalid` (SelectionGroup) | boolean | `isInvalid` + `errorMessage` | Shows the error message on the group; the options don't change, so it's a boolean, not a variant. Renamed from `Danger` 2026-11-11. |
 | `Status` (Tag) | None / Success / Warning / Danger | `status` | Informative tags only. Not Info or Neutral: a plain Informative tag covers both. The status icon is fixed and always shown. |
@@ -68,7 +68,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 4. Interaction states
 
-**The hover rule (2026-11-10, `docs/plans/hover-model-v1.md`):** hover moves the part that changes **towards the content colour**. There are two targets and nothing else:
+**The hover rule (2026-11-10):** hover moves the part that changes **towards the content colour**. There are two targets and nothing else:
 - **Tint:** anything with a fill or an area gets a state layer in its content colour (the `Graphic/*` counterpart of its label or mark). This includes checked and selected controls.
 - **Border:** outlined entry controls at rest (text fields, Select, unchecked boxes, unselected tags) change `Border/Input` → `Border/Strong`.
 
@@ -141,7 +141,7 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
   - No description, required or error. Code: `Switch`, `role="switch"` + `aria-checked`.
 - **Joined groups (`Choice`, on its own or inside SelectionGroup `Type=Tag`; 2026-11-15):** a pick-one group of 2+ **Tag or IconTag** items, `Variant=Selectable` (a scale or a mode of the same content; Tabs switch content panels, a single Tag or IconTag is an on / off toggle). Items keep their own look: unselected follow the border model above, the selected one is filled. **Every item but the first turns `Show start border` off**, so neighbouring borders don't double. **Figma** leaves a hovered middle item's start edge in its neighbour's grey; **code** overlaps items by the border width and raises the hovered or focused item, so hover and the focus ring go around the individual item. Code: `role="radiogroup"` with its own name, items `role="radio"` + `aria-checked`, roving tabindex, arrow keys move focus and selection. `.Choice/Segment` is deprecated (2026-11-15); SegmentedControl is retired (2026-11-08).
 - Focus is never an overlay.
-- **The focus ring is two-tone** (2026-11-09, `docs/plans/focus-ring-v1.md`): a 2 px `Border/Focus` ring (`Focus/Width`) plus a 2 px `Border/FocusHalo` band (`Focus/Offset`; white Light, NeutralTeal/05 Dark) between the ring and the component.
+- **The focus ring is two-tone** (2026-11-09): a 2 px `Border/Focus` ring (`Focus/Width`) plus a 2 px `Border/FocusHalo` band (`Focus/Offset`; white Light, NeutralTeal/05 Dark) between the ring and the component.
   - Rose faces the surroundings; the halo faces the component's own fill. So the ring keeps ≥ 3:1 on any fill: Brand, status, Inverse, photos. On a normal page the halo blends in and looks like a gap.
   - **Outset (default):** standalone controls, including Card, `.Calendar/Day` and `.Pagination/Page` / `Dot`. Halo in the gap, ring outside it.
   - **Inset:** items that span their container edge to edge, or sit in a clipping / scrolling container: ListItem, `.Menu/Item`, `.Tab`, `.Accordion/Item`. Ring at the edge, halo inside it.
@@ -157,7 +157,7 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
 - `Surface/SelectedHover` is retired (2026-11-10). Nothing replaces it: checked and selected hovers are state layers.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
 
-### Motion (2026-11-10, `docs/plans/motion-v1.md`)
+### Motion (2026-11-10)
 - **Tokens:** the Foundations `Motion` collection, modes **Default / Reduced**. Code switches to Reduced under `prefers-reduced-motion: reduce`.
   - Durations: `Duration/Fast` 100 · `Medium` 200 · `Slow` 300 · `Slower` 400 · `Loader` 1000 (Reduced 3000) ms.
   - `Distance/Nudge` 4 px (Reduced 0) and `Scale/Enter` 0.98 (Reduced 1).
@@ -414,7 +414,7 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 
 ## 6k. Table
 
-`Table` (2026-11-22, `docs/plans/table-v1.md`): a list of records in rows and columns. Not a layout grid, and not a spreadsheet.
+`Table` (2026-11-22): a list of records in rows and columns. Not a layout grid, and not a spreadsheet.
 - **Anatomy:** a header row (`Surface/Raised`, `Label` text in `Text/Secondary`) over body rows; one `Border/Subtle` rule under every row on `Component/Stroke`, drawn inside the row so a row stays `Component/Height`. `Column rule` (code `columnRules`) adds vertical rules. No zebra rows.
 - **Cells** (`.Table/Cell` `Kind`): Header, Lead (the row's name, UI Medium, an optional icon or emoji), Text, Meta (`Text/Secondary`), Number (end-aligned, tabular figures), Tag, Checkbox, Actions (fixed width, end-aligned). A cell's secondary value sits on the same line at S and M and on a second line at L: use L when a column needs two lines.
 - **S is dense and draws some kinds its own way:** the tag is a plain `Label/XXS` label, the checkbox a 16 px box, Actions have no padding.
@@ -465,4 +465,4 @@ The first line of every component description is `Status: <status>`.
 - `Component/Stroke-Selected` is bound on RadioButton and every input on the section 6 anatomy (selected Tag and IconTag are filled since 2026-11-14).
 - `Year browser` is now Pagination `Type=Compact`.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
-- Most components don't follow this page yet. The audit plan (`docs/figma-component-audit.md`) tracks them one by one.
+- Most components don't follow this page yet; they are brought in line one by one.

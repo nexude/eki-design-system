@@ -4,18 +4,15 @@ The code repo for EDS: the `@nexude/eds` package, its demo app, and the design s
 
 ## Where things live
 
-| What                                           | Home                                                                                                                                                    |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Design (values, variables, components, icons)  | The Figma libraries: file keys and library rules in the skill draft, `docs/skill-draft/eki-design-system/SKILL.md` ("Source of truth", "Editing rules") |
-| Rules (naming, props, states, sizing)          | `docs/conventions.md`                                                                                                                                   |
-| The code plan, decisions, steps and log        | `docs/plans/code-prd-v1.md`; one plan per piece of work in `docs/plans/`                                                                                |
-| Commands, releasing, updating tokens and icons | `DEVELOPMENT.md` (`README.md` is the package's consumer README: it ships to npm, so no internal links, setup or names)                                  |
-| Token values in code                           | `tokens/*.json`, generated from Figma; shown at `/tokens` in the demo                                                                                   |
-| Icons in code                                  | `icons/*.svg`, exported from Figma; shown at `/icons`                                                                                                   |
-| Planned work                                   | Issues on `nexude/eki-design-system` (no project board)                                                                                                 |
-| The first consumer                             | Second Brain, `nexude/second-brain`, cloned at `../second-brain`, with its own `CLAUDE.md`                                                              |
-
-The skill draft in this repo is newer than the installed skill. Trust the repo copy.
+| What                                           | Home                                                                                                                   |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Design (values, variables, components, icons)  | The Figma libraries. File keys, the skill draft and its library rules: `CLAUDE.local.md` (local only)                  |
+| Rules (naming, props, states, sizing)          | `docs/conventions.md`                                                                                                  |
+| Plans: decisions, steps and logs               | `docs/plans/`, one plan per piece of work, local only (gitignored); finished handovers in `docs/plans/archive/`        |
+| Commands, releasing, updating tokens and icons | `DEVELOPMENT.md` (`README.md` is the package's consumer README: it ships to npm, so no internal links, setup or names) |
+| Token values in code                           | `tokens/*.json`, generated from Figma; shown at `/tokens` in the demo                                                  |
+| Icons in code                                  | `icons/*.svg`, exported from Figma; shown at `/icons`                                                                  |
+| Planned work                                   | Issues on `nexude/eki-design-system` (no project board)                                                                |
 
 ## One home per fact
 
@@ -30,9 +27,10 @@ Docs drift when the same fact is written in several places and only some get upd
 
 ## Working rules
 
+- **Public repo.** This repo is public. Tracked files, commit messages, issues and PRs hold nothing personal about Eki, no mention of Eki's other projects or consumer apps, and no Figma file keys or node IDs. That material stays local: `CLAUDE.local.md` (Figma keys, the skill draft, consumers) and the gitignored `docs/plans/`, `docs/skill-draft/` and `docs/figma-component-audit.md`. In a public doc, state the reason, not the plan it came from. A local pre-commit hook blocks known names (`CLAUDE.local.md`, "Public repo guard").
 - **Plan first:** inspect, then write the findings and a decision table into the plan, then wait for Eki's "proceed" (PRD D11). Ask only what the code or a sensible default doesn't answer, recommended option first. Flag a "better" option rather than swapping it in.
-- **Figma:** read freely. Writing to a library needs a "proceed" for that specific change (skill draft, "Editing rules").
-- **`FIGMA_TOKEN`** (Eki's personal access token, a user environment variable): never print it, ask for it, commit it, or put it in CI. Checks test only that it exists.
+- **Figma:** read freely. Writing to a library needs a "proceed" for that specific change (the skill draft's "Editing rules", see `CLAUDE.local.md`).
+- **`FIGMA_TOKEN`** (Eki's personal access token, a user environment variable): never print it, ask for it, commit it, or put it in CI. Checks test only that it exists. `FIGMA_ICONS_FILE` (the EDS Icons file key) is a user environment variable too, so the key stays out of the repo.
 - **Commits, PRs, publishing:**
   - No PR unless Eki asks. On "open the PR and merge": do both, then switch back to an up-to-date `main`.
   - Releases go out only through a version tag (`DEVELOPMENT.md`, "Releasing"). Push one only when Eki says so.

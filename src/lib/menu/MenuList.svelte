@@ -1,7 +1,6 @@
 <script lang="ts">
   // Private (not exported): one open menu, the list and its keyboard (code
-  // Menu plan C1–C13), ported from Second Brain's shared Menu. Menu.svelte
-  // mounts it while open; a submenu is this same component, one level deep.
+  // Menu plan C1–C13). Menu.svelte mounts it while open; a submenu is this same component, one level deep.
   // It sits in the top layer (popover="manual", C4), opens beside its anchor,
   // flips and clamps to stay on screen (placeMenu), focuses its first enabled
   // item and runs the keyboard model from menu.ts. The look lives in menu.css.

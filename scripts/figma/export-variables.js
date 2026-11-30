@@ -1,6 +1,5 @@
-// Figma Plugin API code (code PRD D3): read-only export of EDS Foundations
-// (file gkmwNoERrsL3z1OEGu7mY6): every variable in every mode, the text
-// styles and the effect styles, in a compact form.
+// Figma Plugin API code (code PRD D3): read-only export of EDS Foundations:
+// every variable in every mode, the text styles and the effect styles, in a compact form.
 //
 // Run on request by the agent through the Figma MCP `use_figma` tool (or
 // paste into a plugin console); it returns an object. Save that as
@@ -36,7 +35,7 @@ const value = (x) => {
   return x;
 };
 
-const out = { source: 'EDS Foundations gkmwNoERrsL3z1OEGu7mY6', collections: [], vars: [] };
+const out = { source: 'EDS Foundations', collections: [], vars: [] };
 for (const c of collections) {
   out.collections.push({
     name: c.name,

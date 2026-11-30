@@ -1,6 +1,5 @@
-// Menu behaviour (code Menu plan C1): Second Brain's tests/menu.test.ts,
-// ported with menu.ts. Keyboard movement skips what can't take focus and
-// wraps, typeahead, which keys do what (submenus one level deep), and
+// Menu behaviour (code Menu plan C1), the pure logic in menu.ts. Keyboard
+// movement skips what can't take focus and wraps, typeahead, which keys do what (submenus one level deep), and
 // placement that flips and clamps so a menu never leaves the screen.
 import { describe, it, expect } from 'vitest';
 import {

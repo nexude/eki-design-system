@@ -1,7 +1,7 @@
 <script lang="ts">
   // Drawer (code overlays plan C3–C9): End and Start at M and L, a Bottom
   // sheet, a filter form that's dirty once changed, long content, and the
-  // 288 navigation drawer Second Brain uses. Also the Playwright target
+  // 288 navigation drawer of a notes app. Also the Playwright target
   // (e2e/drawer.spec.ts): ids and labels are part of that test.
   import Drawer from '$lib/drawer/Drawer.svelte';
   import Button from '$lib/button/Button.svelte';
@@ -134,7 +134,7 @@
       id="nav"
       bind:open={nav}
       placement="start"
-      title="Second Brain"
+      title="Notes"
       style="--eds-drawer-width: 288px"
       onclose={closed('nav')}
     >

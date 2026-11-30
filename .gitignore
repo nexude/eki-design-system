@@ -5,8 +5,15 @@ dist/
 tokens/.figma-export.json
 # Machine-local
 .claude/settings.local.json
+.claude/launch.json
 # Generated from icons/*.svg by scripts/icons/build.mjs
 src/lib/icons/
 src/routes/icons/icons.gen.json
 test-results/
 playwright-report/
+# Local only: plans, the Figma audit, the skill draft and CLAUDE.local.md
+# (Figma keys, consumer notes). This repo is public (CLAUDE.md, "Public repo")
+docs/plans/
+docs/skill-draft/
+docs/figma-component-audit.md
+CLAUDE.local.md

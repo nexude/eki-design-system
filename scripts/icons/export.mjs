@@ -1,7 +1,8 @@
-// Export every icon from EDS Icons (Figma Xn63fyX82s9iLM0vKOFLiG) as SVG
-// through the Figma REST API, normalised, into icons/ (code PRD D6, Icon plan I4).
+// Export every icon from EDS Icons as SVG through the Figma REST API,
+// normalised, into icons/ (code PRD D6, Icon plan I4).
 //
-//   npm run icons:export        (needs FIGMA_TOKEN; never printed)
+//   npm run icons:export        (needs FIGMA_TOKEN, never printed, and
+//                                FIGMA_ICONS_FILE, the EDS Icons file key)
 //
 // - Components inside the "Tabler" frame are icons; a component set (the 4
 //   S / M sets) writes <name>.svg for M and <name>.s.svg for S.
@@ -13,13 +14,18 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const FILE = 'Xn63fyX82s9iLM0vKOFLiG';
 const BATCH = 100;
 const OUT = fileURLToPath(new URL('../../icons/', import.meta.url));
 
 const token = process.env.FIGMA_TOKEN;
 if (!token) {
   console.error('FIGMA_TOKEN is not set (a Figma personal access token with file read access).');
+  process.exit(1);
+}
+// The file key lives on the machine, not in this public repo
+const FILE = process.env.FIGMA_ICONS_FILE;
+if (!FILE) {
+  console.error('FIGMA_ICONS_FILE is not set (the file key of EDS Icons).');
   process.exit(1);
 }
 
