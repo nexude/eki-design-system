@@ -2,7 +2,7 @@
 
 How to work on the Eki Design System repo: the `@nexude/eds` package, its demo app and the design system docs. How to _use_ the package is in [`README.md`](README.md), which is also what npm shows.
 
-The plan is [`docs/plans/code-prd-v1.md`](docs/plans/code-prd-v1.md) and the rules are in [`docs/conventions.md`](docs/conventions.md).
+The rules are in [`docs/conventions.md`](docs/conventions.md).
 
 ## Working on it
 
@@ -15,24 +15,24 @@ The plan is [`docs/plans/code-prd-v1.md`](docs/plans/code-prd-v1.md) and the rul
 | `npm run lint` / `npm run format` | Prettier and ESLint                          |
 | `npm run package`                 | Builds `dist/` and runs `publint`            |
 
-## Components: decisions and demos
+## Components and demos
 
-Each component's props, defaults and decisions are in its plan; the demo app shows it.
+Each component's props and defaults are in its `types.ts` (with doc comments); the demo app shows it.
 
-| Component                                                                                                                        | Plan                                                                                           | Demo                                         |
-| -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Icon                                                                                                                             | [`code-icon-v1.md`](docs/plans/code-icon-v1.md)                                                | `/icons`                                     |
-| Button, IconButton                                                                                                               | [`code-button-v1.md`](docs/plans/code-button-v1.md)                                            | `/button`                                    |
-| Tag, IconTag, Choice                                                                                                             | [`code-tag-v1.md`](docs/plans/code-tag-v1.md)                                                  | `/tag`                                       |
-| ListItem, Checkbox, RadioButton, Switch                                                                                          | [`code-listitem-v1.md`](docs/plans/code-listitem-v1.md)                                        | `/list-item`, `/checkbox`, `/switch`         |
-| Card, Panel                                                                                                                      | [`code-card-panel-v1.md`](docs/plans/code-card-panel-v1.md)                                    | `/card`, `/panel`                            |
-| Menu                                                                                                                             | [`code-menu-v1.md`](docs/plans/code-menu-v1.md)                                                | `/menu`                                      |
-| Notification, Toaster                                                                                                            | [`code-notification-v1.md`](docs/plans/code-notification-v1.md)                                | `/notification`                              |
-| TextField, TextArea, SearchInput, PasswordInput, NumberInput, PhoneInput, DateInput, Calendar, Select, SelectionGroup, FileInput | [`code-inputs-v1.md`](docs/plans/code-inputs-v1.md)                                            | `/inputs`, `/select`, `/date`, `/file-input` |
-| Scrollbar                                                                                                                        | [`code-scrollbar-v1.md`](docs/plans/code-scrollbar-v1.md)                                      | `/scrollbar`                                 |
-| Dialog                                                                                                                           | [`code-dialog-v1.md`](docs/plans/code-dialog-v1.md)                                            | `/dialog`                                    |
-| Drawer, CommandPalette                                                                                                           | [`code-drawer-palette-v1.md`](docs/plans/code-drawer-palette-v1.md)                            | `/drawer`, `/command-palette`                |
-| Table                                                                                                                            | [`table-v1.md`](docs/plans/table-v1.md), [`table-scroll-v1.md`](docs/plans/table-scroll-v1.md) | `/table`                                     |
+| Component                                                                                                                        | Demo                                         |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Icon                                                                                                                             | `/icons`                                     |
+| Button, IconButton                                                                                                               | `/button`                                    |
+| Tag, IconTag, Choice                                                                                                             | `/tag`                                       |
+| ListItem, Checkbox, RadioButton, Switch                                                                                          | `/list-item`, `/checkbox`, `/switch`         |
+| Card, Panel                                                                                                                      | `/card`, `/panel`                            |
+| Menu                                                                                                                             | `/menu`                                      |
+| Notification, Toaster                                                                                                            | `/notification`                              |
+| TextField, TextArea, SearchInput, PasswordInput, NumberInput, PhoneInput, DateInput, Calendar, Select, SelectionGroup, FileInput | `/inputs`, `/select`, `/date`, `/file-input` |
+| Scrollbar                                                                                                                        | `/scrollbar`                                 |
+| Dialog                                                                                                                           | `/dialog`                                    |
+| Drawer, CommandPalette                                                                                                           | `/drawer`, `/command-palette`                |
+| Table                                                                                                                            | `/table`                                     |
 
 ## Updating tokens from Figma
 
@@ -42,7 +42,7 @@ Each component's props, defaults and decisions are in its plan; the demo app sho
 
 ## Updating icons from Figma
 
-1. `npm run icons:export` exports every icon from EDS Icons through the Figma REST API into `icons/*.svg`, normalised (needs `FIGMA_TOKEN`, a personal access token, set on your machine only, never in CI).
+1. `npm run icons:export` exports every icon from EDS Icons through the Figma REST API into `icons/*.svg`, normalised (needs `FIGMA_TOKEN`, a personal access token, set on your machine only, never in CI) and `FIGMA_ICONS_FILE` (the EDS Icons file key, also a user environment variable, kept out of this public repo).
 2. The PR diff shows every added, changed and removed drawing. The JS modules are generated from `icons/` before `dev`, `check`, `test` and `package`.
 
 ## Releasing

@@ -1,5 +1,4 @@
-// Menu behaviour (code Menu plan C1), ported from Second Brain's
-// src/lib/menu/menu.ts and its tests: what can take focus, how the keyboard
+// Menu behaviour (code Menu plan C1): what can take focus, how the keyboard
 // moves through a menu and where it opens. Pure, so Menu.svelte stays a thin
 // renderer and this is unit-tested.
 //

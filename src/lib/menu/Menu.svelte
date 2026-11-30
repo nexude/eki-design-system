@@ -3,8 +3,8 @@
   // level, and context menus. Data-driven (C3): `items` is the list; the
   // `trigger` snippet renders the button and spreads the props it's given,
   // or `at` opens it at a point. No library (D2 reversed): the behaviour is
-  // Second Brain's tested Menu, in menu.ts and MenuList.svelte. The look
-  // lives in menu.css (D1).
+  // owned and tested, in menu.ts and MenuList.svelte. The look lives in
+  // menu.css (D1).
   import '../styles/icon.css';
   import '../styles/menu.css';
   import '../styles/scrollbar.css';

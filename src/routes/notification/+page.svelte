@@ -20,7 +20,7 @@
 
   let dismissed = $state(false);
   let last = $state('nothing yet');
-  // A bottom nav to clear, as Second Brain has on phones
+  // A bottom nav to clear, as apps have on phones
   let withNav = $state(false);
   let count = 0;
 

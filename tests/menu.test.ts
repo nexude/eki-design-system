@@ -1,6 +1,6 @@
 // Menu through the DOM (code Menu plan §5): the spike's 12 keyboard and
-// accessibility cases (Second Brain's behaviour), plus single select, links,
-// label case, Level 2, the content states and focus return. Placement and
+// accessibility cases, plus single select, links, label case, Level 2, the
+// content states and focus return. Placement and
 // looks are checked in a real browser (e2e/menu.spec.ts).
 import { describe, it, expect } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/svelte';
