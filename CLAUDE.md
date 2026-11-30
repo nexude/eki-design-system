@@ -32,7 +32,7 @@ Docs drift when the same fact is written in several places and only some get upd
 - **Figma:** read freely. Writing to a library needs a "proceed" for that specific change (the skill draft's "Editing rules", see `CLAUDE.local.md`).
 - **`FIGMA_TOKEN`** (Eki's personal access token, a user environment variable): never print it, ask for it, commit it, or put it in CI. Checks test only that it exists. `FIGMA_ICONS_FILE` (the EDS Icons file key) is a user environment variable too, so the key stays out of the repo.
 - **Commits, PRs, publishing:**
-  - No PR unless Eki asks. On "open the PR and merge": do both, then switch back to an up-to-date `main`.
+  - When a piece of work is done and the local gates pass, open its PR with auto-merge on (squash). `main` requires CI's `test` check, so the PR merges when CI passes. Then switch back to an up-to-date `main`. If CI fails, fix it on the branch; don't bypass the check.
   - Releases go out only through a version tag (`DEVELOPMENT.md`, "Releasing"). Push one only when Eki says so.
   - `.claude/launch.json` is machine-local: never commit it.
 - **Gates before a commit:** `npm run lint`, `npm run check`, `npm test`, and `npm run e2e` for anything visible.
