@@ -14,6 +14,15 @@ The rules are in [`docs/conventions.md`](docs/conventions.md).
 | `npm run check`                   | `svelte-check`                               |
 | `npm run lint` / `npm run format` | Prettier and ESLint                          |
 | `npm run package`                 | Builds `dist/` and runs `publint`            |
+| `npm run build:demo`              | Prerenders the demo site into `build/`       |
+
+## The demo site
+
+The demo app is live at [nexude.github.io/eki-design-system](https://nexude.github.io/eki-design-system/), on GitHub Pages.
+
+- [`pages.yml`](.github/workflows/pages.yml) deploys it on every release tag, so the site matches what's on npm. You can also deploy it by hand from the Actions tab ("Pages", "Run workflow"), for fixes to the demo itself.
+- Every page is prerendered by `adapter-static` under `BASE_PATH` (`/eki-design-system` on Pages, empty in dev and tests). Links between pages go through `resolve()` from `$app/paths`, never a bare `/route`.
+- CI builds the site with the same base path, so a dead link fails the PR. Placeholder links to a missing `#id` only warn.
 
 ## Components and demos
 
@@ -57,7 +66,8 @@ Releases publish from GitHub Actions ([`publish.yml`](.github/workflows/publish.
    git push origin v0.3.0
    ```
 
-3. The workflow checks that the tag matches `package.json` and is on `main`, runs lint, check, the tests and Playwright, builds on Linux and publishes. A failed check publishes nothing; fix it, then delete and push the tag again.
+3. The workflow checks that the tag matches `package.json` and is on `main`, runs lint, check, the tests and Playwright, builds on Linux and publishes. A failed check publishes nothing. Fix it, then release the next patch version: the "Protect release tags" ruleset blocks deleting or moving a `v*` tag.
+4. The same tag deploys the demo site ([`pages.yml`](.github/workflows/pages.yml)).
 
 One-time setup on npmjs.com: the package's **Settings → Trusted publishing**, GitHub Actions, owner `nexude`, repository `eki-design-system`, workflow `publish.yml`.
 

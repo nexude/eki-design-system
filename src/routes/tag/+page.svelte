@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   // Tag, IconTag and Choice (code Tag plan): every variant × size × state,
   // the statuses, joined groups and plain markup. Also the Playwright target
   // (e2e/tag.spec.ts): ids are part of that test.
@@ -44,8 +45,8 @@
         <Tag {size} label="Due" startIcon={calendar} />
       </div>
       <div class="row" id="link-{size}">
-        <Tag {size} variant="link" href="/icons" label="All icons" />
-        <Tag {size} variant="link" href="/icons" label="Disabled" disabled />
+        <Tag {size} variant="link" href={resolve('/icons')} label="All icons" />
+        <Tag {size} variant="link" href={resolve('/icons')} label="Disabled" disabled />
       </div>
       <div class="row" id="selectable-{size}">
         <Tag {size} variant="selectable" label="Strength" />
@@ -63,7 +64,7 @@
         <IconTag {size} label="Done" status="success" />
         <IconTag {size} label="At risk" status="warning" />
         <IconTag {size} label="Blocked" status="danger" />
-        <IconTag {size} variant="link" href="/icons" label="Open map" icon={map} />
+        <IconTag {size} variant="link" href={resolve('/icons')} label="Open map" icon={map} />
         <IconTag {size} variant="selectable" label="Grid view" icon={layoutGrid} />
         <IconTag {size} variant="selectable" label="List view" icon={layoutList} isSelected />
         <IconTag {size} variant="selectable" label="Map view" icon={map} disabled />

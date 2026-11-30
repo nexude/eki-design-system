@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve as path } from '$app/paths';
   import { tick } from 'svelte';
   import { collections, textClasses, shadows, type Token } from './tokens';
 
@@ -50,7 +51,7 @@
   data-brand={brand === 'timeless' ? 'timeless' : undefined}
 >
   <header>
-    <a class="eds-text-ui-s-medium" href="/">EDS</a>
+    <a class="eds-text-ui-s-medium" href={path('/')}>EDS</a>
     <h1 class="eds-text-heading-m">Tokens</h1>
     <p class="eds-text-body-s-regular secondary">
       Built from <code>tokens/*.json</code> into <code>@nexude/eds/tokens.css</code>. Values are read

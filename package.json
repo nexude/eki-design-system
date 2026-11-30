@@ -3,6 +3,7 @@
   "version": "0.10.0",
   "description": "Eki Design System: tokens and Svelte components",
   "license": "UNLICENSED",
+  "homepage": "https://nexude.github.io/eki-design-system/",
   "type": "module",
   "repository": {
     "type": "git",
@@ -12,6 +13,8 @@
     "predev": "npm run icons:build",
     "dev": "vite dev",
     "build": "npm run package",
+    "prebuild:demo": "npm run icons:build",
+    "build:demo": "vite build",
     "prepackage": "npm run icons:build",
     "package": "svelte-kit sync && svelte-package && publint",
     "prepublishOnly": "npm run package",
@@ -90,6 +93,7 @@
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "@playwright/test": "^1.65.1",
+    "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.3.0",
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",

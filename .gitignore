@@ -1,6 +1,7 @@
 node_modules/
 .svelte-kit/
 dist/
+build/
 # Raw Figma export (scripts/figma/export-variables.js); tokens/*.json is the truth
 tokens/.figma-export.json
 # Machine-local

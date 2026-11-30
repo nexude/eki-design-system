@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   // Demo-only: a page frame with the D4 switches (theme, size, brand) on a
   // stage element, so a component page can show every mode. Not exported.
   import { onMount, type Snippet } from 'svelte';
@@ -25,7 +26,7 @@
   data-brand={brand === 'timeless' ? 'timeless' : undefined}
 >
   <header>
-    <a class="eds-text-ui-s-medium" href="/">EDS</a>
+    <a class="eds-text-ui-s-medium" href={resolve('/')}>EDS</a>
     <h1 class="eds-text-heading-m">{title}</h1>
     {#if intro}<div class="eds-text-body-s-regular secondary">{@render intro()}</div>{/if}
     <form class="controls eds-text-ui-s-regular" aria-label="Modes">
