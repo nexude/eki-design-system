@@ -29,6 +29,10 @@
     <li><a href={resolve('/card')}>Card</a>: every surface, interaction, layout and size</li>
     <li><a href={resolve('/panel')}>Panel</a>: both surfaces, Link and Accordion, both sizes</li>
     <li>
+      <a href={resolve('/accordion')}>Accordion</a>: Flush and Contained, both sizes, single and
+      multiple
+    </li>
+    <li>
       <a href={resolve('/menu')}>Menu</a>: actions, single and multi select, submenu, context menu,
       states
     </li>
