@@ -1,6 +1,6 @@
 {
   "name": "@nexude/eds",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Eki Design System: tokens and Svelte components",
   "license": "UNLICENSED",
   "homepage": "https://nexude.github.io/eki-design-system/",
@@ -64,6 +64,7 @@
     "./list-item.css": "./dist/styles/list-item.css",
     "./card.css": "./dist/styles/card.css",
     "./panel.css": "./dist/styles/panel.css",
+    "./accordion.css": "./dist/styles/accordion.css",
     "./menu.css": "./dist/styles/menu.css",
     "./notification.css": "./dist/styles/notification.css",
     "./scrollbar.css": "./dist/styles/scrollbar.css",

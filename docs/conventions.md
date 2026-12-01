@@ -351,7 +351,8 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - **Clickable card:** state layer + `Border/Strong` on hover / pressed; outset `Focus`. The only nested control allowed is the overflow menu (no footer).
   - **Selectable card:** an always-visible RadioButton (or Checkbox); Selected adds an inset `Border/Contrast` ring on `Component/Stroke-Selected`.
   - **Accordion header:** the whole header is the toggle.
-- **Accordion styles:** **Flush** = rows with `Border/Subtle` rails. **Contained** = each item a Raised card, `Space/8` apart. Slot items keep their own Style / Size.
+- **Accordion styles:** **Flush** = rows with `Border/Subtle` rails. **Contained** = each item a Raised card, `Space/8` apart. Slot items keep their own Style / Size. A disabled Flush item keeps its `Border/Subtle` rail (the rail is the boundary with the next item); a disabled Contained item's own border is `Border/Disabled` (2026-12-01).
+- **Accordion is not for navigation** (Eki, 2026-12-01): an app sidebar needs a current-view state and nav-legend headers, so it gets its own component, not an Accordion size.
 - **`.Accordion/Item`** (simplified by Eki, 2026-11-14): 16 variants, `Style` × `Size` × `State` (Enabled / Hover / Pressed / Disabled).
   - **`Open`** is a boolean that shows the `Body` slot, not a variant. It has no effect on Disabled (a disabled item stays closed).
   - **Header:** optional start icon › title `Body/M` / `Body/L` **SemiBold** (no description; the Card header keeps its description) › optional Tag › chevron.
@@ -362,7 +363,9 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - A selectable card's input is named by the title; a label over the whole card toggles it, so body text there isn't selectable and holds no links.
   - The Body spaces its parts with the Content gap (code only; Figma's slot has none).
   - A folded Panel hides its Body but keeps it mounted.
-  - Accordion items are buttons with `aria-expanded` / `aria-controls`, in `single` or `multiple` mode.
+  - Accordion items are buttons with `aria-expanded` / `aria-controls`, in `single` or `multiple` mode. Figma's `Style` is `variant` in code (`style` is an HTML attribute).
+  - A closed Accordion body stays mounted, `hidden="until-found"` where the browser has it, so in-page search and text links open the item; a URL hash that names an item, or an element in its body, opens it too.
+  - An Accordion header grows when its title wraps; the icon, Tag and chevron stay on the first line.
 
 ## 6h. Overlays (Dialog, Drawer, CommandPalette)
 

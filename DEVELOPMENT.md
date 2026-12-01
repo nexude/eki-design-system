@@ -34,7 +34,7 @@ Each component's props and defaults are in its `types.ts` (with doc comments); t
 | Button, IconButton                                                                                                               | `/button`                                    |
 | Tag, IconTag, Choice                                                                                                             | `/tag`                                       |
 | ListItem, Checkbox, RadioButton, Switch                                                                                          | `/list-item`, `/checkbox`, `/switch`         |
-| Card, Panel                                                                                                                      | `/card`, `/panel`                            |
+| Card, Panel, Accordion                                                                                                           | `/card`, `/panel`, `/accordion`              |
 | Menu                                                                                                                             | `/menu`                                      |
 | Notification, Toaster                                                                                                            | `/notification`                              |
 | TextField, TextArea, SearchInput, PasswordInput, NumberInput, PhoneInput, DateInput, Calendar, Select, SelectionGroup, FileInput | `/inputs`, `/select`, `/date`, `/file-input` |
