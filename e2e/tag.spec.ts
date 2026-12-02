@@ -231,3 +231,28 @@ test('stacked Choice with icons: the icon sits above the label at Icon/Size (#69
   // Centred over the label
   expect(Math.abs(icon.x + icon.width / 2 - (label.x + label.width / 2))).toBeLessThanOrEqual(1);
 });
+
+test('dropdown: a menu trigger with the Selectable look; it never toggles itself (#77)', async ({
+  page
+}) => {
+  const tag = page.locator('#dropdown');
+  await expect(tag).not.toHaveAttribute('aria-pressed');
+  await expect(tag).toHaveAttribute('aria-haspopup', 'menu');
+  expect(await style(tag, 'background-color')).toBe(await token(page, 'color-surface-raised'));
+  // Menus close on page scroll (S1): scroll first, so the click's own
+  // scroll-into-view doesn't close the menu it opens
+  await tag.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(100);
+  await tag.click();
+  await expect(tag).toHaveAttribute('aria-expanded', 'true');
+  await expect(tag).not.toHaveAttribute('data-selected');
+  // The chevron points up while the menu is open
+  await expect.poll(() => style(tag.locator('.eds-icon').last(), 'rotate')).toBe('180deg');
+  await page.getByRole('menuitemcheckbox', { name: 'Garden' }).click();
+  await page.keyboard.press('Escape');
+  await expect(tag).toHaveAttribute('aria-expanded', 'false');
+  // A filter is applied: the app sets the Selected look and the label
+  await expect(tag).toHaveText('Garden');
+  await expect(tag).toHaveAttribute('data-selected', '');
+  expect(await style(tag, 'background-color')).toBe(await token(page, 'color-surface-inverse'));
+});

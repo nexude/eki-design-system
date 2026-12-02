@@ -2,8 +2,12 @@ import type { HTMLAnchorAttributes, HTMLAttributes, HTMLButtonAttributes } from 
 import type { EdsIcon } from '../icon/types.js';
 import type { TooltipPlacement } from '../tooltip/place.js';
 
-/** Figma's Variant on Tag (Conventions §2). IconTag has no Removable. */
-export type TagVariant = 'informative' | 'link' | 'selectable' | 'removable';
+/**
+ * Figma's Variant on Tag (Conventions §2). IconTag has no Removable or
+ * Dropdown. Dropdown is code-only: a menu trigger with the Selectable look
+ * (in Figma, a Selectable tag with a chevron-down end icon).
+ */
+export type TagVariant = 'informative' | 'link' | 'selectable' | 'removable' | 'dropdown';
 /** Figma's Status (Informative only): shows a fixed status icon */
 export type TagStatus = 'success' | 'warning' | 'danger';
 /** Tag has only S and M; it always sets its own size (code Tag plan T2) */
@@ -18,7 +22,10 @@ type Shared = {
   size?: TagSize;
   /** Informative only: the status colours and their fixed icon */
   status?: TagStatus;
-  /** Selectable only: bindable. A toggle (aria-pressed), or with href the current page (aria-current) */
+  /**
+   * Selectable: bindable. A toggle (aria-pressed), or with href the current page (aria-current).
+   * Dropdown: the app sets it while a filter is applied; a click never changes it
+   */
   isSelected?: boolean;
   /** Link: required. Selectable: makes it a navigation link (T4) */
   href?: string;

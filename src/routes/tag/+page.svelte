@@ -6,6 +6,7 @@
   import Tag from '$lib/tag/Tag.svelte';
   import IconTag from '$lib/tag/IconTag.svelte';
   import Choice from '$lib/tag/Choice.svelte';
+  import Menu from '$lib/menu/Menu.svelte';
   import type { TagSize } from '$lib/tag/types';
   import calendar from '$lib/icons/calendar.js';
   import check from '$lib/icons/check.js';
@@ -22,6 +23,12 @@
   let view = $state('list');
   let mood = $state<string | undefined>(undefined);
   let stackedView = $state<string | undefined>('grid');
+  // Dropdown (#77): a filter that opens a menu of checkboxes
+  const topics = ['Design', 'Garden', 'Travel'];
+  let picked = $state<string[]>([]);
+  const topicLabel = $derived(
+    picked.length === 0 ? 'All topics' : picked.length === 1 ? picked[0] : `${picked.length} topics`
+  );
 </script>
 
 <DemoStage title="Tag">
@@ -113,6 +120,29 @@
           onremove={() => (removed = [...removed, name])}
         />
       {/each}
+    </div>
+    <div class="row">
+      <Menu
+        label="Topics"
+        labelCase="asTyped"
+        items={topics.map((t) => ({
+          kind: 'checkbox' as const,
+          label: t,
+          checked: picked.includes(t),
+          ontoggle: (on: boolean) => (picked = on ? [...picked, t] : picked.filter((p) => p !== t))
+        }))}
+      >
+        {#snippet trigger(props)}
+          <Tag
+            {...props}
+            id="dropdown"
+            variant="dropdown"
+            size="m"
+            label={topicLabel}
+            isSelected={picked.length > 0}
+          />
+        {/snippet}
+      </Menu>
     </div>
     <div class="row">
       <Choice
