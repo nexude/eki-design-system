@@ -31,37 +31,40 @@
   visibility: hidden;
 }
 
-/* The arrow: an 8 px deep notch in the bubble's fill */
+/* The arrow: an 8 px deep notch in the bubble's fill. It reaches 1 px
+   into the bubble: where the bubble lands on a fractional pixel, two edges
+   that only touch are both anti-aliased and the page shows through as a
+   thin line between them. */
 .eds-tooltip::before {
   content: '';
   position: absolute;
   width: 16px;
-  height: 8px;
+  height: 9px;
   background: inherit;
 }
 .eds-tooltip[data-side='top']::before {
-  top: 100%;
+  top: calc(100% - 1px);
   left: calc(var(--eds-tooltip-arrow, 50%) - 8px);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 1px, 50% 100%, 0 1px);
 }
 .eds-tooltip[data-side='bottom']::before {
-  bottom: 100%;
+  bottom: calc(100% - 1px);
   left: calc(var(--eds-tooltip-arrow, 50%) - 8px);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  clip-path: polygon(50% 0, 100% calc(100% - 1px), 100% 100%, 0 100%, 0 calc(100% - 1px));
 }
 .eds-tooltip[data-side='left']::before,
 .eds-tooltip[data-side='right']::before {
-  width: 8px;
+  width: 9px;
   height: 16px;
   top: calc(var(--eds-tooltip-arrow, 50%) - 8px);
 }
 .eds-tooltip[data-side='left']::before {
-  left: 100%;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  left: calc(100% - 1px);
+  clip-path: polygon(0 0, 1px 0, 100% 50%, 1px 100%, 0 100%);
 }
 .eds-tooltip[data-side='right']::before {
-  right: 100%;
-  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  right: calc(100% - 1px);
+  clip-path: polygon(100% 0, 100% 100%, calc(100% - 1px) 100%, 0 50%, calc(100% - 1px) 0);
 }
 
 /* Enter: Fast · Enter, fade + Nudge from the trigger's side; exit: Fast ·
