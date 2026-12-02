@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import Tag from '$lib/tag/Tag.svelte';
 import IconTag from '$lib/tag/IconTag.svelte';
 import Choice from '$lib/tag/Choice.svelte';
+import TagMenuHarness from './TagMenuHarness.svelte';
 import check from '$lib/icons/check.js';
 import layoutGrid from '$lib/icons/layout-grid.js';
 import layoutList from '$lib/icons/layout-list.js';
@@ -280,5 +281,48 @@ describe('Choice', () => {
     expect(container.querySelector('.eds-choice')!.hasAttribute('data-layout')).toBe(false);
     expect(container.querySelector('.eds-tag__emoji')).toBeNull();
     expect(drawn(container)).toEqual([normalised(layoutList)]);
+  });
+});
+
+describe('Tag dropdown (#77)', () => {
+  it('a menu trigger: no aria-pressed, the menu props, the Selectable look', () => {
+    render(TagMenuHarness);
+    const tag = screen.getByRole('button', { name: 'All topics' });
+    expect(tag.hasAttribute('aria-pressed')).toBe(false);
+    expect(tag.getAttribute('aria-haspopup')).toBe('menu');
+    expect(tag.getAttribute('aria-expanded')).toBe('false');
+    expect(tag.dataset.variant).toBe('selectable');
+    expect(tag.hasAttribute('data-dropdown')).toBe(true);
+    expect(tag.hasAttribute('data-selected')).toBe(false);
+    // chevron-down by default
+    expect(tag.querySelectorAll('.eds-icon')).toHaveLength(1);
+  });
+
+  it('a click opens the menu and calls onclick, but never toggles it', async () => {
+    const user = userEvent.setup();
+    const onclick = vi.fn();
+    render(TagMenuHarness, { onclick });
+    const tag = screen.getByRole('button', { name: 'All topics' });
+    await user.click(tag);
+    expect(onclick).toHaveBeenCalledOnce();
+    expect(tag.getAttribute('aria-expanded')).toBe('true');
+    expect(tag.hasAttribute('data-selected')).toBe(false);
+  });
+
+  it('isSelected from the app shows the Selected look (a filter is applied)', () => {
+    render(TagMenuHarness, { active: true });
+    const tag = screen.getByRole('button', { name: 'All topics' });
+    expect(tag.hasAttribute('data-selected')).toBe(true);
+    expect(tag.hasAttribute('aria-pressed')).toBe(false);
+    // The Bold selected label keeps its width
+    expect(tag.querySelector('.eds-tag__label')!.getAttribute('data-label')).toBe('All topics');
+  });
+
+  it('a Selectable tag is still a toggle', async () => {
+    const user = userEvent.setup();
+    render(Tag, { label: 'Wine', variant: 'selectable' });
+    const tag = screen.getByRole('button', { name: 'Wine' });
+    await user.click(tag);
+    expect(tag.getAttribute('aria-pressed')).toBe('true');
   });
 });

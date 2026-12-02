@@ -158,6 +158,22 @@
   inset: min(0px, calc((var(--component-height) - 44px) / 2));
 }
 
+/* Dropdown (#77): a Selectable-look menu trigger, <button data-variant=
+   "selectable" data-dropdown> with Menu's trigger props and no
+   aria-pressed. Its chevron (the end icon) points up while the menu is
+   open, as Select's does. */
+.eds-tag[data-dropdown] > .eds-icon:last-child {
+  transition: rotate var(--duration-medium) var(--easing-standard);
+}
+.eds-tag[data-dropdown][aria-expanded='true'] > .eds-icon:last-child {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eds-tag[data-dropdown] > .eds-icon:last-child {
+    transition: none;
+  }
+}
+
 /* Focus (§4): the outset two-tone ring, keyboard only */
 .eds-tag:focus-visible {
   outline: var(--focus-width) solid var(--color-border-focus);

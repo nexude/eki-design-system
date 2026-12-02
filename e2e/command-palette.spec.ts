@@ -166,6 +166,8 @@ test('hover makes a result active; a click runs it; a scrim click closes', async
 });
 
 test('a result can navigate: goto() in onselect lands on the page (#58)', async ({ page }) => {
+  // Two full page loads (Enter, then click): more than the default 30 s under load
+  test.slow();
   for (const how of ['Enter', 'click'] as const) {
     await page.goto('/command-palette');
     await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
@@ -174,6 +176,25 @@ test('a result can navigate: goto() in onselect lands on the page (#58)', async 
     if (how === 'Enter') await page.keyboard.press('Enter');
     else await d.getByRole('option', { name: /Go to Table/i }).click();
     await expect(page).toHaveURL(/\/table$/);
+  }
+});
+
+test('a result can open another overlay: focus lands in it, not on the opener (#58)', async ({
+  page
+}) => {
+  // Two full page loads (Enter, then click): more than the default 30 s under load
+  test.slow();
+  for (const how of ['Enter', 'click'] as const) {
+    await page.goto('/command-palette');
+    await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+    const d = await openWith(page, 'M');
+    await query(d).fill('new project');
+    if (how === 'Enter') await page.keyboard.press('Enter');
+    else await d.getByRole('option', { name: /New project/i }).click();
+    const dialog = page.locator('#new-project');
+    await expect(dialog).toHaveJSProperty('open', true);
+    await expect(d).toHaveJSProperty('open', false);
+    await expect.poll(() => dialog.evaluate((e) => e.contains(document.activeElement))).toBe(true);
   }
 });
 

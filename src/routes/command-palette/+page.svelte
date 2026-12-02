@@ -7,6 +7,8 @@
   import { goto } from '$app/navigation';
   import CommandPalette from '$lib/command-palette/CommandPalette.svelte';
   import Button from '$lib/button/Button.svelte';
+  import Dialog from '$lib/dialog/Dialog.svelte';
+  import TextField from '$lib/field/TextField.svelte';
   import layout from '$lib/icons/layout-dashboard.js';
   import users from '$lib/icons/users.js';
   import plus from '$lib/icons/plus.js';
@@ -25,6 +27,8 @@
   let query = $state('');
   let asTyped = $state(false);
   let last = $state('nothing yet');
+  // A result that opens another overlay: focus must land in it (#58)
+  let newProject = $state(false);
   const ran = (what: string) => () => (last = `ran ${what}`);
   const closed = (reason: CommandPaletteCloseReason) => {
     if (reason !== 'select') last = `closed: ${reason}`;
@@ -42,11 +46,12 @@
     'Budget 2027',
     'Recipes'
   ];
-  const commands: (CommandItem & { go?: string })[] = [
+  const commands: (CommandItem & { go?: string; dialog?: boolean })[] = [
     { label: 'Create project', shortcut: '⌘ N', icon: plus },
     { label: 'Invite people', shortcut: '⌘ I', icon: users },
     // An app navigates from a result (#58): this one goes to /table
     { label: 'Go to Table', icon: table, go: resolve('/table') },
+    { label: 'New project…', icon: plus, dialog: true },
     { label: 'Archive project', disabled: true }
   ];
 
@@ -56,7 +61,11 @@
   );
   const items = $derived.by<CommandEntry[]>(() => {
     const p = pages.filter(matches);
-    const c = commands.filter((x) => matches(x.label));
+    // "New project…" (#58) shows only for a query starting with "new", so
+    // the default list and the other tests' queries ("proj") are unchanged
+    const c = commands.filter(
+      (x) => matches(x.label) && (!x.dialog || query.trim().toLowerCase().startsWith('new'))
+    );
     const out: CommandEntry[] = [];
     if (p.length) {
       out.push({ kind: 'heading', label: query ? 'Pages' : 'Recent' });
@@ -66,11 +75,11 @@
     if (p.length && c.length) out.push({ kind: 'divider' });
     if (c.length) {
       out.push({ kind: 'heading', label: 'Commands' });
-      for (const { go, ...x } of c)
+      for (const { go, dialog, ...x } of c)
         out.push({
           ...x,
           labelCase: 'uppercase',
-          onselect: go ? () => goto(go) : ran(x.label)
+          onselect: go ? () => goto(go) : dialog ? () => (newProject = true) : ran(x.label)
         });
     }
     return out;
@@ -133,6 +142,10 @@
     labelCase={asTyped ? 'asTyped' : 'uppercase'}
     onclose={closed}
   />
+
+  <Dialog id="new-project" bind:open={newProject} title="New project">
+    <TextField label="Name" />
+  </Dialog>
 </DemoStage>
 
 <style>

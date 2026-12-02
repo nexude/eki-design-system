@@ -74,7 +74,7 @@ It opens on hover after half a second and at once on keyboard focus; Escape clos
 
 ### Tags
 
-`<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly layout deselectable>` (a joined pick-one group; `deselectable` lets a tap on the selected item clear it, `layout="stacked"` fills the row with items that show their icon or `emoji` above the label) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default).
+`<Tag label variant size status startIcon endIcon bind:isSelected href onremove disabled>`, `<IconTag label icon …>` and `<Choice label bind:value options size iconOnly layout deselectable>` (a joined pick-one group; `deselectable` lets a tap on the selected item clear it, `layout="stacked"` fills the row with items that show their icon or `emoji` above the label) from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/tag.css`. Tags set their own size (S by default). `variant="dropdown"` is a tag that opens a menu (a filter): pass it a Menu's trigger props; it shows `chevron-down`, never toggles itself, and shows the Selected look while you set `isSelected` (a filter is applied).
 
 ### Lists and controls
 
@@ -139,7 +139,7 @@ Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal(
 
 `<Drawer bind:open title placement width primary secondary onsubmit dirty onclose>`: `placement` `end` (default), `start` or `bottom` (the mobile sheet, which also drags down to close). `--eds-drawer-width` overrides the width, e.g. a 288 px navigation drawer.
 
-`<CommandPalette bind:open bind:value {items} {status} onclose>`: the app passes the results for the query (Menu's item shape, with headings and dividers) and filters or searches itself; a result's `onselect` runs, then the palette closes, and it can navigate (SvelteKit's `goto()`); `status` shows Loading, Empty or Error. Below 600 px it's a bottom sheet with the search at the bottom. It has no built-in shortcut, so bind your own:
+`<CommandPalette bind:open bind:value {items} {status} onclose>`: the app passes the results for the query (Menu's item shape, with headings and dividers) and filters or searches itself; a result's `onselect` runs, then the palette closes; it can navigate (SvelteKit's `goto()`) or open another overlay, which then has focus; `status` shows Loading, Empty or Error. Below 600 px it's a bottom sheet with the search at the bottom. It has no built-in shortcut, so bind your own:
 
 ```svelte
 <svelte:window
