@@ -423,7 +423,20 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 - **S is dense and draws some kinds its own way:** the tag is a plain `Label/XXS` label, the checkbox a 16 px box, Actions have no padding.
 - **Rows:** Hover and Pressed are the state layer recipe (§4) on rows that link; Selected is a 2 px `Surface/Inverse` bar on the start edge (neutral, no fill); keyboard focus is the inset ring over the whole row.
 - **States:** Loading / Empty / Error replace the body with one block under the header (Error has a Retry Tertiary Button), like Menu and CommandPalette.
-- **In code:** a native `<table>` (not a grid: links, checkboxes and buttons in cells are ordinary Tab stops), named by its caption. The lead cell is the row header and holds the row's one link; a stretched link makes the whole row the click target, with controls above it. Sorting is controlled (the app sorts; the header shows `aria-sort`). Long text truncates with an ellipsis and keeps the full text in a `title`. A `Border/Subtle` frame closes the table (the last row draws no rule of its own); its scrollbars sit inside the frame, set off from the rows by a rule. The header sticks: inside the table when the table scrolls both ways, or to the view around it when the table doesn't scroll (`scroll`, Table scroll plan T1). A table scrolls sideways when it's too wide, with no room kept for a vertical scrollbar, and can keep its first column in view.
+- **In code:** a native `<table>` (not a grid: links, checkboxes and buttons in cells are ordinary Tab stops), named by its caption. The lead cell is the row header and holds the row's one link; a stretched link makes the whole row the click target, with controls above it. Sorting is controlled (the app sorts; the header shows `aria-sort`). Long text truncates with an ellipsis; the full text shows in a tooltip when it's cut off (§6l). A `Border/Subtle` frame closes the table (the last row draws no rule of its own); its scrollbars sit inside the frame, set off from the rows by a rule. The header sticks: inside the table when the table scrolls both ways, or to the view around it when the table doesn't scroll (`scroll`, Table scroll plan T1). A table scrolls sideways when it's too wide, with no room kept for a vertical scrollbar, and can keep its first column in view.
+
+## 6l. Tooltip (2026-12-02)
+
+`Tooltip`: a short plain-text label or hint for the control next to it. The component is the bubble; its description holds the look.
+- **Three uses, one bubble:**
+  - **Label:** an icon-only control's name. IconButton and IconTag (Link, Selectable) show their `label` by default (`tooltip={false}` turns it off); the bubble is `aria-hidden`, because `aria-label` is already the name.
+  - **Hint:** extra information for a focusable control, linked with `aria-describedby`.
+  - **Truncation:** the full text of a cut-off label, only when it's actually cut off; `aria-hidden`, since the full text is in the page. ListItem `truncate`, Table cells and headings, Select's value, Menu item labels and FileInput file names have it built in.
+- **Toggletip:** the same bubble on click, from an IconButton Tertiary Neutral `info-circle`, for explanation people open on purpose, also on touch. Its text is announced through a status region.
+- **The trigger must be focusable** (a dev warning otherwise): hover-only content can't be reached by keyboard or touch. Static extra information is shown as text or put in a Toggletip. Truncation is the exception.
+- **Plain text only,** a sentence at most, never the only place for essential information or errors.
+- **`Placement`** Top (default) / Bottom / Start / End: the side of the trigger; the arrow tip sits `Space/4` from it. Code flips to the opposite side when it doesn't fit and keeps 8 px from the viewport edge; start / end mirror in RTL. Scrolling moves it with its trigger.
+- **Timing:** hover opens after 500 ms; keyboard focus at once (a mouse click doesn't open it). Once one is open, the next opens at once. The pointer can move onto the bubble (100 ms grace). Escape, a press on the trigger and blur close it. No tooltip on touch. Motion: Fast · Enter, fade + Nudge; Fast · Exit (§4 Motion).
 
 ## 7. Lifecycle
 
@@ -460,6 +473,7 @@ The first line of every component description is `Status: <status>`.
 - No HDS assets, copy or colour names.
 - No new hover or pressed colour tokens. Use the state layer.
 - No icon-only Button. Use IconButton.
+- No native `title` attribute for tooltips. Use Tooltip (§6l).
 
 ---
 

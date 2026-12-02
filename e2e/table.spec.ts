@@ -70,7 +70,7 @@ test('S: tags are plain labels, actions have no padding; L puts the secondary va
   expect(m!.height).toBe(40);
 });
 
-test('numbers end-align with tabular figures; long names truncate with a title', async ({
+test('numbers end-align with tabular figures; long names truncate with a tooltip', async ({
   page
 }) => {
   const number = interactive(page).locator('td[data-kind="number"]').first();
@@ -80,7 +80,12 @@ test('numbers end-align with tabular figures; long names truncate with a title',
   const long = page.locator('#scroll-table th .eds-table__value', { hasText: 'very long' }).first();
   expect(await style(long, 'text-overflow')).toBe('ellipsis');
   expect(await long.evaluate((e) => e.scrollWidth > e.clientWidth)).toBe(true);
-  await expect(long).toHaveAttribute('title', /has to truncate in its column 4/);
+  // The full text in a tooltip, not a native title (code Tooltip plan C9)
+  expect(await long.getAttribute('title')).toBeNull();
+  await long.hover();
+  await expect(page.locator('.eds-tooltip:popover-open[data-placed]')).toHaveText(
+    /has to truncate in its column 4/
+  );
 });
 
 test('the whole row is the link; controls in it are not', async ({ page }) => {

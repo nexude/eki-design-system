@@ -1,0 +1,110 @@
+/* EDS Tooltip (code Tooltip plan C11). Used by Tooltip.svelte, Toggletip,
+   IconButton / IconTag and the overflow tooltips; plain markup:
+     <div class="eds-tooltip" popover="manual" role="tooltip" data-side="top"
+          data-placed style="left: …; top: …; --eds-tooltip-arrow: 60px">Archive</div>
+   data-side is the physical side of the trigger it sits on; the arrow points
+   back at the trigger, --eds-tooltip-arrow from the bubble's start edge.
+   Anatomy: the Tooltip component's description in Figma. */
+
+.eds-tooltip {
+  /* Reset the popover's UA styles; the component sets left / top */
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: min(320px, calc(100vw - 16px));
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface-brand);
+  box-shadow: var(--shadow-m);
+  color: var(--color-text-inverse);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-size-body-s);
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  /* Hidden until placed, so it never flashes at 0, 0 */
+  visibility: hidden;
+}
+
+/* The arrow: an 8 px deep notch in the bubble's fill */
+.eds-tooltip::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 8px;
+  background: inherit;
+}
+.eds-tooltip[data-side='top']::before {
+  top: 100%;
+  left: calc(var(--eds-tooltip-arrow, 50%) - 8px);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.eds-tooltip[data-side='bottom']::before {
+  bottom: 100%;
+  left: calc(var(--eds-tooltip-arrow, 50%) - 8px);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.eds-tooltip[data-side='left']::before,
+.eds-tooltip[data-side='right']::before {
+  width: 8px;
+  height: 16px;
+  top: calc(var(--eds-tooltip-arrow, 50%) - 8px);
+}
+.eds-tooltip[data-side='left']::before {
+  left: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.eds-tooltip[data-side='right']::before {
+  right: 100%;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+/* Enter: Fast · Enter, fade + Nudge from the trigger's side; exit: Fast ·
+   Exit fade (C6). Reduced motion sets the nudge to 0 in tokens.css. */
+.eds-tooltip[data-placed] {
+  --eds-tooltip-nudge-x: 0px;
+  --eds-tooltip-nudge-y: 0px;
+  visibility: visible;
+  animation: eds-tooltip-enter var(--duration-fast) var(--easing-enter);
+}
+.eds-tooltip[data-side='top'] {
+  --eds-tooltip-nudge-y: var(--motion-distance-nudge);
+}
+.eds-tooltip[data-side='bottom'] {
+  --eds-tooltip-nudge-y: calc(-1 * var(--motion-distance-nudge));
+}
+.eds-tooltip[data-side='left'] {
+  --eds-tooltip-nudge-x: var(--motion-distance-nudge);
+}
+.eds-tooltip[data-side='right'] {
+  --eds-tooltip-nudge-x: calc(-1 * var(--motion-distance-nudge));
+}
+.eds-tooltip[data-closing] {
+  animation: eds-tooltip-exit var(--duration-fast) var(--easing-exit) forwards;
+}
+@keyframes eds-tooltip-enter {
+  from {
+    opacity: 0;
+    translate: var(--eds-tooltip-nudge-x) var(--eds-tooltip-nudge-y);
+  }
+}
+@keyframes eds-tooltip-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Toggletip: the announcement for screen readers (C10) */
+.eds-toggletip__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

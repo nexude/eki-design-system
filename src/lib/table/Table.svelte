@@ -21,6 +21,9 @@
   import type { HTMLAttributes } from 'svelte/elements';
   import type { EdsIcon } from '../icon/types.js';
   import type { TableColumn, TableMessages, TableProps } from './types.js';
+  import { onDestroy } from 'svelte';
+  import { TooltipController } from '../tooltip/controller.svelte.js';
+  import TooltipBubble from '../tooltip/TooltipBubble.svelte';
 
   // ...rest goes to the scroll container
   // svelte-ignore custom_element_props_identifier
@@ -106,15 +109,27 @@
   const span = $derived(columns.length + (selectable ? 1 : 0));
   const sortIcon = $derived(size === 'l' ? 'm' : 's');
   const isIcon = (v: unknown): v is EdsIcon => typeof v === 'object' && v !== null;
+
+  // Cut-off values, tags and headings show their full text in a tooltip
+  // (code Tooltip plan C8, C9): one tooltip for the whole table
+  const textOf = (a: HTMLElement) =>
+    a.matches('.eds-table__sort') ? a.querySelector('.eds-table__heading') : a;
+  const uid = $props.id();
+  const tip = new TooltipController(`${uid}-tip`, {
+    text: (a) => (a ? (textOf(a)?.textContent ?? '').trim() : ''),
+    overflow: () => true,
+    measure: textOf
+  });
+  onDestroy(() => tip.destroy());
 </script>
 
 {#snippet content(row: Row, c: TableColumn<Row>)}
   {@const value = valueOf(row, c)}
   {@const secondary = secondaryOf(row, c)}
   <span class="eds-table__content">
-    <span class="eds-table__value" title={value || undefined}>{value}</span>
+    <span class="eds-table__value" {...tip.containerProps}>{value}</span>
     {#if secondary}
-      <span class="eds-table__secondary" title={secondary}>{secondary}</span>
+      <span class="eds-table__secondary" {...tip.containerProps}>{secondary}</span>
     {/if}
   </span>
 {/snippet}
@@ -129,7 +144,7 @@
     {@const value = valueOf(row, c)}
     {#if value}
       {#if size === 's'}
-        <span class="eds-table__label" title={value}>{value}</span>
+        <span class="eds-table__label" {...tip.containerProps}>{value}</span>
       {:else}
         <Tag label={value} size={size === 'l' ? 'm' : 's'} />
       {/if}
@@ -209,12 +224,13 @@
                 type="button"
                 data-sorted={sorted ? '' : undefined}
                 onclick={() => press(c)}
+                {...tip.containerProps}
               >
                 <span class="eds-table__heading">{c.label}</span>
                 <Icon icon={sorted === 'descending' ? arrowDown : arrowUp} size={sortIcon} />
               </button>
             {:else}
-              <span class="eds-table__heading" title={c.label}>{c.label}</span>
+              <span class="eds-table__heading" {...tip.containerProps}>{c.label}</span>
             {/if}
           </th>
         {/each}
@@ -287,4 +303,5 @@
       {/if}
     </tbody>
   </table>
+  {#if tip.mounted}<TooltipBubble {tip} />{/if}
 </div>

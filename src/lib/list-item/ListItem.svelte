@@ -13,6 +13,9 @@
   import chevronRight from '../icons/chevron-right.js';
   import type { HTMLAttributes, HTMLLabelAttributes } from 'svelte/elements';
   import type { ListItemProps } from './types.js';
+  import { onDestroy } from 'svelte';
+  import { TooltipController, mergeHandlers } from '../tooltip/controller.svelte.js';
+  import TooltipBubble from '../tooltip/TooltipBubble.svelte';
 
   // ...rest passes other attributes through to the target. Svelte warns
   // that a custom element couldn't list those props; EDS never builds
@@ -60,6 +63,17 @@
   const divRest = $derived(rest as HTMLAttributes<HTMLDivElement>);
   const labelRest = $derived(rest as HTMLLabelAttributes);
 
+  // truncate: the full label in a tooltip when it's cut off (code Tooltip
+  // plan C8, C9), on hovering the row or focusing it (or its control)
+  const tip = new TooltipController(`${id}-tip`, {
+    text: () => label,
+    overflow: () => true,
+    disabled: () => !truncate,
+    measure: (row) => row.querySelector('.eds-list-item__label')
+  });
+  onDestroy(() => tip.destroy());
+  const tipProps = $derived(truncate ? tip.containerProps : {});
+
   function click(event: MouseEvent & { currentTarget: EventTarget & HTMLElement }) {
     if (disabled) {
       event.preventDefault();
@@ -81,12 +95,7 @@
     <Icon {icon} />
   {/if}
   <span class="eds-list-item__text">
-    <span
-      class="eds-list-item__label"
-      id={labelId}
-      data-label={label}
-      title={truncate ? label : undefined}>{label}</span
-    >
+    <span class="eds-list-item__label" id={labelId} data-label={label}>{label}</span>
     {#if description}
       <span class="eds-list-item__description" id={descriptionId}>{description}</span>
     {/if}
@@ -153,7 +162,7 @@
   {#if kind === 'link'}
     <!-- A disabled link has no href, so it isn't focusable -->
     <a
-      {...rest}
+      {...mergeHandlers(rest, tipProps)}
       class="eds-list-item__target"
       href={disabled ? undefined : href}
       role={disabled ? 'link' : undefined}
@@ -165,7 +174,7 @@
     </a>
   {:else if kind === 'button'}
     <button
-      {...rest}
+      {...mergeHandlers(rest, tipProps)}
       type="button"
       class="eds-list-item__target"
       {disabled}
@@ -175,11 +184,11 @@
       {@render content()}
     </button>
   {:else if kind === 'control'}
-    <label {...labelRest} class="eds-list-item__target">
+    <label {...mergeHandlers(labelRest, tipProps)} class="eds-list-item__target">
       {@render content()}
     </label>
   {:else}
-    <div {...divRest} class="eds-list-item__target">
+    <div {...mergeHandlers(divRest, tipProps)} class="eds-list-item__target">
       {@render content()}
     </div>
   {/if}
@@ -195,4 +204,5 @@
       onclick={action.onclick}
     />
   {/if}
+  {#if tip.mounted}<TooltipBubble {tip} />{/if}
 </div>

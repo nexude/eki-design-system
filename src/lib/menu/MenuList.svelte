@@ -13,6 +13,9 @@
   import minus from '../icons/minus.js';
   import loader from '../icons/loader-2.js';
   import Self from './MenuList.svelte';
+  import { onDestroy } from 'svelte';
+  import { TooltipController } from '../tooltip/controller.svelte.js';
+  import TooltipBubble from '../tooltip/TooltipBubble.svelte';
   import {
     firstIndex,
     isFocusable,
@@ -257,6 +260,16 @@
 
   const caseOf = (entry: { labelCase?: MenuLabelCase }) =>
     (entry.labelCase ?? labelCase) === 'asTyped' ? 'as-typed' : undefined;
+
+  // A cut-off item label shows in full in a tooltip (code Tooltip plan C9, Q4)
+  const labelOf = (a: HTMLElement) => a.querySelector('.eds-menu__label');
+  const uid = $props.id();
+  const tip = new TooltipController(`${uid}-tip`, {
+    text: (a) => (a ? (labelOf(a)?.textContent ?? '') : ''),
+    overflow: () => true,
+    measure: labelOf
+  });
+  onDestroy(() => tip.destroy());
 </script>
 
 <div
@@ -310,6 +323,7 @@
           tabindex={i === active ? 0 : -1}
           onmouseenter={() => onHover(i)}
           onclick={(e) => onItemClick(e, i)}
+          {...tip.containerProps}
         >
           {#if entry.level === 2}<span class="eds-menu__indent"></span>{/if}
           <span class="eds-menu__box" data-checked={state ? '' : undefined}>
@@ -349,7 +363,8 @@
             data-case={caseOf(entry)}
             tabindex={i === active ? 0 : -1}
             onmouseenter={() => onHover(i)}
-            onclick={(e) => onItemClick(e, i)}>{@render body()}</a
+            onclick={(e) => onItemClick(e, i)}
+            {...tip.containerProps}>{@render body()}</a
           >
         {:else}
           <button
@@ -366,6 +381,7 @@
             tabindex={i === active ? 0 : -1}
             onmouseenter={() => onHover(i)}
             onclick={(e) => onItemClick(e, i)}
+            {...tip.containerProps}
           >
             {@render body()}
           </button>
@@ -393,3 +409,4 @@
     />
   {/if}
 {/if}
+{#if tip.mounted}<TooltipBubble {tip} />{/if}

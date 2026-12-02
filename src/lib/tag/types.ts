@@ -1,5 +1,6 @@
 import type { HTMLAnchorAttributes, HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
 import type { EdsIcon } from '../icon/types.js';
+import type { TooltipPlacement } from '../tooltip/place.js';
 
 /** Figma's Variant on Tag (Conventions §2). IconTag has no Removable. */
 export type TagVariant = 'informative' | 'link' | 'selectable' | 'removable';
@@ -40,6 +41,10 @@ export type IconTagProps = Shared &
   Omit<Rest, keyof Shared> & {
     /** Required unless `status` is set (the status icon takes its place) */
     icon?: EdsIcon;
+    /** Link and Selectable: shows `label` as a tooltip. Default true */
+    tooltip?: boolean;
+    /** Default 'top' */
+    tooltipPlacement?: TooltipPlacement;
   };
 
 /** One option of a Choice group */

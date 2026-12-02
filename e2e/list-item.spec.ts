@@ -150,7 +150,11 @@ test('truncate: one line with an ellipsis; a label that fits shows none (#59)', 
   const long = labels.nth(0);
   expect(await metrics(long)).toEqual({ overflows: true, lines: 1 });
   expect(await style(long, 'text-overflow')).toBe('ellipsis');
-  await expect(long).toHaveAttribute('title', /long name/);
+  // The full label in a tooltip, not a native title (code Tooltip plan C9)
+  expect(await long.getAttribute('title')).toBeNull();
+  await long.hover();
+  await expect(page.locator('.eds-tooltip:popover-open[data-placed]')).toHaveText(/long name/);
+  await page.mouse.move(0, 0);
   // Selected and short: the bold copy doesn't push it into an ellipsis
   expect(await metrics(labels.nth(1))).toEqual({ overflows: false, lines: 1 });
   // Without truncate it still wraps

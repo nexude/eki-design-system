@@ -33,6 +33,9 @@
       multiple
     </li>
     <li>
+      <a href={resolve('/tooltip')}>Tooltip</a>: labels, placements, truncation and the Toggletip
+    </li>
+    <li>
       <a href={resolve('/menu')}>Menu</a>: actions, single and multi select, submenu, context menu,
       states
     </li>

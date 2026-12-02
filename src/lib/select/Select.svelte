@@ -20,6 +20,9 @@
   import Listbox from './Listbox.svelte';
   import { isPrintable, type ListOption } from './listbox.js';
   import type { SelectProps } from './types.js';
+  import { onDestroy } from 'svelte';
+  import { TooltipController } from '../tooltip/controller.svelte.js';
+  import TooltipBubble from '../tooltip/TooltipBubble.svelte';
 
   // svelte-ignore custom_element_props_identifier
   let {
@@ -189,6 +192,16 @@
     ro.observe(tagList);
     return () => ro.disconnect();
   });
+
+  // A cut-off value shows in full in a tooltip, not while the list is open
+  // (code Tooltip plan C9, Q4)
+  const tip = new TooltipController(`${id}-tip`, {
+    text: () => valueText,
+    overflow: () => true,
+    disabled: () => open || !picked.length,
+    measure: () => valueEl
+  });
+  onDestroy(() => tip.destroy());
 </script>
 
 <Field
@@ -209,8 +222,7 @@
     <div class="eds-field__control">
       <!-- A mouse convenience: the chevron and the end padding open the list
            as the trigger does; the keyboard reaches the trigger itself -->
-      <!-- svelte-ignore a11y_no_static_element_interactions -->
-      <div class="eds-field__input" bind:this={box} onmousedown={pressBox}>
+      <div class="eds-field__input" bind:this={box} onmousedown={pressBox} {...tip.containerProps}>
         <button
           {...rest}
           bind:this={trigger}
@@ -262,6 +274,7 @@
     {#if name}
       {#each picked as v (v)}<input type="hidden" {name} value={v} />{/each}
     {/if}
+    {#if tip.mounted}<TooltipBubble {tip} />{/if}
     {#if open && box}
       <Listbox
         bind:this={list}

@@ -21,6 +21,9 @@
   import { formatBytes } from './bytes.js';
   import { pageLocale } from '../field/number.js';
   import type { FileInputProps } from './types.js';
+  import { onDestroy } from 'svelte';
+  import { TooltipController } from '../tooltip/controller.svelte.js';
+  import TooltipBubble from '../tooltip/TooltipBubble.svelte';
 
   // svelte-ignore custom_element_props_identifier
   let {
@@ -98,6 +101,16 @@
         : item.size != null
           ? formatBytes(item.size, pageLocale())
           : '';
+
+  // A cut-off file name shows in full in a tooltip, on hovering the row or
+  // focusing its buttons (code Tooltip plan C9, Q4)
+  const nameOf = (a: HTMLElement) => a.querySelector('.eds-file__name');
+  const tip = new TooltipController(`${id}-tip`, {
+    text: (a) => (a ? (nameOf(a)?.textContent ?? '') : ''),
+    overflow: () => true,
+    measure: nameOf
+  });
+  onDestroy(() => tip.destroy());
 </script>
 
 <Field
@@ -169,7 +182,7 @@
       <ul class="eds-file__list" aria-label="{label}: files">
         {#each items as item (item.id ?? item.name)}
           {@const status = item.status ?? 'uploaded'}
-          <li class="eds-file__item" data-status={status}>
+          <li class="eds-file__item" data-status={status} {...tip.containerProps}>
             <span class="eds-file__icon"
               ><Icon
                 icon={status === 'uploading' ? loader : status === 'error' ? errorIcon : fileIcon}
@@ -215,6 +228,7 @@
           </li>
         {/each}
       </ul>
+      {#if tip.mounted}<TooltipBubble {tip} />{/if}
     {/if}
   {/snippet}
 </Field>
