@@ -58,7 +58,19 @@ Pass only the package's own icon modules to `Icon` and `iconElement`: they inser
 
 ### Buttons
 
-`<Button label variant tone size startIcon endIcon disabled isLoading href>` and `<IconButton label icon …>` from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/button.css`.
+`<Button label variant tone size startIcon endIcon disabled isLoading href>` and `<IconButton label icon tooltip tooltipPlacement …>` from `@nexude/eds`; plain markup uses the classes in `@nexude/eds/button.css`. An IconButton shows its `label` as a tooltip; `tooltip={false}` turns it off.
+
+### Tooltips
+
+`<Tooltip text placement kind overflow disabled>` from `@nexude/eds`, with a `trigger` snippet whose props you spread on a focusable control:
+
+```svelte
+<Tooltip text="Moves the page to Trash for 30 days">
+  {#snippet trigger(props)}<Button {...props} label="Archive" />{/snippet}
+</Tooltip>
+```
+
+It opens on hover after half a second and at once on keyboard focus; Escape closes it, and there's none on touch. `placement` is `top` (default), `bottom`, `start` or `end`, and it flips when there's no room. `kind="label"` is for text that repeats the control's own name, so screen readers don't read it twice. `overflow` shows it only when the trigger's text is cut off, and works on plain text too. `<Toggletip label text placement size>` is an info button that opens the same bubble on click, also on touch. Plain markup uses `@nexude/eds/tooltip.css`. Text only: no links or buttons in a tooltip, and nothing essential.
 
 ### Tags
 
@@ -66,7 +78,7 @@ Pass only the package's own icon modules to `Icon` and `iconElement`: they inser
 
 ### Lists and controls
 
-`<ListItem label labelCase truncate icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). ListItem labels wrap; `truncate` keeps one line with an ellipsis and the full label in a tooltip (plain markup: `data-truncate`).
+`<ListItem label labelCase truncate icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). ListItem labels wrap; `truncate` keeps one line with an ellipsis and shows the full label in a tooltip when it's cut off (plain markup: `data-truncate`).
 
 ### Containers
 

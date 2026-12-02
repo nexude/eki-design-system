@@ -15,7 +15,7 @@ const root = (c: HTMLElement) => c.querySelector('.eds-list-item') as HTMLElemen
 const target = (c: HTMLElement) => c.querySelector('.eds-list-item__target') as HTMLElement;
 
 describe('ListItem', () => {
-  it('truncate: data-truncate and the full label as a title (#59)', () => {
+  it('truncate: data-truncate, and no native title: the tooltip shows the label when cut off (#59)', () => {
     const { container } = render(ListItem, {
       label: 'A long page name',
       truncate: true,
@@ -23,9 +23,8 @@ describe('ListItem', () => {
     });
     const row = container.querySelector('.eds-list-item')!;
     expect(row.hasAttribute('data-truncate')).toBe(true);
-    expect(row.querySelector('.eds-list-item__label')!.getAttribute('title')).toBe(
-      'A long page name'
-    );
+    // The overflow tooltip replaced it (code Tooltip plan C9; tests/tooltip.test.ts)
+    expect(row.querySelector('.eds-list-item__label')!.hasAttribute('title')).toBe(false);
     const plain = render(ListItem, { label: 'Wraps', href: '#' }).container;
     expect(plain.querySelector('[data-truncate]')).toBeNull();
     expect(plain.querySelector('.eds-list-item__label')!.hasAttribute('title')).toBe(false);

@@ -2,7 +2,7 @@
 // (required), '@nexude/eds/fonts.css' (optional), '@nexude/eds/icon.css' and
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
-// '@nexude/eds/panel.css', '@nexude/eds/accordion.css', '@nexude/eds/menu.css', '@nexude/eds/notification.css',
+// '@nexude/eds/panel.css', '@nexude/eds/accordion.css', '@nexude/eds/tooltip.css','@nexude/eds/menu.css', '@nexude/eds/notification.css',
 // '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css', '@nexude/eds/table.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
@@ -20,6 +20,9 @@ export { default as Card } from './card/Card.svelte';
 export { default as Panel } from './panel/Panel.svelte';
 export { default as Accordion } from './accordion/Accordion.svelte';
 export { default as AccordionItem } from './accordion/AccordionItem.svelte';
+export { default as Tooltip } from './tooltip/Tooltip.svelte';
+export { default as Toggletip } from './tooltip/Toggletip.svelte';
+export { placeTooltip } from './tooltip/place.js';
 export { default as Menu } from './menu/Menu.svelte';
 export { default as Notification } from './notification/Notification.svelte';
 export { default as Toaster } from './notification/Toaster.svelte';
@@ -76,6 +79,13 @@ export type {
   HeadingLevel
 } from './card/types.js';
 export type { PanelAction, PanelProps, PanelSurface } from './panel/types.js';
+export type {
+  ToggletipProps,
+  TooltipKind,
+  TooltipPlacement,
+  TooltipProps,
+  TooltipTriggerProps
+} from './tooltip/types.js';
 export type {
   AccordionItemProps,
   AccordionProps,

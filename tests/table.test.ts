@@ -62,13 +62,14 @@ describe('Table', () => {
     ]);
   });
 
-  it('the cell kinds: secondary values, tags, the custom and actions snippets, a title for truncation', async () => {
+  it('the cell kinds: secondary values, tags, the custom and actions snippets', async () => {
     const onaction = vi.fn();
     render(Harness, { columns, rows, onaction });
     const [first, , third] = bodyRows();
     const value = first.querySelector('.eds-table__value')!;
     expect(value.textContent).toBe('Aurora');
-    expect(value.getAttribute('title')).toBe('Aurora');
+    // No native title: cut-off text gets the overflow tooltip (code Tooltip plan C9)
+    expect(value.hasAttribute('title')).toBe(false);
     expect(first.querySelector('.eds-table__secondary')!.textContent).toBe('Note');
     expect(first.querySelector('[data-kind="tag"] .eds-tag')!.textContent).toContain('Note');
     // An empty tag value draws nothing, an empty secondary value nothing

@@ -6,6 +6,10 @@
   import '../styles/tag.css';
   import Icon from '../icon/Icon.svelte';
   import { statusIcons } from './status.js';
+  import { onDestroy } from 'svelte';
+  import { TooltipController, mergeHandlers } from '../tooltip/controller.svelte.js';
+  import { inTooltip } from '../tooltip/context.js';
+  import TooltipBubble from '../tooltip/TooltipBubble.svelte';
   import type { HTMLAttributes } from 'svelte/elements';
   import type { IconTagProps } from './types.js';
 
@@ -23,6 +27,8 @@
     href,
     class: className = '',
     onclick,
+    tooltip = true,
+    tooltipPlacement = 'top',
     ...rest
   }: IconTagProps = $props();
 
@@ -34,6 +40,19 @@
     variant === 'informative' && status ? statusIcons[status] : undefined
   );
   const shown = $derived(statusIcon ?? icon);
+
+  // The label as a tooltip on Link and Selectable tags (code Tooltip plan
+  // Q1); a static tag can't be reached by keyboard, so it has none (Q3)
+  const uid = $props.id();
+  const tip = new TooltipController(`${uid}-tip`, {
+    text: () => label,
+    kind: () => 'label',
+    placement: () => tooltipPlacement
+  });
+  const insideTooltip = inTooltip();
+  const withTip = $derived(tooltip && (isLink || selectable) && !insideTooltip);
+  onDestroy(() => tip.destroy());
+  const attrs = $derived(withTip ? mergeHandlers(rest, tip.triggerProps) : rest);
 
   function click(event: MouseEvent & { currentTarget: EventTarget & HTMLElement }) {
     if (disabled) {
@@ -58,7 +77,7 @@
 
 {#if isLink}
   <a
-    {...rest}
+    {...attrs}
     {...common}
     href={disabled ? undefined : href}
     role={disabled ? 'link' : undefined}
@@ -69,7 +88,7 @@
     {#if shown}<Icon icon={shown} />{/if}
   </a>
 {:else if selectable}
-  <button {...rest} {...common} type="button" {disabled} aria-pressed={isSelected} onclick={click}>
+  <button {...attrs} {...common} type="button" {disabled} aria-pressed={isSelected} onclick={click}>
     {#if shown}<Icon icon={shown} />{/if}
   </button>
 {:else}
@@ -78,3 +97,4 @@
     {#if shown}<Icon icon={shown} />{/if}
   </span>
 {/if}
+{#if withTip && tip.mounted}<TooltipBubble {tip} />{/if}

@@ -1,5 +1,6 @@
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 import type { EdsIcon, IconSize } from '../icon/types.js';
+import type { TooltipPlacement } from '../tooltip/place.js';
 
 /** Figma's Variant (Conventions §2) */
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
@@ -36,4 +37,8 @@ export type ButtonProps = Shared &
 export type IconButtonProps = Shared &
   Omit<Rest, keyof Shared> & {
     icon: EdsIcon;
+    /** Shows `label` as a tooltip on hover and keyboard focus. Default true */
+    tooltip?: boolean;
+    /** Default 'top' */
+    tooltipPlacement?: TooltipPlacement;
   };
