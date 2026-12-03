@@ -60,6 +60,19 @@ test.describe('the component', () => {
     expect(await style(footer, 'border-top-color')).toBe(subtle);
   });
 
+  test('Space/8 above, below and between the sections, at M and L', async ({ page }) => {
+    for (const size of ['m', 'l']) {
+      const sections = nav(page, size).locator('.eds-side-nav__sections');
+      expect(await style(sections, 'padding-top')).toBe('8px');
+      expect(await style(sections, 'padding-bottom')).toBe('8px');
+      expect(await style(sections, 'row-gap')).toBe('8px');
+      const [a, b] = await sections.locator('.eds-side-nav__section').all();
+      const first = (await a.boundingBox())!;
+      const second = (await b.boundingBox())!;
+      expect(Math.round(second.y - (first.y + first.height))).toBe(8);
+    }
+  });
+
   test('legend: Label Medium uppercase in Text/Secondary; value Text/Secondary', async ({
     page
   }) => {

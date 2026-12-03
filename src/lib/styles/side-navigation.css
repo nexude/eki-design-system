@@ -59,10 +59,15 @@
   padding: var(--space-16);
   border-bottom: var(--component-stroke) solid var(--color-border-subtle);
 }
-/* The sections scroll; the header and footer stay put */
+/* The sections scroll; the header and footer stay put. Space/8 above,
+   below and between the sections, at M and L, as Figma's Sections slot */
 .eds-side-nav__sections {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
   min-height: 0;
+  padding-block: var(--space-8);
   overflow-y: auto;
 }
 .eds-side-nav__footer {
