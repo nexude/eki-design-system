@@ -206,8 +206,9 @@ test('choosing: single select, multi select stays open, a context menu at the po
   await page.mouse.click(area.x + 100, area.y + 40, { button: 'right' });
   await settled(menu(page));
   const m = await box(menu(page));
-  expect(Math.round(m.x)).toBe(Math.round(area.x + 100));
-  expect(Math.round(m.y)).toBe(Math.round(area.y + 40));
+  // The pointer lands on a fractional pixel: within 1 px
+  expect(Math.abs(m.x - (area.x + 100))).toBeLessThanOrEqual(1);
+  expect(Math.abs(m.y - (area.y + 40))).toBeLessThanOrEqual(1);
   await menuItem(page, 'Rename').click();
   await expect(page.locator('#state')).toHaveText('Rename');
 });

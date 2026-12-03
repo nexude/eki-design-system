@@ -49,8 +49,9 @@
   pointer-events: none;
 }
 
-/* The list: as wide as the field, no wider by default */
-.eds-select__list {
+/* The list: as wide as the field, no wider by default. Two classes, so it
+   wins over menu.css's .eds-menu default whichever stylesheet loads last */
+.eds-menu.eds-select__list {
   --eds-menu-width: 0px;
 }
 /* The active option (aria-activedescendant): the hover state layer, plus

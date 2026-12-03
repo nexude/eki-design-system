@@ -23,6 +23,9 @@ export { default as AccordionItem } from './accordion/AccordionItem.svelte';
 export { default as Tooltip } from './tooltip/Tooltip.svelte';
 export { default as Toggletip } from './tooltip/Toggletip.svelte';
 export { placeTooltip } from './tooltip/place.js';
+export { default as SideNavigation } from './side-navigation/SideNavigation.svelte';
+export { default as SideNavigationSection } from './side-navigation/SideNavigationSection.svelte';
+export { default as SideNavigationItem } from './side-navigation/SideNavigationItem.svelte';
 export { default as Menu } from './menu/Menu.svelte';
 export { default as Notification } from './notification/Notification.svelte';
 export { default as Toaster } from './notification/Toaster.svelte';
@@ -79,6 +82,13 @@ export type {
   HeadingLevel
 } from './card/types.js';
 export type { PanelAction, PanelProps, PanelSurface } from './panel/types.js';
+export type {
+  SideNavigationAction,
+  SideNavigationItemProps,
+  SideNavigationProps,
+  SideNavigationSectionProps,
+  SideNavigationSize
+} from './side-navigation/types.js';
 export type {
   ToggletipProps,
   TooltipKind,
