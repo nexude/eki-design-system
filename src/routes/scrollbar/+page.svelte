@@ -42,6 +42,15 @@
       </div>
     </div>
     <div>
+      <h2 class="eds-text-label-s-medium">Width S (data-scroll-width="s")</h2>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div id="narrow" class="box eds-scroll" data-scroll-width="s" use:scrollbar tabindex="0">
+        {#each rows as row (row)}<p class="wide">
+            {row}: a long line that runs past the edge
+          </p>{/each}
+      </div>
+    </div>
+    <div>
       <h2 class="eds-text-label-s-medium">Not overflowing (room kept)</h2>
       <div id="short" class="box eds-scroll">
         {#each rows.slice(0, 3) as row (row)}<p>{row}</p>{/each}

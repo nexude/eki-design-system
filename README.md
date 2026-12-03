@@ -133,7 +133,7 @@ Every input shares one field anatomy (label, required *, the field, message, des
 
 ### Scrollbars
 
-Add `class="eds-scroll"` to a scrolling element (or to `<html>` for the page) for the EDS scrollbar: the browser's own scrollbar, styled from `@nexude/eds/scrollbar.css`. It keeps room for itself; for an area that only scrolls sideways add `data-scroll="x"` so no empty column is kept at the side. Add `use:scrollbar` (from `@nexude/eds`) too, so the scrollbar's hover waits a moment and fades in instead of flashing; without it the hover is instant. EDS's overlays and menus use both already.
+Add `class="eds-scroll"` to a scrolling element (or to `<html>` for the page) for the EDS scrollbar: the browser's own scrollbar, styled from `@nexude/eds/scrollbar.css`. It keeps room for itself; for an area that only scrolls sideways add `data-scroll="x"` so no empty column is kept at the side. `data-scroll-width="s"` gives the narrow one (an 8 px track instead of 16), for tight places such as a sidebar. Add `use:scrollbar` (from `@nexude/eds`) too, so the scrollbar's hover waits a moment and fades in instead of flashing; without it the hover is instant. EDS's overlays and menus use both already.
 
 ### Overlays
 
