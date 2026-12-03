@@ -52,9 +52,12 @@
   --eds-side-nav-action-size: var(--space-40);
 }
 
+/* The header and footer are set off from the sections by a Border/Subtle
+   rule, as in Figma */
 .eds-side-nav__header {
   flex: none;
   padding: var(--space-16);
+  border-bottom: var(--component-stroke) solid var(--color-border-subtle);
 }
 /* The sections scroll; the header and footer stay put */
 .eds-side-nav__sections {
@@ -68,6 +71,7 @@
   flex-direction: column;
   gap: var(--space-8);
   padding: var(--space-8);
+  border-top: var(--component-stroke) solid var(--color-border-subtle);
 }
 
 /* Section: the legend row, then the list */
