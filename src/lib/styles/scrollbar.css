@@ -3,7 +3,9 @@
    or to <html> for the page:
      <div class="eds-scroll" style="overflow: auto">…</div>
      <div class="eds-scroll" data-scroll="x" style="overflow-x: auto">…</div>
-   A 16 track with Space/4 around an 8 thumb (Border/Input). The thumb fades
+   Width M (default): a 16 track with Space/4 around an 8 thumb
+   (Border/Input); data-scroll-width="s": an 8 track with Space/2 around a
+   4 thumb. The thumb fades
    in while the area is hovered or holds focus; hovering the scrollbar adds
    the state layer over the track. Room for it is kept, so the content
    doesn't shift. Touch screens and forced colours keep the system's.
@@ -109,6 +111,17 @@
   }
   .eds-scroll::-webkit-scrollbar-button {
     display: none;
+  }
+  /* Width S (Figma, 2026-12-03): an 8 track with Space/2 around a 4 thumb,
+     for narrow places such as a SideNavigation, where it fits in an 8 px
+     padding */
+  .eds-scroll[data-scroll-width='s']::-webkit-scrollbar {
+    width: var(--space-8);
+    height: var(--space-8);
+  }
+  .eds-scroll[data-scroll-width='s']::-webkit-scrollbar-thumb {
+    border-width: var(--space-2);
+    border-radius: calc(var(--brand-radius-minimal) + var(--space-2));
   }
 
   /* Firefox can't size them: thin, in the same colours (C2). Only where

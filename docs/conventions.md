@@ -409,12 +409,12 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 
 ## 6j. Scrollbar
 
-`Scrollbar` (2026-11-17): `Orientation` Vertical / Horizontal × `State` Enabled / Hover.
-- **Anatomy:** a 16 track with `Space/4` around an 8 thumb in `Border/Input`, `Radius/Minimal`. No arrow buttons.
+`Scrollbar` (2026-11-17): `Orientation` Vertical / Horizontal × `State` Enabled / Hover × `Width` M / S.
+- **Anatomy:** M (the default) is a 16 track with `Space/4` around an 8 thumb; S (2026-12-03) an 8 track with `Space/2` around a 4 thumb, for narrow places such as a SideNavigation, where it fits in an 8 px padding. The thumb is `Border/Input`, `Radius/Minimal`. No arrow buttons.
 - **When it shows:** while the scrolling area is hovered or holds focus; the thumb is transparent at rest. Hovering the scrollbar adds the state layer (`Graphic/Primary` at `Opacity/Hover`) over the whole track; dragging, `Opacity/Pressed`.
 - **Motion** (Eki, 2026-11-17): the thumb and the track's state layer fade in with `Easing/Enter` and out with `Easing/Exit`, Medium. The track's state layer waits 200 ms first, so crossing the scrollbar quickly doesn't flash it; Pressed starts at once.
 - **Room:** scrollable content keeps room for it, so the content doesn't move when it appears. An overlay body's padding already holds it.
-- **In code:** the browser's own scrollbars, styled by `scrollbar.css`: `.eds-scroll` on a scrolling element or `<html>`; `data-scroll="x"` for a sideways-only area (no side gutter). Browsers don't delay or animate the scrollbar's own hover, so the delayed track hover needs the `scrollbar` action (`use:scrollbar`); without it, the hover is instant. Chromium and Safari get the exact sizes, Firefox a thin scrollbar in the same colours; touch screens and forced colours keep the system's.
+- **In code:** the browser's own scrollbars, styled by `scrollbar.css`: `.eds-scroll` on a scrolling element or `<html>`; `data-scroll="x"` for a sideways-only area (no side gutter); `data-scroll-width="s"` for Width S. Browsers don't delay or animate the scrollbar's own hover, so the delayed track hover needs the `scrollbar` action (`use:scrollbar`); without it, the hover is instant. Chromium and Safari get the exact sizes, Firefox a thin scrollbar in the same colours; touch screens and forced colours keep the system's.
 
 ## 6k. Table
 

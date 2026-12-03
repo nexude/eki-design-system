@@ -124,6 +124,25 @@ test('16 wide and tall; room kept when nothing overflows; none at the side of a 
   expect((await scrollbarSize(page.locator('#plain'))).v).not.toBe(16);
 });
 
+test('Width S: an 8 track with Space/2 around a 4 thumb', async ({ page }) => {
+  const box = page.locator('#narrow');
+  expect(await scrollbarSize(box)).toEqual({ v: 8, h: 8 });
+  const b = (await box.boundingBox())!;
+  const raised = await token(page, 'color-surface-raised');
+  const thumb = await token(page, 'color-border-input');
+  await page.mouse.move(b.x + 40, b.y + 40);
+  await page.waitForTimeout(400);
+  // x: the thumb's middle (4 from the end, less the 1 px border: -5) and
+  // the 2 px inset beside it (-2); y: 1 is inside the inset, 12 on the thumb
+  expect(
+    await pixels(page, box, [
+      [-5, 12],
+      [-2, 12],
+      [-5, 1]
+    ])
+  ).toEqual([thumb, raised, raised]);
+});
+
 test('the thumb shows on hover and with focus inside: Border/Input, Space/4 around', async ({
   page
 }) => {

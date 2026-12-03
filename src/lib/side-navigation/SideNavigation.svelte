@@ -35,6 +35,8 @@
   aria-label={label}
 >
   {#if header}<div class="eds-side-nav__header">{@render header()}</div>{/if}
-  <div class="eds-side-nav__sections eds-scroll" use:scrollbar>{@render children?.()}</div>
+  <div class="eds-side-nav__sections eds-scroll" data-scroll-width="s" use:scrollbar>
+    {@render children?.()}
+  </div>
   {#if footer}<div class="eds-side-nav__footer">{@render footer()}</div>{/if}
 </nav>

@@ -73,6 +73,18 @@ test.describe('the component', () => {
     }
   });
 
+  test('rows sit Space/8 in on both sides; the S scrollbar fills the end padding', async ({
+    page
+  }) => {
+    const sections = nav(page, 'm').locator('.eds-side-nav__sections');
+    const gutter = await sections.evaluate((e) => e.offsetWidth - e.clientWidth);
+    expect(gutter).toBe(8);
+    const s = (await sections.boundingBox())!;
+    const r = (await nav(page, 'm').locator('.eds-side-nav__row').first().boundingBox())!;
+    expect(Math.round(r.x - s.x)).toBe(8);
+    expect(Math.round(s.x + s.width - (r.x + r.width))).toBe(8);
+  });
+
   test('legend: Label Medium uppercase in Text/Secondary; value Text/Secondary', async ({
     page
   }) => {
