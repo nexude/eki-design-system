@@ -85,7 +85,7 @@ In practice that darkens in light mode and lightens in dark mode, except on fill
 | **Loading** (Button, IconButton) | none | none | stays focusable (`aria-disabled` + `aria-busy`), with a ring on keyboard focus |
 | **Selected** (tags; Eki, 2026-11-14) | `Surface/Inverse` fill, **Bold** `Text/Inverse` label, no border; hover adds a state layer (`Graphic/Inverse`); disabled `Surface/DisabledSubtle` + `Text/Disabled`. A menu-trigger tag (below) shows it while a filter is applied | n/a | same as the control |
 | **Selected** (menu items, single select) | a trailing `check`, no fill; hover / pressed = the state layer | same | inset ring |
-| **Selected** (ListItem, navigation lists) | a 2 px `Surface/Inverse` leading bar + Bold label; hover / pressed = the state layer | same | inset ring |
+| **Selected** (ListItem, navigation lists) | a 2 px leading bar + Bold label (SideNavigation: a `Graphic/Primary` bar + SemiBold, §6m; ListItem: `Surface/Inverse` + Bold); hover / pressed = the state layer | same | inset ring |
 | **Selected** (tabs) | Bold `Text/Primary` label + a `Graphic/Primary` indicator (§6e); hover / pressed = the state layer | same | same as the control |
 
 ### Bold selected labels keep their width (Eki, 2026-11-15)
@@ -438,6 +438,16 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 - **Plain text only,** a sentence at most, never the only place for essential information or errors.
 - **`Placement`** Top (default) / Bottom / Start / End: the side of the trigger; the arrow tip sits `Space/4` from it. Code flips to the opposite side when it doesn't fit and keeps 8 px from the viewport edge; start / end mirror in RTL. Scrolling moves it with its trigger.
 - **Timing:** hover opens after 500 ms; keyboard focus at once (a mouse click doesn't open it). Once one is open, the next opens at once. The pointer can move onto the bubble (100 ms grace). Escape, a press on the trigger and blur close it. No tooltip on touch. Motion: Fast · Enter, fade + Nudge; Fast · Exit (§4 Motion).
+
+## 6m. SideNavigation (2026-12-03)
+
+`SideNavigation`: app navigation in a sidebar. The anatomy lives in the component descriptions and the page's Usage frame; the rules:
+- **Parts:** an optional header, the sections (they scroll and fill the height), an optional footer pinned to the bottom. A section is an uppercase legend (`Label` Medium, `Text/Secondary`) over its rows; it can collapse (the legend is the toggle) and have an action (default `plus`). One level only: no nested sections.
+- **Rows:** `Component/Height` (M 40, L 56; one size per navigation), an optional icon or emoji, a one-line UI Medium label (an ellipsis and the overflow tooltip when it's cut off), an optional count, an optional action after the row (never inside it).
+- **The current view:** exactly one row: a 2 px `Graphic/Primary` bar at the start + SemiBold label, no fill. Code: `current` sets `aria-current="page"`; the app decides which row is current.
+- **Semantics:** a `nav` landmark with a label; each section a list named by its legend, which is a label, not a heading; a collapsible legend is a button with `aria-expanded`, its list stays mounted when closed.
+- **Phones:** below the Laptop breakpoint (1024 px), the same navigation goes in a Drawer (Start), opened by a menu IconButton; picking a row closes it.
+- **Not for:** in-page tabs (Tabs), collapsible content (Accordion), lists of records (ListItem, Table). App-specific looks, such as boxed sections, stay in the app (Eki, 2026-12-03).
 
 ## 7. Lifecycle
 

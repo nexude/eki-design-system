@@ -1,0 +1,298 @@
+/* EDS SideNavigation (code SideNavigation plan). Used by SideNavigation,
+   SideNavigationSection, SideNavigationItem and plain markup:
+     <nav class="eds-side-nav" data-size="m" aria-label="Components">
+       <div class="eds-side-nav__header">…</div>
+       <div class="eds-side-nav__sections">
+         <div class="eds-side-nav__section">
+           <div class="eds-side-nav__legend"><span id="l1" class="eds-side-nav__legend-text">Overlays</span></div>
+           <ul class="eds-side-nav__list" aria-labelledby="l1">
+             <li class="eds-side-nav__item" data-current>
+               <a class="eds-side-nav__row" href="/dialog" aria-current="page">
+                 <span class="eds-side-nav__label" data-label="Dialog">Dialog</span>
+               </a>
+             </li>
+           </ul>
+         </div>
+       </div>
+       <div class="eds-side-nav__footer">…</div>
+     </nav>
+   A collapsible legend is a <button aria-expanded> (data-collapsible on the
+   section); an action is an IconButton after the row or the legend, never
+   inside it. Anatomy: the SideNavigation descriptions and Usage frame in
+   Figma; Conventions §6m. */
+
+.eds-side-nav {
+  /* Row and label-block Padding-X: Component/Padding-X at M, Space/12 at L,
+     as ListItem */
+  --eds-side-nav-padding-x: var(--component-padding-x);
+  --eds-side-nav-text-size: var(--text-size-body-s);
+  /* The action: IconButton S in M rows, M in L rows */
+  --eds-side-nav-action-size: var(--space-24);
+  /* The row height, resolved here: inside the S IconButton Component/Height
+     is 24, not the row's */
+  --eds-side-nav-row-height: var(--component-height);
+  --eds-side-nav-icon-size: var(--icon-size);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  border-inline-end: var(--component-stroke) solid var(--color-border-subtle);
+  background: var(--color-surface-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  line-height: 1.2;
+}
+.eds-side-nav[data-size='l'] {
+  --eds-side-nav-row-height: var(--space-56);
+  --eds-side-nav-icon-size: var(--space-32);
+  --eds-side-nav-padding-x: var(--space-12);
+  --eds-side-nav-text-size: var(--text-size-body-m);
+  --eds-side-nav-action-size: var(--space-40);
+}
+
+.eds-side-nav__header {
+  flex: none;
+  padding: var(--space-16);
+}
+/* The sections scroll; the header and footer stay put */
+.eds-side-nav__sections {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.eds-side-nav__footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}
+
+/* Section: the legend row, then the list */
+.eds-side-nav__section {
+  position: relative;
+}
+.eds-side-nav__legend {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--component-height);
+  margin: 0;
+  padding: var(--component-padding-y) var(--eds-side-nav-padding-x);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-weight: 500;
+  font-size: var(--eds-side-nav-text-size);
+  text-align: start;
+  text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+.eds-side-nav__legend > .eds-icon,
+.eds-side-nav__chevron {
+  flex: none;
+  color: var(--color-graphic-secondary);
+}
+.eds-side-nav__legend-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 var(--eds-side-nav-padding-x);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eds-side-nav__chevron {
+  display: inline-flex;
+}
+.eds-side-nav__chevron .eds-icon {
+  transition: rotate var(--duration-medium) var(--easing-standard);
+}
+.eds-side-nav__section[data-open] .eds-side-nav__chevron .eds-icon {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eds-side-nav__chevron .eds-icon {
+    transition: none;
+  }
+}
+button.eds-side-nav__legend {
+  cursor: pointer;
+}
+/* Room for the action, which sits before the chevron */
+.eds-side-nav__section[data-action] > .eds-side-nav__legend {
+  padding-inline-end: calc(
+    var(--eds-side-nav-padding-x) + var(--eds-side-nav-action-size) + var(--space-4)
+  );
+}
+.eds-side-nav__section[data-action][data-collapsible] > .eds-side-nav__legend {
+  padding-inline-end: var(--eds-side-nav-padding-x);
+}
+.eds-side-nav__section[data-action][data-collapsible]
+  > .eds-side-nav__legend
+  > .eds-side-nav__chevron {
+  margin-inline-start: calc(var(--eds-side-nav-action-size) + var(--space-4));
+}
+.eds-side-nav__section > .eds-side-nav__legend-action {
+  position: absolute;
+  top: calc((var(--eds-side-nav-row-height) - var(--eds-side-nav-action-size)) / 2);
+  inset-inline-end: var(--eds-side-nav-padding-x);
+  z-index: 1;
+}
+.eds-side-nav__section[data-collapsible] > .eds-side-nav__legend-action {
+  inset-inline-end: calc(
+    var(--eds-side-nav-padding-x) + var(--eds-side-nav-icon-size) + var(--space-4)
+  );
+}
+
+.eds-side-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eds-side-nav__list[hidden] {
+  display: none;
+}
+
+/* Row: the link or button fills the item, min Component/Height */
+.eds-side-nav__item {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.eds-side-nav__row {
+  --eds-side-nav-label: var(--color-text-primary);
+  --eds-side-nav-graphic: var(--color-graphic-primary);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--component-height);
+  margin: 0;
+  padding: var(--component-padding-y) var(--eds-side-nav-padding-x);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--eds-side-nav-label);
+  font: inherit;
+  font-weight: 500;
+  font-size: var(--eds-side-nav-text-size);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.eds-side-nav__item[data-action] > .eds-side-nav__row {
+  padding-inline-end: calc(var(--eds-side-nav-action-size) + var(--space-8));
+}
+.eds-side-nav__row > .eds-icon,
+.eds-side-nav__start {
+  flex: none;
+  color: var(--eds-side-nav-graphic);
+}
+.eds-side-nav__start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+/* One line with an ellipsis; the SemiBold copy (::after) keeps the width
+   when the row becomes current (Conventions §4) */
+.eds-side-nav__label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 var(--eds-side-nav-padding-x);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eds-side-nav__label::after {
+  content: attr(data-label);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+.eds-side-nav__value {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+.eds-side-nav__item > .eds-side-nav__action {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: var(--space-8);
+  translate: 0 -50%;
+  z-index: 1;
+}
+
+/* Current: a 2 px Graphic/Primary bar at the start, SemiBold, no fill */
+.eds-side-nav__item[data-current] .eds-side-nav__label {
+  font-weight: 600;
+}
+.eds-side-nav__item[data-current] > .eds-side-nav__row::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--eds-side-nav-graphic);
+  pointer-events: none;
+}
+
+/* Disabled */
+.eds-side-nav__item[data-disabled] > .eds-side-nav__row {
+  --eds-side-nav-label: var(--color-text-disabled);
+  --eds-side-nav-graphic: var(--color-graphic-disabled);
+  cursor: not-allowed;
+}
+.eds-side-nav__item[data-disabled] .eds-side-nav__value {
+  color: var(--color-text-disabled);
+}
+
+/* State layer: Graphic/Primary on rows, Graphic/Secondary on a legend */
+.eds-side-nav__row::before,
+button.eds-side-nav__legend::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-graphic-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+button.eds-side-nav__legend::before {
+  background: var(--color-graphic-secondary);
+}
+@media (hover: hover) {
+  .eds-side-nav__item:not([data-disabled]) > .eds-side-nav__row:hover::before,
+  button.eds-side-nav__legend:hover::before {
+    opacity: var(--opacity-hover);
+  }
+}
+.eds-side-nav__item:not([data-disabled]) > .eds-side-nav__row:active::before,
+button.eds-side-nav__legend:active::before {
+  opacity: var(--opacity-pressed);
+}
+
+/* Focus: the inset two-tone ring, keyboard only */
+.eds-side-nav__row:focus-visible,
+button.eds-side-nav__legend:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 var(--focus-width) var(--color-border-focus),
+    inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
+}

@@ -86,6 +86,10 @@ It opens on hover after half a second and at once on keyboard focus; Escape clos
 
 `<Accordion variant size type headingLevel>` holds `<AccordionItem title icon tag disabled bind:open id>` children, from `@nexude/eds`; each item's children are its Body. `type="single"` closes the other items when one opens. Closed bodies stay in the page (`hidden="until-found"` where supported, so in-page search opens them), and a URL hash that names an item or an element in its body opens it. Plain markup uses `@nexude/eds/accordion.css`. For FAQs and settings sections, not navigation.
 
+### Navigation
+
+`<SideNavigation label size>` with `header` and `footer` snippets holds `<SideNavigationSection legend icon collapsible bind:open action>` sections of `<SideNavigationItem label href onclick current icon value action disabled>` rows (a `start` snippet for an emoji), from `@nexude/eds`. Your app sets `current` on the row for the current page (it gets `aria-current="page"`). The sections scroll between the header and the footer; on phones, put the same navigation in a `Drawer` with `placement="start"`. Plain markup uses `@nexude/eds/side-navigation.css`.
+
 ### Menus
 
 `<Menu label items size labelCase bind:open placement status onretry onclose>` from `@nexude/eds`, with a `trigger` snippet whose props you spread on a Button or IconButton (`{#snippet trigger(props)}<Button {...props} label="Actions" />{/snippet}`), or `at={{ x, y }}` for a context menu. `items` is a list of entries: items (actions, links, single-select options with `selected`, a `submenu`), `checkbox`, `heading`, `divider` and `spacer`. Plain markup uses `@nexude/eds/menu.css`.
