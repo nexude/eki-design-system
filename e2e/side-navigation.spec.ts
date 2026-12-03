@@ -50,6 +50,16 @@ test.describe('the component', () => {
     expect(await style(row, 'background-color')).toBe('rgba(0, 0, 0, 0)');
   });
 
+  test('a Border/Subtle rule under the header and above the footer', async ({ page }) => {
+    const subtle = await token(page, 'color-border-subtle', 'color');
+    const header = nav(page, 'm').locator('.eds-side-nav__header');
+    const footer = nav(page, 'm').locator('.eds-side-nav__footer');
+    expect(await style(header, 'border-bottom-width')).toBe('1px');
+    expect(await style(header, 'border-bottom-color')).toBe(subtle);
+    expect(await style(footer, 'border-top-width')).toBe('1px');
+    expect(await style(footer, 'border-top-color')).toBe(subtle);
+  });
+
   test('legend: Label Medium uppercase in Text/Secondary; value Text/Secondary', async ({
     page
   }) => {
