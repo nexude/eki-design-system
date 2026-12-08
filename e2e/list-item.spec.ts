@@ -161,6 +161,21 @@ test('truncate: one line with an ellipsis; a label that fits shows none (#59)', 
   expect((await metrics(labels.nth(2))).lines).toBeGreaterThan(1);
 });
 
+test('truncate: no tooltip on a label that fits, at 90 % and 110 % zoom too', async ({ page }) => {
+  const labels = page.locator('#truncate .eds-list-item__label');
+  const open = page.locator('.eds-tooltip:popover-open[data-placed]');
+  for (const zoom of ['1', '0.9', '1.1']) {
+    await page.evaluate((z) => (document.documentElement.style.zoom = z), zoom);
+    await page.mouse.move(0, 0);
+    await labels.nth(1).hover();
+    await page.waitForTimeout(800); // past the 500 ms hover delay
+    await expect(open, `zoom ${zoom}`).toHaveCount(0);
+  }
+  // A label that is cut off still gets one
+  await labels.first().hover();
+  await expect(open).toHaveText(/long name/);
+});
+
 test('focus: the inset ring on the row, also for a control row (L12, C11)', async ({ page }) => {
   const ring = await token(page, 'color-border-focus', 'color');
   const t = row(page, 'm', 'None').locator('.eds-list-item__target');

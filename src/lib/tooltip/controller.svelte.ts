@@ -33,10 +33,19 @@ export type TooltipOptions = {
 let current: TooltipController | null = null;
 let lastClosed = -Infinity;
 
-/** True when the element's text is cut off (an ellipsis or clamped lines) */
+/**
+ * True when the element's text is cut off: a one-line ellipsis cuts its
+ * width, a line clamp cuts its height. A one-line label is judged by width
+ * only: a font whose glyph box is taller than the line (IBM Plex is 1.3 em
+ * on a 1.2 line) pokes out of it by a fraction of a pixel, which some zoom
+ * levels round to 1 px of "overflow" with nothing hidden. A clamp gets the
+ * same 1 px of slack; a real one hides a whole line.
+ */
 export function isTruncated(el: Element | null | undefined): boolean {
   if (!el) return false;
-  return el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight;
+  if (el.scrollWidth > el.clientWidth) return true;
+  if (/^(nowrap|pre)$/.test(getComputedStyle(el).whiteSpace)) return false;
+  return el.scrollHeight > el.clientHeight + 1;
 }
 
 function keyboardFocus(el: HTMLElement) {

@@ -133,6 +133,36 @@ describe('Tooltip', () => {
     expect(isTruncated(null)).toBe(false);
   });
 
+  it('isTruncated: rounding is not a cut (a glyph box taller than the line)', () => {
+    const size = (el: HTMLElement, w: [number, number], h: [number, number]) => {
+      Object.defineProperty(el, 'scrollWidth', { value: w[0] });
+      Object.defineProperty(el, 'clientWidth', { value: w[1] });
+      Object.defineProperty(el, 'scrollHeight', { value: h[0] });
+      Object.defineProperty(el, 'clientHeight', { value: h[1] });
+      return el;
+    };
+    const line = () => {
+      const el = document.createElement('span');
+      el.style.whiteSpace = 'nowrap';
+      document.body.append(el);
+      return el;
+    };
+    // One line: 1 px taller than its box (90 % / 110 % zoom) isn't cut off
+    expect(isTruncated(size(line(), [120, 120], [18, 17]))).toBe(false);
+    // …even several px: height never cuts a single line
+    expect(isTruncated(size(line(), [120, 120], [24, 17]))).toBe(false);
+    // Width still counts to the pixel: that already shows an ellipsis
+    expect(isTruncated(size(line(), [121, 120], [17, 17]))).toBe(true);
+    // A clamp: 1 px of rounding isn't a hidden line, a whole line is
+    const clamp = document.createElement('p');
+    document.body.append(clamp);
+    expect(isTruncated(size(clamp, [300, 300], [41, 40]))).toBe(false);
+    const clamped = document.createElement('p');
+    document.body.append(clamped);
+    expect(isTruncated(size(clamped, [300, 300], [60, 40]))).toBe(true);
+    document.body.replaceChildren();
+  });
+
   it('a static trigger warns in development (Q3)', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     render(Harness);
