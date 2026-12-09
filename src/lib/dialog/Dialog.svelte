@@ -2,7 +2,8 @@
   // EDS Dialog (code Dialog plan C1–C12): a native <dialog> opened with
   // showModal(), so the browser keeps it in the top layer, makes the page
   // inert and keeps Tab inside. Header (title, close) › body › footer
-  // (start control, secondary, primary). Standard closes with the close
+  // (start control, secondary, primary). A Standard dialog's header can
+  // start with a back button (onback) for multi-step content. Standard closes with the close
   // button, Escape and a scrim click (not while `dirty`); an Alert only
   // through its actions, and Escape counts as Cancel. The look lives in
   // dialog.css (D1).
@@ -16,6 +17,7 @@
   import IconButton from '../button/IconButton.svelte';
   import Icon from '../icon/Icon.svelte';
   import dangerIcon from '../icons/alert-triangle-filled.js';
+  import arrowLeft from '../icons/arrow-left.js';
   import x from '../icons/x.js';
   import type { DialogCloseReason, DialogProps } from './types.js';
 
@@ -34,6 +36,8 @@
     dirty = false,
     onclose,
     closeLabel = 'Close',
+    onback,
+    backLabel = 'Back',
     class: className = '',
     ...rest
   }: DialogProps = $props();
@@ -101,6 +105,17 @@
     onsubmit={onsubmit ? submit : undefined}
   >
     <header class="eds-overlay__header">
+      {#if onback && !isAlert}
+        <IconButton
+          class="eds-dialog__back"
+          icon={arrowLeft}
+          label={backLabel}
+          variant="tertiary"
+          tone="neutral"
+          size="s"
+          onclick={() => onback()}
+        />
+      {/if}
       {#if danger}<span class="eds-dialog__icon"><Icon icon={dangerIcon} /></span>{/if}
       <h2 class="eds-overlay__title" id={titleId} tabindex="-1">{title}</h2>
       {#if !isAlert}

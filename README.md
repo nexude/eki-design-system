@@ -139,7 +139,7 @@ Add `class="eds-scroll"` to a scrolling element (or to `<html>` for the page) fo
 
 Dialog, Drawer and CommandPalette are native `<dialog>`s opened with `showModal()`, on one shared base: focus moves in and back to the opener, the page behind is inert and doesn't scroll, and Escape and a scrim click close them (except an Alert, or while `dirty`). Plain markup uses `@nexude/eds/overlay.css` plus the component's own stylesheet.
 
-`<Dialog bind:open title type width tone primary secondary onsubmit dirty onclose>` from `@nexude/eds`, with the body as children and an optional `footerStart` snippet. The secondary action closes it; the primary only runs its `onclick`, and the app sets `open = false` when the work is done. `type="alert"` (with `tone="danger"` for deletes) closes only through its actions. Plain markup uses `@nexude/eds/dialog.css`.
+`<Dialog bind:open title type width tone primary secondary onsubmit dirty onclose onback>` from `@nexude/eds`, with the body as children and an optional `footerStart` snippet. `onback` adds a back button before the title, for the steps of a multi-step dialog; it doesn't close the dialog. The secondary action closes it; the primary only runs its `onclick`, and the app sets `open = false` when the work is done. `type="alert"` (with `tone="danger"` for deletes) closes only through its actions. Plain markup uses `@nexude/eds/dialog.css`.
 
 `<Drawer bind:open title placement width primary secondary onsubmit dirty onclose>`: `placement` `end` (default), `start` or `bottom` (the mobile sheet, which also drags down to close). `--eds-drawer-width` overrides the width, e.g. a 288 px navigation drawer.
 

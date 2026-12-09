@@ -53,4 +53,10 @@ export type DialogProps = {
   onclose?: (reason: DialogCloseReason) => void;
   /** The close button's accessible name. Default "Close" */
   closeLabel?: string;
+  /** Standard only: a back button before the title (Figma's Show back),
+   *  e.g. for the steps of a multi-step dialog. It calls this and doesn't
+   *  close the dialog. Ignored on an Alert (#91) */
+  onback?: () => void;
+  /** The back button's accessible name. Default "Back" */
+  backLabel?: string;
 } & Omit<HTMLDialogAttributes, 'open' | 'title' | 'children' | 'onclose' | 'onsubmit'>;
