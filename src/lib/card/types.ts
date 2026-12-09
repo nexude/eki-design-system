@@ -44,6 +44,19 @@ export type CardProps = {
   href?: string;
   /** Clickable: the title becomes a button stretched over the card (C5) */
   onclick?: (event: MouseEvent) => void;
+  /** Clickable: the arrow at the header's end (Figma's Show arrow). Default
+   *  true. Turn it off when the end holds a menu or other content (#76) */
+  hasArrow?: boolean;
+  /** Clickable: the arrow's icon (Figma's Arrow icon). Default arrow-right;
+   *  e.g. external-link on a card that opens another site */
+  arrowIcon?: EdsIcon;
+  /** An href card that opens in a new tab: target="_blank" and
+   *  rel="noopener noreferrer". It doesn't change the icon; set arrowIcon
+   *  for that. Ignored without href (#66) */
+  isExternal?: boolean;
+  /** isExternal: the hint screen readers get after the title. Default
+   *  "Opens in a new tab" */
+  externalLabel?: string;
   /** Selectable: the indicator; the whole card is its label (C6) */
   control?: CardControl;
   /** Bindable: checkbox cards */

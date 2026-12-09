@@ -28,6 +28,10 @@
     children,
     href,
     onclick,
+    hasArrow = true,
+    arrowIcon = arrowRight,
+    isExternal = false,
+    externalLabel = 'Opens in a new tab',
     control,
     checked = $bindable(false),
     group = $bindable(),
@@ -40,7 +44,13 @@
   const id = $props.id();
   const titleId = `${id}-title`;
   const inputId = `${id}-input`;
+  const hintId = `${id}-external`;
+  // A link that opens a new tab says so to screen readers (#66)
+  const external = $derived(isExternal && href !== undefined && !control);
   const descriptionId = $derived(description ? `${id}-description` : undefined);
+  const linkDescribedBy = $derived(
+    [descriptionId, external ? hintId : undefined].filter(Boolean).join(' ') || undefined
+  );
 
   const interaction = $derived(
     control ? 'selectable' : href !== undefined || onclick ? 'clickable' : 'static'
@@ -82,7 +92,13 @@
       <div class="eds-card__titles">
         <svelte:element this={`h${headingLevel}`} class="eds-card__title" id={titleId}>
           {#if href !== undefined}
-            <a class="eds-card__target" {href} aria-describedby={descriptionId}>{title}</a>
+            <a
+              class="eds-card__target"
+              {href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+              aria-describedby={linkDescribedBy}>{title}</a
+            >
           {:else if onclick}
             <button
               type="button"
@@ -97,6 +113,9 @@
         {#if description}
           <p class="eds-card__description" id={descriptionId}>{description}</p>
         {/if}
+        {#if external}
+          <span class="eds-card__hint" id={hintId}>{externalLabel}</span>
+        {/if}
       </div>
       {#if tag}
         <Tag label={tag.label} status={tag.status} size="s" />
@@ -104,8 +123,8 @@
       {#if menu}
         <div class="eds-card__menu" data-size={size === 'l' ? 'm' : 's'}>{@render menu()}</div>
       {/if}
-      {#if interaction === 'clickable'}
-        <span class="eds-card__arrow"><Icon icon={arrowRight} /></span>
+      {#if interaction === 'clickable' && hasArrow}
+        <span class="eds-card__arrow"><Icon icon={arrowIcon} /></span>
       {:else if control}
         <!-- The indicator is RadioButton / Checkbox S; the card is its label (C6) -->
         <span class="eds-card__indicator" data-size="s">
