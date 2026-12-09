@@ -38,7 +38,9 @@ const open = async (page: Page, trigger: string, id: string) => {
 };
 const state = (page: Page) => page.locator('#state');
 
-test('widths 400 / 560 / 720, header 40 and footer 64 with dividers', async ({ page }) => {
+test('widths 400 / 560 / 720; header 40 and footer 64, each plus its divider outside (#91)', async ({
+  page
+}) => {
   for (const [w, px] of [
     ['s', 400],
     ['m', 560],
@@ -48,13 +50,62 @@ test('widths 400 / 560 / 720, header 40 and footer 64 with dividers', async ({ p
     expect(Math.round((await box(d)).width)).toBe(px);
     const header = d.locator('.eds-overlay__header');
     const footer = d.locator('.eds-overlay__footer');
-    expect(Math.round((await box(header)).height)).toBe(40);
-    expect(Math.round((await box(footer)).height)).toBe(64);
+    expect(Math.round((await box(header)).height)).toBe(40 + 1);
+    expect(Math.round((await box(footer)).height)).toBe(64 + 1);
     expect(await style(header, 'border-bottom-width')).toBe('1px');
     expect(await style(footer, 'border-top-width')).toBe('1px');
     await page.keyboard.press('Escape');
     await expect(d).toHaveJSProperty('open', false);
   }
+});
+
+test('header spacing: Space/8 start, no gap, the title padded Space/8 (#91)', async ({ page }) => {
+  const d = await open(page, 'Open S', 'dialog-s');
+  const header = d.locator('.eds-overlay__header');
+  const title = d.locator('.eds-overlay__title');
+  expect(await style(header, 'padding-left')).toBe(await token(page, 'space-8', 'padding-left'));
+  expect(await style(header, 'padding-right')).toBe(
+    await token(page, 'component-padding-x', 'padding-right')
+  );
+  expect(await style(header, 'column-gap')).toBe('0px');
+  expect(await style(title, 'padding-left')).toBe(await token(page, 'space-8', 'padding-left'));
+  expect(await style(title, 'padding-right')).toBe(await token(page, 'space-8', 'padding-right'));
+  // Without a back button the title text starts 16 px in, as before
+  const panel = await box(d.locator('.eds-overlay__panel'));
+  const text = await title.evaluate((e) => {
+    const r = document.createRange();
+    r.selectNodeContents(e);
+    return r.getBoundingClientRect().x;
+  });
+  expect(Math.round(text - panel.x)).toBe(16 + 1);
+});
+
+test('back button: before the title, Space/8 from the edge; it steps back without closing (#91)', async ({
+  page
+}) => {
+  const d = await open(page, 'Two steps', 'steps');
+  await expect(button(d, 'Back')).toHaveCount(0);
+  await button(d, 'Next').click();
+  const back = button(d, 'Back');
+  const panel = await box(d.locator('.eds-overlay__panel'));
+  const b = await box(back);
+  const title = await box(d.locator('.eds-overlay__title'));
+  expect(Math.round(b.x - panel.x)).toBe(8 + 1);
+  expect(Math.round(title.x)).toBe(Math.round(b.x + b.width));
+  await back.click();
+  await expect(d).toHaveJSProperty('open', true);
+  await expect(d.locator('.eds-overlay__title')).toHaveText('New project');
+  await expect(button(d, 'Back')).toHaveCount(0);
+});
+
+test('Alert Danger: the icon Space/8 from the edge and from the title (#91)', async ({ page }) => {
+  const d = await open(page, 'Delete page', 'delete');
+  const panel = await box(d.locator('.eds-overlay__panel'));
+  const icon = await box(d.locator('.eds-dialog__icon'));
+  const title = await box(d.locator('.eds-overlay__title'));
+  expect(Math.round(icon.x - panel.x)).toBe(8 + 1);
+  expect(Math.round(title.x - (icon.x + icon.width))).toBe(0);
+  expect(await style(d.locator('.eds-overlay__title'), 'padding-left')).toBe('8px');
 });
 
 test('surface, border, shadow and the scrim', async ({ page }) => {

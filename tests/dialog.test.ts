@@ -24,6 +24,32 @@ describe('Dialog', () => {
     expect(d.querySelector('.eds-overlay__footer')).toBeNull();
   });
 
+  it('onback: a back button before the title that does not close (#91)', async () => {
+    const user = userEvent.setup();
+    const onback = vi.fn();
+    const onclose = vi.fn();
+    const { container } = render(DialogHarness, { open: true, onback, onclose });
+    const back = screen.getByRole('button', { name: 'Back' });
+    const header = container.querySelector('.eds-overlay__header')!;
+    expect(header.firstElementChild).toBe(back);
+    expect(back.dataset.size).toBe('s');
+    await user.click(back);
+    expect(onback).toHaveBeenCalledOnce();
+    expect(onclose).not.toHaveBeenCalled();
+    expect(dialog(container).open).toBe(true);
+  });
+
+  it('no back button without onback, and none on an Alert; backLabel names it', () => {
+    const plain = render(DialogHarness, { open: true });
+    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+    plain.unmount();
+    const alert = render(DialogHarness, { open: true, type: 'alert', onback: () => {} });
+    expect(screen.queryByRole('button', { name: 'Back' })).toBeNull();
+    alert.unmount();
+    render(DialogHarness, { open: true, onback: () => {}, backLabel: 'Takaisin' });
+    expect(screen.getByRole('button', { name: 'Takaisin' })).toBeTruthy();
+  });
+
   it('opens and closes with `open`; focus goes to the title, then back', async () => {
     const user = userEvent.setup();
     const { container } = render(DialogHarness);

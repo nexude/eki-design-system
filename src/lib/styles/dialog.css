@@ -51,6 +51,24 @@
   max-height: calc(100dvh - 2 * var(--space-32));
 }
 
+/* The header and footer (#91; Drawer and CommandPalette keep the
+   overlay.css ones): Space/8 at the start, no gap, the title padded
+   Space/8 on each side, so it still starts 16 px in without a back button.
+   The dividers sit outside the boxes: the header's content is
+   Component/Height and the footer's 64 (Space/12, a 40 Button, Space/12),
+   each plus its divider */
+.eds-dialog .eds-overlay__header {
+  gap: 0;
+  min-height: calc(var(--component-height) + var(--component-stroke));
+  padding-inline: var(--space-8) var(--component-padding-x);
+}
+.eds-dialog .eds-overlay__title {
+  padding-inline: var(--space-8);
+}
+.eds-dialog .eds-overlay__footer {
+  padding-block: var(--space-12);
+}
+
 /* Alert Danger: the warning icon before the title */
 .eds-dialog__icon {
   display: inline-flex;

@@ -373,7 +373,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
 `Dialog`, `Drawer` and `CommandPalette` (2026-11-08) share one overlay standard, after Astryx. Menu and Toast are lighter overlays (Shadow M, no scrim).
 - **Surface:** `Surface/Raised` + 1 px `Border/Subtle` + **Shadow L**, sharp, on a **`Surface/ModalOverlay`** scrim (a dim, no blur).
-- **Header bar:** `Component/Height`, a bottom `Border/Subtle` divider, title `UI/M` SemiBold, close IconButton S.
+- **Header bar:** `Component/Height`, a bottom `Border/Subtle` divider, title `UI/M` SemiBold, close IconButton S. Dialog (2026-12-09): an optional back IconButton S before the title (`Show back` / `onback`), the header starts at `Space/8` with no gap and the title padded `Space/8` on each side, and its header and footer dividers sit outside the bars.
 - **Body:** a slot, `Space/24` padding.
 - **Footer bar:** 64 tall, a top divider. Optional start control, then the secondary and primary actions at the end. **Primary actions are Brand** (Danger in a destructive Alert).
 - **Width:** the only size axis.

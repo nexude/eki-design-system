@@ -24,6 +24,13 @@
   let outer = $state(false);
   let inner = $state(false);
   let withToast = $state(false);
+  // Two steps: the back button shows on the second
+  let steps = $state(false);
+  let step = $state(1);
+  const openSteps = () => {
+    step = 1;
+    steps = true;
+  };
 
   let last = $state('nothing yet');
   const closed = (what: string) => (reason: DialogCloseReason) => (last = `${what}: ${reason}`);
@@ -133,6 +140,7 @@
     <h2 class="eds-text-label-s-medium">Form, long content, inside a dialog</h2>
     <div class="row">
       <Button label="Rename a page" variant="secondary" tone="neutral" onclick={openRename} />
+      <Button label="Two steps" variant="secondary" tone="neutral" onclick={openSteps} />
       <Button
         label="Long content"
         variant="secondary"
@@ -173,6 +181,24 @@
       {#snippet footerStart()}
         <Checkbox label="Send a copy to me" bind:checked={copyToMe} />
       {/snippet}
+    </Dialog>
+
+    <Dialog
+      id="steps"
+      bind:open={steps}
+      title={step === 1 ? 'New project' : 'Pick a template'}
+      onback={step === 2 ? () => (step = 1) : undefined}
+      secondary={{ label: 'Cancel' }}
+      primary={step === 1
+        ? { label: 'Next', onclick: () => (step = 2) }
+        : { label: 'Create', onclick: () => ((steps = false), (last = 'Create project')) }}
+      onclose={closed('steps')}
+    >
+      <p>
+        {step === 1
+          ? 'Step 1 of 2. Next shows the back button.'
+          : 'Step 2 of 2. Back returns to step 1 without closing.'}
+      </p>
     </Dialog>
 
     <Dialog
