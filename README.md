@@ -88,7 +88,7 @@ It opens on hover after half a second and at once on keyboard focus; Escape clos
 
 ### Navigation
 
-`<SideNavigation label size>` with `header` and `footer` snippets holds `<SideNavigationSection legend icon collapsible bind:open action>` sections of `<SideNavigationItem label href onclick current icon value action disabled>` rows (a `start` snippet for an emoji), from `@nexude/eds`. Your app sets `current` on the row for the current page (it gets `aria-current="page"`). The sections scroll between the header and the footer; on phones, put the same navigation in a `Drawer` with `placement="start"`. Plain markup uses `@nexude/eds/side-navigation.css`.
+`<SideNavigation label size>` with `header` and `footer` snippets holds `<SideNavigationSection legend icon collapsible bind:open action>` sections of `<SideNavigationItem label href onclick current icon value action disabled>` rows (a `start` snippet for an emoji; other attributes and events, such as `oncontextmenu` or `data-*`, go to the row's link or button), from `@nexude/eds`. Your app sets `current` on the row for the current page (it gets `aria-current="page"`). The sections scroll between the header and the footer; on phones, put the same navigation in a `Drawer` with `placement="start"`. Plain markup uses `@nexude/eds/side-navigation.css`.
 
 ### Menus
 

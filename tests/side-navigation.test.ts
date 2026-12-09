@@ -89,4 +89,29 @@ describe('SideNavigation', () => {
     expect(screen.getByRole('navigation').dataset.size).toBe('l');
     expect(screen.getByRole('button', { name: 'New tab' }).dataset.size).toBe('m');
   });
+
+  it('other attributes and events go to the row, not the item or its action (#90)', async () => {
+    const user = userEvent.setup();
+    const oncontext = vi.fn();
+    const onkey = vi.fn();
+    const onrow = vi.fn();
+    render(Harness, { oncontext, onkey, onrow });
+
+    const drawer = screen.getByRole('link', { name: 'Drawer' });
+    expect(drawer.dataset.pageId).toBe('drawer');
+    expect(drawer.classList.contains('app-row')).toBe(true);
+    expect(drawer.classList.contains('eds-side-nav__row')).toBe(true);
+    expect(drawer.getAttribute('href')).toBe('/drawer');
+    await user.pointer({ keys: '[MouseRight]', target: drawer });
+    expect(oncontext).toHaveBeenCalledOnce();
+
+    const tab = screen.getByRole('button', { name: /^Weekly review/ });
+    tab.focus();
+    await user.keyboard('{Delete}');
+    expect(onkey).toHaveBeenCalledOnce();
+    expect(onkey.mock.calls[0][0].key).toBe('Delete');
+    // The row's own click handler still runs
+    await user.click(tab);
+    expect(onrow).toHaveBeenCalledOnce();
+  });
 });

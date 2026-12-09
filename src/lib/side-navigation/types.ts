@@ -1,5 +1,5 @@
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type { HTMLAnchorAttributes, HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
 import type { EdsIcon } from '../icon/types.js';
 
 /** Figma's Size: rows and legends on Component/Height (40 / 56) */
@@ -40,6 +40,14 @@ export type SideNavigationSectionProps = {
   children?: Snippet;
 } & Omit<HTMLAttributes<HTMLDivElement>, 'children'>;
 
+// Other attributes and events go through to the row's link or button
+// (#90): oncontextmenu for a page menu, onauxclick to close a tab, data-*
+type SideNavigationItemRest = Omit<
+  HTMLButtonAttributes,
+  'disabled' | 'type' | 'value' | 'onclick' | 'children'
+> &
+  Omit<HTMLAnchorAttributes, 'href' | 'type' | 'onclick' | 'children'>;
+
 export type SideNavigationItemProps = {
   /** Required: one line; a long label gets an ellipsis and a tooltip */
   label: string;
@@ -57,4 +65,4 @@ export type SideNavigationItemProps = {
   /** A second target after the row, e.g. Close */
   action?: SideNavigationAction;
   disabled?: boolean;
-};
+} & SideNavigationItemRest;

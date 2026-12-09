@@ -13,13 +13,17 @@
     open = $bindable(true),
     onrow = () => {},
     onaction = () => {},
-    onadd = () => {}
+    onadd = () => {},
+    oncontext = () => {},
+    onkey = () => {}
   }: {
     size?: SideNavigationSize;
     open?: boolean;
     onrow?: () => void;
     onaction?: () => void;
     onadd?: () => void;
+    oncontext?: (event: MouseEvent) => void;
+    onkey?: (event: KeyboardEvent) => void;
   } = $props();
 </script>
 
@@ -28,7 +32,13 @@
   {#snippet header()}<span>EDS</span>{/snippet}
   <SideNavigationSection legend="Overlays">
     <SideNavigationItem label="Dialog" href="/dialog" current />
-    <SideNavigationItem label="Drawer" href="/drawer" />
+    <SideNavigationItem
+      label="Drawer"
+      href="/drawer"
+      oncontextmenu={oncontext}
+      data-page-id="drawer"
+      class="app-row"
+    />
     <SideNavigationItem label="Locked" href="/locked" disabled />
   </SideNavigationSection>
   <SideNavigationSection
@@ -40,6 +50,7 @@
     <SideNavigationItem
       label="Weekly review"
       onclick={onrow}
+      onkeydown={onkey}
       value={3}
       action={{ label: 'Close Weekly review', icon: x, onclick: onaction }}
     />
