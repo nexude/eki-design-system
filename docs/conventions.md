@@ -350,6 +350,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Size:** M / L. Padding `Space/16` / `Space/24`; gaps `Space/12` / `Space/16`. Accordion headers are 40 / 56 px (padding 16 / 24 at the start, gap 12).
 - **Interaction:**
   - **Clickable card:** state layer + `Border/Strong` on hover / pressed; outset `Focus`. The only nested control allowed is the overflow menu (no footer).
+  - **Clickable card arrow:** `Graphic/Secondary` (it isn't a control); on by default (`Show arrow` / `hasArrow`); turn it off when the end holds a menu or other content. Its icon swaps (`Arrow icon` / `arrowIcon`, default `arrow-right`), e.g. `external-link` on a card that opens another site. A card that opens a new tab says so to screen readers (`isExternal`); the icon alone doesn't.
   - **Selectable card:** an always-visible RadioButton (or Checkbox); Selected adds an inset `Border/Contrast` ring on `Component/Stroke-Selected`.
   - **Accordion header:** the whole header is the toggle.
 - **Accordion styles:** **Flush** = rows with `Border/Subtle` rails. **Contained** = each item a Raised card, `Space/8` apart. Slot items keep their own Style / Size. A disabled Flush item keeps its `Border/Subtle` rail (the rail is the boundary with the next item); a disabled Contained item's own border is `Border/Disabled` (2026-12-01).

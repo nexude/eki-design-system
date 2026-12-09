@@ -126,6 +126,34 @@ test('behaviour: the whole card selects; the menu is its own target', async ({ p
   await expect(page.locator('#state')).toContainText('Plan basic');
 });
 
+test('the arrow: off leaves the menu at the end; a swapped icon takes its spot (#76, #66)', async ({
+  page
+}) => {
+  const plain = page.locator('#no-arrow');
+  await expect(plain.locator('.eds-card__arrow')).toHaveCount(0);
+  const header = await plain.locator('.eds-card__header').boundingBox();
+  const menu = await plain.locator('.eds-card__menu').boundingBox();
+  expect(Math.round(menu!.x + menu!.width)).toBe(Math.round(header!.x + header!.width));
+
+  const external = page.locator('#external');
+  const arrow = external.locator('.eds-card__arrow svg');
+  await expect(arrow).toHaveCSS('width', '24px');
+  await expect(external.locator('.eds-card__arrow')).toHaveCSS(
+    'color',
+    await page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--color-graphic-secondary)';
+      document.body.append(probe);
+      const c = getComputedStyle(probe).color;
+      probe.remove();
+      return c;
+    })
+  );
+  const link = external.getByRole('link', { name: 'Opens another site' });
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+});
+
 test('screenshot', async ({ page }) => {
   await page.mouse.move(0, 0);
   await expect(page.locator('.stage')).toHaveScreenshot('card-demo.png');

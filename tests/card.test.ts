@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import Card from '$lib/card/Card.svelte';
 import Panel from '$lib/panel/Panel.svelte';
 import bell from '$lib/icons/bell.js';
+import externalLink from '$lib/icons/external-link.js';
 
 const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
 const root = (c: HTMLElement, cls = 'eds-card') => c.querySelector(`.${cls}`) as HTMLElement;
@@ -41,6 +42,42 @@ describe('Card', () => {
     expect(described(link)).toBe('Read');
     expect(root(container).dataset.interaction).toBe('clickable');
     expect(container.querySelector('.eds-card__arrow svg')).toBeTruthy();
+  });
+
+  it('hasArrow={false} drops the arrow; arrowIcon swaps it (#76)', () => {
+    const off = render(Card, { title: 'Board', href: '/b', hasArrow: false });
+    expect(off.container.querySelector('.eds-card__arrow')).toBeNull();
+    expect(root(off.container).dataset.interaction).toBe('clickable');
+    off.unmount();
+    const { container } = render(Card, { title: 'Docs', href: '/d', arrowIcon: externalLink });
+    const svg = container.querySelector('.eds-card__arrow svg')!;
+    expect(svg.innerHTML).toContain('M10 14L20 4');
+  });
+
+  it('isExternal: a new-tab link that says so to screen readers (#66)', () => {
+    render(Card, { title: 'Run', description: '6.9 km', href: 'https://x.test', isExternal: true });
+    const link = screen.getByRole('link', { name: 'Run' });
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+    const hints = link
+      .getAttribute('aria-describedby')!
+      .split(' ')
+      .map((id) => document.getElementById(id)?.textContent);
+    expect(hints).toEqual(['6.9 km', 'Opens in a new tab']);
+  });
+
+  it('isExternal: externalLabel names the hint; ignored without href', () => {
+    const { unmount } = render(Card, {
+      title: 'Run',
+      href: 'https://x.test',
+      isExternal: true,
+      externalLabel: 'Avautuu uuteen välilehteen'
+    });
+    expect(described(screen.getByRole('link'))).toBe('Avautuu uuteen välilehteen');
+    unmount();
+    const { container } = render(Card, { title: 'Count', onclick: () => {}, isExternal: true });
+    expect(screen.getByRole('button', { name: 'Count' }).hasAttribute('target')).toBe(false);
+    expect(container.querySelector('.eds-card__hint')).toBeNull();
   });
 
   it('onclick: the title is a button; the menu is a separate target (C5, C7)', async () => {

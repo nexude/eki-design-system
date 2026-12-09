@@ -136,8 +136,22 @@
   flex: none;
   color: var(--color-graphic-primary);
 }
+/* The arrow only says where the card goes; it isn't a control, so it's
+   secondary (Eki, 2026-12-09) */
+.eds-card__arrow {
+  color: var(--color-graphic-secondary);
+}
 .eds-card__indicator > .eds-checkbox__box {
   margin: 0;
+}
+/* isExternal: the new-tab hint, for screen readers only (#66) */
+.eds-card__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Body (C4): its parts get the Content gap, so they need no wrapper */

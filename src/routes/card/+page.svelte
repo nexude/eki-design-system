@@ -8,6 +8,7 @@
   import Icon from '$lib/icon/Icon.svelte';
   import type { CardSurface, ContainerSize } from '$lib/card/types';
   import dotsVertical from '$lib/icons/dots-vertical.js';
+  import externalLink from '$lib/icons/external-link.js';
   import layoutDashboard from '$lib/icons/layout-dashboard.js';
   import photo from '$lib/icons/photo.js';
   import DemoStage from '../DemoStage.svelte';
@@ -135,6 +136,19 @@
       <Card id="emoji" title="Workbench" surface="outline" href="#workbench">
         {#snippet start()}<span aria-hidden="true">🪚</span>{/snippet}
         <p>An emoji in the start spot</p>
+      </Card>
+      <Card id="no-arrow" title="No arrow" href="#no-arrow" hasArrow={false} {menu}>
+        <p>A link card with the arrow off: the menu holds the end</p>
+      </Card>
+      <Card
+        id="external"
+        title="Opens another site"
+        description="example.com"
+        href="https://example.com"
+        isExternal
+        arrowIcon={externalLink}
+      >
+        <p>A new tab, with the external-link icon in the arrow spot</p>
       </Card>
     </div>
     <p class="eds-text-ui-s-regular secondary" id="state">
