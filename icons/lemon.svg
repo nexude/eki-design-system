@@ -1,7 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-<path d="M17.536 3.39307C21.441 7.29907 21.441 13.6301 17.536 17.5361C13.63 21.4411 7.299 21.4411 3.393 17.5361L17.536 3.39307Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M5.868 15.0599C7.08693 16.279 8.74021 16.9639 10.4641 16.964C12.1881 16.9641 13.8414 16.2794 15.0605 15.0604C16.2796 13.8415 16.9645 12.1882 16.9646 10.4643C16.9647 8.74035 16.2799 7.08699 15.061 5.86792" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M10.464 10.4641L15.061 15.0611" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M10.464 10.4641V16.8281" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M10.464 10.4641H16.828" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M5.868 15.0601C7.08693 16.2791 8.74022 16.9641 10.4641 16.9641C12.1881 16.9642 13.8414 16.2795 15.0605 15.0606C16.2796 13.8416 16.9645 12.1883 16.9646 10.4644C16.9647 8.74049 16.2799 7.08713 15.061 5.86807M10.464 10.4641L15.061 15.0611M10.464 10.4641V16.8281M10.464 10.4641H16.828M17.536 3.39307C21.441 7.29907 21.441 13.6301 17.536 17.5361C13.63 21.4411 7.299 21.4411 3.393 17.5361L17.536 3.39307Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </svg>

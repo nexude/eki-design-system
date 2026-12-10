@@ -1,11 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-<path d="M7 16.5L2 13.5L7 10.5L12 13.5V19L7 22V16.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M2 13.5V19L7 22" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M7 16.5449L12 13.5149" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M17 16.5L12 13.5L17 10.5L22 13.5V19L17 22V16.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M12 19L17 22" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M17 16.5L22 13.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M12 13.5V8L7 5L12 2L17 5V10.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M7 5.03003V10.485" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M12 8L17 5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M2 13.5V19L7 22M7 16.545L12 13.515M12 19L17 22M17 16.5L22 13.5M12 13.5V8L7 5L12 2L17 5V10.5M7 5.03V10.485M12 8L17 5M7 16.5L2 13.5L7 10.5L12 13.5V19L7 22V16.5ZM17 16.5L12 13.5L17 10.5L22 13.5V19L17 22V16.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </svg>
