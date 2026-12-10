@@ -1,5 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-<path d="M12 18V12M12 8V3L19 7L13.93 9.897" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M9 17.6699C8.38 18.0299 8 18.4899 8 18.9999C8 20.0999 9.8 20.9999 12 20.9999C14.2 20.9999 16 20.0999 16 18.9999C16 18.4999 15.62 18.0299 15 17.6699" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M3 3L21 21" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M12 18V12M12 8V3L19 7L13.93 9.897M9 17.67C8.38 18.03 8 18.49 8 19C8 20.1 9.8 21 12 21C14.2 21 16 20.1 16 19C16 18.5 15.62 18.03 15 17.67M3 3L21 21" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </svg>

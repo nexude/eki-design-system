@@ -2,7 +2,7 @@
 <g clip-path="url(#eds-icon-placeholder-clip0_2_297)">
 <circle cx="12" cy="12" r="9.5" stroke="currentColor"/>
 <rect x="0.5" y="0.5" width="23" height="23" stroke="currentColor"/>
-<path d="M0 0L12 12M12 12L24 24M12 12L24 0M12 12L0 24" stroke="currentColor"/>
+<path d="M0 0L24 24M24 0L0 24" stroke="currentColor"/>
 </g>
 <defs>
 <clipPath id="eds-icon-placeholder-clip0_2_297">

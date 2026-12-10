@@ -1,11 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-<path d="M19.5 7.00002C18.6762 5.767 17.5604 4.75666 16.252 4.05882C14.9435 3.36098 13.4829 2.99727 12 3.00002C10.5196 2.99911 9.06197 3.36374 7.7564 4.06154C6.45083 4.75933 5.33775 5.76869 4.51599 7.00002" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M11.5 3C10.7206 4.2486 10.1068 5.5932 9.67401 7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M12.5 3C13.2801 4.2485 13.8945 5.5931 14.328 7" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M19.5 17C18.6762 18.233 17.5604 19.2434 16.252 19.9412C14.9435 20.639 13.4829 21.0027 12 21C10.5196 21.0009 9.06197 20.6363 7.7564 19.9385C6.45083 19.2407 5.33775 18.2313 4.51599 17" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M11.5 21C10.7206 19.7514 10.1068 18.4068 9.67401 17" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M12.5 21C13.2801 19.7515 13.8945 18.4069 14.328 17" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M2 10L3 14L4.5 10L6 14L7 10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M17 10L18 14L19.5 10L21 14L22 10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M9.5 10L10.5 14L12 10L13.5 14L14.5 10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M19.5 7.00002C18.6762 5.767 17.5604 4.75666 16.252 4.05882C14.9435 3.36098 13.4829 2.99727 12 3.00002C10.5197 2.99911 9.06198 3.36374 7.75641 4.06154C6.45083 4.75933 5.33776 5.76869 4.516 7.00002M11.5 3.00002C10.7206 4.24862 10.1068 5.59321 9.674 7.00002M12.5 3.00002C13.2801 4.24852 13.8945 5.59311 14.328 7.00002M19.5 17C18.6762 18.233 17.5604 19.2434 16.252 19.9412C14.9435 20.639 13.4829 21.0028 12 21C10.5197 21.0009 9.06198 20.6363 7.75641 19.9385C6.45083 19.2407 5.33776 18.2313 4.516 17M11.5 21C10.7206 19.7514 10.1068 18.4068 9.674 17M12.5 21C13.2801 19.7515 13.8945 18.4069 14.328 17M2 10L3 14L4.5 10L6 14L7 10M17 10L18 14L19.5 10L21 14L22 10M9.5 10L10.5 14L12 10L13.5 14L14.5 10" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </svg>

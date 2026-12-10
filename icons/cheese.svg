@@ -1,7 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-<path d="M4.51902 20.008L21 20V16.5C20.4696 16.5 19.9609 16.2893 19.5858 15.9142C19.2107 15.5391 19 15.0304 19 14.5C19 13.9696 19.2107 13.4609 19.5858 13.0858C19.9609 12.7107 20.4696 12.5 21 12.5V9H4.27802" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M21 9.00006L11.615 4.00806C9.103 4.12806 6.857 5.42806 5.288 7.43306C3.865 9.25306 3 11.6541 3 14.2871C3 16.4041 3.56 18.3721 4.519 20.0081" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M15 13V13.01" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M8 13V13.01" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
-<path d="M11 16V16.01" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M4.519 20.0081L21 20.0001V16.5001C20.4696 16.5001 19.9609 16.2893 19.5858 15.9143C19.2107 15.5392 19 15.0305 19 14.5001C19 13.9696 19.2107 13.4609 19.5858 13.0858C19.9609 12.7108 20.4696 12.5001 21 12.5001V9.00006H4.278M21 9.00006L11.615 4.00806C9.103 4.12806 6.857 5.42806 5.288 7.43306C3.865 9.25306 3 11.6541 3 14.2871C3 16.4041 3.56 18.3721 4.519 20.0081M15 13.0001V13.0101M8 13.0001V13.0101M11 16.0001V16.0101" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
 </svg>
