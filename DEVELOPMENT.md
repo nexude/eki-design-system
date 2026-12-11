@@ -56,6 +56,12 @@ Each component's props and defaults are in its `types.ts` (with doc comments); t
 1. `npm run icons:export` exports every icon from EDS Icons through the Figma REST API into `icons/*.svg`, normalised (needs `FIGMA_TOKEN`, a personal access token, set on your machine only, never in CI) and `FIGMA_ICONS_FILE` (the EDS Icons file key, also a user environment variable, kept out of this public repo).
 2. The PR diff shows every added, changed and removed drawing. The JS modules are generated from `icons/` before `dev`, `check`, `test` and `package`.
 
+## Updating component status from Figma
+
+1. The agent runs [`scripts/figma/export-components.js`](scripts/figma/export-components.js) in EDS Components through the Figma MCP. It only reads. The result goes to `docs/.figma-components.json`, which is gitignored.
+2. `npm run components:status` writes [`docs/component-status.md`](docs/component-status.md): every public component, its status (the first line of its Figma description) and whether the package exports it. Components without a valid `Status:` line are listed first and printed as a warning.
+3. The PR diff shows what changed. Never edit the generated file by hand: change the status in Figma and re-export.
+
 ## Releasing
 
 Releases publish from GitHub Actions ([`publish.yml`](.github/workflows/publish.yml)), not from a laptop. npm trusted publishing means no npm token is stored anywhere, and each release carries provenance pointing at its commit.

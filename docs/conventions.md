@@ -472,7 +472,7 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 | **Stable** | Passed the readiness check, and it's safe to build code from it. |
 | **Deprecated** | Being removed. It names its replacement. |
 
-The first line of every component description is `Status: <status>`. That line is the only place a component's status is kept: doc frames carry no status label.
+The first line of every component description is `Status: <status>`. That line is the only place a component's status is kept: doc frames carry no status label. The list of every component and its status is generated from those lines: [`component-status.md`](component-status.md).
 
 **Readiness check (Beta → Stable):**
 - [ ] **API:** names follow this page, no dead properties, no default names.

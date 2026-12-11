@@ -20,6 +20,7 @@
     "prepublishOnly": "npm run package",
     "tokens": "node scripts/tokens/to-tokens.mjs && node scripts/tokens/build-css.mjs",
     "tokens:css": "node scripts/tokens/build-css.mjs",
+    "components:status": "node scripts/components/status.mjs",
     "icons:export": "node scripts/icons/export.mjs",
     "icons:build": "node scripts/icons/build.mjs",
     "precheck": "npm run icons:build",
