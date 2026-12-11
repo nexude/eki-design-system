@@ -62,7 +62,7 @@ This page is the contract between Figma and code. A component that follows it ca
 
 - **BrandTeal is for interactive things:** clickable or current (buttons, links). **Selection is neutral:** selected tags, checkboxes, radios and switches use `Border/Contrast` / `Surface/Inverse`, not brand. Status, info, decoration and structure use NeutralTeal or status tokens. Flag a non-interactive use of Brand rather than copying it.
 - **Status vocabulary:** Info, Success, Warning, Danger. Neutral and Brand are tones, not statuses.
-- **Info has no tokens of its own:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text).
+- **Info has no tokens of its own:** it's neutral. `Surface/Raised` (fill), `Border/Input` (edge), `Graphic/Secondary` (icon and accent), `Text/Primary` (text).
 - **Status is never colour alone.** Info, Success, Warning and Danger always come with an icon. In Figma the status icon layer is unlinked from the icon properties, so it can't be hidden or swapped.
 - **Status tags** (Tag, `Status` ≠ None): `Surface/{Status}Subtle` fill, `Text/{Status}` label, `Graphic/{Status}` icon.
 - **Bind every colour to the Foundations Color collection.** Never to primitives, never raw.
@@ -332,13 +332,14 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 
 `Notification` (converted in place, keys kept), 2026-11-08. **One component in Figma and in code** (`Notification` with `type`; toasts through `Toaster` + `toast()`, 2026-11-17):
 - **Axes:** `Type` Inline / Banner / Toast × `Status` Info / Success / Warning / Danger × `Size` M / L. Subtle only; **Strong** (solid status fills) is v2 and needs on-status text tokens first (white on `Surface/Warning` is 1.95:1).
-- **Anatomy:** a filled status icon (`Graphic/{Status}`) › `Title` (`UI/S` / `M` SemiBold, `Show title`) + `Text` (`UI/S` / `M`, wraps); the first line is centred on the icon › `Action` (an exposed Button Tertiary, `Show action`) › `Dismiss` (IconButton Tertiary, `Show dismiss`).
-- **Surface:** `Surface/{Status}Subtle` with a 1 px `Border/{Status}` edge on `Component/Stroke`:
+- **Anatomy:** a filled status icon (`Graphic/{Status}`) › `Title` (`UI/S` / `M` SemiBold, `Show title`) + `Text` (`UI/S` / `M`, wraps); the first line is centred on the icon › `Action` (an exposed Button Tertiary Neutral S, `Show action`) › `Dismiss` (IconButton Tertiary Neutral S, `Show dismiss`). The action and dismiss buttons are S at both sizes.
+- **Spacing:** padding `Space/8` × `Component/Padding-X` at M, `Space/12` all round at L. No gap between the parts: the text block carries its own start and end padding (`Component/Padding-X` at M, `Space/12` at L), so the end keeps its space when there's no action or dismiss, and the action and dismiss sit side by side.
+- **Surface:** `Surface/{Status}Subtle` with a `Border/{Status}` edge on `Component/Stroke`, drawn **outside** the box (it takes no space from the layout; code draws it on a `::before`):
   - Inline: start edge.
   - Banner: bottom edge.
   - Toast: top edge + Shadow M.
 
-  Info uses the Brand tokens.
+  Info is neutral (§3): `Surface/Raised`, a `Border/Input` edge and a `Graphic/Secondary` icon.
 - **Field status message:** Inline with `Show title` and `Show dismiss` off, at the field's size.
 - **Banners:** usually not dismissible.
 - **Toasts:**

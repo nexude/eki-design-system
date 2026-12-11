@@ -8,22 +8,27 @@
        </div>
        <!-- optional: an action Button and a dismiss IconButton, Tertiary Neutral S -->
      </div>
-   Anatomy and statuses: Conventions §6f. Inline has its edge at the start,
+   Anatomy, spacing and statuses: Conventions §6f. Inline has its edge at the start,
    Banner at the bottom, Toast at the top plus Shadow M. */
 
 .eds-notification {
-  --eds-notification-fill: var(--color-surface-brand-subtle);
-  --eds-notification-edge: var(--color-border-brand);
-  --eds-notification-graphic: var(--color-graphic-brand);
+  /* Info is neutral (Raised, an Input edge, a Secondary icon); the other
+     statuses use their Subtle fill, edge and graphic */
+  --eds-notification-fill: var(--color-surface-raised);
+  --eds-notification-edge: var(--color-border-input);
+  --eds-notification-graphic: var(--color-graphic-secondary);
   --eds-notification-padding-y: var(--space-8);
+  --eds-notification-padding-x: var(--component-padding-x);
+  /* The content block carries the space on both sides of the text, so the
+     end keeps it when there's no action or dismiss button */
+  --eds-notification-content-padding-x: var(--component-padding-x);
   --eds-notification-text-size: var(--text-size-body-s);
 
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;
-  gap: var(--component-gap);
-  padding: var(--eds-notification-padding-y) var(--component-padding-x);
-  border: 0 solid var(--eds-notification-edge);
+  padding: var(--eds-notification-padding-y) var(--eds-notification-padding-x);
   border-radius: var(--component-radius);
   background: var(--eds-notification-fill);
   color: var(--color-text-primary);
@@ -34,6 +39,8 @@
 }
 .eds-notification[data-size='l'] {
   --eds-notification-padding-y: var(--space-12);
+  --eds-notification-padding-x: var(--space-12);
+  --eds-notification-content-padding-x: var(--space-12);
   --eds-notification-text-size: var(--text-size-body-m);
 }
 .eds-notification[data-status='success'] {
@@ -52,15 +59,35 @@
   --eds-notification-graphic: var(--color-graphic-danger);
 }
 
-/* One edge per type, on Component/Stroke */
-.eds-notification[data-type='inline'] {
+/* One edge per type, on Component/Stroke, outside the box like Figma's
+   outside stroke: it takes no space from the layout. A border (not a
+   background or shadow) so it stays visible in forced colours. */
+.eds-notification::before {
+  content: '';
+  position: absolute;
+  box-sizing: content-box;
+  border: 0 solid var(--eds-notification-edge);
+  pointer-events: none;
+}
+.eds-notification[data-type='inline']::before {
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--component-stroke));
+  width: 0;
   border-inline-start-width: var(--component-stroke);
 }
-.eds-notification[data-type='banner'] {
+.eds-notification[data-type='banner']::before {
+  inset-inline: 0;
+  bottom: calc(-1 * var(--component-stroke));
+  height: 0;
   border-bottom-width: var(--component-stroke);
 }
-.eds-notification[data-type='toast'] {
+.eds-notification[data-type='toast']::before {
+  inset-inline: 0;
+  top: calc(-1 * var(--component-stroke));
+  height: 0;
   border-top-width: var(--component-stroke);
+}
+.eds-notification[data-type='toast'] {
   box-shadow: var(--shadow-m);
 }
 
@@ -77,6 +104,7 @@
   gap: var(--space-4);
   min-width: 0;
   padding-top: max(0px, calc((var(--icon-size) - 1.2em) / 2));
+  padding-inline: var(--eds-notification-content-padding-x);
   overflow-wrap: anywhere;
 }
 .eds-notification__title {
