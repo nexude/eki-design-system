@@ -4,15 +4,16 @@ The code repo for EDS: the `@nexude/eds` package, its demo app, and the design s
 
 ## Where things live
 
-| What                                           | Home                                                                                                                   |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Design (values, variables, components, icons)  | The Figma libraries. File keys, the skill draft and its library rules: `CLAUDE.local.md` (local only)                  |
-| Rules (naming, props, states, sizing)          | `docs/conventions.md`                                                                                                  |
-| Plans: decisions, steps and logs               | `docs/plans/`, one plan per piece of work, local only (gitignored); finished handovers in `docs/plans/archive/`        |
-| Commands, releasing, updating tokens and icons | `DEVELOPMENT.md` (`README.md` is the package's consumer README: it ships to npm, so no internal links, setup or names) |
-| Token values in code                           | `tokens/*.json`, generated from Figma; shown at `/tokens` in the demo                                                  |
-| Icons in code                                  | `icons/*.svg`, exported from Figma; shown at `/icons`                                                                  |
-| Planned work                                   | Issues on `nexude/eki-design-system` (no project board)                                                                |
+| What                                                         | Home                                                                                                                   |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Design (values, variables, components, icons)                | The Figma libraries. File keys, the skill draft and its library rules: `CLAUDE.local.md` (local only)                  |
+| Rules (naming, props, states, sizing)                        | `docs/conventions.md`                                                                                                  |
+| Figma Plugin API pitfalls (how to edit the libraries safely) | `docs/figma-pitfalls.md`                                                                                               |
+| Plans: decisions, steps and logs                             | `docs/plans/`, one plan per piece of work, local only (gitignored); finished handovers in `docs/plans/archive/`        |
+| Commands, releasing, updating tokens and icons               | `DEVELOPMENT.md` (`README.md` is the package's consumer README: it ships to npm, so no internal links, setup or names) |
+| Token values in code                                         | `tokens/*.json`, generated from Figma; shown at `/tokens` in the demo                                                  |
+| Icons in code                                                | `icons/*.svg`, exported from Figma; shown at `/icons`                                                                  |
+| Planned work                                                 | Issues on `nexude/eki-design-system` (no project board)                                                                |
 
 ## One home per fact
 
