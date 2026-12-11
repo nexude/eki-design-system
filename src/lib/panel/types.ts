@@ -36,14 +36,13 @@ export type PanelProps = {
   action?: PanelAction;
   /** The menu spot: put an overflow menu here (C7) */
   menu?: Snippet;
-  /** Buttons at the panel's size, inside the padded content under the body */
-  footer?: Snippet;
   /**
-   * A footer bar divided from the content like the header (#75): full width,
-   * Component/Height, the header's divider above it. For actions that stay
-   * put under a scrolling body. Use S controls in an M panel, M in L
+   * The footer: a bar after the content, divided from it like the header
+   * (#75): full width, Component/Height, the header's divider above it. Its
+   * actions stay put while the content scrolls. Use S controls in an M
+   * panel, M in L
    */
-  footerBar?: Snippet;
+  footer?: Snippet;
   /** The Body */
   children?: Snippet;
 } & Omit<HTMLAttributes<HTMLElement>, 'title' | 'children'>;

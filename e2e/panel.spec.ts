@@ -76,7 +76,7 @@ test('folding keeps the body mounted; the chevron turns (C11)', async ({ page })
   await expect(page.locator('#state')).toContainText('added 1');
 });
 
-test('footer bar: Component/Height, the header divider above it, after the content (#75)', async ({
+test('footer: Component/Height, the header divider above it, after the content (#75)', async ({
   page
 }) => {
   for (const [surface, divider] of [
@@ -88,7 +88,7 @@ test('footer bar: Component/Height, the header divider above it, after the conte
       ['l', 58, '2px']
     ] as const) {
       const panel = page.locator(`#bar-${surface}-${size}`);
-      const bar = panel.locator('.eds-panel__footer-bar');
+      const bar = panel.locator('.eds-panel__footer');
       expect(await height(bar)).toBe(h);
       expect(await style(bar, 'border-top-width')).toBe(stroke);
       expect(await style(bar, 'border-top-color')).toBe(await token(page, divider, 'color'));
@@ -99,18 +99,18 @@ test('footer bar: Component/Height, the header divider above it, after the conte
   }
 });
 
-test('footer bar stays put while the body scrolls; folded, it hides (#75)', async ({ page }) => {
+test('the footer stays put while the body scrolls; folded, it hides (#75)', async ({ page }) => {
   const panel = page.locator('#bar-outline-m');
   const list = panel.locator('.eds-panel__content');
   expect(await list.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
   const p = (await panel.boundingBox())!;
-  const bar = (await panel.locator('.eds-panel__footer-bar').boundingBox())!;
+  const bar = (await panel.locator('.eds-panel__footer').boundingBox())!;
   // The bar ends at the panel's inner bottom edge (1 px border)
   expect(Math.round(p.y + p.height - (bar.y + bar.height))).toBe(1);
   await list.evaluate((e) => (e.scrollTop = e.scrollHeight));
-  const after = (await panel.locator('.eds-panel__footer-bar').boundingBox())!;
+  const after = (await panel.locator('.eds-panel__footer').boundingBox())!;
   expect(after.y).toBe(bar.y);
-  await expect(page.locator('#bar-folded .eds-panel__footer-bar')).toBeHidden();
+  await expect(page.locator('#bar-folded .eds-panel__footer')).toBeHidden();
 });
 
 test('the content scrolls with the EDS scrollbar at the panel edge, in the end padding', async ({
