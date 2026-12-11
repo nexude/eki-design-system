@@ -10,6 +10,7 @@
        <div class="eds-panel__content">
          <div class="eds-panel__body">…</div>
        </div>
+       <!-- optional: <div class="eds-panel__footer-bar">buttons</div> -->
      </section>
    The header's controls are S in M panels and M in L (data-size on start
    and end). Anatomy: the Panel page's Usage frame in Figma. */
@@ -21,6 +22,8 @@
   --eds-panel-fill: transparent;
   --eds-panel-padding: var(--space-16);
   --eds-panel-gap: var(--space-12);
+  /* The scrollbar's width at this size: S (8) in M panels, M (16) in L */
+  --eds-panel-scrollbar: var(--space-8);
   --eds-panel-title-size: var(--text-size-body-m);
   --eds-panel-text-size: var(--text-size-body-s);
   /* Resolved here, at the panel's size, not the header controls' size */
@@ -41,6 +44,7 @@
 .eds-panel[data-size='l'] {
   --eds-panel-padding: var(--space-24);
   --eds-panel-gap: var(--space-16);
+  --eds-panel-scrollbar: var(--space-16);
   --eds-panel-title-size: var(--text-size-body-l);
   --eds-panel-text-size: var(--text-size-body-m);
 }
@@ -106,10 +110,24 @@
 
 .eds-panel__content {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: var(--eds-panel-gap);
   min-width: 0;
+  /* In a panel of fixed height the content shrinks and scrolls, while the
+     header and the footer bar stay put */
+  min-height: 0;
   padding: var(--eds-panel-padding);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Where EDS draws the scrollbar (room always kept), it sits at the panel's
+   edge, in the end padding: the end padding gives up the scrollbar's width,
+   so the content keeps its place whether it scrolls or not */
+@media (hover: hover) and (forced-colors: none) {
+  .eds-panel__content.eds-scroll {
+    padding-inline-end: calc(var(--eds-panel-padding) - var(--eds-panel-scrollbar));
+  }
 }
 .eds-panel__content[hidden] {
   display: none;
@@ -125,4 +143,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-8);
+}
+
+/* Footer bar (#75): mirrors the header. Component/Height, 8 px in, and the
+   header's divider above it, outside that height (content-box) */
+.eds-panel__footer-bar {
+  box-sizing: content-box;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--component-height);
+  padding-inline: var(--space-8);
+  border-top: var(--component-stroke) solid var(--eds-panel-divider);
+}
+.eds-panel__footer-bar[hidden] {
+  display: none;
 }

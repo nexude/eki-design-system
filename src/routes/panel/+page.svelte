@@ -65,6 +65,42 @@
     </section>
   {/each}
 
+  <section id="footer-bar">
+    <h2 class="eds-text-label-s-medium">Footer bar</h2>
+    <p class="eds-text-ui-s-regular secondary">
+      <code>footerBar</code>: a bar divided from the body like the header, for actions that stay put
+      while the body scrolls (these panels are 280 px tall).
+    </p>
+    <div class="grid">
+      {#each surfaces as surface (surface)}
+        {#each sizes as size (size)}
+          <Panel id="bar-{surface}-{size}" class="fixed" {size} {surface} title="To do" {menu}>
+            <ul class="list">
+              {#each Array.from({ length: 12 }, (_, i) => i + 1) as n (n)}
+                <li>Item {n}</li>
+              {/each}
+            </ul>
+            {#snippet footerBar()}
+              <Button
+                label="Add item"
+                startIcon={plus}
+                variant="tertiary"
+                tone="neutral"
+                size={size === 'l' ? 'm' : 's'}
+              />
+            {/snippet}
+          </Panel>
+        {/each}
+      {/each}
+      <Panel id="bar-folded" title="Folded with a bar" collapsible open={false}>
+        <p>{body}</p>
+        {#snippet footerBar()}
+          <Button label="Add item" variant="tertiary" tone="neutral" size="s" />
+        {/snippet}
+      </Panel>
+    </div>
+  </section>
+
   <section>
     <h2 class="eds-text-label-s-medium">Behaviour</h2>
     <div class="grid">
@@ -106,5 +142,15 @@
   }
   .secondary {
     color: var(--color-text-secondary);
+  }
+  /* The app's side of a scrolling body: only a fixed height; the panel's
+     content scrolls, with the EDS scrollbar at its edge */
+  .grid :global(.fixed) {
+    height: 280px;
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 </style>

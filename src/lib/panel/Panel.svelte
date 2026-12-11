@@ -4,6 +4,8 @@
   // (Accordion), then Tag, Action and menu, a divider and the Body. The
   // look lives in panel.css (D1).
   import '../styles/panel.css';
+  import '../styles/scrollbar.css';
+  import { scrollbar } from '../scrollbar/scrollbar.js';
   import Button from '../button/Button.svelte';
   import IconButton from '../button/IconButton.svelte';
   import Tag from '../tag/Tag.svelte';
@@ -24,6 +26,7 @@
     action,
     menu,
     footer,
+    footerBar,
     children,
     class: className = '',
     ...rest
@@ -90,8 +93,19 @@
     {/if}
   </div>
   <!-- Folded: hidden, but mounted, so what's inside keeps its state (C11) -->
-  <div class="eds-panel__content" id={contentId} hidden={!isOpen}>
+  <!-- In a panel of fixed height the content scrolls, with the EDS scrollbar
+       at the panel's edge: S in M panels, M in L -->
+  <div
+    class="eds-panel__content eds-scroll"
+    id={contentId}
+    hidden={!isOpen}
+    data-scroll-width={size === 'l' ? undefined : 's'}
+    use:scrollbar
+  >
     {#if children}<div class="eds-panel__body">{@render children()}</div>{/if}
     {#if footer}<div class="eds-panel__footer">{@render footer()}</div>{/if}
   </div>
+  {#if footerBar}
+    <div class="eds-panel__footer-bar" hidden={!isOpen}>{@render footerBar()}</div>
+  {/if}
 </section>
