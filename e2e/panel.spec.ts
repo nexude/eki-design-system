@@ -76,6 +76,65 @@ test('folding keeps the body mounted; the chevron turns (C11)', async ({ page })
   await expect(page.locator('#state')).toContainText('added 1');
 });
 
+test('footer bar: Component/Height, the header divider above it, after the content (#75)', async ({
+  page
+}) => {
+  for (const [surface, divider] of [
+    ['outline', 'color-border-subtle'],
+    ['muted', 'color-surface-background']
+  ] as const) {
+    for (const [size, h, stroke] of [
+      ['m', 41, '1px'],
+      ['l', 58, '2px']
+    ] as const) {
+      const panel = page.locator(`#bar-${surface}-${size}`);
+      const bar = panel.locator('.eds-panel__footer-bar');
+      expect(await height(bar)).toBe(h);
+      expect(await style(bar, 'border-top-width')).toBe(stroke);
+      expect(await style(bar, 'border-top-color')).toBe(await token(page, divider, 'color'));
+      expect(await style(bar, 'padding-left')).toBe('8px');
+      // The same height as the header
+      expect(await height(bar)).toBe(await height(panel.locator('.eds-panel__header')));
+    }
+  }
+});
+
+test('footer bar stays put while the body scrolls; folded, it hides (#75)', async ({ page }) => {
+  const panel = page.locator('#bar-outline-m');
+  const list = panel.locator('.eds-panel__content');
+  expect(await list.evaluate((e) => e.scrollHeight > e.clientHeight)).toBe(true);
+  const p = (await panel.boundingBox())!;
+  const bar = (await panel.locator('.eds-panel__footer-bar').boundingBox())!;
+  // The bar ends at the panel's inner bottom edge (1 px border)
+  expect(Math.round(p.y + p.height - (bar.y + bar.height))).toBe(1);
+  await list.evaluate((e) => (e.scrollTop = e.scrollHeight));
+  const after = (await panel.locator('.eds-panel__footer-bar').boundingBox())!;
+  expect(after.y).toBe(bar.y);
+  await expect(page.locator('#bar-folded .eds-panel__footer-bar')).toBeHidden();
+});
+
+test('the content scrolls with the EDS scrollbar at the panel edge, in the end padding', async ({
+  page
+}) => {
+  for (const [size, width, end] of [
+    ['m', 8, '8px'],
+    ['l', 16, '8px']
+  ] as const) {
+    const content = page.locator(`#bar-outline-${size} .eds-panel__content`);
+    expect(await content.evaluate((e) => e.classList.contains('eds-scroll'))).toBe(true);
+    expect(await style(content, 'overflow-y')).toBe('auto');
+    expect(await style(content, 'scrollbar-gutter')).toBe('stable');
+    // The end padding gives up the scrollbar's width
+    expect(await style(content, 'padding-right')).toBe(end);
+    const sb = await content.evaluate((e) => e.offsetWidth - e.clientWidth);
+    expect(sb).toBe(width);
+    // The scrollbar ends at the panel's inner edge (its 1 px border)
+    const p = (await page.locator(`#bar-outline-${size}`).boundingBox())!;
+    const c = (await content.boundingBox())!;
+    expect(Math.round(p.x + p.width - (c.x + c.width))).toBe(size === 'm' ? 1 : 2);
+  }
+});
+
 test('screenshot', async ({ page }) => {
   await page.mouse.move(0, 0);
   await expect(page.locator('.stage')).toHaveScreenshot('panel-demo.png');

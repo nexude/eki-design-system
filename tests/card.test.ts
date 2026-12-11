@@ -232,4 +232,28 @@ describe('Panel', () => {
     render(Panel, { title: 'A', headingLevel: 3 });
     expect(screen.getByRole('heading', { level: 3 })).toBeTruthy();
   });
+
+  it('footerBar: a bar after the content, only when given, folded with it (#75)', async () => {
+    const none = render(Panel, { title: 'A', children: html('<p>Body</p>') });
+    expect(none.container.querySelector('.eds-panel__footer-bar')).toBeNull();
+    none.unmount();
+
+    const { container } = render(Panel, {
+      title: 'Projects',
+      collapsible: true,
+      children: html('<p>Body</p>'),
+      footerBar: html('<button>Add project</button>')
+    });
+    const bar = container.querySelector('.eds-panel__footer-bar') as HTMLElement;
+    expect(bar.previousElementSibling!.classList.contains('eds-panel__content')).toBe(true);
+    expect(bar.parentElement!.classList.contains('eds-panel')).toBe(true);
+    expect(bar.querySelector('button')!.textContent).toBe('Add project');
+    expect(bar.hidden).toBe(false);
+    // The content scrolls with the EDS scrollbar: S in M panels
+    const content = container.querySelector('.eds-panel__content') as HTMLElement;
+    expect(content.classList.contains('eds-scroll')).toBe(true);
+    expect(content.dataset.scrollWidth).toBe('s');
+    await userEvent.click(screen.getByRole('button', { name: 'Collapse Projects' }));
+    expect(bar.hidden).toBe(true);
+  });
 });
