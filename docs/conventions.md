@@ -28,6 +28,8 @@ This page is the contract between Figma and code. A component that follows it ca
 | Boolean variant values | `True` / `False` | boolean |
 
 - Property names are sentence case: no camelCase, and no default names (`Property 1`).
+- **Icon-only controls carry their name in a hidden `Label`** (IconButton, IconTag): it's the accessible name (`aria-label` in code), so fill it in on every instance.
+- **Old names** still found in older components: use the new name and flag the old one. Teal → Brand, Monochrome → Neutral, Supplementary → Tertiary, Alert → Warning, Error / Failure → Danger, AssistiveText → Description, InputText → Value, `iconStart` / `Left icon` → `Start icon`.
 - Directional names are `start`/`end`, never `left`/`right`.
 
 ---
@@ -37,9 +39,9 @@ This page is the contract between Figma and code. A component that follows it ca
 | Property | Values | Code | Notes |
 |---|---|---|---|
 | `Size` | S / M / L | `size="s" \| "m" \| "l"`, which sets `data-size` (the attribute in `tokens.css`) | Changed from `sm` / `md` / `lg` on 2026-11-15 (code Icon plan, I1). Each variant sets an explicit mode on the Foundations **Size** collection. XL was removed 2026-11-11. |
-| `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop. Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
+| `Breakpoint` | Phone / Tablet / Laptop / Wide (from 0 / 600 / 1024 / 2400 px) | layout via CSS media queries (mobile first) | Only for breakpoint-driven components (Header, Footer, Hero, Stepper). Each variant sets an explicit **Responsive** mode: Phone → Mobile, Tablet → Tablet, Laptop and Wide → Desktop, and binds its layout spacing to `Layout/*` (which also switches the responsive text sizes). Grid styles: Phone (4 col), Tablet (8), Laptop (12), Wide (12 centred, content ≤ 1600). The old XS–XL (320–1248) grids are `Legacy/*`, Hero only. Never "Size" with px labels or "Device". |
 | `Variant` | Primary / Secondary / Tertiary | `variant` | Button, IconButton. (Tag: Informative / Link / Selectable / Removable; code also has Dropdown, below.) |
-| `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure or Alert. |
+| `Color` / `Tone` | Brand / Neutral / Info / Success / Warning / Danger | `tone` | Only the values a component needs. Never Teal, Monochrome, Error, Failure, Alert or Critical. |
 | `State` | Enabled / Hover / Pressed / Disabled (+ Loading on Button and IconButton). Text inputs: Enabled / Hover / **Editing** / Disabled | CSS `:hover`, `:active`, `disabled`; `isLoading`; Editing = the input has focus | Never "Default" or "Active". Loading = the disabled look plus a spinning `loader-2`. Editing = the user is typing (mouse or keyboard). No Read-only state: show a fixed value as text. |
 | `Focus` | boolean | `:focus-visible` | Never a State value. |
 | `Selected` | True / False | `isSelected` / `aria-selected` | A persistent state, not an interaction. |
@@ -58,13 +60,14 @@ This page is the contract between Figma and code. A component that follows it ca
 
 ## 3. Colour
 
-- **BrandTeal is for interactive things:** clickable or current (buttons, links). **Selection is neutral:** selected tags, checkboxes, radios and switches use `Border/Contrast` / `Surface/Inverse`, not brand. Status, info, decoration and structure use NeutralTeal or status tokens.
+- **BrandTeal is for interactive things:** clickable or current (buttons, links). **Selection is neutral:** selected tags, checkboxes, radios and switches use `Border/Contrast` / `Surface/Inverse`, not brand. Status, info, decoration and structure use NeutralTeal or status tokens. Flag a non-interactive use of Brand rather than copying it.
 - **Status vocabulary:** Info, Success, Warning, Danger. Neutral and Brand are tones, not statuses.
 - **Info has no tokens of its own:** `Surface/Foreground` (fill), `Graphic/Secondary` (accent and icon), `Text/Primary` (text).
 - **Status is never colour alone.** Info, Success, Warning and Danger always come with an icon. In Figma the status icon layer is unlinked from the icon properties, so it can't be hidden or swapped.
 - **Status tags** (Tag, `Status` ≠ None): `Surface/{Status}Subtle` fill, `Text/{Status}` label, `Graphic/{Status}` icon.
 - **Bind every colour to the Foundations Color collection.** Never to primitives, never raw.
-- **Icons use the `Graphic/*` counterpart of the label's `Text/*` colour**, e.g. `Text/Inverse` → `Graphic/Inverse`.
+- **Icons use the `Graphic/*` counterpart of the label's `Text/*` colour**, e.g. `Text/Inverse` → `Graphic/Inverse`. `Text/*` variables are scoped to text only, so a shape or icon can't take them.
+- **Disabled:** `Surface/DisabledSubtle` (fills), `Text/Disabled`, `Graphic/Disabled`, `Border/Disabled`, and no state layer.
 
 ---
 
@@ -106,7 +109,7 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
   - A rectangle named `State layer` as the first child.
   - Absolute position, constraints Stretch / Stretch.
   - Fill bound to the **`Graphic/*` counterpart of the control's label colour** (the same variable as its icon), e.g. `Text/Inverse` → `Graphic/Inverse`.
-  - Layer opacity bound to `Opacity/Hover` or `Opacity/Pressed`.
+  - Layer opacity bound to `Opacity/Hover` or `Opacity/Pressed` (number variables in the Foundations Color collection, scoped to opacity; layer opacity takes percent values).
   - Hidden in Enabled.
 - **Code:**
   - `::before { inset: 0; background: var(--state-layer-color); opacity: var(--opacity-hover) }`. Each tone sets `--state-layer-color` to its `Graphic/*` token (the icon colour). `currentColor` only works where the `Text` and `Graphic` values are identical, which isn't true for Brand, Success and Danger in light mode.
@@ -120,8 +123,10 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
   - Its label uses `UI/S Medium Underline` / `UI/M Medium Underline`, which are text styles with a built-in 1 px underline. Underline overrides don't survive on text bound to a component property.
   - **Inline links** in running text are not components. Select the range in the body text and apply `Text/Brand` + underline at 1 px; the body text style stays. Code: `text-decoration: underline; text-decoration-thickness: 1px`.
   - **Hover / pressed area (K3):** the Link component tints its full bounds (`Component/Height`, like buttons). Inline links tint **only the text row** (the line box of each line), via the `color-mix` background on the inline element.
+  - Links are always underlined at rest: a link told apart by colour alone fails WCAG 1.4.1.
   - Visited isn't drawn; the browser handles it.
 - **Loading:**
+  - There's no Spinner component: loading is an instance of the EDS Icons `loader-2` icon.
   - The disabled look, plus `loader-2` in the start icon (IconButton: in place of the icon) and a context label ("Saving…").
   - In code, never the HTML `disabled` attribute: use `aria-disabled` + `aria-busy` and ignore activation while busy.
   - The loader spins and is `aria-hidden`: `animation: spin var(--duration-loader) var(--easing-linear) infinite` (one turn per `Duration/Loader`, slower under reduced motion). In Figma, `Motion/Loader` is built into `loader-2` (EDS Icons), so it spins on play.
@@ -147,7 +152,7 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
   - Rose faces the surroundings; the halo faces the component's own fill. So the ring keeps ≥ 3:1 on any fill: Brand, status, Inverse, photos. On a normal page the halo blends in and looks like a gap.
   - **Outset (default):** standalone controls, including Card, `.Calendar/Day` and `.Pagination/Page` / `Dot`. Halo in the gap, ring outside it.
   - **Inset:** items that span their container edge to edge, or sit in a clipping / scrolling container: ListItem, `.Menu/Item`, `.Tab`, `.Accordion/Item`. Ring at the edge, halo inside it.
-  - **Figma:** the private `.Focus` component (`Type` Outset / Inset), placed absolutely at the item's exact bounds with Stretch constraints. Its visibility is linked to the component's `Focus` boolean. Round controls (RadioButton) override both bands' radius to full.
+  - **Figma:** the private `.Focus` component (`Type` Outset / Inset), placed absolutely at the item's exact bounds with Stretch constraints. Its visibility is linked to the component's `Focus` boolean. Round controls (RadioButton) override both bands' radius to full. Never draw a ring rectangle by hand.
   - **Code:**
     - outset: `outline: var(--focus-width) solid var(--color-border-focus); outline-offset: var(--focus-offset); box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo)`;
     - inset: two inset box-shadows (ring, then ring + offset in the halo colour);
@@ -210,9 +215,10 @@ The Foundations **Size** collection has one mode per size (S / M / L); a compone
 
 **Controls:**
 - Height = `Component/Height`, with content centred vertically and no vertical padding.
+- **Figma recipe** (as on the Button M variants): an auto-layout root, width Hug × height fixed, content centred; height `Component/Height`, horizontal padding `Component/Padding-X`, vertical padding 0, icons on `Icon/Size`, and an explicit Size mode. A variant then differs from the other sizes only by its mode and its text style; size variants with a genuinely different structure stay separate.
 - Text scales with the viewport (Responsive text sizes) while the height stays fixed, and the width hugs the text.
 - **Token groups:** controls use `Component/*`, containers use `Space/*` (there are no Container tokens), icons use `Icon/*`. Don't add component-specific tokens; flag a component that can't fit.
-- **Off-scale values:** snap to the nearest step, ties round down. Negative gaps, 1 px border compensation and large layout insets stay raw.
+- **Off-scale values:** snap to the nearest step, ties round down. Negative gaps, 1 px border compensation, large layout insets and decorative fixed elements (e.g. a fixed accent inset) stay raw.
 - **Hit area:** S controls are below touch-target size. Code extends the hit area to 44 px, and the visual size stays.
 
 **Text size:**
@@ -288,7 +294,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Header:** Tertiary title button with a start icon for the current view (`calendar-week` / `calendar-month` / `calendar-time`), no chevron; it switches Days › Months › Years. Previous / next Tertiary IconButtons.
 - **Grid:** weekdays `Label/XS` / `S` Medium `Text/Secondary`, Monday first; always 6 rows; days outside the month are **blank**; no gaps between cells.
 - **Cell:** `State` Enabled / Hover / Pressed / Disabled / Blank × `Selection` None / Selected / In range × `Today` False / True. Number `Label/S` / `M` Medium (Bold when Today). **Selected** `Surface/Inverse` + `Text/Inverse` (neutral). **In range** a `Graphic/Primary` band at `Opacity/Pressed`. Hover / Pressed the state layer (`Graphic/Inverse` on Selected). **Today** bold + 1 px inset `Border/Contrast`. `Marker` a 4 px dot. `Focus` an inset ring.
-- **Selection:** set on the cells (single, range = Selected ends + In range, multiple). Applies on click; the footer is for confirm-style pickers.
+- **Selection:** set on the cells (single, range = Selected ends + In range, multiple). In Figma, set the View first, then the cells: switching View drops the cells' overrides. Applies on click; the footer is for confirm-style pickers.
 
 ## 6d. Pagination
 
@@ -404,6 +410,7 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
   - The field anatomy (Label + required, Message, Description) around a wrapping **`Items` slot** (`Space/8` both ways).
   - The slot mixes **Tag or IconTag (Selectable)** for single on / off toggles, **`Choice`** for joined pick-one groups, and a **Tertiary IconButton** (add). Everything takes the group's size.
   - `Invalid` is a boolean that shows the error message (renamed from `Danger`, 2026-11-11).
+- **`IconTag`** (2026-11-15, Tag page): Tag's variants minus Removable, as a `Component/Height` square with one `Icon` (default `dots-vertical`) and a hidden `Label`. Status variants show their fixed status icon. For icon-only toggles and view modes.
 - **`Choice`** (public since 2026-11-15, Tag page; `Type` Tag / IconTag = code `iconOnly`, `Size` S / M): 2+ Tag or IconTag items (`Variant=Selectable`) in its `Items` slot, one selected, or at most one when the group is deselectable (see §4 Joined groups). A single toggle is a Tag or IconTag, never a one-item `Choice`. View modes (List / Grid / Map) are a `Choice` of IconTags; their hidden `Label` is the accessible name.
 - **Code** (`Tag`, `IconTag`, `Choice` in `@nexude/eds`): toggles are buttons with `aria-pressed`; a Selectable tag with `href` is the current-page link (`aria-current`); `Choice` is a named `radiogroup` whose items are radios (one Tab stop, arrows move focus and selection, skipping disabled). `deselectable` (2026-11-29, #68): activating the selected item clears the group, for values that can be "not recorded"; arrows never clear. `layout="stacked"` (#69, code only so far): items share the row's width and show their icon or emoji above the label, `2 × Component/Height` tall, for scales such as mood. Inside a `Choice`, the 44 px hit area at S grows only vertically, so neighbours don't overlap: prefer M groups on touch. The add button needs a label ("Add topic").
 - **`.Select/Tags`** (Size M / L follows the field):
@@ -499,4 +506,5 @@ The first line of every component description is `Status: <status>`. That line i
 - `Component/Stroke-Selected` is bound on RadioButton and every input on the section 6 anatomy (selected Tag and IconTag are filled since 2026-11-14).
 - `Year browser` is now Pagination `Type=Compact`.
 - `Status tag` is deprecated (use Tag). One instance remains: the count badge in Header › `.Dropdown.link`.
+- The old control height rule (a content area with min / max height bound to `Icon/Size` plus `Padding-Y`) is being replaced by the §5 recipe. Don't copy it; migrate it when you touch the component.
 - Most components don't follow this page yet; they are brought in line one by one.
