@@ -8,6 +8,7 @@ The code repo for EDS: the `@nexude/eds` package, its demo app, and the design s
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
 | Design (values, variables, components, icons)                | The Figma libraries. File keys, the skill draft and its library rules: `CLAUDE.local.md` (local only)                  |
 | Rules (naming, props, states, sizing)                        | `docs/conventions.md`                                                                                                  |
+| Component status (generated from the Figma descriptions)     | `docs/component-status.md` (`npm run components:status`, see `DEVELOPMENT.md`)                                         |
 | Figma Plugin API pitfalls (how to edit the libraries safely) | `docs/figma-pitfalls.md`                                                                                               |
 | Plans: decisions, steps and logs                             | `docs/plans/`, one plan per piece of work, local only (gitignored); finished handovers in `docs/plans/archive/`        |
 | Commands, releasing, updating tokens and icons               | `DEVELOPMENT.md` (`README.md` is the package's consumer README: it ships to npm, so no internal links, setup or names) |

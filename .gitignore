@@ -4,6 +4,8 @@ dist/
 build/
 # Raw Figma export (scripts/figma/export-variables.js); tokens/*.json is the truth
 tokens/.figma-export.json
+# Raw Figma export (scripts/figma/export-components.js); docs/component-status.md is generated from it
+docs/.figma-components.json
 # Machine-local
 .claude/settings.local.json
 .claude/launch.json
