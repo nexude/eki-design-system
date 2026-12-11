@@ -41,9 +41,17 @@ describe('component status', () => {
       expect(markdown.match(new RegExp(`^\\| ${name} \\|`, 'gm'))).toHaveLength(1);
   });
 
-  it('the committed list has no carriage returns, Figma keys or node IDs', () => {
-    const md = readFileSync(OUT, 'utf8');
-    expect(md).not.toContain('\r');
+  it('writes no carriage returns', () => {
+    const { markdown } = render(
+      [{ name: 'Button', page: 'Buttons', statusLine: 'Status: Beta\r' }],
+      new Set()
+    );
+    expect(markdown).not.toContain('\r');
+  });
+
+  it('the committed list has no Figma keys or node IDs', () => {
+    // A Windows checkout may turn LF into CRLF; the committed file is LF
+    const md = readFileSync(OUT, 'utf8').replace(/\r/g, '');
     expect(md).not.toMatch(/\b\d+:\d+\b/);
     expect(md).not.toMatch(/figma\.com|[0-9a-zA-Z]{22,}/);
     expect(md).toContain('# Component status');
