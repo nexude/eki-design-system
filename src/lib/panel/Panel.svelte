@@ -26,7 +26,6 @@
     action,
     menu,
     footer,
-    footerBar,
     children,
     class: className = '',
     ...rest
@@ -103,9 +102,8 @@
     use:scrollbar
   >
     {#if children}<div class="eds-panel__body">{@render children()}</div>{/if}
-    {#if footer}<div class="eds-panel__footer">{@render footer()}</div>{/if}
   </div>
-  {#if footerBar}
-    <div class="eds-panel__footer-bar" hidden={!isOpen}>{@render footerBar()}</div>
+  {#if footer}
+    <div class="eds-panel__footer" hidden={!isOpen}>{@render footer()}</div>
   {/if}
 </section>

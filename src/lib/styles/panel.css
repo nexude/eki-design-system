@@ -10,7 +10,7 @@
        <div class="eds-panel__content">
          <div class="eds-panel__body">…</div>
        </div>
-       <!-- optional: <div class="eds-panel__footer-bar">buttons</div> -->
+       <!-- optional: <div class="eds-panel__footer">buttons</div> -->
      </section>
    The header's controls are S in M panels and M in L (data-size on start
    and end). Anatomy: the Panel page's Usage frame in Figma. */
@@ -139,15 +139,9 @@
   gap: var(--eds-panel-gap);
   min-width: 0;
 }
+/* Footer (#75): a bar that mirrors the header. Component/Height, 8 px in,
+   and the header's divider above it, outside that height (content-box) */
 .eds-panel__footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
-}
-
-/* Footer bar (#75): mirrors the header. Component/Height, 8 px in, and the
-   header's divider above it, outside that height (content-box) */
-.eds-panel__footer-bar {
   box-sizing: content-box;
   display: flex;
   flex: none;
@@ -158,6 +152,6 @@
   padding-inline: var(--space-8);
   border-top: var(--component-stroke) solid var(--eds-panel-divider);
 }
-.eds-panel__footer-bar[hidden] {
+.eds-panel__footer[hidden] {
   display: none;
 }

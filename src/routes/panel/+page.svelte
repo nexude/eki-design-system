@@ -54,8 +54,18 @@
           <p>{body}</p>
           <p>A second part, spaced by the Content gap.</p>
           {#snippet footer()}
-            <Button label="Action" variant="secondary" tone="neutral" />
-            <Button label="Action" variant="tertiary" tone="neutral" />
+            <Button
+              label="Action"
+              variant="tertiary"
+              tone="neutral"
+              size={size === 'l' ? 'm' : 's'}
+            />
+            <Button
+              label="Action"
+              variant="tertiary"
+              tone="neutral"
+              size={size === 'l' ? 'm' : 's'}
+            />
           {/snippet}
         </Panel>
         <Panel {size} title="Folded" collapsible open={false}>
@@ -65,10 +75,10 @@
     </section>
   {/each}
 
-  <section id="footer-bar">
-    <h2 class="eds-text-label-s-medium">Footer bar</h2>
+  <section id="footer">
+    <h2 class="eds-text-label-s-medium">Footer</h2>
     <p class="eds-text-ui-s-regular secondary">
-      <code>footerBar</code>: a bar divided from the body like the header, for actions that stay put
+      <code>footer</code>: a bar divided from the body like the header, for actions that stay put
       while the body scrolls (these panels are 280 px tall).
     </p>
     <div class="grid">
@@ -80,7 +90,7 @@
                 <li>Item {n}</li>
               {/each}
             </ul>
-            {#snippet footerBar()}
+            {#snippet footer()}
               <Button
                 label="Add item"
                 startIcon={plus}
@@ -92,9 +102,9 @@
           </Panel>
         {/each}
       {/each}
-      <Panel id="bar-folded" title="Folded with a bar" collapsible open={false}>
+      <Panel id="bar-folded" title="Folded with a footer" collapsible open={false}>
         <p>{body}</p>
-        {#snippet footerBar()}
+        {#snippet footer()}
           <Button label="Add item" variant="tertiary" tone="neutral" size="s" />
         {/snippet}
       </Panel>

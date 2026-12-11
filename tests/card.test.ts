@@ -233,18 +233,18 @@ describe('Panel', () => {
     expect(screen.getByRole('heading', { level: 3 })).toBeTruthy();
   });
 
-  it('footerBar: a bar after the content, only when given, folded with it (#75)', async () => {
+  it('footer: a bar after the content, only when given, folded with it (#75)', async () => {
     const none = render(Panel, { title: 'A', children: html('<p>Body</p>') });
-    expect(none.container.querySelector('.eds-panel__footer-bar')).toBeNull();
+    expect(none.container.querySelector('.eds-panel__footer')).toBeNull();
     none.unmount();
 
     const { container } = render(Panel, {
       title: 'Projects',
       collapsible: true,
       children: html('<p>Body</p>'),
-      footerBar: html('<button>Add project</button>')
+      footer: html('<button>Add project</button>')
     });
-    const bar = container.querySelector('.eds-panel__footer-bar') as HTMLElement;
+    const bar = container.querySelector('.eds-panel__footer') as HTMLElement;
     expect(bar.previousElementSibling!.classList.contains('eds-panel__content')).toBe(true);
     expect(bar.parentElement!.classList.contains('eds-panel')).toBe(true);
     expect(bar.querySelector('button')!.textContent).toBe('Add project');
