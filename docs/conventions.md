@@ -327,6 +327,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - In code, Fill shares the leftover space (`flex: 1 1 auto`).
   - **A tab's minimum width is its selected (bold) width**, so selection never shifts the layout (a hidden bold copy of the label reserves it).
 - **Tabs vs `Choice`:** Tabs switch views or sections. A `Choice` group (SelectionGroup Tag) switches a mode or filter of the same content.
+- **Code:** `Tabs` with `items`. Without hrefs, a `tablist` (one Tab stop, arrows / Home / End select at once); with hrefs, a `nav` of links (`aria-current="page"`). Show overflow is automatic: when the tabs don't fit, the row scrolls under the end fade and "More tabs" opens a Menu of the hidden ones. In a Panel header, the panel's size and no rail (`divider={false}`).
 
 ## 6f. Notification
 

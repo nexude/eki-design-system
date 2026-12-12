@@ -4,6 +4,7 @@
   // (e2e/panel.spec.ts): ids are part of that test.
   import Panel from '$lib/panel/Panel.svelte';
   import Button from '$lib/button/Button.svelte';
+  import Tabs from '$lib/tabs/Tabs.svelte';
   import IconButton from '$lib/button/IconButton.svelte';
   import type { ContainerSize } from '$lib/card/types';
   import type { PanelSurface } from '$lib/panel/types';
@@ -17,23 +18,24 @@
   let open = $state(true);
   let draft = $state('');
   let added = $state(0);
-  // Tabs: a stand-in tab row until Tabs is in code
-  const tabNames = ['Overview', 'Activity', 'Members', 'Files'];
-  let tab = $state('Overview');
+  const tabItems = ['Overview', 'Activity', 'Members', 'Files'].map((label) => ({
+    id: label.toLowerCase(),
+    label
+  }));
+  let tab = $state('overview');
 </script>
 
-{#snippet tabRow()}
-  <div class="tabrow" role="tablist" aria-label="Views">
-    {#each tabNames as name (name)}
-      <button
-        type="button"
-        role="tab"
-        aria-selected={tab === name}
-        tabindex={tab === name ? 0 : -1}
-        onclick={() => (tab = name)}>{name}</button
-      >
-    {/each}
-  </div>
+<!-- Tabs in a Panel header: the panel's size, no rail (the header has its
+     divider), the panel's surface under the overflow fade -->
+{#snippet tabRow(size: ContainerSize, surface: PanelSurface)}
+  <Tabs
+    label="Views"
+    items={tabItems}
+    bind:value={tab}
+    {size}
+    divider={false}
+    surface={surface === 'muted' ? 'foreground' : 'background'}
+  />
 {/snippet}
 
 {#snippet menu()}
@@ -57,7 +59,8 @@
           <Panel {size} {surface} title="Link" href="#link" {menu}>
             <p>{body}</p>
           </Panel>
-          <Panel {size} {surface} title="Tabs" tabs={tabRow} {menu}>
+          <Panel {size} {surface} title="Tabs" {menu}>
+            {#snippet tabs()}{@render tabRow(size, surface)}{/snippet}
             <p>{body}</p>
           </Panel>
           <Panel {size} {surface} title="Accordion" collapsible {menu}>
@@ -186,36 +189,6 @@
      content scrolls, with the EDS scrollbar at its edge */
   .grid :global(.fixed) {
     height: 280px;
-  }
-  /* The demo's tab row: Figma Tabs (neutral underline), until Tabs is in code */
-  .tabrow {
-    display: flex;
-  }
-  .tabrow button {
-    position: relative;
-    padding: 0 var(--component-padding-x);
-    border: 0;
-    background: none;
-    color: var(--color-text-secondary);
-    font: inherit;
-    font-weight: 500;
-    font-size: var(--text-size-body-s);
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  :global(.eds-panel[data-size='l']) .tabrow button {
-    font-size: var(--text-size-body-m);
-  }
-  .tabrow button[aria-selected='true'] {
-    color: var(--color-text-primary);
-    font-weight: 700;
-  }
-  .tabrow button[aria-selected='true']::after {
-    position: absolute;
-    inset: auto 0 0;
-    height: var(--component-stroke-selected);
-    background: var(--color-graphic-primary);
-    content: '';
   }
   .list {
     margin: 0;
