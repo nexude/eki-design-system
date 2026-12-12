@@ -31,6 +31,18 @@ export type PanelProps = {
   collapsible?: boolean;
   /** Bindable, default true. A folded panel keeps its Body mounted */
   open?: boolean;
+  /**
+   * Figma's Interaction = Tabs: a row of tabs after the title, filling the
+   * header's height. Use it or `href`, not both
+   */
+  tabs?: Snippet;
+  /**
+   * Default false: the panel grows with its content and is no scroll
+   * container, so the wheel scrolls the page (#107). True, for a panel of
+   * fixed height: the content scrolls with the EDS scrollbar at the panel's
+   * edge, while the header and the footer stay put
+   */
+  scrolls?: boolean;
   /** An Informative Tag in the header */
   tag?: { label: string; status?: TagStatus };
   action?: PanelAction;
@@ -39,7 +51,7 @@ export type PanelProps = {
   /**
    * The footer: a bar after the content, divided from it like the header
    * (#75): full width, Component/Height, the header's divider above it. Its
-   * actions stay put while the content scrolls. Use S controls in an M
+   * actions stay put while the content scrolls (`scrolls`). Use S controls in an M
    * panel, M in L
    */
   footer?: Snippet;

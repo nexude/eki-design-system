@@ -27,8 +27,8 @@ const height = async (l: Locator) => Math.round((await l.boundingBox())!.height)
 const panels = (page: Page, size: string) => page.locator(`#size-${size} .eds-panel`);
 
 test('heights follow Figma: header Component/Height, divider outside it', async ({ page }) => {
-  // Outline Link, Outline Accordion, Muted Link, Muted Accordion
-  const expected = { m: [94, 94, 92, 92], l: [132, 132, 128, 128] };
+  // Outline Link, Tabs, Accordion, then Muted Link, Tabs, Accordion
+  const expected = { m: [94, 94, 94, 92, 92, 92], l: [132, 132, 132, 128, 128, 128] };
   for (const [size, hs] of Object.entries(expected)) {
     for (const [i, h] of hs.entries()) expect(await height(panels(page, size).nth(i))).toBe(h);
     expect(await height(panels(page, size).first().locator('.eds-panel__header'))).toBe(
@@ -45,7 +45,7 @@ test('title: Label Bold, uppercase, Text/Secondary', async ({ page }) => {
 });
 
 test('muted: a filled step with a Surface/Background divider', async ({ page }) => {
-  const muted = panels(page, 'm').nth(2);
+  const muted = panels(page, 'm').nth(3);
   expect(await style(muted, 'background-color')).toBe(
     await token(page, 'color-surface-foreground')
   );
@@ -55,7 +55,7 @@ test('muted: a filled step with a Surface/Background divider', async ({ page }) 
 });
 
 test('L: content gap Space/16, controls M (F8)', async ({ page }) => {
-  const full = panels(page, 'l').nth(4);
+  const full = panels(page, 'l').nth(6);
   expect(await style(full.locator('.eds-panel__content'), 'row-gap')).toBe('16px');
   expect(await height(full.getByRole('button', { name: 'Action' }).first())).toBe(40);
   expect(await height(full.getByRole('link', { name: 'Open Full' }))).toBe(40);
@@ -133,6 +133,42 @@ test('the content scrolls with the EDS scrollbar at the panel edge, in the end p
     const c = (await content.boundingBox())!;
     expect(Math.round(p.x + p.width - (c.x + c.width))).toBe(size === 'm' ? 1 : 2);
   }
+});
+
+test('tabs fill the header after the title; the indicator sits on the divider', async ({
+  page
+}) => {
+  for (const size of ['m', 'l']) {
+    const panel = panels(page, size).nth(1);
+    const header = (await panel.locator('.eds-panel__header').boundingBox())!;
+    const tab = panel.getByRole('tab', { name: 'Overview' });
+    const t = (await tab.boundingBox())!;
+    // The header's height without its divider
+    expect(Math.round(t.height)).toBe(size === 'm' ? 40 : 56);
+    expect(Math.round(t.y)).toBe(Math.round(header.y));
+    const title = (await panel.locator('.eds-panel__title').boundingBox())!;
+    expect(t.x).toBeGreaterThanOrEqual(title.x + title.width - 0.5);
+  }
+  const files = panels(page, 'm').nth(1).getByRole('tab', { name: 'Files' });
+  await files.click();
+  await expect(files).toHaveAttribute('aria-selected', 'true');
+});
+
+test('without scrolls a panel is no scroll container: the wheel scrolls the page (#107)', async ({
+  page
+}) => {
+  const content = panels(page, 'm').first().locator('.eds-panel__content');
+  expect(await style(content, 'overflow-y')).toBe('visible');
+  expect(await style(content, 'overscroll-behavior-y')).toBe('auto');
+  expect(await content.evaluate((e) => e.classList.contains('eds-scroll'))).toBe(false);
+  expect(await style(content, 'padding-right')).toBe('16px');
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await content.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => scrollY);
+  const box = (await content.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before);
 });
 
 test('screenshot', async ({ page }) => {
