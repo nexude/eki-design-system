@@ -3,7 +3,7 @@
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
 // '@nexude/eds/panel.css', '@nexude/eds/accordion.css', '@nexude/eds/tooltip.css','@nexude/eds/menu.css', '@nexude/eds/notification.css',
-// '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css', '@nexude/eds/table.css', '@nexude/eds/tabs.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css', '@nexude/eds/table.css', '@nexude/eds/tabs.css', '@nexude/eds/pagination.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -13,6 +13,7 @@ export { default as Tag } from './tag/Tag.svelte';
 export { default as IconTag } from './tag/IconTag.svelte';
 export { default as Choice } from './tag/Choice.svelte';
 export { default as Tabs } from './tabs/Tabs.svelte';
+export { default as Pagination } from './pagination/Pagination.svelte';
 export { default as Checkbox } from './checkbox/Checkbox.svelte';
 export { default as RadioButton } from './checkbox/RadioButton.svelte';
 export { default as Switch } from './switch/Switch.svelte';
@@ -180,3 +181,9 @@ export type {
 export type { ButtonProps, ButtonTone, ButtonVariant, IconButtonProps } from './button/types.js';
 export type { EdsIcon, IconOptions, IconSize } from './icon/types.js';
 export type { TabItem, TabsProps, TabsSize, TabsWidth } from './tabs/types.js';
+export type {
+  PaginationProps,
+  PaginationSize,
+  PaginationType,
+  PaginationWidth
+} from './pagination/types.js';

@@ -30,7 +30,7 @@ Each component in EDS Components, with the status from the first line of its des
 | Menu/Spacer |  | Menu |
 | Notification | Yes | Notification |
 | NumberInput | Yes | NumberInput |
-| Pagination |  | Pagination |
+| Pagination | Yes | Pagination |
 | Panel | Yes | Panel |
 | PasswordInput | Yes | PasswordInput |
 | PhoneInput | Yes | PhoneInput |

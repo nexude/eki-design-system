@@ -69,6 +69,7 @@
     "./tooltip.css": "./dist/styles/tooltip.css",
     "./side-navigation.css": "./dist/styles/side-navigation.css",
     "./tabs.css": "./dist/styles/tabs.css",
+    "./pagination.css": "./dist/styles/pagination.css",
     "./menu.css": "./dist/styles/menu.css",
     "./notification.css": "./dist/styles/notification.css",
     "./scrollbar.css": "./dist/styles/scrollbar.css",

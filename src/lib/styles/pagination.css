@@ -1,0 +1,211 @@
+/* EDS Pagination (code Tabs and Pagination plan, Conventions §6d). Used by
+   Pagination.svelte and plain markup:
+     <nav class="eds-pagination" aria-label="Pagination" data-type="pages"
+          data-size="m" data-width="hug">
+       <button class="eds-button eds-button--icon" …>‹</button>
+       <div class="eds-pagination__middle">
+         <ul class="eds-pagination__pages">
+           <li><button class="eds-pagination__page" aria-current="page"
+                       data-selected>5</button></li>
+           <li><span class="eds-pagination__page" data-ellipsis>…</span></li>
+         </ul>
+       </div>
+       <button class="eds-button eds-button--icon" …>›</button>
+     </nav>
+   Size M / L sets the Component modes (height, padding) through data-size.
+   Arrows are Tertiary Neutral IconButtons at the pagination's size. */
+
+.eds-pagination {
+  --eds-pagination-text-size: var(--text-size-body-s);
+  /* Dots: the dot inside its Component/Height-free target */
+  --eds-pagination-dot: var(--space-8);
+  --eds-pagination-dot-target: var(--space-24);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--eds-pagination-text-size);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.eds-pagination[data-size='l'] {
+  --eds-pagination-text-size: var(--text-size-body-m);
+  --eds-pagination-dot: var(--space-12);
+  --eds-pagination-dot-target: var(--space-32);
+}
+.eds-pagination[data-width='hug'] {
+  width: fit-content;
+}
+/* Fill: the middle takes the room, so the arrows sit at the edges */
+.eds-pagination[data-width='fill'] {
+  width: 100%;
+}
+.eds-pagination__middle {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.eds-pagination[data-width='fill'] .eds-pagination__middle {
+  flex: 1 1 auto;
+}
+
+/* Readouts (Range, Readout, Total): UI/S / M Regular, Space/8 each side */
+.eds-pagination__readout {
+  padding: 0 var(--space-8);
+  white-space: nowrap;
+}
+.eds-pagination__input-row .eds-pagination__readout {
+  padding: 0;
+}
+/* Labels (Items per page, Page): Label/S / M Medium, uppercase */
+.eds-pagination__label {
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Page size: label and Select, Space/8 apart, Space/16 before the arrows */
+.eds-pagination__page-size {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-inline-end: var(--space-16);
+}
+.eds-pagination__page-size .eds-field {
+  width: calc(var(--component-height) * 2.4);
+}
+
+/* Pages: square Component/Height cells in the Calendar day-cell look */
+.eds-pagination__pages,
+.eds-pagination__dots {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eds-pagination__page {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--component-height);
+  height: var(--component-height);
+  margin: 0;
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--component-radius);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* State layer */
+.eds-pagination__page::before,
+.eds-pagination__dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--color-graphic-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .eds-pagination__page:not([data-ellipsis]):hover::before,
+  .eds-pagination__dot:hover::before {
+    opacity: var(--opacity-hover);
+  }
+}
+.eds-pagination__page:not([data-ellipsis]):active::before,
+.eds-pagination__dot:active::before {
+  opacity: var(--opacity-pressed);
+}
+/* Selected: Surface/Inverse */
+.eds-pagination__page[data-selected] {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+.eds-pagination__page[data-selected]::before {
+  background: var(--color-graphic-inverse);
+}
+/* Ellipsis: Text/Secondary, not interactive */
+.eds-pagination__page[data-ellipsis] {
+  color: var(--color-text-secondary);
+  cursor: default;
+}
+/* Focus: the outset two-tone ring, keyboard only, above its neighbours */
+.eds-pagination__page:focus-visible,
+.eds-pagination__dot:focus-visible,
+.eds-pagination__input:focus-visible {
+  z-index: 1;
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* Input: "Page", a Component/Height field (Surface/Raised, Border/Input),
+   "/ 10"; Space/8 apart and Space/8 each side */
+.eds-pagination__input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-8);
+}
+.eds-pagination__input {
+  box-sizing: border-box;
+  width: calc(var(--component-height) * 1.4);
+  height: var(--component-height);
+  margin: 0;
+  padding: 0 var(--space-4);
+  border: var(--component-stroke) solid var(--color-border-input);
+  border-radius: var(--component-radius);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* Dots: the current one filled Graphic/Primary, the rest hollow
+   Graphic/Secondary rings, each in a round target */
+.eds-pagination__dot {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--eds-pagination-dot-target);
+  height: var(--eds-pagination-dot-target);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.eds-pagination__dot::after {
+  content: '';
+  box-sizing: border-box;
+  width: var(--eds-pagination-dot);
+  height: var(--eds-pagination-dot);
+  border: var(--component-stroke) solid var(--color-graphic-secondary);
+  border-radius: 50%;
+}
+.eds-pagination__dot[data-selected]::after {
+  border-color: var(--color-graphic-primary);
+  background: var(--color-graphic-primary);
+}
