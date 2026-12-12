@@ -42,7 +42,7 @@ Each component in EDS Components, with the status from the first line of its des
 | SideNavigation | Yes | SideNavigation |
 | Switch | Yes | Switch |
 | Table | Yes | Table |
-| Tabs |  | Tabs |
+| Tabs | Yes | Tabs |
 | Tag | Yes | Tag |
 | TextArea | Yes | TextArea |
 | TextField | Yes | TextField |

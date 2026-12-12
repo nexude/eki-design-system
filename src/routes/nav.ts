@@ -57,6 +57,12 @@ export const demoNav: DemoSection[] = [
     ]
   },
   { legend: 'Feedback', pages: [{ label: 'Notification', path: '/notification' }] },
-  { legend: 'Navigation', pages: [{ label: 'SideNavigation', path: '/side-navigation' }] },
+  {
+    legend: 'Navigation',
+    pages: [
+      { label: 'SideNavigation', path: '/side-navigation' },
+      { label: 'Tabs', path: '/tabs' }
+    ]
+  },
   { legend: 'Utilities', pages: [{ label: 'Scrollbar', path: '/scrollbar' }] }
 ];

@@ -37,6 +37,7 @@ Each component's props and defaults are in its `types.ts` (with doc comments); t
 | Card, Panel, Accordion                                                                                                           | `/card`, `/panel`, `/accordion`              |
 | Tooltip, Toggletip                                                                                                               | `/tooltip`                                   |
 | SideNavigation (also the demo site's own navigation, `src/routes/+layout.svelte`)                                                | `/side-navigation`                           |
+| Tabs                                                                                                                             | `/tabs`                                      |
 | Menu                                                                                                                             | `/menu`                                      |
 | Notification, Toaster                                                                                                            | `/notification`                              |
 | TextField, TextArea, SearchInput, PasswordInput, NumberInput, PhoneInput, DateInput, Calendar, Select, SelectionGroup, FileInput | `/inputs`, `/select`, `/date`, `/file-input` |

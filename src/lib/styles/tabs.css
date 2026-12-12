@@ -1,0 +1,204 @@
+/* EDS Tabs (code Tabs and Pagination plan, Conventions §6e). Used by
+   Tabs.svelte and plain markup:
+     <div class="eds-tabs" data-size="m" data-width="hug" data-divider>
+       <div class="eds-tabs__bar">
+         <div class="eds-tabs__list" role="tablist" aria-label="Views">
+           <button class="eds-tab" role="tab" aria-selected="true" data-selected>
+             <span class="eds-tab__label" data-label="Overview">Overview</span>
+           </button>
+           …
+         </div>
+       </div>
+     </div>
+   Size M / L sets the Component modes (height, padding, gap) through
+   data-size. A tab: optional icon › label › optional count Tag. */
+
+.eds-tabs {
+  --eds-tabs-surface: var(--color-surface-background);
+  --eds-tab-label-size: var(--text-size-body-s);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+  line-height: 1.2;
+}
+.eds-tabs[data-size='l'] {
+  --eds-tab-label-size: var(--text-size-body-m);
+}
+.eds-tabs[data-surface='raised'] {
+  --eds-tabs-surface: var(--color-surface-raised);
+}
+.eds-tabs[data-surface='foreground'] {
+  --eds-tabs-surface: var(--color-surface-foreground);
+}
+/* Hug: as wide as the tabs; Fill: the row's width */
+.eds-tabs[data-width='hug'] {
+  width: fit-content;
+}
+.eds-tabs[data-width='fill'] {
+  width: 100%;
+}
+
+.eds-tabs__bar {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+/* The row scrolls sideways (keyboard and the menu bring a tab into view),
+   without a scrollbar. Show divider: one rail under the row, which the
+   selected tab's indicator covers */
+.eds-tabs__list {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.eds-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+.eds-tabs[data-divider] .eds-tabs__list {
+  background: linear-gradient(var(--color-border-subtle), var(--color-border-subtle)) bottom / 100%
+    var(--component-stroke) no-repeat;
+}
+/* Overflowing: room at the end, so the last tab can scroll past the button */
+.eds-tabs[data-overflowing] .eds-tabs__list {
+  padding-inline-end: calc(var(--component-height) + var(--space-32));
+}
+
+/* A tab: Component/Height, Component/Padding-X, Component/Gap */
+.eds-tab {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--component-gap);
+  height: var(--component-height);
+  margin: 0;
+  padding: 0 var(--component-padding-x);
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--eds-tab-label-size);
+  font-weight: 500;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Fill: the tabs share the leftover space */
+.eds-tabs[data-width='fill'] .eds-tab {
+  flex: 1 1 auto;
+}
+.eds-tab .eds-icon {
+  color: var(--color-graphic-secondary);
+}
+/* The label keeps its selected (Bold) width: a hidden Bold copy reserves it,
+   so selecting never shifts the row (§6e) */
+.eds-tab__label {
+  display: inline-flex;
+  flex-direction: column;
+}
+.eds-tab__label::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+
+/* Selected: Bold Text/Primary and a Graphic/Primary indicator at the bottom */
+.eds-tab[data-selected] {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+.eds-tab[data-selected] .eds-icon {
+  color: var(--color-graphic-primary);
+}
+.eds-tab[data-selected]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--component-stroke-selected);
+  background: var(--color-graphic-primary);
+  pointer-events: none;
+}
+
+/* State layer */
+.eds-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-graphic-primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .eds-tab:not(:disabled, [aria-disabled='true']):hover::before {
+    opacity: var(--opacity-hover);
+  }
+}
+.eds-tab:not(:disabled, [aria-disabled='true']):active::before {
+  opacity: var(--opacity-pressed);
+}
+/* Disabled: Text/Disabled, no state layer */
+.eds-tab:disabled,
+.eds-tab[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.eds-tab:disabled .eds-icon,
+.eds-tab[aria-disabled='true'] .eds-icon {
+  color: var(--color-graphic-disabled);
+}
+/* Focus: the inset two-tone ring, keyboard only */
+.eds-tab:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 var(--focus-width) var(--color-border-focus),
+    inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
+}
+
+/* Show overflow: an end fade (Space/32) into the surface, then "More tabs"
+   on the surface, over the end of the row */
+.eds-tabs__overflow {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.eds-tabs__fade {
+  align-self: stretch;
+  width: var(--space-32);
+  background: linear-gradient(to right, transparent, var(--eds-tabs-surface));
+}
+.eds-tabs__fade:dir(rtl) {
+  background: linear-gradient(to left, transparent, var(--eds-tabs-surface));
+}
+.eds-tabs__overflow > :not(.eds-tabs__fade) {
+  pointer-events: auto;
+}
+.eds-tabs__more {
+  background: var(--eds-tabs-surface);
+}
+/* Keep the rail under the fade and the button */
+.eds-tabs[data-divider] .eds-tabs__overflow {
+  padding-bottom: var(--component-stroke);
+}
+
+.eds-tabs__panel:focus-visible {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+}
