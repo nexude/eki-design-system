@@ -309,8 +309,9 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - Selected `Surface/Inverse` + `Text/Inverse`. State layer for hover / pressed; inset `Focus`.
   - `State=Ellipsis` "…" is not interactive.
 - **Slots:** Pages and Dots are slots. Slot contents keep their own Size, so set the cells' Size when you switch.
-- **Dots:** 8 / 10 px in a 24 / 32 px target. The current dot is filled `Graphic/Primary`; the others are hollow `Graphic/Secondary` rings.
+- **Dots:** 8 / 12 px in a 24 / 32 px target. The current dot is filled `Graphic/Primary`; the others are hollow `Graphic/Secondary` rings.
 - **Period stepper (the old Year browser):** `Type=Compact` with the `Readout` text ("2026", "November 2026"). Width Fill puts the arrows at the edges. Table footers use Hug.
+- **Code:** `Pagination` with `type`. A `nav` landmark; the current page `aria-current="page"`; arrows disabled at the ends. Pages shows at most 7 cells (first, last, the current ±1, ellipses), so the width stays steady. Input commits on Enter or blur, clamped. A stepper without `pages` has no end (`onprevious` / `onnext`). `href` makes pages and arrows links.
 
 ## 6e. Tabs
 
