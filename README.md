@@ -82,7 +82,7 @@ It opens on hover after half a second and at once on keyboard focus; Escape clos
 
 ### Containers
 
-`<Card title description icon start size surface layout headingLevel tag href onclick hasArrow arrowIcon isExternal control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open tag action …>` with `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`.
+`<Card title description icon start size surface layout headingLevel tag href onclick hasArrow arrowIcon isExternal control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open scrolls tag action …>` with `tabs`, `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`.
 
 `<Accordion variant size type headingLevel>` holds `<AccordionItem title icon tag disabled bind:open id>` children, from `@nexude/eds`; each item's children are its Body. `type="single"` closes the other items when one opens. Closed bodies stay in the page (`hidden="until-found"` where supported, so in-page search opens them), and a URL hash that names an item or an element in its body opens it. Plain markup uses `@nexude/eds/accordion.css`. For FAQs and settings sections, not navigation.
 

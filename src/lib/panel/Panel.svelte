@@ -1,8 +1,8 @@
 <script lang="ts">
   // EDS Panel (code Card and Panel plan, C10–C12). A section or dashboard
-  // tile: an uppercase heading with a link arrow (Link) or a fold chevron
-  // (Accordion), then Tag, Action and menu, a divider and the Body. The
-  // look lives in panel.css (D1).
+  // tile: an uppercase heading with a link arrow (Link) or a row of tabs
+  // (Tabs) after it and a fold chevron before it (Accordion), then Tag,
+  // Action and menu, a divider and the Body. The look lives in panel.css (D1).
   import '../styles/panel.css';
   import '../styles/scrollbar.css';
   import { scrollbar } from '../scrollbar/scrollbar.js';
@@ -22,6 +22,8 @@
     href,
     collapsible = false,
     open = $bindable(true),
+    tabs,
+    scrolls = false,
     tag,
     action,
     menu,
@@ -37,6 +39,23 @@
   // The header's controls: IconButton / Button / Tag S in M panels, M in L
   const controlSize = $derived(size === 'l' ? 'm' : 's');
   const isOpen = $derived(!collapsible || open);
+
+  // The scrollbar's hover only on a content that scrolls (#107)
+  function scrollbarIf(node: HTMLElement, on: boolean) {
+    let handle = on ? scrollbar(node) : undefined;
+    return {
+      update(next: boolean) {
+        if (next && !handle) handle = scrollbar(node);
+        else if (!next && handle) {
+          handle.destroy();
+          handle = undefined;
+        }
+      },
+      destroy() {
+        handle?.destroy();
+      }
+    };
+  }
 </script>
 
 <section
@@ -73,6 +92,7 @@
           tone="neutral"
         />
       {/if}
+      {#if tabs}<div class="eds-panel__tabs">{@render tabs()}</div>{/if}
     </div>
     {#if tag || action || menu}
       <div class="eds-panel__end" data-size={controlSize}>
@@ -92,14 +112,14 @@
     {/if}
   </div>
   <!-- Folded: hidden, but mounted, so what's inside keeps its state (C11) -->
-  <!-- In a panel of fixed height the content scrolls, with the EDS scrollbar
-       at the panel's edge: S in M panels, M in L -->
+  <!-- scrolls, in a panel of fixed height: the content scrolls, with the EDS
+       scrollbar at the panel's edge: S in M panels, M in L (#107) -->
   <div
-    class="eds-panel__content eds-scroll"
+    class={['eds-panel__content', scrolls && 'eds-scroll'].filter(Boolean).join(' ')}
     id={contentId}
     hidden={!isOpen}
-    data-scroll-width={size === 'l' ? undefined : 's'}
-    use:scrollbar
+    data-scroll-width={scrolls && size !== 'l' ? 's' : undefined}
+    use:scrollbarIf={scrolls}
   >
     {#if children}<div class="eds-panel__body">{@render children()}</div>{/if}
   </div>

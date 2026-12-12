@@ -4,12 +4,15 @@
          <div class="eds-panel__start" data-size="s">
            <h2 class="eds-panel__title">Tasks</h2>
            <a class="eds-button eds-button--icon" …>→</a>
+           <!-- or: <div class="eds-panel__tabs">a tab row</div> -->
          </div>
          <div class="eds-panel__end" data-size="s">Tag, Button, menu</div>
        </div>
        <div class="eds-panel__content">
          <div class="eds-panel__body">…</div>
        </div>
+       <!-- a panel of fixed height that scrolls: <div class="eds-panel__content
+            eds-scroll" data-scroll-width="s"> (M; no data-scroll-width in L) -->
        <!-- optional: <div class="eds-panel__footer">buttons</div> -->
      </section>
    The header's controls are S in M panels and M in L (data-size on start
@@ -79,6 +82,21 @@
   flex: none;
   gap: var(--space-8);
 }
+/* Tabs (Interaction = Tabs): after the title, the tab row fills the header's
+   height, so its indicator sits on the header's divider */
+.eds-panel__start:has(> .eds-panel__tabs) {
+  align-self: stretch;
+}
+.eds-panel__tabs {
+  display: flex;
+  align-self: stretch;
+  min-width: 0;
+  overflow: hidden;
+}
+/* The title keeps its width; the tab row gives way first */
+.eds-panel__title:has(+ .eds-panel__tabs) {
+  flex: none;
+}
 
 /* Title: Label/M / L Bold, uppercase, in its own Component/Padding-X box */
 .eds-panel__title {
@@ -114,10 +132,14 @@
   flex-direction: column;
   gap: var(--eds-panel-gap);
   min-width: 0;
-  /* In a panel of fixed height the content shrinks and scrolls, while the
-     header and the footer bar stay put */
-  min-height: 0;
   padding: var(--eds-panel-padding);
+}
+/* Only a content that scrolls (`scrolls`, the .eds-scroll class) is a scroll
+   container: otherwise the panel grows with it and the wheel scrolls the
+   page (#107). In a panel of fixed height it shrinks and scrolls, while the
+   header and the footer bar stay put */
+.eds-panel__content.eds-scroll {
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Panel (code Card and Panel plan): both surfaces, Link and Accordion,
-  // both sizes, plus the behaviour cases. Also the Playwright target
+  // Panel (code Card and Panel plan): both surfaces, Link, Tabs and
+  // Accordion, both sizes, plus the behaviour cases. Also the Playwright target
   // (e2e/panel.spec.ts): ids are part of that test.
   import Panel from '$lib/panel/Panel.svelte';
   import Button from '$lib/button/Button.svelte';
@@ -17,7 +17,24 @@
   let open = $state(true);
   let draft = $state('');
   let added = $state(0);
+  // Tabs: a stand-in tab row until Tabs is in code
+  const tabNames = ['Overview', 'Activity', 'Members', 'Files'];
+  let tab = $state('Overview');
 </script>
+
+{#snippet tabRow()}
+  <div class="tabrow" role="tablist" aria-label="Views">
+    {#each tabNames as name (name)}
+      <button
+        type="button"
+        role="tab"
+        aria-selected={tab === name}
+        tabindex={tab === name ? 0 : -1}
+        onclick={() => (tab = name)}>{name}</button
+      >
+    {/each}
+  </div>
+{/snippet}
 
 {#snippet menu()}
   <IconButton icon={dotsVertical} label="More actions" variant="tertiary" tone="neutral" />
@@ -27,7 +44,8 @@
   {#snippet intro()}
     <p>
       <code>&lt;Panel title="Tasks" href="/tasks"&gt;…&lt;/Panel&gt;</code>. Panels set their own
-      size (M by default), so the Size switch above doesn't change them.
+      size (M by default), so the Size switch above doesn't change them. A panel grows with its
+      content; only one with <code>scrolls</code> is a scroll container.
     </p>
   {/snippet}
 
@@ -37,6 +55,9 @@
       <div class="grid">
         {#each surfaces as surface (surface)}
           <Panel {size} {surface} title="Link" href="#link" {menu}>
+            <p>{body}</p>
+          </Panel>
+          <Panel {size} {surface} title="Tabs" tabs={tabRow} {menu}>
             <p>{body}</p>
           </Panel>
           <Panel {size} {surface} title="Accordion" collapsible {menu}>
@@ -79,12 +100,20 @@
     <h2 class="eds-text-label-s-medium">Footer</h2>
     <p class="eds-text-ui-s-regular secondary">
       <code>footer</code>: a bar divided from the body like the header, for actions that stay put
-      while the body scrolls (these panels are 280 px tall).
+      while the body scrolls (these panels are 280 px tall, with <code>scrolls</code>).
     </p>
     <div class="grid">
       {#each surfaces as surface (surface)}
         {#each sizes as size (size)}
-          <Panel id="bar-{surface}-{size}" class="fixed" {size} {surface} title="To do" {menu}>
+          <Panel
+            id="bar-{surface}-{size}"
+            class="fixed"
+            {size}
+            {surface}
+            title="To do"
+            scrolls
+            {menu}
+          >
             <ul class="list">
               {#each Array.from({ length: 12 }, (_, i) => i + 1) as n (n)}
                 <li>Item {n}</li>
@@ -157,6 +186,36 @@
      content scrolls, with the EDS scrollbar at its edge */
   .grid :global(.fixed) {
     height: 280px;
+  }
+  /* The demo's tab row: Figma Tabs (neutral underline), until Tabs is in code */
+  .tabrow {
+    display: flex;
+  }
+  .tabrow button {
+    position: relative;
+    padding: 0 var(--component-padding-x);
+    border: 0;
+    background: none;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-weight: 500;
+    font-size: var(--text-size-body-s);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  :global(.eds-panel[data-size='l']) .tabrow button {
+    font-size: var(--text-size-body-m);
+  }
+  .tabrow button[aria-selected='true'] {
+    color: var(--color-text-primary);
+    font-weight: 700;
+  }
+  .tabrow button[aria-selected='true']::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--component-stroke-selected);
+    background: var(--color-graphic-primary);
+    content: '';
   }
   .list {
     margin: 0;

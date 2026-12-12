@@ -241,6 +241,7 @@ describe('Panel', () => {
     const { container } = render(Panel, {
       title: 'Projects',
       collapsible: true,
+      scrolls: true,
       children: html('<p>Body</p>'),
       footer: html('<button>Add project</button>')
     });
@@ -249,11 +250,30 @@ describe('Panel', () => {
     expect(bar.parentElement!.classList.contains('eds-panel')).toBe(true);
     expect(bar.querySelector('button')!.textContent).toBe('Add project');
     expect(bar.hidden).toBe(false);
-    // The content scrolls with the EDS scrollbar: S in M panels
+    // scrolls: the content scrolls with the EDS scrollbar, S in M panels
     const content = container.querySelector('.eds-panel__content') as HTMLElement;
     expect(content.classList.contains('eds-scroll')).toBe(true);
     expect(content.dataset.scrollWidth).toBe('s');
     await userEvent.click(screen.getByRole('button', { name: 'Collapse Projects' }));
     expect(bar.hidden).toBe(true);
+  });
+
+  it('without scrolls the content is no scroll container (#107)', () => {
+    const { container } = render(Panel, { title: 'A', children: html('<p>Body</p>') });
+    const content = container.querySelector('.eds-panel__content') as HTMLElement;
+    expect(content.classList.contains('eds-scroll')).toBe(false);
+    expect(content.dataset.scrollWidth).toBeUndefined();
+    expect(content.dataset.scrollbar).toBeUndefined();
+  });
+
+  it('tabs: rendered after the title, in the header start (Interaction = Tabs)', () => {
+    const { container } = render(Panel, {
+      title: 'Project',
+      tabs: html('<div role="tablist"><button role="tab">Overview</button></div>')
+    });
+    const tabs = container.querySelector('.eds-panel__tabs') as HTMLElement;
+    expect(tabs.parentElement!.classList.contains('eds-panel__start')).toBe(true);
+    expect(tabs.previousElementSibling!.classList.contains('eds-panel__title')).toBe(true);
+    expect(screen.getByRole('tab', { name: 'Overview' })).toBeTruthy();
   });
 });
