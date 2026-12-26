@@ -34,7 +34,7 @@ test('Skeleton: Surface/Subtle; Text is one line high with a bar inside', async 
   await expect(text).toHaveCSS('padding-top', '4px');
 });
 
-test('the pulse: full, down to 45% in 100 ms, and every skeleton together', async ({ page }) => {
+test('the pulse: full, down to 50% in 400 ms, every skeleton together', async ({ page }) => {
   await page.locator('#block').scrollIntoViewIfNeeded();
   // Skeletons added later join the same beat
   const pulse = await page.evaluate(async () => {
@@ -50,7 +50,7 @@ test('the pulse: full, down to 45% in 100 ms, and every skeleton together', asyn
     const block = document.querySelector('#block')!;
     const animation = block.getAnimations()[0];
     animation.pause();
-    const at = [0, 700, 750, 800, 1500, 1550].map((t) => {
+    const at = [0, 1700, 1900, 2100, 2800, 3000].map((t) => {
       animation.currentTime = t;
       return Number(Number(getComputedStyle(block).opacity).toFixed(3));
     });
@@ -58,8 +58,8 @@ test('the pulse: full, down to 45% in 100 ms, and every skeleton together', asyn
   });
   expect(pulse.count).toBeGreaterThan(20);
   expect(pulse.starts).toEqual([0]);
-  expect(pulse.ms).toBe(1600);
-  expect(pulse.at).toEqual([1, 1, 0.725, 0.45, 0.45, 0.725]);
+  expect(pulse.ms).toBe(3200);
+  expect(pulse.at).toEqual([1, 1, 0.75, 0.5, 0.5, 0.75]);
 });
 
 test('reduced motion: skeletons stay still', async ({ page }) => {
