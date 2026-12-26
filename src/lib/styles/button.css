@@ -28,7 +28,6 @@
   --eds-button-fill: var(--eds-button-tone-fill);
   --eds-button-text: var(--color-text-inverse);
   --eds-button-graphic: var(--color-graphic-inverse);
-  --eds-button-border: transparent;
 
   position: relative;
   isolation: isolate;
@@ -42,9 +41,6 @@
   margin: 0;
   border: 0;
   border-radius: var(--component-radius);
-  /* The Secondary border as an inside stroke, like Figma's: it takes no room */
-  --eds-button-border-shadow: inset 0 0 0 var(--component-stroke) var(--eds-button-border);
-  box-shadow: var(--eds-button-border-shadow);
   background: var(--eds-button-fill);
   color: var(--eds-button-text);
   font-family: var(--font-ui);
@@ -84,8 +80,43 @@
   --eds-button-text: var(--eds-button-tone-text);
   --eds-button-graphic: var(--eds-button-tone-graphic);
 }
+
+/* The Secondary border: four corners at rest, which grow into the full border
+   on hover and press (§4). Eight strips in the background, two per corner,
+   plus a square in the corners where rounding could drop a pixel. It's an
+   inside stroke: it takes no room and lies under the state layer, like
+   Figma's Corners layer. */
 .eds-button[data-variant='secondary'] {
   --eds-button-border: var(--eds-button-tone-border);
+  --eds-button-corner: var(--component-gap);
+  --eds-button-strip-x: var(--eds-button-corner) var(--component-stroke);
+  --eds-button-strip-y: var(--component-stroke) var(--eds-button-corner);
+  --eds-button-square: var(--component-stroke) var(--component-stroke);
+  --eds-button-strip: linear-gradient(var(--eds-button-border), var(--eds-button-border));
+  background-image:
+    var(--eds-button-strip), var(--eds-button-strip), var(--eds-button-strip),
+    var(--eds-button-strip), var(--eds-button-strip), var(--eds-button-strip),
+    var(--eds-button-strip), var(--eds-button-strip), var(--eds-button-strip),
+    var(--eds-button-strip), var(--eds-button-strip);
+  background-repeat: no-repeat;
+  background-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    left top,
+    right top,
+    left bottom,
+    right bottom,
+    right top,
+    left bottom,
+    right bottom;
+  background-size:
+    var(--eds-button-strip-x), var(--eds-button-strip-x), var(--eds-button-strip-x),
+    var(--eds-button-strip-x), var(--eds-button-strip-y), var(--eds-button-strip-y),
+    var(--eds-button-strip-y), var(--eds-button-strip-y), var(--eds-button-square),
+    var(--eds-button-square), var(--eds-button-square);
+  transition: background-size var(--duration-medium) var(--easing-standard);
 }
 
 /* Label and icons. The label frame has its own Padding-X, so a label is
@@ -120,9 +151,21 @@
   .eds-button:not(:disabled, [aria-disabled='true']):hover::before {
     opacity: var(--opacity-hover);
   }
+  .eds-button[data-variant='secondary']:not(:disabled, [aria-disabled='true']):hover {
+    --eds-button-corner: calc(50% + 1px);
+  }
 }
 .eds-button:not(:disabled, [aria-disabled='true']):active::before {
   opacity: var(--opacity-pressed);
+}
+/* The two halves of a side overlap, so rounding leaves no gap */
+.eds-button[data-variant='secondary']:not(:disabled, [aria-disabled='true']):active {
+  --eds-button-corner: calc(50% + 1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eds-button[data-variant='secondary'] {
+    transition: none;
+  }
 }
 
 /* Hit area (§5): at least 44 × 44 px, centred, without changing the drawn
@@ -137,9 +180,7 @@
 .eds-button:focus-visible {
   outline: var(--focus-width) solid var(--color-border-focus);
   outline-offset: var(--focus-offset);
-  box-shadow:
-    var(--eds-button-border-shadow),
-    0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
 }
 
 /* Disabled (not focusable) and Loading (focusable, aria-disabled + busy):
