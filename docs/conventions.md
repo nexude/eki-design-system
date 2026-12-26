@@ -181,7 +181,7 @@ Show what you have at once and fill in the rest. A page is split into parts, and
 - **Counts and empty states** wait too: "4 so far" until everything is in, and no "Nothing found" while a source is still loading or has failed.
 - **Put the status line where it can come and go** without moving the content, such as a toolbar row.
 - **`Skeleton`:** `Surface/Subtle`, sharp. Block takes the size of what it stands for; Text is a bar inside one line of the text's own line height.
-- **The pulse** is in code only (Figma shows skeletons at rest): the fill holds, drops in `Duration/Slower`, holds for a shorter time, and returns in `Duration/Slower`, all linear. Every skeleton on the page pulses together. Text, icons and surfaces never pulse. Still under reduced motion.
+- **The pulse** is in code only (Figma shows skeletons at rest): the fill holds, snaps to a lower opacity, holds, and fades back, linear. The two holds and the fade are equally long, a multiple of `Duration/Fast`. Every skeleton on the page pulses together. Text, icons and surfaces never pulse. Still under reduced motion.
 - **Components:** Card `State=Loading` (`isLoading`, Static only), Table `Content=Loading` and `Show load status` (`loadStatus`). Panel has no loading state: its header always shows, and the Body holds the skeletons or the `LoadStatus`.
 - **Accessibility:** skeletons are `aria-hidden`, so a text status always goes with them. Each part says one "loading" and one "loaded" or "failed", not one per skeleton.
 - **In code** `LoadRegion` does the timing, the hold, Retry, focus and the announcements; the app passes the request's status and draws the content.
@@ -205,7 +205,7 @@ Show what you have at once and fill in the rest. A page is split into parts, and
   | Dialog, CommandPalette (+ scrim) | Slow · Enter, fade + `Scale/Enter` | Medium · Exit, fade |
   | Drawer, bottom sheet | Slower · Enter, slide from its edge (Reduced: fade) | Slow · Exit |
   | Loader | `Duration/Loader` · Linear, infinite | – |
-  | Skeleton | Slower · Linear, to a lower fill opacity and back, with holds, infinite (Reduced: still) | – |
+  | Skeleton | Linear fade back from a lower fill opacity; the drop snaps, with holds, infinite (Reduced: still) | – |
 
 - **Rules:**
   - Exits are one step shorter than enters, and nothing that responds to the user takes longer than `Slower`.
