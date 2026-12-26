@@ -13,9 +13,10 @@
   import Tag from '../tag/Tag.svelte';
   import Checkbox from '../checkbox/Checkbox.svelte';
   import Button from '../button/Button.svelte';
+  import LoadStatus from '../load-region/LoadStatus.svelte';
+  import Skeleton from '../skeleton/Skeleton.svelte';
   import arrowUp from '../icons/arrow-up.js';
   import arrowDown from '../icons/arrow-down.js';
-  import loader from '../icons/loader-2.js';
   import alertCircle from '../icons/alert-circle.js';
   import inbox from '../icons/inbox.js';
   import type { HTMLAttributes } from 'svelte/elements';
@@ -42,6 +43,8 @@
     selectable = false,
     selected = $bindable([]),
     status,
+    skeletonRows = 5,
+    loadStatus,
     onretry,
     messages: texts = {},
     maxHeight,
@@ -106,6 +109,11 @@
   // vertical scrollbar it never shows
   const scrolls = $derived(scroll ?? (maxHeight !== undefined ? 'both' : 'x'));
 
+  // The status row: the app's own, or "Loading…" while there are no rows
+  const more = $derived(
+    status === 'loading' ? (loadStatus ?? { label: t.loading }) : status ? undefined : loadStatus
+  );
+
   const span = $derived(columns.length + (selectable ? 1 : 0));
   const sortIcon = $derived(size === 'l' ? 'm' : 's');
   const isIcon = (v: unknown): v is EdsIcon => typeof v === 'object' && v !== null;
@@ -169,6 +177,24 @@
     {/if}
   {:else}
     {@render content(row, c)}
+  {/if}
+{/snippet}
+
+<!-- Loading: skeletons the size of each kind's content -->
+{#snippet placeholder(c: TableColumn<Row>)}
+  {@const kind = kindOf(c)}
+  {#if kind === 'tag' || kind === 'actions'}
+    <Skeleton />
+  {:else}
+    <span class="eds-table__lead">
+      {#if kind === 'lead' && c.start}<span class="eds-table__start"><Skeleton /></span>{/if}
+      <span class="eds-table__content">
+        <span class="eds-table__value"><Skeleton shape="text" /></span>
+        {#if c.secondary}
+          <span class="eds-table__secondary"><Skeleton shape="text" /></span>
+        {/if}
+      </span>
+    </span>
   {/if}
 {/snippet}
 
@@ -237,20 +263,34 @@
       </tr>
     </thead>
     <tbody>
-      {#if status}
+      {#if status === 'loading'}
+        <!-- Decorative: the status row says it in words -->
+        {#each Array.from({ length: skeletonRows }, (_, n) => n) as n (n)}
+          <tr class="eds-table__row" data-loading aria-hidden="true">
+            {#if selectable}
+              <td class="eds-table__cell" data-kind="checkbox"><Skeleton /></td>
+            {/if}
+            {#each columns as c, i (c.key)}
+              <td
+                class="eds-table__cell"
+                data-kind={kindOf(c)}
+                data-align={alignOf(c)}
+                data-sticky={stickyFirstColumn && i === 0 ? '' : undefined}
+              >
+                {@render placeholder(c)}
+              </td>
+            {/each}
+          </tr>
+        {/each}
+      {:else if status}
         <tr>
           <td class="eds-table__cell eds-table__state-cell" colspan={span}>
             <div class="eds-table__state" data-status={status} role="status">
-              {#if status === 'loading'}
-                <span class="eds-table__message"><Icon icon={loader} />{t.loading}</span>
-              {:else}
-                <Icon icon={status === 'error' ? alertCircle : inbox} />
-                <span class="eds-table__message">{status === 'error' ? t.error : t.empty}</span>
-                <span class="eds-table__hint">{status === 'error' ? t.errorHint : t.emptyHint}</span
-                >
-                {#if status === 'error' && onretry}
-                  <Button label={t.retry} variant="tertiary" size="s" onclick={() => onretry()} />
-                {/if}
+              <Icon icon={status === 'error' ? alertCircle : inbox} />
+              <span class="eds-table__message">{status === 'error' ? t.error : t.empty}</span>
+              <span class="eds-table__hint">{status === 'error' ? t.errorHint : t.emptyHint}</span>
+              {#if status === 'error' && onretry}
+                <Button label={t.retry} variant="tertiary" size="s" onclick={() => onretry()} />
               {/if}
             </div>
           </td>
@@ -300,6 +340,15 @@
             {/each}
           </tr>
         {/each}
+      {/if}
+      {#if more}
+        <tr>
+          <td class="eds-table__cell eds-table__state-cell" colspan={span}>
+            <div class="eds-table__load-status" role="status">
+              <LoadStatus {...more} size={size === 's' ? 's' : 'm'} />
+            </div>
+          </td>
+        </tr>
       {/if}
     </tbody>
   </table>

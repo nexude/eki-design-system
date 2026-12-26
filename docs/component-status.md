@@ -48,7 +48,7 @@ Each component in EDS Components, with the status from the first line of its des
 | TextField | Yes | TextField |
 | Tooltip | Yes | Tooltip |
 
-## Draft (10)
+## Draft (12)
 
 | Component | In code | Figma page |
 | --- | --- | --- |
@@ -60,6 +60,8 @@ Each component in EDS Components, with the status from the first line of its des
 | Header |  | Header |
 | Hero |  | Hero |
 | Highlight |  | Highlight |
+| LoadStatus | Yes | LoadStatus |
+| Skeleton | Yes | Skeleton |
 | Step-by-step |  | Step-by-step |
 | Stepper |  | Stepper |
 

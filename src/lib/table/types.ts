@@ -1,5 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { EdsIcon } from '../icon/types.js';
+import type { LoadStatusProps } from '../load-region/types.js';
 
 /** Figma's Size: rows on Component/Height. S is dense; L puts a column's
  *  secondary value on a second line */
@@ -8,7 +9,7 @@ export type TableSize = 's' | 'm' | 'l';
 export type TableColumnKind = 'lead' | 'text' | 'meta' | 'number' | 'tag' | 'actions' | 'custom';
 export type TableSortDirection = 'ascending' | 'descending';
 export type TableSort = { key: string; direction: TableSortDirection };
-/** Replaces the rows: Figma's Content Loading / Empty / Error */
+/** Replaces the rows: Figma's Content Loading (skeleton rows) / Empty / Error */
 export type TableStatus = 'loading' | 'empty' | 'error';
 /** What scrolls: the table both ways, the table sideways only, or nothing
  *  (the page or view around it scrolls) */
@@ -49,6 +50,12 @@ export type TableMessages = {
   selectRow: (name: string) => string;
 };
 
+/** The LoadStatus row under the rows */
+export type TableLoadStatus = Pick<
+  LoadStatusProps,
+  'status' | 'label' | 'slowText' | 'retryLabel' | 'onretry' | 'onshow'
+>;
+
 export type TableProps<Row> = {
   /** The table's name (a caption, visually hidden unless showCaption) */
   caption: string;
@@ -74,8 +81,15 @@ export type TableProps<Row> = {
   selectable?: boolean;
   /** Bindable: the selected rows' keys */
   selected?: string[];
-  /** Replaces the rows with a state block */
+  /** Replaces the rows: Loading with skeleton rows, Empty and Error with a
+   *  state block */
   status?: TableStatus;
+  /** Loading: how many skeleton rows. Default 5 */
+  skeletonRows?: number;
+  /** Figma's Show load status: a LoadStatus under the rows, for "more is
+   *  coming". Loading shows one by itself ("Loading…"); false turns it off,
+   *  e.g. inside a LoadRegion that has its own */
+  loadStatus?: TableLoadStatus | false;
   /** Error: shows a Retry button */
   onretry?: () => void;
   messages?: Partial<TableMessages>;

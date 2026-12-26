@@ -45,6 +45,7 @@ Each component's props and defaults are in its `types.ts` (with doc comments); t
 | Dialog                                                                                                                           | `/dialog`                                    |
 | Drawer, CommandPalette                                                                                                           | `/drawer`, `/command-palette`                |
 | Table                                                                                                                            | `/table`                                     |
+| Skeleton, LoadStatus, LoadRegion (and the loading states of Card, Panel and Table)                                               | `/loading`                                   |
 
 ## Updating tokens from Figma
 

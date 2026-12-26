@@ -164,6 +164,28 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
 - `Surface/SelectedHover` is retired (2026-11-10). Nothing replaces it: checked and selected hovers are state layers.
 - Don't use `*/BrandHover`, `*/BrandActive`, `Surface/NeutralHover`, `Surface/HoverOverlay` or `Surface/ActiveOverlay` in new work. They are being retired.
 
+### Content loading (2026-12-26)
+Show what you have at once and fill in the rest. A page is split into parts, and each part loads, fails and retries on its own. Titles, toolbars and filters are never placeholders.
+
+| State | When | What shows |
+|---|---|---|
+| Waiting | the first 300 ms | the space is reserved, nothing is drawn, so fast loads don't flash |
+| Loading | after that | `Skeleton`s if the layout is known, with one `LoadStatus` for the part; a `LoadStatus` alone if it isn't |
+| Slow | after 10 seconds | the same, plus a note and Retry; the request keeps running |
+| Partly loaded | one source is in, another isn't | what's ready, skeletons for the rest, and the `LoadStatus` |
+| Ready | late content would move what's being read | a button that lets it in ("Show 2 shared items") |
+| Failed | the request gave up | an Inline Notification that names what's missing, with Retry; what loaded stays |
+| Refreshing | content is already on screen | the old content stays, no skeletons, also when the refresh fails |
+
+- **Late content never moves what's being read.** It fills reserved space or goes at the end. If it belongs higher up, it goes straight in only when the reader hasn't scrolled or used that part yet; otherwise it waits for a click.
+- **Counts and empty states** wait too: "4 so far" until everything is in, and no "Nothing found" while a source is still loading or has failed.
+- **Put the status line where it can come and go** without moving the content, such as a toolbar row.
+- **`Skeleton`:** `Surface/Subtle`, sharp. Block takes the size of what it stands for; Text is a bar inside one line of the text's own line height.
+- **The pulse** is in code only (Figma shows skeletons at rest): the fill holds, drops in `Duration/Fast`, holds, and returns in `Duration/Fast`, all linear. Every skeleton on the page pulses together. Text, icons and surfaces never pulse. Still under reduced motion.
+- **Components:** Card `State=Loading` (`isLoading`, Static only), Table `Content=Loading` and `Show load status` (`loadStatus`). Panel has no loading state: its header always shows, and the Body holds the skeletons or the `LoadStatus`.
+- **Accessibility:** skeletons are `aria-hidden`, so a text status always goes with them. Each part says one "loading" and one "loaded" or "failed", not one per skeleton.
+- **In code** `LoadRegion` does the timing, the hold, Retry, focus and the announcements; the app passes the request's status and draws the content.
+
 ### Motion (2026-11-10)
 - **Tokens:** the Foundations `Motion` collection, modes **Default / Reduced**. Code switches to Reduced under `prefers-reduced-motion: reduce`.
   - Durations, shortest first: `Duration/Fast` · `Medium` · `Slow` · `Slower`, plus `Duration/Loader` (longer under Reduced).
@@ -183,6 +205,7 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
   | Dialog, CommandPalette (+ scrim) | Slow · Enter, fade + `Scale/Enter` | Medium · Exit, fade |
   | Drawer, bottom sheet | Slower · Enter, slide from its edge (Reduced: fade) | Slow · Exit |
   | Loader | `Duration/Loader` · Linear, infinite | – |
+  | Skeleton | Fast · Linear, to a lower fill opacity and back, with holds, infinite (Reduced: still) | – |
 
 - **Rules:**
   - Exits are one step shorter than enters, and nothing that responds to the user takes longer than `Slower`.
@@ -439,7 +462,7 @@ SelectionGroup `Type=Tag` and the removable tags under a multi-select Select (20
 - **Cells** (`.Table/Cell` `Kind`): Header, Lead (the row's name, UI Medium, an optional icon or emoji), Text, Meta (`Text/Secondary`), Number (end-aligned, tabular figures), Tag, Checkbox, Actions (fixed width, end-aligned). A cell's secondary value sits on the same line at S and M and on a second line at L: use L when a column needs two lines.
 - **S is dense and draws some kinds its own way:** the tag is a plain `Label/XXS` label, the checkbox a 16 px box, Actions have no padding.
 - **Rows:** Hover and Pressed are the state layer recipe (§4) on rows that link; Selected is a 2 px `Surface/Inverse` bar on the start edge (neutral, no fill); keyboard focus is the inset ring over the whole row.
-- **States:** Loading / Empty / Error replace the body with one block under the header (Error has a Retry Tertiary Button), like Menu and CommandPalette.
+- **States:** Empty / Error replace the body with one block under the header (Error has a Retry Tertiary Button), like Menu and CommandPalette. Loading shows skeleton rows (each cell kind has its own, `Loading` on `.Table/Cell`) and a `LoadStatus` row; `Show load status` adds that row under loaded rows while more are coming (§4, Content loading).
 - **In code:** a native `<table>` (not a grid: links, checkboxes and buttons in cells are ordinary Tab stops), named by its caption. The lead cell is the row header and holds the row's one link; a stretched link makes the whole row the click target, with controls above it. Sorting is controlled (the app sorts; the header shows `aria-sort`). Long text truncates with an ellipsis; the full text shows in a tooltip when it's cut off (§6l). A `Border/Subtle` frame closes the table (the last row draws no rule of its own); its scrollbars sit inside the frame, set off from the rows by a rule. The header sticks: inside the table when the table scrolls both ways, or to the view around it when the table doesn't scroll (`scroll`, Table scroll plan T1). A table scrolls sideways when it's too wide, with no room kept for a vertical scrollbar, and can keep its first column in view.
 
 ## 6l. Tooltip (2026-12-02)

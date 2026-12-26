@@ -14,9 +14,34 @@ export type CardLayout = 'vertical' | 'horizontal';
 /** Figma's Interaction = Selectable: the indicator, and the whole card toggles it (C6) */
 export type CardControl = 'radio' | 'checkbox';
 
-export type CardProps = {
-  /** Required: the visible title, a heading */
-  title: string;
+/** Which parts a loading card holds space for */
+export type CardSkeleton = {
+  /** Default: whether the card has `media` */
+  media?: boolean;
+  /** Default: whether the card has an `icon` or `start` */
+  start?: boolean;
+  /** Default true */
+  description?: boolean;
+  /** Lines of body text. Default 2 (Vertical), 1 (Horizontal); 0 for none */
+  lines?: number;
+};
+
+type CardTitle =
+  | {
+      /** Required: the visible title, a heading */
+      title: string;
+      isLoading?: false;
+    }
+  | {
+      title?: string;
+      /** Figma's State=Loading, static cards only: skeletons in place of the
+       *  content, hidden from screen readers. Pair it with a text status */
+      isLoading: boolean;
+    };
+
+export type CardProps = CardTitle & {
+  /** isLoading: the parts to hold space for */
+  skeleton?: CardSkeleton;
   description?: string;
   /** The start icon */
   icon?: EdsIcon;
