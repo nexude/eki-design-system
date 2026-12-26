@@ -107,8 +107,19 @@ describe('NumberInput', () => {
     );
   });
 
+  it('tabs from − to the input to +', async () => {
+    const { user, input } = setup({ value: 5 });
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Decrease' }));
+    await user.tab();
+    expect(document.activeElement).toBe(input);
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Increase' }));
+  });
+
   it('steppers can be left out', () => {
-    setup({ steppers: false });
+    const { input } = setup({ steppers: false, unit: '€' });
     expect(screen.queryByRole('button')).toBeNull();
+    expect(input.closest('.eds-field__input')?.hasAttribute('data-align')).toBe(false);
   });
 });

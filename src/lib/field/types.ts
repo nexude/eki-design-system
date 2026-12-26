@@ -81,7 +81,8 @@ export type NumberInputProps = FieldProps & {
   max?: number;
   /** Default 1: the steppers and the arrow keys */
   step?: number;
-  /** Default true: the − / + buttons */
+  /** Default true: a − / + button on each side, with the text centered. Off,
+   *  the text starts at the left */
   steppers?: boolean;
   /** A suffix inside the field (€, kg); it joins the accessible name */
   unit?: string;
