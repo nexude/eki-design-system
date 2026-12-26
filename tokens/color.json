@@ -233,6 +233,18 @@
         }
       }
     },
+    "Subtle": {
+      "$type": "color",
+      "$value": "{Color.NeutralTeal.70}",
+      "$extensions": {
+        "eds": {
+          "css": "--color-surface-subtle",
+          "modes": {
+            "Dark": "{Color.NeutralTeal.30}"
+          }
+        }
+      }
+    },
     "Inverse": {
       "$type": "color",
       "$value": "{Color.Monochrome.000}",

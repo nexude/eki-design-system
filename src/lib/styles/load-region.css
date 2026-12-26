@@ -1,0 +1,47 @@
+/* EDS LoadStatus and LoadRegion. Used by the Svelte components; LoadStatus
+   in plain markup:
+     <div class="eds-load-status" data-size="m" role="status">
+       <svg class="eds-icon eds-icon--spin">…</svg><span>Loading notes…</span>
+     </div>
+   On Component/Height; a long line wraps on narrow screens. */
+
+.eds-load-status {
+  --eds-load-status-text: var(--text-size-body-s);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--component-gap);
+  min-height: var(--component-height);
+  color: var(--color-text-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--eds-load-status-text);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.eds-load-status[data-size='s'] {
+  --eds-load-status-text: var(--text-size-body-xs);
+}
+.eds-load-status > .eds-icon {
+  color: var(--color-graphic-secondary);
+}
+
+.eds-load-region {
+  position: relative;
+}
+/* Waiting: skeletons reserve their space, but nothing is drawn yet */
+.eds-load-region[data-phase='waiting']
+  :is(.eds-skeleton, .eds-card[data-loading], .eds-load-status) {
+  visibility: hidden;
+}
+.eds-load-region__status {
+  min-width: 0;
+  outline: none;
+}
+.eds-load-region__announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

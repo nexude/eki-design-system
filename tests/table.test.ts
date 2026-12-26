@@ -158,12 +158,14 @@ describe('Table', () => {
     const onretry = vi.fn();
     const { rerender } = render(Harness, { columns, rows, status: 'loading' });
     expect(table().getAttribute('aria-busy')).toBe('true');
-    expect(block().getAttribute('role')).toBe('status');
-    expect(block().textContent).toContain('Loading…');
+    const more = () => table().querySelector('.eds-table__load-status')!;
+    expect(more().getAttribute('role')).toBe('status');
+    expect(more().textContent).toContain('Loading…');
     expect(screen.queryAllByRole('rowheader')).toHaveLength(0);
-    expect(block().closest('td')!.getAttribute('colspan')).toBe('5');
+    expect(more().closest('td')!.getAttribute('colspan')).toBe('5');
 
     await rerender({ columns, rows, status: 'empty', messages: { empty: 'No pages' } });
+    expect(block().getAttribute('role')).toBe('status');
     expect(block().textContent).toContain('No pages');
     expect(screen.queryByRole('button', { name: 'Retry' })).toBeNull();
 

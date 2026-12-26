@@ -1,0 +1,44 @@
+/* EDS Skeleton. Used by Skeleton.svelte and plain markup:
+     <span class="eds-skeleton" data-shape="text" aria-hidden="true"></span>
+   Block fills its container; Text is a bar inside one line of the text around
+   it. Set a width or height on the element to change them. */
+
+.eds-skeleton {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background: var(--color-surface-subtle);
+  pointer-events: none;
+  animation: eds-skeleton-pulse calc(var(--duration-fast) * 16) var(--easing-linear) infinite;
+}
+/* The line's height, with Space/4 above and below the bar */
+.eds-skeleton[data-shape='text'] {
+  height: 1.2em;
+  height: 1lh;
+  padding-block: var(--space-4);
+  background-clip: content-box;
+}
+
+/* The pulse: hold, drop in Duration/Fast, hold, return in Duration/Fast. The
+   element is only its fill, so its opacity is the fill's */
+@keyframes eds-skeleton-pulse {
+  0%,
+  43.75% {
+    opacity: 1;
+  }
+  50%,
+  93.75% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eds-skeleton {
+    animation: none;
+  }
+}

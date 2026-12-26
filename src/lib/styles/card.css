@@ -247,3 +247,19 @@
   outline: none;
   box-shadow: var(--eds-checkbox-border-shadow);
 }
+
+/* Loading (State=Loading): skeletons with the text's own line heights, so the
+   card keeps its size. Each line stops short of the edge, as text does */
+.eds-card[data-loading] .eds-card__start > .eds-skeleton {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+.eds-card[data-loading] .eds-card__title {
+  padding-inline-end: min(72px, 35%);
+}
+.eds-card[data-loading] .eds-card__description {
+  padding-inline-end: min(var(--space-32), 15%);
+}
+.eds-card__lines > .eds-skeleton:last-child:not(:first-child) {
+  width: calc(100% - var(--space-56));
+}

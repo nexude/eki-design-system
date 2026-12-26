@@ -486,7 +486,67 @@ thead .eds-table__cell {
   }
 }
 
-/* Loading / Empty / Error: one block under the header (F6, C8) */
+/* Loading: skeleton rows with each kind's own content size. A Tag is a Tag
+   high, a checkbox the box, the actions one IconButton S at the end */
+.eds-table__row[data-loading] .eds-table__value {
+  flex: 0 1 60%;
+}
+.eds-table__row[data-loading] .eds-table__secondary {
+  flex: 0 1 30%;
+}
+.eds-table__row[data-loading] .eds-skeleton {
+  display: inline-block;
+  vertical-align: middle;
+}
+.eds-table[data-size='l']
+  .eds-table__row[data-loading]
+  :is(.eds-table__value, .eds-table__secondary) {
+  flex: none;
+}
+.eds-table[data-size='l'] .eds-table__row[data-loading] .eds-table__value {
+  width: 60%;
+}
+.eds-table[data-size='l'] .eds-table__row[data-loading] .eds-table__secondary {
+  width: 30%;
+}
+.eds-table__row[data-loading] > [data-kind='tag'] > .eds-skeleton {
+  width: var(--space-56);
+  height: var(--space-24);
+}
+.eds-table__row[data-loading] > [data-kind='checkbox'] > .eds-skeleton {
+  width: var(--space-24);
+  height: var(--space-24);
+}
+.eds-table__row[data-loading] > [data-kind='actions'] > .eds-skeleton {
+  width: var(--space-24);
+  height: var(--space-24);
+}
+.eds-table[data-size='s']
+  .eds-table__row[data-loading]
+  > :is([data-kind='tag'], [data-kind='checkbox'], [data-kind='actions'])
+  > .eds-skeleton {
+  height: var(--space-16);
+}
+.eds-table[data-size='s']
+  .eds-table__row[data-loading]
+  > :is([data-kind='checkbox'], [data-kind='actions'])
+  > .eds-skeleton {
+  width: var(--space-16);
+}
+.eds-table[data-size='l'] .eds-table__row[data-loading] > [data-kind='tag'] > .eds-skeleton {
+  height: var(--space-40);
+}
+
+/* The status row (Figma's Load status): Component/Height, under the rows */
+.eds-table__load-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--component-height);
+  padding-inline: var(--eds-table-cell-padding-x);
+}
+
+/* Empty / Error: one block under the header (F6, C8) */
 .eds-table__state-cell {
   --eds-table-cell-rules: none;
   padding: 0;
@@ -507,7 +567,7 @@ thead .eds-table__cell {
   gap: var(--space-8);
   font-size: var(--text-size-body-m);
 }
-.eds-table__state:not([data-status='loading']) .eds-table__message {
+.eds-table__state .eds-table__message {
   color: var(--color-text-primary);
 }
 .eds-table__hint {

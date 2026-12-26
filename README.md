@@ -82,7 +82,7 @@ It opens on hover after half a second and at once on keyboard focus; Escape clos
 
 ### Containers
 
-`<Card title description icon start size surface layout headingLevel tag href onclick hasArrow arrowIcon isExternal control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open scrolls tag action …>` with `tabs`, `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`.
+`<Card title description icon start size surface layout headingLevel isLoading skeleton tag href onclick hasArrow arrowIcon isExternal control bind:checked bind:group …>` with `menu`, `media` and `footer` snippets, and `<Panel title size surface headingLevel href collapsible bind:open scrolls tag action …>` with `tabs`, `menu` and `footer` snippets, from `@nexude/eds`; the children are the Body. Plain markup uses `@nexude/eds/card.css` and `panel.css`.
 
 `<Accordion variant size type headingLevel>` holds `<AccordionItem title icon tag disabled bind:open id>` children, from `@nexude/eds`; each item's children are its Body. `type="single"` closes the other items when one opens. Closed bodies stay in the page (`hidden="until-found"` where supported, so in-page search opens them), and a URL hash that names an item or an element in its body opens it. Plain markup uses `@nexude/eds/accordion.css`. For FAQs and settings sections, not navigation.
 
@@ -102,13 +102,44 @@ It opens on hover after half a second and at once on keyboard focus; Escape clos
 
 `<Notification type status size title text action ondismiss>` from `@nexude/eds` (or a `children` snippet for rich text): Inline in content, Banner at the top of a page or section. Toasts: put one `<Toaster />` in the root layout and call `toast({ status, title, text, action, duration })` from anywhere; `dismissToast(id)` hides one. An app with a bottom nav sets `--eds-toaster-inset-bottom`. Plain markup uses `@nexude/eds/notification.css`.
 
+### Loading
+
+`<LoadRegion status label errorText loadedText showLabel onretry onshow size delay slowAfter>` from `@nexude/eds` is one part of a page that loads on its own. Pass the request's `status` (`loading`, `loaded` or `error`) and draw the content in its `children` snippet, which gets:
+
+- `status`: a snippet with the status line, or the error with Retry. Render it once, where it can come and go without moving the content, such as a toolbar row.
+- `skeleton`: draw skeletons for what's missing. The region keeps them invisible for the first 300 ms (`delay`). It's false on a refresh, where the old content stays.
+- `held`: new content has arrived but waits for a click. It happens only with `showLabel`, when the reader has scrolled or used the region since loading began. Set `showLabel` only when some content already shows.
+- `phase`: `waiting`, `loading`, `slow` (after 10 seconds, `slowAfter`), `ready`, `error` or `loaded`.
+
+```svelte
+<LoadRegion
+  {status}
+  label="Loading shared notes…"
+  errorText="Couldn’t load shared notes."
+  showLabel={own.length ? `Show ${shared.length} shared notes` : undefined}
+  onretry={load}
+>
+  {#snippet children(region)}
+    <div class="toolbar"><SearchInput label="Search" />{@render region.status()}</div>
+    {#each region.held ? own : [...own, ...shared] as note (note.id)}<Card
+        title={note.title}
+      />{/each}
+    {#if region.skeleton}<Card isLoading /><Card isLoading />{/if}
+  {/snippet}
+</LoadRegion>
+```
+
+A region that shows different data (another filter, another page) is a new load, not a refresh: wrap it in `{#key}`.
+
+`<Skeleton shape width height>` holds the space of content whose layout is known: `block` fills its container, `text` is one line of the text around it. It's hidden from screen readers, so pair it with a text status. `<LoadStatus status label size slowText retryLabel onretry onshow>` is the status line on its own (`loading`, `slow` or `ready`), without a live role. `<Card isLoading skeleton={{ media, start, description, lines }}>` is a card of skeletons. Plain markup uses `@nexude/eds/skeleton.css` and `load-region.css`.
+
 ### Inputs
 
 Every input shares one field anatomy (label, required *, the field, message, description) and one set of props: `label`, `hasLabel`, `required`, `description`, `error` and `success` (message strings), `size` (`m` / `l`), `disabled`, `bind:value`; other attributes go to the control. `TextField`, `TextArea`, `SearchInput`, `PasswordInput`, `NumberInput`, `PhoneInput`, `DateInput`, `Select`, `SelectionGroup` and `FileInput` from `@nexude/eds`, plus `Calendar` on its own. Plain markup uses `@nexude/eds/field.css` (and `select.css`, `calendar.css`, `file-input.css`).
 
 ### Tables
 
-`<Table caption {columns} {rows} size sort onsort rowHref selectable bind:selected status onretry columnRules stickyFirstColumn maxHeight scroll>` from `@nexude/eds`, a native `<table>` in a `Border/Subtle` frame, with a sticky header. Each column has a `key`, a `label` and a `kind`: `lead` (the row's name, with an optional `start` icon or emoji; it becomes the row's link with `rowHref`, and the whole row is the click target), `text`, `meta`, `number` (end-aligned, tabular figures), `tag`, `actions` (an `actions` snippet per row) or `custom` (a `cell` snippet). `value` and `secondary` read a row's values (a second value sits on the same line at S and M, on a second line at L); `width` and `sortable` are optional. The Table never sorts: handle `onsort` and pass the sorted rows and `sort` back. `caption` names the table and is visually hidden unless `showCaption`. Sticky cells paint `--eds-table-surface`: set it to the surface the table sits on. Plain markup uses `@nexude/eds/table.css`.
+`<Table caption {columns} {rows} size sort onsort rowHref selectable bind:selected status skeletonRows loadStatus onretry columnRules stickyFirstColumn maxHeight scroll>` from `@nexude/eds`, a native `<table>` in a `Border/Subtle` frame, with a sticky header. Each column has a `key`, a `label` and a `kind`: `lead` (the row's name, with an optional `start` icon or emoji; it becomes the row's link with `rowHref`, and the whole row is the click target), `text`, `meta`, `number` (end-aligned, tabular figures), `tag`, `actions` (an `actions` snippet per row) or `custom` (a `cell` snippet). `value` and `secondary` read a row's values (a second value sits on the same line at S and M, on a second line at L); `width` and `sortable` are optional. The Table never sorts: handle `onsort` and pass the sorted rows and `sort` back. `caption` names the table and is visually hidden unless `showCaption`. `status="loading"` shows `skeletonRows` skeleton rows (5) over a status row; `loadStatus={{ label }}` puts that row under loaded rows while more are coming, and `loadStatus={false}` turns it off, e.g. in a `LoadRegion`. Sticky cells paint `--eds-table-surface`: set it to the surface the table sits on. Plain markup uses `@nexude/eds/table.css`.
 
 `scroll` sets what scrolls:
 

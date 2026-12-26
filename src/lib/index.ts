@@ -3,7 +3,7 @@
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
 // '@nexude/eds/panel.css', '@nexude/eds/accordion.css', '@nexude/eds/tooltip.css','@nexude/eds/menu.css', '@nexude/eds/notification.css',
-// '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css', '@nexude/eds/table.css', '@nexude/eds/tabs.css', '@nexude/eds/pagination.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css', '@nexude/eds/table.css', '@nexude/eds/tabs.css', '@nexude/eds/pagination.css', '@nexude/eds/skeleton.css', '@nexude/eds/load-region.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -32,6 +32,9 @@ export { default as Menu } from './menu/Menu.svelte';
 export { default as Notification } from './notification/Notification.svelte';
 export { default as Toaster } from './notification/Toaster.svelte';
 export { toast, dismissToast } from './notification/toast.js';
+export { default as Skeleton } from './skeleton/Skeleton.svelte';
+export { default as LoadStatus } from './load-region/LoadStatus.svelte';
+export { default as LoadRegion } from './load-region/LoadRegion.svelte';
 export { default as Dialog } from './dialog/Dialog.svelte';
 export { scrollbar, SCROLLBAR_HOVER_DELAY } from './scrollbar/scrollbar.js';
 export { default as Drawer } from './drawer/Drawer.svelte';
@@ -79,6 +82,7 @@ export type {
   CardControl,
   CardLayout,
   CardProps,
+  CardSkeleton,
   CardSurface,
   ContainerSize,
   HeadingLevel
@@ -128,6 +132,16 @@ export type {
   ToasterProps,
   ToastOptions
 } from './notification/types.js';
+export type { SkeletonProps, SkeletonShape } from './skeleton/types.js';
+export type {
+  LoadRegionPhase,
+  LoadRegionProps,
+  LoadRegionStatus,
+  LoadRegionView,
+  LoadStatusProps,
+  LoadStatusSize,
+  LoadStatusState
+} from './load-region/types.js';
 export type {
   DialogCloseReason,
   DialogPrimaryAction,
@@ -170,6 +184,7 @@ export type { FileInputProps, FileItem } from './file-input/types.js';
 export type {
   TableColumn,
   TableColumnKind,
+  TableLoadStatus,
   TableMessages,
   TableProps,
   TableScroll,

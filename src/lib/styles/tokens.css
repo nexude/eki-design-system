@@ -131,6 +131,7 @@
   --color-surface-background: var(--color-neutral-teal-80);
   --color-surface-foreground: var(--color-neutral-teal-90);
   --color-surface-raised: var(--color-neutral-teal-95);
+  --color-surface-subtle: var(--color-neutral-teal-70);
   --color-surface-inverse: var(--color-monochrome-000);
   --color-surface-brand: var(--color-brand-teal-30);
   --color-surface-brand-subtle: var(--color-brand-teal-90);
@@ -230,6 +231,7 @@
     --color-surface-background: var(--color-neutral-teal-05);
     --color-surface-foreground: var(--color-neutral-teal-10);
     --color-surface-raised: var(--color-neutral-teal-20);
+    --color-surface-subtle: var(--color-neutral-teal-30);
     --color-surface-inverse: var(--color-monochrome-100);
     --color-surface-brand: var(--color-brand-teal-60);
     --color-surface-brand-subtle: var(--color-brand-teal-10);
@@ -278,6 +280,7 @@
   --color-surface-background: var(--color-neutral-teal-05);
   --color-surface-foreground: var(--color-neutral-teal-10);
   --color-surface-raised: var(--color-neutral-teal-20);
+  --color-surface-subtle: var(--color-neutral-teal-30);
   --color-surface-inverse: var(--color-monochrome-100);
   --color-surface-brand: var(--color-brand-teal-60);
   --color-surface-brand-subtle: var(--color-brand-teal-10);
@@ -327,6 +330,7 @@
   --color-surface-background: var(--color-neutral-teal-80);
   --color-surface-foreground: var(--color-neutral-teal-90);
   --color-surface-raised: var(--color-neutral-teal-95);
+  --color-surface-subtle: var(--color-neutral-teal-70);
   --color-surface-inverse: var(--color-monochrome-000);
   --color-surface-brand: var(--color-brand-teal-30);
   --color-surface-brand-subtle: var(--color-brand-teal-90);
