@@ -12,7 +12,7 @@
   height: 100%;
   background: var(--color-surface-subtle);
   pointer-events: none;
-  animation: eds-skeleton-pulse calc(var(--duration-slower) * 8) var(--easing-linear) infinite;
+  animation: eds-skeleton-pulse calc(var(--duration-fast) * 21) var(--easing-linear) infinite;
 }
 /* The line's height, with Space/4 above and below the bar */
 .eds-skeleton[data-shape='text'] {
@@ -22,15 +22,15 @@
   background-clip: content-box;
 }
 
-/* The pulse: hold, drop in Duration/Slower, hold briefly, return in
-   Duration/Slower. The element is only its fill, so its opacity is the fill's */
+/* The pulse, in three equal parts: hold, snap down and hold, fade back. The
+   element is only its fill, so its opacity is the fill's */
 @keyframes eds-skeleton-pulse {
-  0%,
-  53.125% {
+  0% {
     opacity: 1;
+    animation-timing-function: step-end;
   }
-  65.625%,
-  87.5% {
+  33.3333%,
+  66.6667% {
     opacity: 0.5;
   }
   100% {
