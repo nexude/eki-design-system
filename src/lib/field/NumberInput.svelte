@@ -2,8 +2,10 @@
   // EDS NumberInput (code inputs plan C12): a text input (inputmode decimal)
   // whose value is a number or null. Typing accepts a comma or a dot; on
   // blur the value is shown with the page's decimal separator. ↑ / ↓ and
-  // the − / + buttons step within min / max. A unit is a suffix inside the
-  // field and joins the accessible name. The look lives in field.css (D1).
+  // the − / + buttons step within min / max. The buttons sit on each side of
+  // the field, with the text centered between them; without them it starts at
+  // the left. A unit is a suffix inside the field and joins the accessible
+  // name. The look lives in field.css (D1).
   import Field from './Field.svelte';
   import IconButton from '../button/IconButton.svelte';
   import minus from '../icons/minus.js';
@@ -104,7 +106,25 @@
     <div class="eds-field__control">
       <!-- A mouse convenience; the keyboard reaches the input itself -->
       <!-- svelte-ignore a11y_no_static_element_interactions -->
-      <div class="eds-field__input" onpointerdown={focusFromPadding}>
+      <div
+        class="eds-field__input"
+        data-align={steppers ? 'center' : undefined}
+        onpointerdown={focusFromPadding}
+      >
+        {#if steppers}
+          <IconButton
+            icon={minus}
+            label={decreaseLabel}
+            variant="tertiary"
+            tone="neutral"
+            size={inner}
+            disabled={disabled || atMin}
+            onclick={() => stepBy(-1)}
+          />
+          <!-- As wide as the unit, so the text is centered on the whole field -->
+          {#if unit}<span class="eds-field__balance" data-unit={unit} aria-hidden="true"
+            ></span>{/if}
+        {/if}
         <input
           {...rest}
           class="eds-field__native"
@@ -124,26 +144,15 @@
         />
         {#if unit}<span class="eds-field__unit" aria-hidden="true">{unit}</span>{/if}
         {#if steppers}
-          <span class="eds-field__buttons">
-            <IconButton
-              icon={minus}
-              label={decreaseLabel}
-              variant="tertiary"
-              tone="neutral"
-              size={inner}
-              disabled={disabled || atMin}
-              onclick={() => stepBy(-1)}
-            />
-            <IconButton
-              icon={plus}
-              label={increaseLabel}
-              variant="tertiary"
-              tone="neutral"
-              size={inner}
-              disabled={disabled || atMax}
-              onclick={() => stepBy(1)}
-            />
-          </span>
+          <IconButton
+            icon={plus}
+            label={increaseLabel}
+            variant="tertiary"
+            tone="neutral"
+            size={inner}
+            disabled={disabled || atMax}
+            onclick={() => stepBy(1)}
+          />
         {/if}
       </div>
     </div>

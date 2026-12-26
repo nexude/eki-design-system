@@ -72,7 +72,8 @@ for (const { kind, validates } of KINDS) {
         expect(await style(input, 'border-top-width')).toBe(`${s.stroke}px`);
         // The text starts the field's padding in from the outer edge (Figma
         // strokes inside, so the border counts towards it)
-        expect(await textStart(input)).toBe(s.pad);
+        // NumberInput centers its text between the steppers (its own test below)
+        if (kind !== 'number-input') expect(await textStart(input)).toBe(s.pad);
         expect(await style(f.locator('.eds-field__label'), 'font-size')).toBe(
           await token(page, s.size === 'm' ? 'text-size-body-s' : 'text-size-body-m', 'font-size')
         );
@@ -196,6 +197,42 @@ for (const { kind, state } of WITH_BUTTONS) {
     );
   });
 }
+
+test('NumberInput: a stepper on each side, the text centered with or without a unit', async ({
+  page
+}) => {
+  for (const s of SIZES) {
+    for (const state of ['enabled', 'filled']) {
+      const f = field(page, s.size, 'number-input', state);
+      const outer = (await box(f).boundingBox())!;
+      const native = f.locator('.eds-field__native');
+      const n = (await native.boundingBox())!;
+      const [minus, plus] = await Promise.all(
+        ['Decrease', 'Increase'].map(
+          async (name) => (await f.getByRole('button', { name }).boundingBox())!
+        )
+      );
+      expect(Math.round(minus.x - outer.x)).toBe(8);
+      expect(Math.round(minus.y - outer.y)).toBe(8);
+      expect(Math.round(outer.x + outer.width - plus.x - plus.width)).toBe(8);
+      expect(await style(native, 'text-align')).toBe('center');
+      expect(Math.abs(n.x + n.width / 2 - (outer.x + outer.width / 2))).toBeLessThan(1);
+    }
+    const plain = field(page, s.size, 'number-input', 'no-steppers');
+    expect(await textStart(box(plain))).toBe(s.pad);
+    expect(await style(plain.locator('.eds-field__native'), 'text-align')).toBe('start');
+  }
+});
+
+test('NumberInput: a press on the padding focuses the input, not the − button', async ({
+  page
+}) => {
+  const f = field(page, 'l', 'number-input', 'enabled');
+  await box(f).scrollIntoViewIfNeeded();
+  const b = (await box(f).boundingBox())!;
+  await page.mouse.click(b.x + 4, b.y + b.height / 2);
+  await expect(f.getByRole('textbox')).toBeFocused();
+});
 
 test('TextField: a press on the padding focuses the input', async ({ page }) => {
   const f = field(page, 'l', 'text-field', 'enabled');

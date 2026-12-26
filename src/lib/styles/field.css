@@ -6,7 +6,9 @@
          <div class="eds-field__input">
            <input class="eds-field__native" id="name" />
            <!-- optional: buttons (IconButton Tertiary Neutral one size down: S in
-                M fields, M in L), then a decorative .eds-field__icon -->
+                M fields, M in L), then a decorative .eds-field__icon. A button
+                may also come before the input; data-align="center" on the
+                Input centers the text -->
          </div>
        </div>
        <!-- a Notification Inline M with .eds-field__message -->
@@ -163,8 +165,11 @@
 /* Inside the Input, after the text (Space/8 apart): a unit, the buttons
    (IconButton Tertiary Neutral one size down, Graphic/Primary, no borders of
    their own), then a decorative icon (one size down, Graphic/Secondary).
-   Whatever sits at the end is as far from the end border as from the top and
+   Whatever sits at an edge is as far from that border as from the top and
    bottom ones: buttons Space/8, an icon the field's padding (Eki, 2026-11-17) */
+.eds-field__input:has(> .eds-button:first-child) {
+  padding-inline-start: calc(var(--space-8) - var(--component-stroke));
+}
 .eds-field__input:has(> .eds-field__buttons:last-child, > .eds-button:last-child) {
   padding-inline-end: calc(var(--space-8) - var(--component-stroke));
 }
@@ -245,6 +250,21 @@ textarea.eds-field__native {
 /* NumberInput: digits line up */
 .eds-field__native[inputmode='decimal'] {
   font-variant-numeric: tabular-nums;
+}
+/* With a stepper on each side the text is centered between them. The balance
+   is an invisible copy of the unit at the start, so the text is centered on
+   the field and doesn't move when there's a unit (Eki, 2026-12-26) */
+.eds-field__input[data-align='center'] > .eds-field__native {
+  text-align: center;
+}
+.eds-field__balance {
+  flex: none;
+  font-size: var(--eds-field-text-size);
+  pointer-events: none;
+  visibility: hidden;
+}
+.eds-field__balance::before {
+  content: attr(data-unit);
 }
 
 /* SelectionGroup: a fieldset. A floated legend isn't drawn into the

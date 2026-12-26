@@ -178,6 +178,14 @@
         />
         <NumberInput {size} label="Guests" value={4} success="Room for 4." data-state="success" />
         <NumberInput {size} label="Quantity" placeholder="0" disabled data-state="disabled" />
+        <NumberInput
+          {size}
+          label="Price"
+          unit="€"
+          value={1250}
+          steppers={false}
+          data-state="no-steppers"
+        />
       </div>
 
       <h3 class="eds-text-ui-s-medium">Select</h3>
