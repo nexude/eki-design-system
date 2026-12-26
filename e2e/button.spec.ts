@@ -120,9 +120,9 @@ test('colours per Variant × Color follow the tokens (Conventions §3)', async (
       expect(await style(enabled, 'background-color'), at).toBe(want.fill);
       expect(await style(enabled, 'color'), at).toBe(want.text);
       expect(await style(enabled.locator('svg'), 'color'), at).toBe(want.icon);
-      const shadow = await style(enabled, 'box-shadow');
-      if (variant === 'secondary') expect(shadow, at).toContain(await c(t.border));
-      else expect(shadow, at).toContain(transparent);
+      const border = await style(enabled, 'background-image');
+      if (variant === 'secondary') expect(border, at).toContain(await c(t.border));
+      else expect(border, at).toBe('none');
       // Disabled: the disabled look
       expect(await style(disabled, 'color'), at).toBe(await c('text-disabled'));
       if (variant === 'primary')
@@ -130,7 +130,7 @@ test('colours per Variant × Color follow the tokens (Conventions §3)', async (
           await token(page, 'color-surface-disabled-subtle')
         );
       if (variant === 'secondary')
-        expect(await style(disabled, 'box-shadow'), at).toContain(await c('border-disabled'));
+        expect(await style(disabled, 'background-image'), at).toContain(await c('border-disabled'));
     }
 });
 
@@ -149,6 +149,36 @@ test('hover and pressed: a state layer in the label Graphic colour (B6)', async 
   const off = page.locator('#row-secondary-brand .eds-button').nth(1);
   await off.hover({ force: true });
   expect(await style(off, 'opacity', '::before')).toBe('0');
+});
+
+test('Secondary: corners at rest, the full border on hover and pressed', async ({ page }) => {
+  const row = page.locator('#row-secondary-brand .eds-button');
+  // Two strips per corner; the fixed corner squares come after them
+  const strips = async (l: Locator) => (await style(l, 'background-size')).split(', ').slice(0, 8);
+  const corners = [...Array(4).fill('8px 1px'), ...Array(4).fill('1px 8px')];
+  const full = [...Array(4).fill('calc(50% + 1px) 1px'), ...Array(4).fill('1px calc(50% + 1px)')];
+  // Enabled, disabled, loading; IconButton too
+  for (const i of [0, 1, 2, 3]) expect(await strips(row.nth(i))).toEqual(corners);
+  // The corner length and the stroke follow the size
+  const small = page.locator('#inherit .eds-button').first();
+  expect((await strips(small))[0]).toBe('4px 1px');
+  await row.first().hover();
+  await expect.poll(() => strips(row.first())).toEqual(full);
+  await page.mouse.down();
+  await expect.poll(() => strips(row.first())).toEqual(full);
+  await page.mouse.up();
+  await page.mouse.move(0, 0);
+  await expect.poll(() => strips(row.first())).toEqual(corners);
+  // Disabled keeps its corners
+  await row.nth(1).hover({ force: true });
+  expect(await strips(row.nth(1))).toEqual(corners);
+});
+
+test('reduced motion: the Secondary border changes without drawing', async ({ page }) => {
+  const b = page.locator('#row-secondary-brand .eds-button').first();
+  expect(await style(b, 'transition-duration')).toBe('0.2s');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await style(b, 'transition-duration')).toBe('0s');
 });
 
 test('focus: the two-tone ring on keyboard focus only (B5)', async ({ page }) => {

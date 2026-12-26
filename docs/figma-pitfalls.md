@@ -79,6 +79,8 @@ Things that went wrong when editing the EDS libraries through the Figma Plugin A
 
 - Sizing set on a **hidden** auto-layout child (e.g. Fill) doesn't stick. Show it, set the sizing, hide it again. A hidden layer reports `layoutSizingHorizontal: FIXED` in the main component even after setting Fill; instances that show it do fill (check `layoutGrow` or test on an instance).
 - Moving hidden layers between frames can turn them absolute: check `layoutPositioning`.
+- **Part of a border that must keep its length** (the Secondary button's corners): a vector with stretch constraints scales its path with the parent, and a dash pattern is refitted to the path, so neither holds. A boolean `subtract` does: the border rectangle minus bars whose constraints pin them to the edges. The stroke tokens bind on the boolean and on the rectangle inside it.
+- **A boolean made inside an auto-layout frame** is first placed in the flow, even when its children were absolute. Set `layoutPositioning = 'ABSOLUTE'`, then reset `x` / `y` to 0.
 - A wrapper set to FILL inside a parent that hugs (e.g. a tab in a Hug-width set) collapses and truncates its text. Wrappers around labels should hug; let the parent's alignment center them.
 - A frame moved out of a horizontal wrapper can keep **Fill** height; in a hugging vertical parent that pins the parent at its old height. Set moved children to Hug.
 - **Stale transforms:** an absolute rectangle added before an auto-layout height settles can keep a stale transform: `x` / `y` read 0 but it renders offset. Reset `relativeTransform`.
