@@ -116,7 +116,6 @@
     var(--eds-button-strip-x), var(--eds-button-strip-y), var(--eds-button-strip-y),
     var(--eds-button-strip-y), var(--eds-button-strip-y), var(--eds-button-square),
     var(--eds-button-square), var(--eds-button-square);
-  transition: background-size var(--duration-medium) var(--easing-standard);
 }
 
 /* Label and icons. The label frame has its own Padding-X, so a label is
@@ -153,17 +152,24 @@
   }
   .eds-button[data-variant='secondary']:not(:disabled, [aria-disabled='true']):hover {
     --eds-button-corner: calc(50% + 1px);
+    transition: background-size var(--duration-medium) var(--easing-standard);
   }
 }
 .eds-button:not(:disabled, [aria-disabled='true']):active::before {
   opacity: var(--opacity-pressed);
 }
-/* The two halves of a side overlap, so rounding leaves no gap */
+/* The two halves of a side overlap, so rounding leaves no gap. The
+   transition is set on hover and press only: the corners grow in, and snap
+   back at once on the way out, the tint with them. */
+.eds-button[data-variant='secondary']:not(:hover, :active)::before {
+  transition: none;
+}
 .eds-button[data-variant='secondary']:not(:disabled, [aria-disabled='true']):active {
   --eds-button-corner: calc(50% + 1px);
+  transition: background-size var(--duration-medium) var(--easing-standard);
 }
 @media (prefers-reduced-motion: reduce) {
-  .eds-button[data-variant='secondary'] {
+  .eds-button[data-variant='secondary']:not(:disabled, [aria-disabled='true']):is(:hover, :active) {
     transition: none;
   }
 }

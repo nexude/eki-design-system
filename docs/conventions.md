@@ -159,7 +159,7 @@ A label that turns **Bold** when selected (Selectable Tag, Tab, ListItem) must n
     - the focused cell in a touching grid (Calendar, Pagination) gets `z-index` so its ring isn't covered.
   - Later-scope components (Header parts, SideNavigation, `.Step`, `.NavigationLink`) still have the old single ring until their reworks.
 - Text and graphic colours don't change on hover. The tint is the signal.
-- **Secondary buttons** (Button, IconButton; Eki, 2026-12-26) show only the four **corners** of their border at rest, and in Disabled and Loading. On hover and press the corners grow into the full border, in the same colour. Corner length = `Component/Gap`, width = `Component/Stroke`. Without hover (touch) the full border shows only during the press. In Figma it's one boolean `Corners` layer (the border minus two bars pinned to the edges), so the corners keep their length at any width; a flattened vector would stretch them.
+- **Secondary buttons** (Button, IconButton; Eki, 2026-12-26) show only the four **corners** of their border at rest, and in Disabled and Loading. On hover and press the corners grow into the full border, in the same colour, and snap back at once when it ends, the tint with them. Corner length = `Component/Gap`, width = `Component/Stroke`. Without hover (touch) the full border shows only during the press. In Figma it's one boolean layer (the border minus two bars pinned to the edges) in a `Corners` frame, so the corners keep their length at any width; a flattened vector would stretch them.
 - Outlined entry controls at rest are the exception: they change border colour (the second target of the hover rule).
 - **Invalid fields keep `Border/Danger` on hover** (no change): the neutral hover border would hide the error. A field with a success message uses the neutral border and follows the border model.
 - `Surface/SelectedHover` is retired (2026-11-10). Nothing replaces it: checked and selected hovers are state layers.
@@ -199,7 +199,7 @@ Show what you have at once and fill in the rest. A page is split into parts, and
   | What | Enter | Exit |
   |---|---|---|
   | State layer, borders, checks | Fast · Standard | Fast · Standard |
-  | Secondary button corners → full border | Medium · Standard (Reduced: no drawing) | Medium · Standard |
+  | Secondary button corners → full border | Medium · Standard (Reduced: no drawing) | none: snaps back at once |
   | Switch thumb, tab indicator, accordion / card expand | Medium · Standard | Medium · Standard |
   | Menu, Select menu, popover | Medium · Enter, fade + Nudge from the trigger side | Fast · Exit, fade |
   | Tooltip | Fast · Enter, fade + Nudge | Fast · Exit |
@@ -210,7 +210,7 @@ Show what you have at once and fill in the rest. A page is split into parts, and
   | Skeleton | Linear fade back from a lower fill opacity; the drop snaps, with holds, infinite (Reduced: still) | – |
 
 - **Rules:**
-  - Exits are one step shorter than enters, and nothing that responds to the user takes longer than `Slower`.
+  - Exits are one step shorter than enters (the Secondary button border has none), and nothing that responds to the user takes longer than `Slower`.
   - **Never animate the focus ring** or layout shifts.
   - Reduced keeps the fades and removes the movement.
 - **Figma:**

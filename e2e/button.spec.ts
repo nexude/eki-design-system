@@ -174,10 +174,19 @@ test('Secondary: corners at rest, the full border on hover and pressed', async (
   expect(await strips(row.nth(1))).toEqual(corners);
 });
 
-test('reduced motion: the Secondary border changes without drawing', async ({ page }) => {
+test('Secondary: the border draws in, snaps back, and skips drawing with reduced motion', async ({
+  page
+}) => {
   const b = page.locator('#row-secondary-brand .eds-button').first();
+  // At rest there is no transition, so leaving snaps back
+  expect(await style(b, 'transition-duration')).toBe('0s');
+  await b.hover();
   expect(await style(b, 'transition-duration')).toBe('0.2s');
+  await page.mouse.move(0, 0);
+  expect((await style(b, 'background-size')).split(', ')[0]).toBe('8px 1px');
+  expect(await style(b, 'opacity', '::before')).toBe('0');
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await b.hover();
   expect(await style(b, 'transition-duration')).toBe('0s');
 });
 
