@@ -17,6 +17,7 @@ Covered by an issue, as the proposal itself or as a possibility to consider.
 - **Control under the text:** a list row whose control takes the full width under the label. [#143](https://github.com/nexude/eki-design-system/issues/143)
 - **Countable progress:** small squares for things done out of things planned. [#128](https://github.com/nexude/eki-design-system/issues/128)
 - **Date field on phones:** a field that opens the calendar in a sheet. [#145](https://github.com/nexude/eki-design-system/issues/145)
+- **Drawer and Dialog in React:** EDS's look on the project's own sheets, with a Close button, a back button, swipe to close and room for the keyboard. [#140](https://github.com/nexude/eki-design-system/issues/140)
 - **Drawer description:** one or two sentences under a drawer's title. [#129](https://github.com/nexude/eki-design-system/issues/129)
 - **Drawer header with actions:** a title with a description under it and actions at the end. [#129](https://github.com/nexude/eki-design-system/issues/129)
 - **Drawer title with icon and Tag:** an icon before the title and a status Tag after it. [#129](https://github.com/nexude/eki-design-system/issues/129)
@@ -44,19 +45,19 @@ Covered by an issue, as the proposal itself or as a possibility to consider.
 - **Note between groups:** the list group's note text, used on its own. [#132](https://github.com/nexude/eki-design-system/issues/132)
 - **Numbered steps:** instructions with a square number that turns into a check. [#142](https://github.com/nexude/eki-design-system/issues/142)
 - **Page header:** a page title with a way back and actions. [#133](https://github.com/nexude/eki-design-system/issues/133)
+- **Panel, flush:** a panel without content padding, for list rows that run to its edges. [#132](https://github.com/nexude/eki-design-system/issues/132)
 - **Person row:** a row with an avatar, facts, several Tags and marks under the name. [#124](https://github.com/nexude/eki-design-system/issues/124), [#126](https://github.com/nexude/eki-design-system/issues/126)
 - **Picture choice:** pick one of a few pictures with labels. [#141](https://github.com/nexude/eki-design-system/issues/141)
 - **Progress bar:** a thin bar for a known amount. [#128](https://github.com/nexude/eki-design-system/issues/128)
 - **Radio with nothing chosen:** a fix for unchosen radios that look filled. [#138](https://github.com/nexude/eki-design-system/issues/138)
 - **Read-only week:** seven cells that show which days are planned. [#148](https://github.com/nexude/eki-design-system/issues/148)
 - **Ring timer:** a large ring that empties as time runs out. [#128](https://github.com/nexude/eki-design-system/issues/128)
-- **Row of number fields:** two or three compact number fields and a checkbox on one line. [#134](https://github.com/nexude/eki-design-system/issues/134)
+- **Row of number fields:** two or three compact number fields and a checkbox of the same height on one line; a finished row can swap its number for a status icon. [#134](https://github.com/nexude/eki-design-system/issues/134)
 - **Row that can be moved:** a list row with a drag handle and buttons to move it. [#144](https://github.com/nexude/eki-design-system/issues/144)
 - **Row with a button beside it:** a list row and one or two separate buttons on the same line. [#127](https://github.com/nexude/eki-design-system/issues/127)
 - **Row with a picture:** a list row with a thumbnail and a second target at the end. [#130](https://github.com/nexude/eki-design-system/issues/130), [#127](https://github.com/nexude/eki-design-system/issues/127)
 - **Row with several actions:** a list row that opens something and has up to three controls of its own beside it. [#127](https://github.com/nexude/eki-design-system/issues/127)
 - **Scale with named ends:** one to five in a joined row, with a word at each end. [#141](https://github.com/nexude/eki-design-system/issues/141)
-- **Section links:** a sticky row that looks like Tabs and scrolls to parts of the page. [#133](https://github.com/nexude/eki-design-system/issues/133)
 - **Selectable photo:** a photo with a caption on it that can be picked. [#141](https://github.com/nexude/eki-design-system/issues/141)
 - **Selection bar:** how many rows are selected, and what to do with them. [#146](https://github.com/nexude/eki-design-system/issues/146)
 - **Slider:** a thin track with a square thumb. [#143](https://github.com/nexude/eki-design-system/issues/143)
@@ -86,7 +87,9 @@ Worth another look when a second project needs the same.
 - **Label on a picture:** a small label or button on a picture, the same in both themes.
 - **Map with a pin:** a map that moves under a fixed pin, with a button on top of it.
 - **Message field:** a text area that grows with the text, with a Send button beside it.
+- **Panel title on two lines:** a long title wraps, and header buttons that do not fit go under it.
 - **Rich accordion:** a record that opens in place, with a three-line header and actions that stay visible.
+- **Sticky tabs:** tabs that stay at the top of the screen while a long page scrolls.
 - **Table that wraps:** a small Table with automatic column widths and cells that wrap.
 
 ## Stays in the project
@@ -98,7 +101,6 @@ Too specific for EDS, or plain EDS put together in a particular way.
 - **Celebration banner:** one sentence with a picture and a short animation, for something achieved.
 - **Colour picker:** squares of colour to pick from, one for a custom colour.
 - **Comparison row:** a name with a status Tag, two measured values and text buttons underneath.
-- **Drawer and Dialog in React:** EDS's look on the project's own sheets, with a back button, swipe to close and room for the keyboard.
 - **Full-screen story:** pages with one large figure each and progress segments on top.
 - **Full-screen viewer:** photos and a camera on black, in both themes.
 - **Link tile:** a tile with an icon, title and detail that opens a video or a guide.
