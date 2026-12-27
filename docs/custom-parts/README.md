@@ -11,5 +11,5 @@ A file has three groups:
 ## Rules
 
 - **The project's own repo is the source.** It logs each part where it's built and generates the file from that log. Don't edit the files here by hand; when an issue is opened or closed, update the project's log and generate again.
-- **Neutral names only.** A project goes by a plain working name, and the text says what a part is, never what the project is or what it's used for there.
+- **Repo names only.** A project goes by its repo's name, never by a product name. The text says what a part is, so it makes sense without knowing the project.
 - **When EDS gets a part,** the project replaces its own, and the line goes away with the next update.

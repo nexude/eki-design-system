@@ -23,7 +23,7 @@ Covered by an issue, as the proposal itself or as a possibility to consider.
 - **Empty state:** an icon, a title, a sentence and actions where a list would be. [#136](https://github.com/nexude/eki-design-system/issues/136)
 - **Filter row:** a Dropdown tag for the filters, each active filter as a Removable tag, then quick filters. [#147](https://github.com/nexude/eki-design-system/issues/147)
 - **Folder header:** a collapsible group title with a count and actions, also a drop target. [#132](https://github.com/nexude/eki-design-system/issues/132)
-- **Full-width button:** a Button as wide as its container, whose label wraps. [#135](https://github.com/nexude/eki-design-system/issues/135)
+- **Full-width button:** a Button as wide as its container. [#135](https://github.com/nexude/eki-design-system/issues/135)
 - **Full-width Choice:** a Choice whose options share the container's width. [#125](https://github.com/nexude/eki-design-system/issues/125)
 - **Grid of small pictures:** pick one of several pictures without visible labels. [#141](https://github.com/nexude/eki-design-system/issues/141)
 - **Header with an editable title:** a page header whose title is a text field. [#133](https://github.com/nexude/eki-design-system/issues/133)
