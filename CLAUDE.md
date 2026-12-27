@@ -15,6 +15,7 @@ The code repo for EDS: the `@nexude/eds` package, its demo app, and the design s
 | Token values in code                                         | `tokens/*.json`, generated from Figma; shown at `/tokens` in the demo                                                  |
 | Icons in code                                                | `icons/*.svg`, exported from Figma; shown at `/icons`                                                                  |
 | Planned work                                                 | Issues on `nexude/eki-design-system` (no project board)                                                                |
+| What projects built because EDS lacks it                     | `docs/custom-parts/`, one file per project, generated in that project from its own log                                 |
 
 ## One home per fact
 
@@ -29,7 +30,7 @@ Docs drift when the same fact is written in several places and only some get upd
 
 ## Working rules
 
-- **Public repo.** This repo is public. Tracked files, commit messages, issues and PRs hold nothing personal about Eki, no mention of Eki's other projects or consumer apps, and no Figma file keys or node IDs. That material stays local: `CLAUDE.local.md` (Figma keys, the skill draft, consumers) and the gitignored `docs/plans/`, `docs/skill-draft/` and `docs/figma-component-audit.md`. In a public doc, state the reason, not the plan it came from. A local pre-commit hook blocks known names (`CLAUDE.local.md`, "Public repo guard").
+- **Public repo.** This repo is public. Tracked files, commit messages, issues and PRs hold nothing personal about Eki, no product names of Eki's projects, and no Figma file keys or node IDs. Projects may be mentioned, and it helps to say which one a need comes from, but always by repo name (`second-brain`, `training-app`, `media-library`). That material stays local: `CLAUDE.local.md` (Figma keys, the skill draft, product names) and the gitignored `docs/plans/`, `docs/skill-draft/` and `docs/figma-component-audit.md`. In a public doc, state the reason, not the plan it came from. A local pre-commit hook blocks known names (`CLAUDE.local.md`, "Public repo guard").
 - **Plan first:** inspect, then write the findings and a decision table into the plan, then wait for Eki's "proceed" (PRD D11). Ask only what the code or a sensible default doesn't answer, recommended option first. Flag a "better" option rather than swapping it in.
 - **Figma:** read freely. Writing to a library needs a "proceed" for that specific change (the skill draft's "Editing rules", see `CLAUDE.local.md`).
 - **`FIGMA_TOKEN`** (Eki's personal access token, a user environment variable): never print it, ask for it, commit it, or put it in CI. Checks test only that it exists. `FIGMA_ICONS_FILE` (the EDS Icons file key) is a user environment variable too, so the key stays out of the repo.
