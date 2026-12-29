@@ -23,12 +23,12 @@ describe('Accordion', () => {
   it('headingLevel, variant and size reach the items', () => {
     const { container } = render(AccordionHarness, {
       headingLevel: 2,
-      variant: 'contained',
+      variant: 'outline',
       size: 'l'
     });
     expect(header('Shipping').closest('h2')).toBeTruthy();
     expect((container.querySelector('.eds-accordion') as HTMLElement).dataset).toMatchObject({
-      variant: 'contained',
+      variant: 'outline',
       size: 'l'
     });
   });
@@ -40,6 +40,19 @@ describe('Accordion', () => {
     const body = region('Shipping');
     expect(body.getAttribute('role')).toBe('region');
     expect(body.getAttribute('aria-labelledby')).toBe(button.id);
+  });
+
+  it('actions sit in the header but outside the toggle and its name', async () => {
+    const user = userEvent.setup();
+    render(AccordionHarness);
+    const edit = screen.getByRole('button', { name: 'Edit' });
+    expect(header('Shipping').contains(edit)).toBe(false);
+    expect(edit.closest('.eds-accordion__bar')).toBe(
+      header('Shipping').closest('.eds-accordion__bar')
+    );
+    await user.click(edit);
+    expect(header('Shipping').getAttribute('aria-expanded')).toBe('false');
+    expect(header('Returns').closest('.eds-accordion__bar')?.children).toHaveLength(1);
   });
 
   it('a click toggles it and updates bind:open', async () => {

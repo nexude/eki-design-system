@@ -41,14 +41,14 @@ test.describe('look', () => {
       for (const variant of [0, 1]) {
         const a = accordion(page, size, variant);
         expect(await height(header(a, 'Accordion title'))).toBe(h);
-        expect(await height(header(a, 'Start icon and tag New'))).toBe(h);
+        expect(await height(a.locator('.eds-accordion__bar').nth(2))).toBe(h);
       }
     }
     const wrapped = accordion(page, 'm', 0).locator('.eds-accordion__header').nth(3);
     expect(await height(wrapped)).toBeGreaterThan(40);
   });
 
-  test('items: Flush rows with rails, Contained Raised cards Space/8 apart', async ({ page }) => {
+  test('items: Flush rows with rails, Outline in Border/Input with no fill', async ({ page }) => {
     const flush = accordion(page, 'm', 0);
     const subtle = await token(page, 'color-border-subtle', 'color');
     expect(await style(flush, 'border-top-color')).toBe(subtle);
@@ -56,16 +56,19 @@ test.describe('look', () => {
       subtle
     );
     expect(await height(flush.locator('.eds-accordion__item').first())).toBe(41);
-    const contained = accordion(page, 'm', 1);
-    expect(await style(contained, 'row-gap')).toBe('8px');
-    expect(await style(contained.locator('.eds-accordion__item').first(), 'background-color')).toBe(
-      await token(page, 'color-surface-raised')
+    const outline = accordion(page, 'm', 1);
+    expect(await style(outline, 'row-gap')).toBe('8px');
+    expect(await style(accordion(page, 'l', 1), 'row-gap')).toBe('12px');
+    const item = outline.locator('.eds-accordion__item').first();
+    expect(await style(item, 'background-color')).toBe('rgba(0, 0, 0, 0)');
+    expect(await style(item, 'border-top-color')).toBe(
+      await token(page, 'color-border-input', 'color')
     );
-    expect(await height(contained.locator('.eds-accordion__item').first())).toBe(42);
+    expect(await height(outline.locator('.eds-accordion__item').first())).toBe(42);
     expect(await height(accordion(page, 'l', 0).locator('.eds-accordion__item').first())).toBe(58);
   });
 
-  test('title: Body SemiBold, Text/Primary; body: UI Regular, inset by the padding', async ({
+  test('title: UI SemiBold, Text/Primary; body: UI Regular, inset by the padding', async ({
     page
   }) => {
     const a = accordion(page, 'm', 0);
@@ -78,6 +81,25 @@ test.describe('look', () => {
     const l = accordion(page, 'l', 0).locator('.eds-accordion__body').nth(1);
     expect(await style(l, 'padding')).toBe('12px 24px 24px');
     expect(await style(l, 'row-gap')).toBe('16px');
+  });
+
+  test('header: chevron, icon and title at the start, actions at the end', async ({ page }) => {
+    for (const [size, chevron, title, control] of [
+      ['m', 12, 40 + 24 + 4, 24],
+      ['l', 16, 56 + 32 + 8, 40]
+    ] as const) {
+      const bar = accordion(page, size, 0).locator('.eds-accordion__bar').nth(2);
+      const box = (await bar.boundingBox())!;
+      const at = async (selector: string) => (await bar.locator(selector).boundingBox())!;
+      expect(Math.round((await at('.eds-accordion__chevron')).x - box.x)).toBe(chevron);
+      expect(Math.round((await at('.eds-accordion__title')).x - box.x)).toBe(title);
+      const button = await at('.eds-button');
+      expect(Math.round(button.width)).toBe(control);
+      expect(Math.round(box.x + box.width - button.x - button.width)).toBe(8);
+      expect(Math.round(button.y - box.y)).toBe(8);
+    }
+    const icon = accordion(page, 'm', 0).locator('.eds-accordion__chevron').first();
+    expect(await style(icon, 'color')).toBe(await token(page, 'color-graphic-secondary', 'color'));
   });
 
   test('disabled: Text/Disabled, closed, the Flush rail stays Border/Subtle (F2)', async ({
@@ -120,7 +142,7 @@ test.describe('look', () => {
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
     await expect(first).toBeFocused();
-    expect(await style(first, 'box-shadow')).toContain('inset');
+    expect(await style(first, 'box-shadow', '::after')).toContain('inset');
   });
 
   test('the chevron turns when open', async ({ page }) => {
@@ -145,6 +167,20 @@ test.describe('behaviour', () => {
     await header(single, 'Step 2').click();
     await expect(header(single, 'Step 2')).toHaveAttribute('aria-expanded', 'true');
     await expect(header(single, 'Step 1')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('actions: a click on the Tag toggles the item, one on the IconButton does not', async ({
+    page
+  }) => {
+    await ready(page);
+    const a = accordion(page, 'm', 0);
+    const item = header(a, 'Start icon and actions');
+    await header(a, 'Options').click();
+    await expect(page.locator('#action-clicks')).toHaveText('Options pressed: 1');
+    await expect(item).toHaveAttribute('aria-expanded', 'false');
+    const tag = (await a.locator('.eds-accordion__actions .eds-tag').boundingBox())!;
+    await page.mouse.click(tag.x + tag.width / 2, tag.y + tag.height / 2);
+    await expect(item).toHaveAttribute('aria-expanded', 'true');
   });
 
   test('keyboard: Tab moves between headers, Enter and Space toggle', async ({ page }) => {

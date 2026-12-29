@@ -1,21 +1,36 @@
 <script lang="ts">
   // Accordion (code Accordion plan): both variants and sizes, a start icon,
-  // a Tag, a disabled item and a wrapped title, plus the behaviour cases.
+  // actions, a disabled item and a wrapped title, plus the behaviour cases.
   // Also the Playwright target (e2e/accordion.spec.ts): ids are part of that
   // test.
   import Accordion from '$lib/accordion/Accordion.svelte';
   import AccordionItem from '$lib/accordion/AccordionItem.svelte';
   import type { AccordionVariant } from '$lib/accordion/types';
   import type { ContainerSize } from '$lib/card/types';
+  import IconButton from '$lib/button/IconButton.svelte';
+  import dotsVertical from '$lib/icons/dots-vertical.js';
   import truck from '$lib/icons/truck.js';
+  import Tag from '$lib/tag/Tag.svelte';
   import DemoStage from '../DemoStage.svelte';
 
   const sizes: ContainerSize[] = ['m', 'l'];
-  const variants: AccordionVariant[] = ['flush', 'contained'];
+  const variants: AccordionVariant[] = ['flush', 'outline'];
   const body = 'Body: any content. It opens below the header; the whole header toggles it.';
   let shippingOpen = $state(false);
   let draft = $state('');
+  let actionClicks = $state(0);
 </script>
+
+{#snippet actions()}
+  <Tag label="New" />
+  <IconButton
+    icon={dotsVertical}
+    label="Options"
+    variant="tertiary"
+    tone="neutral"
+    onclick={() => actionClicks++}
+  />
+{/snippet}
 
 <DemoStage title="Accordion">
   {#snippet intro()}
@@ -41,7 +56,7 @@
               <p>{body}</p>
               <p>A second part, spaced by the container gap.</p>
             </AccordionItem>
-            <AccordionItem title="Start icon and tag" icon={truck} tag={{ label: 'New' }}>
+            <AccordionItem title="Start icon and actions" icon={truck} {actions}>
               <p>{body}</p>
             </AccordionItem>
             <AccordionItem
@@ -77,7 +92,7 @@
       </div>
       <div>
         <h3 class="eds-text-ui-s-regular secondary">Multiple, bound, deep-linkable</h3>
-        <Accordion id="multiple" variant="contained">
+        <Accordion id="multiple" variant="outline">
           <AccordionItem title="Shipping" id="shipping" bind:open={shippingOpen}>
             <label class="eds-text-ui-s-regular">
               Note <input id="draft" bind:value={draft} />
@@ -89,6 +104,9 @@
         </Accordion>
         <p class="eds-text-ui-s-regular secondary" id="state">
           Shipping {shippingOpen ? 'open' : 'closed'}, draft "{draft}"
+        </p>
+        <p class="eds-text-ui-s-regular secondary" id="action-clicks">
+          Options pressed: {actionClicks}
         </p>
       </div>
     </div>

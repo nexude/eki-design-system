@@ -386,18 +386,18 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Card header:** optional start icon › title `UI/M` / `L` **SemiBold**, sentence case + description `UI/S` / `M` `Text/Secondary` › trailing parts (an exposed Informative Tag S; an IconButton menu; a Radio indicator, an arrow, or a chevron).
 - **Panel header:** title `Label/M` / `L` **Bold**, uppercase, `Text/Secondary`, with the link arrow after it (`Interaction=Link`) or a Tabs row after it filling the header's height (`Interaction=Tabs`; code `tabs`), and the fold chevron before it (`Show accordion`; code `collapsible`) › Tag › Action (Primary Brand) › menu; controls S in M, M in L. The title keeps its width; the tab row gives way. Then a full-width divider (Muted: a `Surface/Background` gap line). `Open` (Accordion) shows the divider and Body.
 - **Body:** a slot. **Footer:** exposed Buttons at the container's size. **Panel's footer** is different (`Show footer` / `footer`, #75): a bar after the content that mirrors the header (`Component/Height`, `Space/8` inline, the header's divider above it), for actions that stay put while the body scrolls; controls S in M, M in L. It folds with the content. In Figma, Body and Footer are slots, the footer's divider shown with it. A Panel grows with its content and is no scroll container, so the wheel scrolls the page (#107). Only a Panel of fixed height scrolls its content, on request (`scrolls`), with the EDS scrollbar at the panel's edge in the end padding (Width S in M panels, M in L; the end padding gives up the scrollbar's width, so nothing moves when it appears).
-- **Size:** M / L. Padding `Space/16` / `Space/24`; gaps `Space/12` / `Space/16`. Accordion headers are `Component/Height` (padding `Space/16` / `Space/24` at the start, gap `Space/12`).
+- **Size:** M / L. Padding `Space/16` / `Space/24`; gaps `Space/12` / `Space/16`. Accordion headers are `Component/Height` (padding and gap `Space/12` / `Space/16`, icon to title `Space/4` / `Space/8`).
 - **Interaction:**
   - **Clickable card:** state layer + `Border/Strong` on hover / pressed; outset `Focus`. The only nested control allowed is the overflow menu (no footer).
   - **Clickable card arrow:** `Graphic/Secondary` (it isn't a control); on by default (`Show arrow` / `hasArrow`); turn it off when the end holds a menu or other content. Its icon swaps (`Arrow icon` / `arrowIcon`, default `arrow-right`), e.g. `external-link` on a card that opens another site. A card that opens a new tab says so to screen readers (`isExternal`); the icon alone doesn't.
   - **Selectable card:** an always-visible RadioButton (or Checkbox); Selected adds an inset `Border/Contrast` ring on `Component/Stroke-Selected`.
-  - **Accordion header:** the whole header is the toggle.
-- **Accordion styles:** **Flush** = rows with `Border/Subtle` rails. **Contained** = each item a Raised card, `Space/8` apart. Slot items keep their own Style / Size. A disabled Flush item keeps its `Border/Subtle` rail (the rail is the boundary with the next item); a disabled Contained item's own border is `Border/Disabled` (2026-12-01).
+  - **Accordion header:** the whole header is the toggle, except the controls in its Actions.
+- **Accordion styles:** **Flush** = rows with `Border/Subtle` rails. **Outline** (Contained until 2026-12-29) = each item in its own `Border/Input` border, no fill, `Space/8` / `Space/12` apart. Slot items keep their own Style / Size. A disabled Flush item keeps its `Border/Subtle` rail (the rail is the boundary with the next item); a disabled Outline item's own border is `Border/Disabled` (2026-12-01).
 - **Accordion is not for navigation** (Eki, 2026-12-01): an app sidebar needs a current-view state and nav-legend headers, so it gets its own component, not an Accordion size.
 - **`.Accordion/Item`** (simplified by Eki, 2026-11-14): 16 variants, `Style` × `Size` × `State` (Enabled / Hover / Pressed / Disabled).
   - **`Open`** is a boolean that shows the `Body` slot, not a variant. It has no effect on Disabled (a disabled item stays closed).
-  - **Header:** optional start icon › title `Body/M` / `Body/L` **SemiBold** (no description; the Card header keeps its description) › optional Tag › chevron.
-  - **Chevron:** Figma always shows `chevron-down`, open or not; code turns it 180° when open (Medium · Standard).
+  - **Header:** chevron › optional start icon › title `UI/M` / `UI/L` **SemiBold** (no description; the Card header keeps its description) › optional Actions slot (Tag S; IconButton S in M, M in L). Chevron and start icon are `Graphic/Secondary`.
+  - **Chevron:** one Size step below the item (S in M, M in L). Figma always shows `chevron-down`, open or not; code turns it 180° when open (Medium · Standard).
 - **Code:**
   - Card and Panel titles and accordion headers sit in headings at the right level (`headingLevel`: Card `h3`, Panel `h2` by default).
   - A clickable card has one stretched link or button on its title; the menu sits above it as its own target.
@@ -406,7 +406,8 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - A folded Panel hides its Body but keeps it mounted.
   - Accordion items are buttons with `aria-expanded` / `aria-controls`, in `single` or `multiple` mode. Figma's `Style` is `variant` in code (`style` is an HTML attribute).
   - A closed Accordion body stays mounted, `hidden="until-found"` where the browser has it, so in-page search and text links open the item; a URL hash that names an item, or an element in its body, opens it too.
-  - An Accordion header grows when its title wraps; the icon, Tag and chevron stay on the first line.
+  - An Accordion header grows when its title wraps; the chevron, icon and actions stay on the first line. Figma cuts a long title to one line; code doesn't truncate (Eki, 2026-12-29).
+  - Accordion actions sit next to the toggle button, not inside it: a button can't hold another one.
 
 ## 6h. Overlays (Dialog, Drawer, CommandPalette)
 
