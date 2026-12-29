@@ -104,6 +104,15 @@
   touch-action: auto;
 }
 
+/* Quieter than the input: one colour, and nothing behind the empty stars */
+.eds-rating[data-read-only] .eds-rating__outline {
+  fill: none;
+}
+.eds-rating[data-read-only] .eds-rating__fill {
+  fill: var(--color-graphic-secondary);
+  stroke: var(--color-graphic-secondary);
+}
+
 /* S: a smaller label, as on the S controls */
 .eds-rating-field[data-size='s'] {
   --eds-field-label-size: var(--text-size-body-xs);

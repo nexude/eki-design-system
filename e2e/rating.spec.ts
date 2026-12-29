@@ -180,6 +180,12 @@ test('read only: as tall as the stars, no hover, no focus stop', async ({ page }
     await page.mouse.move(...(await zone(r, 5)));
     expect(await fills(r)).toEqual(['full', 'full', 'full', 'half', 'empty']);
     expect(await style(r, 'cursor')).toBe('auto');
+    const quiet = await token(page, 'color-graphic-secondary');
+    const [fill, outline] = [r.locator('.eds-rating__fill'), r.locator('.eds-rating__outline')];
+    expect(await style(fill.first(), 'fill')).toBe(quiet);
+    expect(await style(fill.last(), 'stroke')).toBe(quiet);
+    expect(await style(outline.last(), 'stroke')).toBe(quiet);
+    expect(await style(outline.last(), 'fill')).toBe('none');
   }
   await expect(page.locator('#read-only :is(input, button, a, [tabindex])')).toHaveCount(0);
 });
