@@ -396,7 +396,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
 - **Accordion is not for navigation** (Eki, 2026-12-01): an app sidebar needs a current-view state and nav-legend headers, so it gets its own component, not an Accordion size.
 - **`.Accordion/Item`** (simplified by Eki, 2026-11-14): 16 variants, `Style` × `Size` × `State` (Enabled / Hover / Pressed / Disabled).
   - **`Open`** is a boolean that shows the `Body` slot, not a variant. It has no effect on Disabled (a disabled item stays closed).
-  - **Header:** chevron › optional start icon › title `UI/M` / `UI/L` **SemiBold** (no description; the Card header keeps its description) › optional Actions slot (Tag S; IconButton S in M, M in L). Chevron and start icon are `Graphic/Secondary`.
+  - **Header:** chevron › optional start icon › title `UI/M` / `UI/L` **SemiBold** (no description; the Card header keeps its description) › optional Actions slot (any component; by default a Tag and an IconButton, both S in M and M in L). Chevron and start icon are `Graphic/Secondary`.
   - **Chevron:** one Size step below the item (S in M, M in L). Figma always shows `chevron-down`, open or not; code turns it 180° when open (Medium · Standard).
 - **Code:**
   - Card and Panel titles and accordion headers sit in headings at the right level (`headingLevel`: Card `h3`, Panel `h2` by default).
@@ -407,7 +407,7 @@ Every input (TextField, TextArea, Select, NumberInput, DateInput, …) uses the 
   - Accordion items are buttons with `aria-expanded` / `aria-controls`, in `single` or `multiple` mode. Figma's `Style` is `variant` in code (`style` is an HTML attribute).
   - A closed Accordion body stays mounted, `hidden="until-found"` where the browser has it, so in-page search and text links open the item; a URL hash that names an item, or an element in its body, opens it too.
   - An Accordion header grows when its title wraps; the chevron, icon and actions stay on the first line. Figma cuts a long title to one line; code doesn't truncate (Eki, 2026-12-29).
-  - Accordion actions sit next to the toggle button, not inside it: a button can't hold another one.
+  - Accordion actions sit next to the toggle button, not inside it: a button can't hold another one. An IconButton there takes its size from the header; a Tag always sets its own, so give it `size="m"` in an L accordion.
 
 ## 6h. Overlays (Dialog, Drawer, CommandPalette)
 

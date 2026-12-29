@@ -27,8 +27,9 @@ export type AccordionItemProps = {
   title: string;
   /** A start icon */
   icon?: EdsIcon;
-  /** At the end of the header, outside the toggle: a Tag S, IconButtons
-   *  (S in M, M in L), a menu */
+  /** At the end of the header, outside the toggle: Tags, IconButtons, a menu.
+   *  S in M accordions, M in L: an IconButton follows by itself, a Tag needs
+   *  its own `size` */
   actions?: Snippet;
   /** Not focusable and always closed */
   disabled?: boolean;
