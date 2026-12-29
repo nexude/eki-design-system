@@ -1,17 +1,16 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { EdsIcon } from '../icon/types.js';
-import type { TagStatus } from '../tag/types.js';
 import type { ContainerSize, HeadingLevel } from '../card/types.js';
 
 /** Figma's Style (C2): `style` would clash with the HTML attribute */
-export type AccordionVariant = 'flush' | 'contained';
+export type AccordionVariant = 'flush' | 'outline';
 
 /** `single`: opening an item closes the others (C6) */
 export type AccordionType = 'single' | 'multiple';
 
 export type AccordionProps = {
-  /** Default 'flush': rows with rails. 'contained': each item a Raised card */
+  /** Default 'flush': rows with rails. 'outline': each item in its own border */
   variant?: AccordionVariant;
   /** Default 'm' */
   size?: ContainerSize;
@@ -28,8 +27,9 @@ export type AccordionItemProps = {
   title: string;
   /** A start icon */
   icon?: EdsIcon;
-  /** An Informative Tag S before the chevron */
-  tag?: { label: string; status?: TagStatus };
+  /** At the end of the header, outside the toggle: a Tag S, IconButtons
+   *  (S in M, M in L), a menu */
+  actions?: Snippet;
   /** Not focusable and always closed */
   disabled?: boolean;
   /** Bindable, default false */

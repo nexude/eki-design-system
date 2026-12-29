@@ -6,7 +6,6 @@
   // its body, opens it (C8).
   import { onMount, tick } from 'svelte';
   import Icon from '../icon/Icon.svelte';
-  import Tag from '../tag/Tag.svelte';
   import chevronDown from '../icons/chevron-down.js';
   import { getAccordion } from './context.js';
   import type { AccordionItemProps } from './types.js';
@@ -15,7 +14,7 @@
   let {
     title,
     icon,
-    tag,
+    actions,
     disabled = false,
     open = $bindable(false),
     id,
@@ -28,6 +27,8 @@
   const uid = $props.id();
   const headerId = `${uid}-header`;
   const regionId = `${uid}-region`;
+  // The chevron and the actions: S in M items, M in L
+  const controlSize = $derived(accordion?.size === 'l' ? 'm' : 's');
   const headingLevel = $derived(accordion?.headingLevel ?? 3);
   // A disabled item stays closed (Figma: Open has no effect on Disabled)
   const isOpen = $derived(open && !disabled);
@@ -79,22 +80,30 @@
   data-open={isOpen ? '' : undefined}
   data-disabled={disabled ? '' : undefined}
 >
-  <svelte:element this={`h${headingLevel}`} class="eds-accordion__heading">
-    <button
-      type="button"
-      class="eds-accordion__header"
-      id={headerId}
-      aria-expanded={isOpen}
-      aria-controls={regionId}
-      {disabled}
-      onclick={() => (open = !open)}
-    >
-      {#if icon}<Icon {icon} />{/if}
-      <span class="eds-accordion__title">{title}</span>
-      {#if tag}<Tag label={tag.label} status={tag.status} size="s" />{/if}
-      <span class="eds-accordion__chevron"><Icon icon={chevronDown} /></span>
-    </button>
-  </svelte:element>
+  <div class="eds-accordion__bar">
+    <svelte:element this={`h${headingLevel}`} class="eds-accordion__heading">
+      <button
+        type="button"
+        class="eds-accordion__header"
+        id={headerId}
+        aria-expanded={isOpen}
+        aria-controls={regionId}
+        {disabled}
+        onclick={() => (open = !open)}
+      >
+        <span class="eds-accordion__chevron" data-size={controlSize}>
+          <Icon icon={chevronDown} />
+        </span>
+        <span class="eds-accordion__label">
+          {#if icon}<Icon {icon} />{/if}
+          <span class="eds-accordion__title">{title}</span>
+        </span>
+      </button>
+    </svelte:element>
+    {#if actions}
+      <div class="eds-accordion__actions" data-size={controlSize}>{@render actions()}</div>
+    {/if}
+  </div>
   <div
     bind:this={region}
     class="eds-accordion__region"

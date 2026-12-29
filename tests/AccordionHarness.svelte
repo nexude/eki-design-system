@@ -16,6 +16,7 @@
 <output data-testid="first">{first ? 'open' : 'closed'}</output>
 <Accordion {...props}>
   <AccordionItem title="Shipping" id="shipping" bind:open={first}>
+    {#snippet actions()}<button type="button">Edit</button>{/snippet}
     <p>Ships in 2 days</p>
   </AccordionItem>
   <AccordionItem title="Returns" open={second}>

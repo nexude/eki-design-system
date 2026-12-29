@@ -1,6 +1,6 @@
 <script lang="ts">
   // EDS Accordion (code Accordion plan, C1–C6): a group of AccordionItem.
-  // Flush = rows with rails; Contained = each item a Raised card. Not for
+  // Flush = rows with rails; Outline = each item in its own border. Not for
   // navigation. The look lives in accordion.css (D1).
   import '../styles/accordion.css';
   import { setAccordion } from './context.js';
