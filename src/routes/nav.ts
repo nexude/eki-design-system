@@ -43,7 +43,8 @@ export const demoNav: DemoSection[] = [
       { label: 'Inputs', path: '/inputs' },
       { label: 'Select', path: '/select' },
       { label: 'Date', path: '/date' },
-      { label: 'FileInput', path: '/file-input' }
+      { label: 'FileInput', path: '/file-input' },
+      { label: 'RatingInput', path: '/rating' }
     ]
   },
   {

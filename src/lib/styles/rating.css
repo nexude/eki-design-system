@@ -1,0 +1,123 @@
+/* EDS RatingInput (#115): a row of five stars on the field anatomy
+   (field.css). Used by RatingInput.svelte, which draws the stars from the
+   value and handles the pointer; there is no plain-markup version.
+     .eds-rating                 the row, data-preview while hovered or pressed;
+                                 data-read-only: an image, without an input
+       input.eds-rating__native  the range input, invisible over the row
+       svg.eds-rating__star      data-fill empty | half | full
+   Colours and states: Conventions §4 and §6. */
+
+.eds-rating {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  height: var(--component-height);
+  cursor: pointer;
+  user-select: none;
+  /* A sideways drag picks a rating, a vertical one still scrolls */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Over the row, so screen readers draw their cursor around the stars; the
+   row itself takes the pointer */
+.eds-rating__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eds-rating__star {
+  display: block;
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  overflow: visible;
+  pointer-events: none;
+}
+.eds-rating__star path {
+  stroke-width: var(--icon-stroke);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* The half star fills from the start */
+.eds-rating__star:dir(rtl) {
+  transform: scaleX(-1);
+}
+.eds-rating__outline {
+  fill: var(--color-surface-raised);
+  stroke: var(--color-graphic-secondary);
+  transition: stroke var(--duration-fast) var(--easing-standard);
+}
+.eds-rating__fill {
+  fill: var(--color-graphic-primary);
+  stroke: var(--color-graphic-primary);
+}
+.eds-rating__layer {
+  fill: var(--color-graphic-inverse);
+  stroke: var(--color-graphic-inverse);
+  opacity: 0;
+}
+
+/* Hover: the preview, tinted, and a stronger outline on the rest */
+.eds-rating[data-preview] .eds-rating__outline {
+  stroke: var(--color-border-strong);
+}
+.eds-rating[data-preview] .eds-rating__layer {
+  opacity: var(--opacity-hover);
+}
+
+/* Focus: the outset two-tone ring around the row, keyboard only (modality.ts) */
+[data-modality='keyboard'] .eds-rating:has(.eds-rating__native:focus) {
+  outline: var(--focus-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-offset);
+  box-shadow: 0 0 0 var(--focus-offset) var(--color-border-focus-halo);
+}
+
+/* Disabled, also through a disabled fieldset */
+.eds-rating:has(.eds-rating__native:disabled) {
+  cursor: not-allowed;
+}
+.eds-rating__native:disabled ~ .eds-rating__star .eds-rating__outline {
+  fill: none;
+  stroke: var(--color-border-disabled);
+}
+.eds-rating__native:disabled ~ .eds-rating__star .eds-rating__fill {
+  fill: var(--color-graphic-disabled);
+  stroke: var(--color-graphic-disabled);
+}
+
+/* Read only: as tall as the stars, and out of the way of the row or card it
+   sits in. Without its label it sits in a line of text */
+.eds-rating[data-read-only] {
+  display: inline-flex;
+  height: var(--icon-size);
+  vertical-align: middle;
+  cursor: inherit;
+  user-select: auto;
+  touch-action: auto;
+}
+
+/* S: a smaller label, as on the S controls */
+.eds-rating-field[data-size='s'] {
+  --eds-field-label-size: var(--text-size-body-xs);
+}
+
+/* Hit area (§5): the row reaches 44 px in height without changing the drawn
+   size. The label and the texts stay above it and keep their own clicks */
+.eds-rating:not([data-read-only])::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: min(0px, calc((var(--component-height) - 44px) / 2)) 0;
+}
+.eds-rating-field > :not(.eds-rating, [data-hidden]) {
+  position: relative;
+  z-index: 1;
+}

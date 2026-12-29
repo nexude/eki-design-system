@@ -7,7 +7,7 @@
   import { onMount, type Snippet } from 'svelte';
   import Notification from '../notification/Notification.svelte';
   import { trackModality } from './modality.js';
-  import type { FieldIds, FieldProps } from './types.js';
+  import type { FieldIds, FieldProps, FieldSize } from './types.js';
 
   let {
     id,
@@ -27,9 +27,11 @@
     style,
     children,
     footer
-  }: Omit<FieldProps, 'style'> & {
+  }: Omit<FieldProps, 'style' | 'size'> & {
     id: string;
     style?: string;
+    /** RatingInput also has S */
+    size?: FieldSize | 's';
     /** A fieldset and legend instead of a div and label */
     group?: boolean;
     /** 'radiogroup' for radios: then the group itself carries required and invalid */

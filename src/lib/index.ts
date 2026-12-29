@@ -3,7 +3,7 @@
 // '@nexude/eds/button.css', '@nexude/eds/tag.css', '@nexude/eds/checkbox.css',
 // '@nexude/eds/switch.css', '@nexude/eds/list-item.css', '@nexude/eds/card.css',
 // '@nexude/eds/panel.css', '@nexude/eds/accordion.css', '@nexude/eds/tooltip.css','@nexude/eds/menu.css', '@nexude/eds/notification.css',
-// '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css', '@nexude/eds/table.css', '@nexude/eds/tabs.css', '@nexude/eds/pagination.css', '@nexude/eds/skeleton.css', '@nexude/eds/load-region.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
+// '@nexude/eds/scrollbar.css', '@nexude/eds/overlay.css', '@nexude/eds/dialog.css', '@nexude/eds/drawer.css', '@nexude/eds/command-palette.css', '@nexude/eds/field.css', '@nexude/eds/select.css', '@nexude/eds/calendar.css', '@nexude/eds/file-input.css', '@nexude/eds/rating.css', '@nexude/eds/table.css', '@nexude/eds/tabs.css', '@nexude/eds/pagination.css', '@nexude/eds/skeleton.css', '@nexude/eds/load-region.css' (for plain markup; the Svelte components load their own). Icons: one module each, '@nexude/eds/icons/<name>'.
 // Code that can't load .svelte files imports '@nexude/eds/dom' instead.
 export { default as Icon } from './icon/Icon.svelte';
 export { iconElement } from './icon/dom.js';
@@ -52,6 +52,7 @@ export { default as Calendar } from './calendar/Calendar.svelte';
 export { default as DateInput } from './calendar/DateInput.svelte';
 export { parseDate, formatDate, isoWeek } from './calendar/dates.js';
 export { default as SelectionGroup } from './field/SelectionGroup.svelte';
+export { default as RatingInput } from './rating/RatingInput.svelte';
 export { default as FileInput } from './file-input/FileInput.svelte';
 export { default as Table } from './table/Table.svelte';
 export { trackModality } from './field/modality.js';
@@ -180,6 +181,7 @@ export type {
 } from './field/types.js';
 export type { SelectOption, SelectProps } from './select/types.js';
 export type { CalendarProps, DateInputProps } from './calendar/types.js';
+export type { RatingInputProps, RatingSize } from './rating/types.js';
 export type { FileInputProps, FileItem } from './file-input/types.js';
 export type {
   TableColumn,
