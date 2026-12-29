@@ -21,17 +21,6 @@
   let actionClicks = $state(0);
 </script>
 
-{#snippet actions()}
-  <Tag label="New" />
-  <IconButton
-    icon={dotsVertical}
-    label="Options"
-    variant="tertiary"
-    tone="neutral"
-    onclick={() => actionClicks++}
-  />
-{/snippet}
-
 <DemoStage title="Accordion">
   {#snippet intro()}
     <p>
@@ -56,7 +45,17 @@
               <p>{body}</p>
               <p>A second part, spaced by the container gap.</p>
             </AccordionItem>
-            <AccordionItem title="Start icon and actions" icon={truck} {actions}>
+            <AccordionItem title="Start icon and actions" icon={truck}>
+              {#snippet actions()}
+                <Tag label="New" size={size === 'l' ? 'm' : 's'} />
+                <IconButton
+                  icon={dotsVertical}
+                  label="Options"
+                  variant="tertiary"
+                  tone="neutral"
+                  onclick={() => actionClicks++}
+                />
+              {/snippet}
               <p>{body}</p>
             </AccordionItem>
             <AccordionItem

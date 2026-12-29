@@ -97,6 +97,7 @@ test.describe('look', () => {
       expect(Math.round(button.width)).toBe(control);
       expect(Math.round(box.x + box.width - button.x - button.width)).toBe(8);
       expect(Math.round(button.y - box.y)).toBe(8);
+      expect(Math.round((await at('.eds-tag')).height)).toBe(control);
     }
     const icon = accordion(page, 'm', 0).locator('.eds-accordion__chevron').first();
     expect(await style(icon, 'color')).toBe(await token(page, 'color-graphic-secondary', 'color'));
