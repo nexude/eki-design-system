@@ -81,6 +81,7 @@
     "./select.css": "./dist/styles/select.css",
     "./calendar.css": "./dist/styles/calendar.css",
     "./file-input.css": "./dist/styles/file-input.css",
+    "./rating.css": "./dist/styles/rating.css",
     "./skeleton.css": "./dist/styles/skeleton.css",
     "./load-region.css": "./dist/styles/load-region.css",
     "./table.css": "./dist/styles/table.css",

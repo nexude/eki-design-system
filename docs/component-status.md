@@ -4,12 +4,12 @@
 
 Each component in EDS Components, with the status from the first line of its description in Figma (the one home of a status). What the statuses mean, and the readiness check for Stable: [Conventions §7](conventions.md#7-lifecycle). "In code" means `@nexude/eds` exports a component of that name.
 
-## Beta (39)
+## Beta (40)
 
 | Component | In code | Figma page |
 | --- | --- | --- |
 | Accordion | Yes | Accordion |
-| Button | Yes | Buttons |
+| Button | Yes | Button |
 | Calendar | Yes | Calendar |
 | Card | Yes | Card |
 | Checkbox | Yes | Checkbox |
@@ -19,7 +19,7 @@ Each component in EDS Components, with the status from the first line of its des
 | Dialog | Yes | Dialog |
 | Drawer | Yes | Drawer |
 | FileInput | Yes | FileInput |
-| IconButton | Yes | Buttons |
+| IconButton | Yes | Button |
 | IconTag | Yes | Tag |
 | Link |  | Link |
 | ListItem | Yes | ListItem |
@@ -35,6 +35,7 @@ Each component in EDS Components, with the status from the first line of its des
 | PasswordInput | Yes | PasswordInput |
 | PhoneInput | Yes | PhoneInput |
 | RadioButton | Yes | RadioButton |
+| RatingInput | Yes | RatingInput |
 | Scrollbar |  | Scrollbar |
 | SearchInput | Yes | SearchInput |
 | Select | Yes | Select |

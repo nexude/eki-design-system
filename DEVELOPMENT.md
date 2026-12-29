@@ -28,24 +28,24 @@ The demo app is live at [nexude.github.io/eki-design-system](https://nexude.gith
 
 Each component's props and defaults are in its `types.ts` (with doc comments); the demo app shows it.
 
-| Component                                                                                                                        | Demo                                         |
-| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Icon                                                                                                                             | `/icons`                                     |
-| Button, IconButton                                                                                                               | `/button`                                    |
-| Tag, IconTag, Choice                                                                                                             | `/tag`                                       |
-| ListItem, Checkbox, RadioButton, Switch                                                                                          | `/list-item`, `/checkbox`, `/switch`         |
-| Card, Panel, Accordion                                                                                                           | `/card`, `/panel`, `/accordion`              |
-| Tooltip, Toggletip                                                                                                               | `/tooltip`                                   |
-| SideNavigation (also the demo site's own navigation, `src/routes/+layout.svelte`)                                                | `/side-navigation`                           |
-| Tabs, Pagination                                                                                                                 | `/tabs`, `/pagination`                       |
-| Menu                                                                                                                             | `/menu`                                      |
-| Notification, Toaster                                                                                                            | `/notification`                              |
-| TextField, TextArea, SearchInput, PasswordInput, NumberInput, PhoneInput, DateInput, Calendar, Select, SelectionGroup, FileInput | `/inputs`, `/select`, `/date`, `/file-input` |
-| Scrollbar                                                                                                                        | `/scrollbar`                                 |
-| Dialog                                                                                                                           | `/dialog`                                    |
-| Drawer, CommandPalette                                                                                                           | `/drawer`, `/command-palette`                |
-| Table                                                                                                                            | `/table`                                     |
-| Skeleton, LoadStatus, LoadRegion (and the loading states of Card, Panel and Table)                                               | `/loading`                                   |
+| Component                                                                                                                                     | Demo                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Icon                                                                                                                                          | `/icons`                                                |
+| Button, IconButton                                                                                                                            | `/button`                                               |
+| Tag, IconTag, Choice                                                                                                                          | `/tag`                                                  |
+| ListItem, Checkbox, RadioButton, Switch                                                                                                       | `/list-item`, `/checkbox`, `/switch`                    |
+| Card, Panel, Accordion                                                                                                                        | `/card`, `/panel`, `/accordion`                         |
+| Tooltip, Toggletip                                                                                                                            | `/tooltip`                                              |
+| SideNavigation (also the demo site's own navigation, `src/routes/+layout.svelte`)                                                             | `/side-navigation`                                      |
+| Tabs, Pagination                                                                                                                              | `/tabs`, `/pagination`                                  |
+| Menu                                                                                                                                          | `/menu`                                                 |
+| Notification, Toaster                                                                                                                         | `/notification`                                         |
+| TextField, TextArea, SearchInput, PasswordInput, NumberInput, PhoneInput, DateInput, Calendar, Select, SelectionGroup, FileInput, RatingInput | `/inputs`, `/select`, `/date`, `/file-input`, `/rating` |
+| Scrollbar                                                                                                                                     | `/scrollbar`                                            |
+| Dialog                                                                                                                                        | `/dialog`                                               |
+| Drawer, CommandPalette                                                                                                                        | `/drawer`, `/command-palette`                           |
+| Table                                                                                                                                         | `/table`                                                |
+| Skeleton, LoadStatus, LoadRegion (and the loading states of Card, Panel and Table)                                                            | `/loading`                                              |
 
 ## Updating tokens from Figma
 
