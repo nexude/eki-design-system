@@ -70,8 +70,12 @@
   function at(event: PointerEvent & { currentTarget: HTMLElement }): number {
     const row = event.currentTarget;
     const { left, width } = row.getBoundingClientRect();
-    const ratio = (event.clientX - left) / width;
-    return ratingAt(getComputedStyle(row).direction === 'rtl' ? 1 - ratio : ratio);
+    const css = getComputedStyle(row);
+    // The zones are on the stars; the padding beside them counts as the
+    // nearest end
+    const padding = parseFloat(css.paddingInlineStart) || 0;
+    const ratio = (event.clientX - left - padding) / (width - 2 * padding);
+    return ratingAt(css.direction === 'rtl' ? 1 - ratio : ratio);
   }
 
   type RowEvent = PointerEvent & { currentTarget: HTMLElement };

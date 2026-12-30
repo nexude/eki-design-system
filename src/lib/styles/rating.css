@@ -14,6 +14,7 @@
   align-items: center;
   align-self: flex-start;
   height: var(--component-height);
+  padding-inline: var(--component-padding-x);
   cursor: pointer;
   user-select: none;
   /* A sideways drag picks a rating, a vertical one still scrolls */
@@ -93,11 +94,10 @@
   stroke: var(--color-graphic-disabled);
 }
 
-/* Read only: as tall as the stars, and out of the way of the row or card it
-   sits in. Without its label it sits in a line of text */
+/* Read only: the same box as the input, so it lines up with Tags and controls
+   of its size, and out of the way of the row or card it sits in */
 .eds-rating[data-read-only] {
   display: inline-flex;
-  height: var(--icon-size);
   vertical-align: middle;
   cursor: inherit;
   user-select: auto;

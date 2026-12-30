@@ -33,18 +33,23 @@ async function zone(r: Locator, rating: number) {
   // page.mouse doesn't scroll
   await r.scrollIntoViewIfNeeded();
   const b = await box(r);
-  return [b.x + (b.width * (rating * 2 - 0.5)) / 10, b.y + b.height / 2] as const;
+  const padding = parseFloat(await style(r, 'padding-left'));
+  const stars = b.width - 2 * padding;
+  return [b.x + padding + (stars * (rating * 2 - 0.5)) / 10, b.y + b.height / 2] as const;
 }
 
-test('sizes: 24 px stars in a 40 px row at M, 16 in 24 at S', async ({ page }) => {
-  for (const [size, star, height] of [
-    ['m', 24, 40],
-    ['s', 16, 24]
+test('sizes: 24 px stars in a 40 px row at M, 16 in 24 at S, with side padding', async ({
+  page
+}) => {
+  for (const [size, star, height, padding] of [
+    ['m', 24, 40, 8],
+    ['s', 16, 24, 4]
   ] as const) {
     const r = row(page, `rating-${size}`, 'No rating');
     const b = await box(r);
-    expect([Math.round(b.width), Math.round(b.height)]).toEqual([star * 5, height]);
-    expect(Math.round((await box(r.locator('svg').first())).width)).toBe(star);
+    expect([Math.round(b.width), Math.round(b.height)]).toEqual([star * 5 + 2 * padding, height]);
+    const first = await box(r.locator('svg').first());
+    expect([Math.round(first.x - b.x), Math.round(first.width)]).toEqual([padding, star]);
   }
 });
 
@@ -145,6 +150,16 @@ test('focus: one ring around the row, keyboard only', async ({ page }) => {
   expect(await style(r, 'outline-color')).toBe(await token(page, 'color-border-focus'));
 });
 
+test('a click in the side padding sets the nearest end', async ({ page }) => {
+  const r = row(page, 'behaviour', 'Your rating');
+  await r.scrollIntoViewIfNeeded();
+  const b = await box(r);
+  await page.mouse.click(b.x + 2, b.y + b.height / 2);
+  await expect(value(page)).toHaveText('0.5');
+  await page.mouse.click(b.x + b.width - 2, b.y + b.height / 2);
+  await expect(value(page)).toHaveText('5');
+});
+
 test('disabled ignores the pointer', async ({ page }) => {
   const r = row(page, 'rating-m', 'Disabled with a value');
   await page.mouse.click(...(await zone(r, 1)));
@@ -172,11 +187,14 @@ test('hit area: S rows reach 44 px, and the label keeps its own clicks', async (
   expect(await at(b.y - 8)).toContain('eds-field__label');
 });
 
-test('read only: as tall as the stars, no hover, no focus stop', async ({ page }) => {
-  for (const [i, star] of [24, 16].entries()) {
+test('read only: the same box as the input, no hover, no focus stop', async ({ page }) => {
+  for (const [i, size] of [
+    [136, 40],
+    [88, 24]
+  ].entries()) {
     const r = page.getByRole('img', { name: 'My rating: 3.5 out of 5' }).nth(i);
     const b = await box(r);
-    expect([Math.round(b.width), Math.round(b.height)]).toEqual([star * 5, star]);
+    expect([Math.round(b.width), Math.round(b.height)]).toEqual(size);
     await page.mouse.move(...(await zone(r, 5)));
     expect(await fills(r)).toEqual(['full', 'full', 'full', 'half', 'empty']);
     expect(await style(r, 'cursor')).toBe('auto');
