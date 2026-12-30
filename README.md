@@ -78,7 +78,7 @@ It opens on hover after half a second and at once on keyboard focus; Escape clos
 
 ### Lists and controls
 
-`<ListItem label labelCase truncate icon start description href onclick value hasChevron tag action control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). ListItem labels wrap; `truncate` keeps one line with an ellipsis and shows the full label in a tooltip when it's cut off (plain markup: `data-truncate`).
+`<ListItem label labelCase truncate icon start description href onclick value hasChevron tag action actions control bind:checked bind:group isSelected …>`, `<Checkbox label format bind:checked bind:indeterminate …>`, `<RadioButton label name value bind:group …>` and `<Switch label bind:checked …>` from `@nexude/eds`; plain markup uses `@nexude/eds/list-item.css`, `checkbox.css` (Checkbox and RadioButton) and `switch.css`. Each sets its own size (M by default). ListItem's `actions` snippet puts any controls or short content at the end of a row, beside its link or button; `action` is the short form for one icon button. ListItem labels wrap; `truncate` keeps one line with an ellipsis and shows the full label in a tooltip when it's cut off (plain markup: `data-truncate`).
 
 ### Containers
 

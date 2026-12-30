@@ -55,8 +55,14 @@ export type ListItemProps = {
   hasChevron?: boolean;
   /** Trailing Tag; Static rows only */
   tag?: { label: string; status?: TagStatus };
-  /** Trailing action; interactive rows only */
+  /** Trailing action; interactive rows only. The short form of `actions` for
+   *  one IconButton */
   action?: ListItemAction;
+  /** Any controls or short content at the end of the row, on every kind of row
+   *  (#127): a Tag, a read-only RatingInput, up to three IconButtons. They sit
+   *  beside the row's link or button, never inside it, and replace `action`.
+   *  Give a control the size of the row's others: S in M rows, M in L rows */
+  actions?: Snippet;
   /** Trailing control: the row becomes its label (C11) */
   control?: ListItemControl;
   /** Bindable: switch and checkbox rows */

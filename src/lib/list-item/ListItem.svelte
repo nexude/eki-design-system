@@ -39,6 +39,7 @@
     hasChevron = false,
     tag,
     action,
+    actions,
     control,
     checked = $bindable(false),
     group = $bindable(),
@@ -57,7 +58,8 @@
   );
   // Tag only on Static rows, the action only on interactive ones (L4)
   const showTag = $derived(kind === 'static' && tag !== undefined);
-  const showAction = $derived(kind !== 'static' && action !== undefined);
+  const showAction = $derived(kind !== 'static' && action !== undefined && !actions);
+  const controlSize = $derived(size === 'l' ? 'm' : 's');
 
   // The static <div> and the control <label> take the same pass-through attributes
   const divRest = $derived(rest as HTMLAttributes<HTMLDivElement>);
@@ -104,7 +106,7 @@
     <span class="eds-list-item__trailing" data-size="s">
       {#if value !== undefined}<span class="eds-list-item__value">{value}</span>{/if}
       {#if showTag && tag}
-        <Tag label={tag.label} status={tag.status} size={size === 'l' ? 'm' : 's'} />
+        <Tag label={tag.label} status={tag.status} size={controlSize} />
       {/if}
       {#if control === 'switch'}
         <SwitchTrack
@@ -155,6 +157,7 @@
   data-disabled={disabled ? '' : undefined}
   data-divider={hasDivider ? '' : undefined}
   data-action={showAction ? '' : undefined}
+  data-actions={actions ? '' : undefined}
   data-trailing-text={value !== undefined || showTag ? '' : undefined}
   data-control={control}
   data-value={value !== undefined ? '' : undefined}
@@ -199,10 +202,13 @@
       icon={action.icon}
       variant="tertiary"
       tone="neutral"
-      size={size === 'l' ? 'm' : 's'}
+      size={controlSize}
       disabled={disabled || action.disabled}
       onclick={action.onclick}
     />
+  {/if}
+  {#if actions}
+    <div class="eds-list-item__actions" data-size={controlSize}>{@render actions()}</div>
   {/if}
   {#if tip.mounted}<TooltipBubble {tip} />{/if}
 </div>
