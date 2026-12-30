@@ -2,7 +2,10 @@
   // ListItem (code ListItem plan): every trailing part, state, tone, size,
   // the label case, the action and the control rows. Also the Playwright
   // target (e2e/list-item.spec.ts): ids are part of that test.
+  import IconButton from '$lib/button/IconButton.svelte';
   import ListItem from '$lib/list-item/ListItem.svelte';
+  import RatingInput from '$lib/rating/RatingInput.svelte';
+  import Tag from '$lib/tag/Tag.svelte';
   import type { ListItemSize } from '$lib/list-item/types';
   import bell from '$lib/icons/bell.js';
   import inbox from '$lib/icons/inbox.js';
@@ -20,6 +23,7 @@
   let tabs = $state(['Inbox', 'My videography style', 'Table / miter saw workbench']);
   let current = $state('My videography style');
   let clicks = $state(0);
+  let last = $state('nothing');
   const noop = () => {};
 </script>
 
@@ -104,6 +108,48 @@
     </div>
   </section>
 
+  <section id="actions">
+    <h2 class="eds-text-label-s-medium">Actions</h2>
+    {#each ['m', 'l'] as const as size (size)}
+      {@const control = size === 'l' ? 'm' : 's'}
+      {#snippet actions()}
+        <RatingInput size="s" label="Rating" hasLabel={false} value={4} readOnly />
+        <span>22 Dec</span>
+        <Tag label="Watched" size={control} />
+        <IconButton
+          label="Edit"
+          icon={settings}
+          variant="tertiary"
+          tone="neutral"
+          size={control}
+          onclick={() => (last = 'edit')}
+        />
+        <IconButton
+          label="Delete"
+          icon={trash}
+          variant="tertiary"
+          tone="danger"
+          size={control}
+          onclick={() => (last = 'delete')}
+        />
+      {/snippet}
+      <div class="list wide" id="actions-{size}">
+        <ListItem {size} label="Button row" icon={inbox} onclick={() => (last = 'row')} {actions} />
+        <ListItem
+          {size}
+          label="Link row"
+          icon={inbox}
+          href="#link"
+          isSelected
+          hasDivider
+          {actions}
+        />
+        <ListItem {size} label="Static row" icon={inbox} {actions} />
+      </div>
+    {/each}
+    <p class="eds-text-ui-s-regular">Last pressed: <output id="actions-last">{last}</output></p>
+  </section>
+
   <section>
     <h2 class="eds-text-label-s-medium">Behaviour</h2>
     <div class="list" id="tabs">
@@ -175,6 +221,9 @@
     max-width: 400px;
     margin-top: var(--space-16);
     background: var(--color-surface-raised);
+  }
+  .wide {
+    max-width: 640px;
   }
   /* Sidebar-narrow, so the long labels overflow */
   .narrow {

@@ -11,7 +11,8 @@
    The target is an <a>, <button>, <label> (a control row) or <div> (Static).
    `data-truncate` keeps the label to one line with an ellipsis (#59).
    A trailing action (data-action) is an IconButton after the target, never
-   inside it (L5). Row anatomy: Conventions §6b; states §4. */
+   inside it (L5); several, or other content, go in .eds-list-item__actions
+   after the target (data-actions, #127). Row anatomy: Conventions §6b; states §4. */
 
 .eds-list-item {
   /* Neutral by default */
@@ -198,6 +199,54 @@
   z-index: 1;
 }
 
+/* Actions (#127): any controls or content beside the target, 8 px apart and
+   from the end. The target's ::before covers the whole row, so the text, Tags
+   and gaps here still press it, and only real controls take the pointer.
+   When less than 160 px would be left for the icon and label, the actions go
+   on their own line below */
+.eds-list-item[data-actions] {
+  /* Read here, because the actions' own data-size changes Component/Height */
+  --eds-list-item-height: var(--component-height);
+
+  flex-wrap: wrap;
+}
+.eds-list-item[data-actions] > .eds-list-item__target {
+  position: static;
+  flex-basis: 160px;
+}
+.eds-list-item__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  min-height: var(--eds-list-item-height);
+  margin-inline-start: auto;
+  padding-inline: var(--space-8);
+  color: var(--eds-list-item-secondary);
+  font-family: var(--font-ui);
+  font-size: var(--eds-list-item-text-size);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.eds-list-item > .eds-list-item__actions > * {
+  align-self: center;
+}
+.eds-list-item__actions
+  :where(a, button, input, select, textarea, label, [role='button'], [popover]) {
+  pointer-events: auto;
+}
+/* Neighbours share the gap, so their hit areas don't overlap */
+.eds-list-item__actions > :is(.eds-button, .eds-tag)::after {
+  inset-inline: calc(var(--space-4) * -1);
+}
+
 /* State layer (L11): hover and pressed on interactive rows */
 .eds-list-item__target::before {
   content: '';
@@ -209,6 +258,9 @@
   opacity: 0;
   transition: opacity var(--duration-fast) var(--easing-standard);
   pointer-events: none;
+}
+.eds-list-item[data-actions]:not([data-static]) > .eds-list-item__target::before {
+  pointer-events: auto;
 }
 @media (hover: hover) {
   .eds-list-item:not([data-static], [data-disabled]) > .eds-list-item__target:hover::before {
@@ -250,6 +302,17 @@
   box-shadow:
     inset 0 0 0 var(--focus-width) var(--color-border-focus),
     inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
+}
+/* With actions the ring goes around the whole row, not only the target */
+.eds-list-item[data-actions]:has(
+    > .eds-list-item__target:is(:focus-visible, :has(:focus-visible))
+  ) {
+  box-shadow:
+    inset 0 0 0 var(--focus-width) var(--color-border-focus),
+    inset 0 0 0 calc(var(--focus-width) + var(--focus-offset)) var(--color-border-focus-halo);
+}
+.eds-list-item[data-actions] > .eds-list-item__target:is(:focus-visible, :has(:focus-visible)) {
+  box-shadow: none;
 }
 .eds-list-item .eds-checkbox__input:focus-visible {
   outline: none;

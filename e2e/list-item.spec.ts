@@ -210,6 +210,67 @@ test('behaviour: control rows toggle anywhere; the action closes without navigat
   await expect(page.locator('#counter .eds-list-item__value')).toHaveText('1');
 });
 
+test('actions: the row reacts everywhere except on the controls (#127)', async ({ page }) => {
+  const last = page.locator('#actions-last');
+  for (const [size, height, control] of [
+    ['m', 40, 24],
+    ['l', 56, 40]
+  ] as const) {
+    const r = page.locator(`#actions-${size} .eds-list-item`).first();
+    const edit = r.getByRole('button', { name: 'Edit' });
+    const del = r.getByRole('button', { name: 'Delete' });
+    const [b, d] = [await box(r), await box(del)];
+    expect(Math.round(b.height)).toBe(height);
+    expect(Math.round(d.height)).toBe(control);
+    expect(Math.round(b.x + b.width - (d.x + d.width))).toBe(8);
+
+    // The parts share one centre line, whatever their height
+    for (const part of [r.getByText('22 Dec'), r.locator('.eds-tag'), r.locator('.eds-rating')]) {
+      const p = await box(part);
+      expect(Math.abs(p.y + p.height / 2 - (b.y + b.height / 2))).toBeLessThanOrEqual(1);
+    }
+
+    await edit.click();
+    await expect(last).toHaveText('edit');
+    await del.click();
+    await expect(last).toHaveText('delete');
+    // Text, a Tag and the stars belong to the row
+    for (const part of [r.getByText('22 Dec'), r.locator('.eds-tag'), r.locator('.eds-rating')]) {
+      await del.click();
+      const p = await box(part);
+      await page.mouse.click(p.x + p.width / 2, p.y + p.height / 2);
+      await expect(last).toHaveText('row');
+    }
+    const t = r.locator('.eds-list-item__target');
+    await r.getByText('22 Dec').hover({ force: true });
+    await expect.poll(() => style(t, 'opacity', '::before')).toBe('0.08');
+    await edit.hover();
+    await expect.poll(() => style(t, 'opacity', '::before')).toBe('0');
+    // The layer and the ring cover the whole row
+    expect(await style(t, 'width', '::before')).toBe(`${b.width}px`);
+    await t.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(t).toBeFocused();
+    expect(await style(r, 'box-shadow')).toContain('2px inset');
+    expect(await style(t, 'box-shadow')).toBe('none');
+  }
+});
+
+test('actions go below the label when it would get under 160 px (#127)', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const size of ['m', 'l']) {
+    const r = page.locator(`#actions-${size} .eds-list-item`).first();
+    const [b, t, a] = await Promise.all(
+      [r, r.locator('.eds-list-item__target'), r.locator('.eds-list-item__actions')].map(box)
+    );
+    expect(a.y).toBeGreaterThanOrEqual(t.y + t.height - 1);
+    expect(a.x).toBeGreaterThanOrEqual(b.x);
+    expect(Math.round(a.x + a.width)).toBe(Math.round(b.x + b.width));
+    await expect(r.locator('.eds-list-item__label')).toHaveText('Button row');
+  }
+});
+
 test('screenshot', async ({ page }) => {
   await page.mouse.move(0, 0);
   await expect(page.locator('.stage')).toHaveScreenshot('list-item-demo.png');

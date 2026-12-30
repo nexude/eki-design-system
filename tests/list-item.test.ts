@@ -2,6 +2,7 @@
 // colours and focus need real CSS: e2e/list-item.spec.ts.
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
+import { createRawSnippet } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import ListItem from '$lib/list-item/ListItem.svelte';
 import bell from '$lib/icons/bell.js';
@@ -111,6 +112,23 @@ describe('ListItem', () => {
     await userEvent.click(action);
     expect(close).toHaveBeenCalledOnce();
     expect(onclick).not.toHaveBeenCalled();
+  });
+
+  it('actions sit beside the target on every row, and replace action (#127)', () => {
+    const actions = createRawSnippet(() => ({ render: () => '<button>Edit</button>' }));
+    for (const props of [{ onclick: () => {} }, { href: '/' }, {}]) {
+      const { container, unmount } = render(ListItem, {
+        label: 'Inbox',
+        actions,
+        action: { icon: x, label: 'Close', onclick: () => {} },
+        ...props
+      });
+      const edit = screen.getByRole('button', { name: 'Edit' });
+      expect(target(container).contains(edit)).toBe(false);
+      expect(edit.parentElement!.parentElement).toBe(root(container));
+      expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+      unmount();
+    }
   });
 
   it('the start snippet replaces the icon (L7)', () => {
