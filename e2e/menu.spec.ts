@@ -233,6 +233,22 @@ test('status contents are centred, as in Figma (C13)', async ({ page }) => {
   }
 });
 
+test('a 320 px screen: every size keeps 8 px to both edges (#116)', async ({ page }) => {
+  await resize(page, 320, 640);
+  for (const [size, width] of [
+    ['s', 240],
+    ['m', 304],
+    ['l', 304]
+  ] as const) {
+    await open(page, `#size-${size}`, 'Actions');
+    const b = await box(menu(page));
+    expect(Math.round(b.width)).toBe(width);
+    expect(b.x).toBeGreaterThanOrEqual(8);
+    expect(b.x + b.width).toBeLessThanOrEqual(312);
+    await page.keyboard.press('Escape');
+  }
+});
+
 test('screenshot', async ({ page }) => {
   await open(page, '#size-m', 'Actions');
   await menuItem(page, 'Export').hover();

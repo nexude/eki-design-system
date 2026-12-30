@@ -29,8 +29,14 @@
   position: fixed;
   inset: auto;
   box-sizing: border-box;
-  min-width: max(var(--eds-menu-width), var(--eds-menu-trigger-width, 0px));
-  max-width: calc(100vw - 16px);
+  /* The room between the viewport edges (EDGE in menu.ts, 8 px a side). It
+     caps the minimum too, which would otherwise win over max-width */
+  --eds-menu-room: calc(100vw - 16px);
+  min-width: min(
+    var(--eds-menu-room),
+    max(var(--eds-menu-width), var(--eds-menu-trigger-width, 0px))
+  );
+  max-width: var(--eds-menu-room);
   margin: 0;
   padding: var(--component-padding-y) 0;
   overflow-x: hidden;
